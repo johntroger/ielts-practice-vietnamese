@@ -7,6 +7,14 @@ const CACHE_KEY = 'ielts_ipa_cache_v1';
 const LOCAL_IPA = {
   // Irregular verbs V1 / V2 / V3
   abide: '/əˈbaɪd/', abode: '/əˈbəʊd/', abided: '/əˈbaɪdɪd/',
+  a: '/ə/',
+  can: '/kæn/', could: '/kʊd/',
+  down: '/daʊn/', dressed: '/drest/',
+  off: '/ɒf/', on: '/ɒn/',
+  photo: '/ˈfəʊtəʊ/', should: '/ʃʊd/',
+  to: '/tuː/', up: '/ʌp/',
+  "don't": '/dəʊnt/', "doesn't": '/ˈdʌzənt/', "didn't": '/ˈdɪdənt/',
+  "haven't": '/ˈhævənt/', "hasn't": '/ˈhæzənt/',
   alight: '/əˈlaɪt/', alit: '/əˈlɪt/', alighted: '/əˈlaɪtɪd/',
   arise: '/əˈraɪz/', arose: '/əˈrəʊz/', arisen: '/əˈrɪzən/',
   awake: '/əˈweɪk/', awoke: '/əˈwəʊk/', awoken: '/əˈwəʊkən/',

@@ -215,12 +215,43 @@ const CORE_IRREGULAR_VERBS = [
   { v1: 'weave', v2: 'wove', v3: 'woven', pattern: 'ABC', ielts: true, meaningVi: 'dệt, đan xen', meaningEn: 'to interlace threads or combine elements', example: 'Local traditions were woven into the modern design.' },
   { v1: 'withdraw', v2: 'withdrew', v3: 'withdrawn', pattern: 'ABC', ielts: true, meaningVi: 'rút lui, rút (tiền/sản phẩm)', meaningEn: 'to pull back, remove, or leave', example: 'The manufacturer withdrew the faulty batch from sale.' },
   { v1: 'write', v2: 'wrote', v3: 'written', pattern: 'ABC', ielts: false, meaningVi: 'viết', meaningEn: 'to compose text', example: 'Students wrote structured essays under timed conditions.' },
-  { v1: 'rewrite', v2: 'rewrote', v3: 'rewritten', pattern: 'ABC', ielts: true, meaningVi: 'viết lại, sửa đổi lại', meaningEn: 'to write again or revise substantially', example: 'Lawmakers rewrote the privacy bill to close loopholes.' }
+  { v1: 'rewrite', v2: 'rewrote', v3: 'rewritten', pattern: 'ABC', ielts: true, meaningVi: 'viết lại, sửa đổi lại', meaningEn: 'to write again or revise substantially', example: 'Lawmakers rewrote the privacy bill to close loopholes.' },
+
+  // === Flyers / Beginner Modal & Phrasal Irregular Verbs ===
+  { v1: 'can', v2: 'could', v3: '—', pattern: 'ABB', ielts: false, meaningVi: 'có thể, biết (phủ định: can’t / couldn’t)', meaningEn: 'to be able to (negative: can’t / couldn’t)', example: 'She could speak two languages before she turned seven.' },
+  { v1: "don't / doesn't", v2: "didn't", v3: "haven't / hasn't done", pattern: 'ABC', ielts: false, meaningVi: 'không làm (trợ động từ phủ định)', meaningEn: 'negative auxiliary of do', example: "He didn't finish the homework before dinner." },
+  { v1: 'get off', v2: 'got off', v3: 'got off', pattern: 'ABB', ielts: false, meaningVi: 'xuống xe (buýt/tàu)', meaningEn: 'to leave a bus, train, or bicycle', example: 'We got off the bus right outside the museum.' },
+  { v1: 'get on', v2: 'got on', v3: 'got on', pattern: 'ABB', ielts: false, meaningVi: 'lên xe (buýt/tàu)', meaningEn: 'to board a bus, train, or plane', example: 'Passengers got on the train five minutes before departure.' },
+  { v1: 'get dressed', v2: 'got dressed', v3: 'got dressed', pattern: 'ABB', ielts: false, meaningVi: 'mặc quần áo', meaningEn: 'to put on clothes', example: 'Children got dressed quickly for the school trip.' },
+  { v1: 'get up', v2: 'got up', v3: 'got up', pattern: 'ABB', ielts: false, meaningVi: 'thức dậy', meaningEn: 'to get out of bed', example: 'I got up early to catch the morning flight.' },
+  { v1: 'have got', v2: 'had got', v3: 'had got', pattern: 'ABB', ielts: false, meaningVi: 'có, sở hữu', meaningEn: 'to possess or have', example: 'They had got enough supplies for the camping trip.' },
+  { v1: 'have to', v2: 'had to', v3: 'had to', pattern: 'ABB', ielts: false, meaningVi: 'phải (làm gì)', meaningEn: 'to be obliged or required to', example: 'Students had to submit their projects on Friday.' },
+  { v1: 'lie down', v2: 'lay down', v3: 'lain down', pattern: 'ABC', ielts: false, meaningVi: 'nằm xuống', meaningEn: 'to move into a horizontal resting position', example: 'He lay down for twenty minutes after lunch.' },
+  { v1: 'should', v2: 'should', v3: 'should', pattern: 'AAA', ielts: false, meaningVi: 'nên làm', meaningEn: 'modal verb expressing advice or duty', example: 'You should review new vocabulary every evening.' },
+  { v1: 'sit down', v2: 'sat down', v3: 'sat down', pattern: 'ABB', ielts: false, meaningVi: 'ngồi xuống', meaningEn: 'to take a seat', example: 'Everyone sat down before the lecture started.' },
+  { v1: 'stand up', v2: 'stood up', v3: 'stood up', pattern: 'ABB', ielts: false, meaningVi: 'đứng dậy', meaningEn: 'to rise to a standing position', example: 'The audience stood up to applaud the speaker.' },
+  { v1: 'take a photo', v2: 'took a photo', v3: 'taken a photo', pattern: 'ABC', ielts: false, meaningVi: 'chụp hình (take a picture)', meaningEn: 'to capture a photograph (take a picture)', example: 'Tourists took a photo in front of the clock tower.' },
+  { v1: 'take off', v2: 'took off', v3: 'taken off', pattern: 'ABC', ielts: false, meaningVi: 'cởi bỏ (quần áo), cất cánh', meaningEn: 'to remove clothing or (of a plane) leave the ground', example: 'The plane took off on schedule despite the light rain.' }
 ];
 
+// 82 Flyers / Beginner irregular verbs
+const BEGINNER_V1_SET = new Set([
+  'be', 'begin', 'break', 'bring', 'build', 'buy', 'can', 'become', 'catch', 'choose',
+  'come', 'cut', 'do', "don't / doesn't", 'draw', 'drink', 'drive', 'eat', 'fall', 'feel',
+  'find', 'fly', 'forget', 'get off', 'get on', 'get dressed', 'get up', 'give', 'go', 'grow',
+  'have', 'have got', 'have to', 'hear', 'hide', 'hit', 'hold', 'hurt', 'keep', 'know',
+  'learn', 'leave', 'let', 'lie down', 'light', 'lose', 'make', 'mean', 'meet', 'put',
+  'read', 'ride', 'run', 'say', 'sell', 'send', 'see', 'should', 'sing', 'sit down',
+  'sleep', 'smell', 'speak', 'spell', 'spend', 'stand up', 'steal', 'stick', 'swim', 'swing',
+  'take', 'take a photo', 'take off', 'teach', 'tell', 'think', 'throw', 'understand', 'wake', 'wear',
+  'win', 'write'
+]);
+
 const seen = new Set();
-export const IRREGULAR_VERBS = [...CORE_IRREGULAR_VERBS, ...EXTENDED_IRREGULAR_VERBS].filter(v => {
-  if (seen.has(v.v1)) return false;
-  seen.add(v.v1);
-  return true;
-});
+export const IRREGULAR_VERBS = [...CORE_IRREGULAR_VERBS, ...EXTENDED_IRREGULAR_VERBS]
+  .filter(v => {
+    if (seen.has(v.v1)) return false;
+    seen.add(v.v1);
+    return true;
+  })
+  .map(v => (BEGINNER_V1_SET.has(v.v1) ? { ...v, beginner: true } : v));

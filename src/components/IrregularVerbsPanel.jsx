@@ -1,12 +1,12 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { Search, Volume2, Plus, Check, Dumbbell, BookOpen, RotateCw, Flame, X, Share2 } from 'lucide-react';
+import { Search, Volume2, Plus, Check, Dumbbell, BookOpen, RotateCw, Flame, X, Share2, Sparkles } from 'lucide-react';
 import { IRREGULAR_VERBS } from '../data/irregularVerbsData';
 import { shuffle, normalizeAnswer } from '../utils/vocabPractice';
 import { normalizeVocabPhrase } from '../utils/vocabDuplicate';
 import { initSrsItem } from '../utils/srsService';
 import { speakText, stopSpeech } from '../utils/speechAudio';
 import { playArenaSfx } from '../utils/audioHelper';
-import { getCachedWordIpa } from '../utils/ipaService';
+import { formatPhraseIpa } from '../utils/ipaService';
 import { ExampleWithAudio } from './VocabPronunciationParts';
 
 const PAGE_SIZE = 24;
@@ -63,6 +63,7 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
   const [query, setQuery] = useState('');
   const [pattern, setPattern] = useState('all'); // 'all' | 'AAA' | 'AAB' | 'ABB' | 'ABA' | 'ABC'
   const [ieltsOnly, setIeltsOnly] = useState(false);
+  const [beginnerOnly, setBeginnerOnly] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
   const [sortAz, setSortAz] = useState(true);
   const [page, setPage] = useState(1);
@@ -92,11 +93,19 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
     [savedSet]
   );
 
+  const beginnerCount = useMemo(
+    () => IRREGULAR_VERBS.filter(item => item.beginner).length,
+    []
+  );
+
+  const isBeginnerTab = subMode === 'beginner';
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = IRREGULAR_VERBS.filter(item => {
       if (pattern !== 'all' && item.pattern !== pattern) return false;
       if (ieltsOnly && !item.ielts) return false;
+      if ((isBeginnerTab || beginnerOnly) && !item.beginner) return false;
       if (savedOnly && !savedSet.has(normalizeVocabPhrase(`${item.v1} – ${item.v2} – ${item.v3}`))) return false;
       if (q) {
         const hit =
@@ -113,7 +122,7 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
       return [...list].sort((a, b) => a.v1.localeCompare(b.v1, 'en'));
     }
     return list;
-  }, [query, pattern, ieltsOnly, savedOnly, savedSet, sortAz]);
+  }, [query, pattern, ieltsOnly, beginnerOnly, isBeginnerTab, savedOnly, savedSet, sortAz]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -157,7 +166,8 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
   };
 
   const startQuiz = (customPool) => {
-    const source = customPool || (filtered.length > 0 ? filtered : IRREGULAR_VERBS);
+    const rawSource = customPool || (filtered.length > 0 ? filtered : IRREGULAR_VERBS);
+    const source = rawSource.filter(v => v.v3 && v.v3 !== '—');
     const picked = shuffle(source).slice(0, customPool ? customPool.length : Math.min(quizSize, source.length));
     setQuizItems(picked);
     setQIdx(0);
@@ -221,7 +231,18 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span>{isEn ? `Reference (${IRREGULAR_VERBS.length})` : `Bảng tra cứu (${IRREGULAR_VERBS.length})`}</span>
+            <span>{isEn ? `All Verbs (${IRREGULAR_VERBS.length})` : `Tất cả (${IRREGULAR_VERBS.length})`}</span>
+          </button>
+          <button
+            onClick={() => { setSubMode('beginner'); setQuizRunning(false); setPage(1); }}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all ${
+              subMode === 'beginner'
+                ? 'bg-sky-600 text-white'
+                : 'bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{isEn ? `Beginner (${beginnerCount})` : `Beginner (${beginnerCount})`}</span>
           </button>
           <button
             onClick={() => { setSubMode('quiz'); }}
@@ -251,8 +272,8 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
         </div>
       </div>
 
-      {/* === BROWSE MODE === */}
-      {subMode === 'browse' && (
+      {/* === BROWSE / BEGINNER MODE === */}
+      {(subMode === 'browse' || subMode === 'beginner') && (
         <>
           <div className="p-3 sm:p-4 bg-white border-b border-slate-200 space-y-2.5 shrink-0">
             <div className="flex flex-col sm:flex-row gap-2">
@@ -348,6 +369,11 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${meta.badge}`}>{v.pattern}</span>
+                          {v.beginner && (
+                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 text-sky-700 border border-sky-200">
+                              Beginner
+                            </span>
+                          )}
                           {v.ielts && (
                             <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
                               IELTS
@@ -382,9 +408,9 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
 
                       <div className="grid grid-cols-3 gap-1.5 bg-slate-50 rounded-lg p-2 border border-slate-100 text-center">
                         {[
-                          { label: 'V1', form: v.v1, color: 'text-slate-900 font-black', ipa: getCachedWordIpa(v.v1) },
-                          { label: 'V2', form: v.v2, color: 'text-indigo-700 font-bold', ipa: v.v1 === 'read' ? '/red/' : getCachedWordIpa(v.v2.split('/')[0].trim()) },
-                          { label: 'V3', form: v.v3, color: 'text-emerald-700 font-bold', ipa: v.v1 === 'read' ? '/red/' : getCachedWordIpa(v.v3.split('/')[0].trim()) }
+                          { label: 'V1', form: v.v1, color: 'text-slate-900 font-black', ipa: formatPhraseIpa(v.v1.split('/')[0].trim()) },
+                          { label: 'V2', form: v.v2, color: 'text-indigo-700 font-bold', ipa: v.v1 === 'read' ? '/red/' : formatPhraseIpa(v.v2.split('/')[0].trim()) },
+                          { label: 'V3', form: v.v3, color: 'text-emerald-700 font-bold', ipa: v.v1 === 'read' ? '/red/' : (v.v3 === '—' ? '' : formatPhraseIpa(v.v3.split('/')[0].trim())) }
                         ].map((col) => (
                           <button
                             key={col.label}
@@ -497,6 +523,16 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
             </div>
 
             <div className="space-y-2">
+              <label className="flex items-center gap-2 text-xs font-semibold text-sky-700 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={beginnerOnly}
+                  onChange={e => setBeginnerOnly(e.target.checked)}
+                  className="rounded border-slate-300"
+                />
+                <span>{isEn ? `Focus on Beginner verbs only (${beginnerCount})` : `Chỉ luyện các động từ Beginner (${beginnerCount})`}</span>
+              </label>
+
               <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
                 <input
                   type="checkbox"
