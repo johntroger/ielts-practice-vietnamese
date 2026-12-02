@@ -22,7 +22,11 @@ import {
   Layers, 
   Check, 
   Compass,
-  ArrowUpRight
+  ArrowUpRight,
+  TrendingUp,
+  GraduationCap,
+  ShoppingBag,
+  Sprout
 } from 'lucide-react';
 import { useTranslation } from '../i18n/index.js';
 import { getTheme, toggleTheme, subscribeTheme } from '../utils/themeService';
@@ -259,6 +263,12 @@ export default function AboutPage({
               className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
             >
               {t('about.navPhilosophy', 'Triết lý 3 KHÔNG')}
+            </button>
+            <button 
+              onClick={() => scrollToSection('ecosystem')}
+              className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-semibold text-blue-600 dark:text-blue-400"
+            >
+              {isEn ? 'Ecosystem' : 'Hệ sinh thái'}
             </button>
             <button 
               onClick={() => scrollToSection('faq')}
@@ -1107,6 +1117,144 @@ export default function AboutPage({
                 {t('about.philo3Desc', 'Không gian tinh gọn tuyệt đối, tái hiện áp lực phòng thi thật để bạn hoàn toàn tập trung vào việc nâng cao band điểm.')}
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6.5 VNECONOMICS ECOSYSTEM SHOWCASE */}
+      <section id="ecosystem" className="py-16 md:py-24 bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12 md:mb-14">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/70 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-3">
+              <img src="/logo.png" alt="VNEconomics" className="w-4 h-4 object-contain rounded-sm" />
+              <span>{isEn ? 'VNEconomics Ecosystem' : 'Hệ Sinh Thái VNEconomics'}</span>
+            </div>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              {isEn ? 'Explore Our Connected Platforms' : 'Khám Phá Các Nền Tảng Trong Hệ Sinh Thái'}
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              {isEn
+                ? 'Beyond IELTS preparation, VNEconomics builds specialized knowledge portals, academic dictionaries, digital toolkits, and community spaces.'
+                : 'Bên cạnh luyện thi IELTS, VNEconomics phát triển hệ sinh thái cổng tri thức kinh tế, từ điển nghiên cứu, kho tài nguyên số và cộng đồng chia sẻ thực tiễn.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {[
+              {
+                name: 'VNEconomics',
+                url: 'https://vneconomics.com/',
+                domain: 'vneconomics.com',
+                tag: isEn ? 'Core Portal' : 'Cổng Thông Tin Chính',
+                desc: isEn
+                  ? 'Economics, finance, data analysis, and academic research knowledge hub.'
+                  : 'Cổng tri thức kinh tế học, tài chính, phân tích dữ liệu và nghiên cứu khoa học.',
+                icon: TrendingUp,
+                iconBg: 'bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border-blue-200/80 dark:border-blue-800/60',
+                tagColor: 'bg-blue-100/80 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
+              },
+              {
+                name: 'Marketing2Student',
+                url: 'https://marketing2student.com/',
+                domain: 'marketing2student.com',
+                tag: isEn ? 'Marketing & Business' : 'Marketing & Kinh Doanh',
+                desc: isEn
+                  ? 'Practical marketing frameworks, case studies, and academic guides for students.'
+                  : 'Kiến thức marketing thực chiến, case study và tài liệu học thuật dành cho sinh viên.',
+                icon: GraduationCap,
+                iconBg: 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 border-indigo-200/80 dark:border-indigo-800/60',
+                tagColor: 'bg-indigo-100/80 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300'
+              },
+              {
+                name: 'VNResearch Dictionary',
+                url: 'https://vnresearch-dictionary.vercel.app/',
+                domain: 'vnresearch-dictionary.vercel.app',
+                tag: isEn ? 'Research Lexicon' : 'Từ Điển Nghiên Cứu',
+                desc: isEn
+                  ? 'Bilingual dictionary of scientific research terminology and methodology.'
+                  : 'Từ điển song ngữ chuyên ngành thuật ngữ nghiên cứu khoa học và phương pháp luận.',
+                icon: BookOpen,
+                iconBg: 'bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/60',
+                tagColor: 'bg-emerald-100/80 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+              },
+              {
+                name: 'VNEconomics Store',
+                url: 'https://store.vneconomics.com/',
+                domain: 'store.vneconomics.com',
+                tag: isEn ? 'Digital Resources' : 'Kho Tài Nguyên Số',
+                desc: isEn
+                  ? 'Curated digital toolkits, templates, ebooks, and productivity resources.'
+                  : 'Kho tài nguyên số, template, ebook và công cụ hỗ trợ học tập, nghiên cứu.',
+                icon: ShoppingBag,
+                iconBg: 'bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 border-amber-200/80 dark:border-amber-800/60',
+                tagColor: 'bg-amber-100/80 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
+              },
+              {
+                name: 'Staging Store',
+                url: 'https://staging-store.vneconomics.com/',
+                domain: 'staging-store.vneconomics.com',
+                tag: isEn ? 'Preview & Beta' : 'Thử Nghiệm & Beta',
+                desc: isEn
+                  ? 'Early-access storefront for previewing upcoming digital products and releases.'
+                  : 'Không gian thử nghiệm và trải nghiệm sớm các sản phẩm số, tính năng sắp ra mắt.',
+                icon: Layers,
+                iconBg: 'bg-cyan-50 dark:bg-cyan-950/70 text-cyan-600 dark:text-cyan-400 border-cyan-200/80 dark:border-cyan-800/60',
+                tagColor: 'bg-cyan-100/80 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300'
+              },
+              {
+                name: 'Yêu Trồng Cây',
+                url: 'https://yeutrongcay.com/',
+                domain: 'yeutrongcay.com',
+                tag: isEn ? 'Green Living' : 'Cộng Đồng Cây Xanh',
+                desc: isEn
+                  ? 'Practical guides on urban gardening, plant care, and sustainable green living.'
+                  : 'Chia sẻ kinh nghiệm trồng trọt, chăm sóc cây xanh và lối sống xanh bền vững.',
+                icon: Sprout,
+                iconBg: 'bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 border-teal-200/80 dark:border-teal-800/60',
+                tagColor: 'bg-teal-100/80 text-teal-700 dark:bg-teal-950 dark:text-teal-300'
+              }
+            ].map((site) => {
+              const SiteIcon = site.icon;
+              return (
+                <a
+                  key={site.url}
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-slate-50/70 dark:bg-slate-900/70 border border-slate-200/90 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-4">
+                      <div className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${site.iconBg}`}>
+                        <SiteIcon className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center space-x-1.5">
+                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide ${site.tagColor}`}>
+                          {site.tag}
+                        </span>
+                        <span className="w-7 h-7 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 group-hover:border-blue-200 dark:group-hover:border-blue-700 transition-colors">
+                          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </span>
+                      </div>
+                    </div>
+
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      {site.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {site.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    <span className="truncate font-mono text-[11px]">{site.domain}</span>
+                    <span className="text-blue-600 dark:text-blue-400 opacity-80 group-hover:opacity-100 shrink-0 ml-2">
+                      {isEn ? 'Visit site' : 'Truy cập'}
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
