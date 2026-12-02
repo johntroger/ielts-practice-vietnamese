@@ -251,10 +251,14 @@ export default function Navbar({
               title={isEn ? "Scan QR code to access website on phone" : "Quét mã QR truy cập nhanh website trên điện thoại"}
               aria-label={isEn ? "Open IELTS Studio website QR code" : "Mở mã QR website IELTS Studio"}
             >
-              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-red-600 to-rose-500 flex items-center justify-center text-white font-black tracking-wider shadow-xs text-xs sm:text-sm group-hover:shadow-md group-hover:from-red-700 group-hover:to-rose-600 transition-all">
-                <span>IELTS</span>
-                <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-white rounded-full shadow-xs flex items-center justify-center border border-red-100 group-hover:scale-110 group-hover:bg-rose-50 transition-transform">
-                  <QrCode className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-red-600" />
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center shadow-xs p-0.5 group-hover:shadow-md group-hover:border-blue-300 transition-all">
+                <img
+                  src="/logo.png"
+                  alt="vneconomics logo"
+                  className="w-full h-full object-contain rounded-lg"
+                />
+                <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-white rounded-full shadow-xs flex items-center justify-center border border-blue-100 group-hover:scale-110 group-hover:bg-blue-50 transition-transform">
+                  <QrCode className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-blue-600" />
                 </span>
               </div>
               <div className="hidden sm:block">

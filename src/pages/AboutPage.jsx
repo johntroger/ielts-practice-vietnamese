@@ -204,8 +204,12 @@ export default function AboutPage({
             onClick={() => onStartPractice && onStartPractice()}
             className="flex items-center space-x-2 sm:space-x-3 cursor-pointer group min-w-0 shrink"
           >
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform shrink-0">
-              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-md p-0.5 group-hover:scale-105 transition-transform shrink-0">
+              <img
+                src="/logo.png"
+                alt="vneconomics logo"
+                className="w-full h-full object-contain rounded-lg"
+              />
             </div>
             <div className="min-w-0">
               <div className="flex items-center space-x-1.5 truncate">
