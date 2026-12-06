@@ -1,0 +1,861 @@
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import {
+  X,
+  Mic,
+  Search,
+  Share2,
+  Check,
+  Maximize2,
+  Minimize2,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Plus,
+  Flame,
+  Sparkles,
+  CheckCircle2,
+  Languages,
+  SlidersHorizontal,
+  ChevronDown,
+  MonitorPlay,
+  PictureInPicture2,
+  BookOpen,
+  Gauge
+} from 'lucide-react';
+import {
+  SPEECH_CATEGORIES,
+  CURATED_SPEECH_BANK
+} from '../data/speechOratoryData.js';
+import { useYouTubeAudioEngine } from '../hooks/useYouTubeAudioEngine.js';
+import { useTranslation } from '../i18n/index.js';
+import { safeGet, safeSet } from '../utils/storageService.js';
+import {
+  submitRealSprintScore,
+  getCurrentUserTotalXp
+} from '../services/gamification/realLeaderboardService.js';
+import {
+  calculateLevelProgress,
+  getLevelTierInfo
+} from '../services/gamification/levelEngine.js';
+import { getWallet, addGold } from '../services/gamification/atlasWalletService.js';
+import * as eventBus from '../services/gamification/eventBus.js';
+import { getUnifiedStreakCount } from '../services/gamification/leagueEngine.js';
+import { speakingSoundEffects } from '../utils/speakingSoundEffects.js';
+import { triggerHaptic } from '../utils/hapticHelper.js';
+import MusicAudioControlDock from './music/MusicAudioControlDock.jsx';
+import SpeechTeleprompterCanvas from './speech/SpeechTeleprompterCanvas.jsx';
+import SpeechSuggestModal from './speech/SpeechSuggestModal.jsx';
+
+const SPEECH_RESUME_KEY = 'ielts_speech_oratory_resume_v1';
+const SPEECH_COMPLETED_KEY = 'ielts_speech_oratory_completed_v1';
+
+export default function SpeechOratoryStudioModal({
+  isOpen,
+  onClose,
+  currentUser = null,
+  onSaveToNotebook,
+  onOpenShadowing,
+  initialOptions = null
+}) {
+  const { isEn } = useTranslation();
+
+  const savedResume = useMemo(() => safeGet(SPEECH_RESUME_KEY, null), []);
+  const [completedMap, setCompletedMap] = useState(() => safeGet(SPEECH_COMPLETED_KEY, {}));
+
+  const getInitialParam = (key, validValues, fallback) => {
+    if (initialOptions && initialOptions[key]) {
+      if (!validValues || validValues.includes(initialOptions[key])) {
+        return initialOptions[key];
+      }
+    }
+    if (typeof window !== 'undefined') {
+      const val = new URLSearchParams(window.location.search).get(key);
+      if (val && (!validValues || validValues.includes(val))) {
+        return val;
+      }
+    }
+    return fallback;
+  };
+
+  const [selectedCategory, setSelectedCategory] = useState(() =>
+    getInitialParam('category', SPEECH_CATEGORIES.map((c) => c.id), savedResume?.category || 'all')
+  );
+  const [selectedSpeechId, setSelectedSpeechId] = useState(() =>
+    getInitialParam('talk', null, savedResume?.speechId || CURATED_SPEECH_BANK[0]?.id)
+  );
+  const [searchQuery, setSearchQuery] = useState('');
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+  const [isMobileLibraryOpen, setIsMobileLibraryOpen] = useState(false);
+  const [isDesktopOptionsOpen, setIsDesktopOptionsOpen] = useState(false);
+  const desktopOptionsRef = useRef(null);
+  const [isFullscreen, setIsFullscreen] = useState(true);
+  const [isCopiedLink, setIsCopiedLink] = useState(false);
+  const [isSuggestModalOpen, setIsSuggestModalOpen] = useState(false);
+  const [showVocabDrawer, setShowVocabDrawer] = useState(false);
+
+  // Video & Teleprompter Display Toggles
+  const [videoLayoutMode, setVideoLayoutMode] = useState('stage'); // 'stage' | 'pip'
+  const [fontSizeScale, setFontSizeScale] = useState('md'); // 'sm' | 'md' | 'lg'
+  const [showPauses, setShowPauses] = useState(true);
+  const [showPitchAndStress, setShowPitchAndStress] = useState(true);
+  const [showLinking, setShowLinking] = useState(true);
+  const [showDeliveryCues, setShowDeliveryCues] = useState(true);
+  const [showTranslation, setShowTranslation] = useState(true);
+  const [autoScroll, setAutoScroll] = useState(true);
+
+  // Audio assist switches
+  const [isAutoLoopLine, setIsAutoLoopLine] = useState(false);
+  const [isAutoPauseLine, setIsAutoPauseLine] = useState(false);
+  const [activeLineIndex, setActiveLineIndex] = useState(0);
+  const [savedVocabSet, setSavedVocabSet] = useState({});
+
+  // Gamification Header Stats
+  const [totalXp, setTotalXp] = useState(() => getCurrentUserTotalXp());
+  const [wallet, setWallet] = useState(() => getWallet());
+  const streakCount = useMemo(() => getUnifiedStreakCount(), []);
+  const levelProgress = useMemo(() => calculateLevelProgress(totalXp), [totalXp]);
+  const tierInfo = useMemo(() => getLevelTierInfo(levelProgress.level), [levelProgress.level]);
+
+  useEffect(() => {
+    setWallet(getWallet());
+    const unsub = eventBus.on('wallet_updated', (updated) => {
+      setWallet(updated || getWallet());
+    });
+    return () => {
+      if (typeof unsub === 'function') unsub();
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isDesktopOptionsOpen) return;
+    const handleOutside = (e) => {
+      if (desktopOptionsRef.current && !desktopOptionsRef.current.contains(e.target)) {
+        setIsDesktopOptionsOpen(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setIsDesktopOptionsOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [isDesktopOptionsOpen]);
+
+  // Filter speeches
+  const filteredSpeeches = useMemo(() => {
+    return CURATED_SPEECH_BANK.filter((sp) => {
+      const matchesCat = selectedCategory === 'all' || sp.categoryId === selectedCategory;
+      if (!matchesCat) return false;
+      if (!searchQuery.trim()) return true;
+      const q = searchQuery.toLowerCase();
+      return (
+        sp.titleEn.toLowerCase().includes(q) ||
+        sp.titleVi.toLowerCase().includes(q) ||
+        sp.speaker.toLowerCase().includes(q) ||
+        sp.eventEn.toLowerCase().includes(q)
+      );
+    });
+  }, [selectedCategory, searchQuery]);
+
+  const currentSpeech = useMemo(() => {
+    return (
+      CURATED_SPEECH_BANK.find((s) => s.id === selectedSpeechId) ||
+      filteredSpeeches[0] ||
+      CURATED_SPEECH_BANK[0]
+    );
+  }, [selectedSpeechId, filteredSpeeches]);
+
+  // Sync URL query params when inside /speech
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') return;
+    try {
+      const params = new URLSearchParams();
+      if (selectedCategory && selectedCategory !== 'all') params.set('category', selectedCategory);
+      if (currentSpeech?.id) params.set('talk', currentSpeech.id);
+      const qs = params.toString();
+      const targetUrl = qs ? `/speech?${qs}` : '/speech';
+      if (window.location.pathname + window.location.search !== targetUrl) {
+        window.history.replaceState({ modal: 'speechOratory' }, '', targetUrl);
+      }
+    } catch (e) {}
+  }, [isOpen, selectedCategory, currentSpeech?.id]);
+
+  // Persist resume state
+  useEffect(() => {
+    if (!currentSpeech) return;
+    safeSet(SPEECH_RESUME_KEY, {
+      category: selectedCategory,
+      speechId: currentSpeech.id,
+      updatedAt: Date.now()
+    });
+  }, [selectedCategory, currentSpeech]);
+
+  // YouTube Audio & Video Engine
+  const ytAudioEngine = useYouTubeAudioEngine({
+    youtubeId: currentSpeech?.youtubeId || '',
+    enabled: Boolean(isOpen && currentSpeech?.youtubeId)
+  });
+
+  const lines = currentSpeech?.lines || [];
+  const activeLineIndexRef = useRef(activeLineIndex);
+  activeLineIndexRef.current = activeLineIndex;
+  const autoLoopRef = useRef(isAutoLoopLine);
+  autoLoopRef.current = isAutoLoopLine;
+  const autoPauseRef = useRef(isAutoPauseLine);
+  autoPauseRef.current = isAutoPauseLine;
+  const pausedForLineRef = useRef(-1);
+
+  // Sync activeLineIndex & A-B Loop / Auto-Pause at 100ms precision
+  useEffect(() => {
+    const cur = ytAudioEngine.currentTime || 0;
+    if (lines.length === 0) return;
+
+    const currentActiveLine = lines[activeLineIndexRef.current];
+    if (ytAudioEngine.isPlaying && currentActiveLine) {
+      if (autoLoopRef.current && cur >= currentActiveLine.end) {
+        ytAudioEngine.seek(currentActiveLine.start);
+        return;
+      }
+      if (
+        autoPauseRef.current &&
+        cur >= currentActiveLine.end &&
+        pausedForLineRef.current !== currentActiveLine.index
+      ) {
+        pausedForLineRef.current = currentActiveLine.index;
+        ytAudioEngine.pause();
+        return;
+      }
+    }
+
+    if (!autoLoopRef.current) {
+      let matchedIdx = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (cur >= lines[i].start && cur < (lines[i].end || lines[i].start + 8)) {
+          matchedIdx = i;
+          break;
+        }
+      }
+      if (matchedIdx !== -1 && matchedIdx !== activeLineIndexRef.current) {
+        setActiveLineIndex(matchedIdx);
+        pausedForLineRef.current = -1;
+      }
+    }
+  }, [ytAudioEngine.currentTime, ytAudioEngine.isPlaying, lines]);
+
+  const handleSelectSpeech = (speechId) => {
+    if (speechId === selectedSpeechId) return;
+    setSelectedSpeechId(speechId);
+    setActiveLineIndex(0);
+    pausedForLineRef.current = -1;
+  };
+
+  const handleSeekToLine = useCallback(
+    (lineIdx, autoPlay = true) => {
+      const targetLine = lines[lineIdx];
+      if (!targetLine) return;
+      setActiveLineIndex(lineIdx);
+      pausedForLineRef.current = -1;
+      ytAudioEngine.seek(targetLine.start);
+      if (autoPlay && !ytAudioEngine.isPlaying) {
+        ytAudioEngine.play();
+      }
+    },
+    [lines, ytAudioEngine]
+  );
+
+  const handleReplayLine = useCallback(
+    (lineIdx = activeLineIndexRef.current) => {
+      const targetLine = lines[lineIdx];
+      if (!targetLine) return;
+      setActiveLineIndex(lineIdx);
+      pausedForLineRef.current = -1;
+      ytAudioEngine.seek(targetLine.start);
+      if (!ytAudioEngine.isPlaying) {
+        ytAudioEngine.play();
+      }
+    },
+    [lines, ytAudioEngine]
+  );
+
+  const handleMarkPracticed = () => {
+    if (!currentSpeech?.id) return;
+    const alreadyDone = Boolean(completedMap[currentSpeech.id]);
+    const next = {
+      ...completedMap,
+      [currentSpeech.id]: {
+        completedAt: new Date().toISOString()
+      }
+    };
+    setCompletedMap(next);
+    safeSet(SPEECH_COMPLETED_KEY, next);
+
+    if (!alreadyDone) {
+      const earnedXp = 45;
+      const earnedGold = 25;
+      submitRealSprintScore({
+        userId: currentUser?.id,
+        xpDelta: earnedXp,
+        source: 'speech_oratory'
+      });
+      addGold(earnedGold, 'speech_oratory_practice');
+      setTotalXp(getCurrentUserTotalXp());
+      try {
+        speakingSoundEffects.playCompletionChime?.();
+        triggerHaptic('success');
+      } catch (e) {}
+    }
+  };
+
+  const handleShareLink = () => {
+    if (typeof window === 'undefined') return;
+    const shareUrl = `${window.location.origin}/speech?talk=${encodeURIComponent(currentSpeech?.id || '')}`;
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(shareUrl).catch(() => {});
+    }
+    setIsCopiedLink(true);
+    setTimeout(() => setIsCopiedLink(false), 2000);
+  };
+
+  if (!isOpen) return null;
+
+  const speechTitle = isEn
+    ? currentSpeech?.titleEn || currentSpeech?.title
+    : currentSpeech?.titleVi || currentSpeech?.title;
+
+  const speechFocus = isEn
+    ? currentSpeech?.pedagogicalFocusEn
+    : currentSpeech?.pedagogicalFocusVi || currentSpeech?.pedagogicalFocusEn;
+
+  const renderLibraryList = (isMobileSheet = false) => (
+    <div className="flex flex-col h-full min-h-0">
+      <div className="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5 shrink-0">
+        {/* Suggest YouTube Speech CTA */}
+        <button
+          type="button"
+          onClick={() => setIsSuggestModalOpen(true)}
+          className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white text-xs font-black flex items-center justify-center space-x-1.5 shadow-sm transition-all cursor-pointer"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          <span>{isEn ? 'Suggest a YouTube Speech' : 'Đề Xuất Video YouTube'}</span>
+        </button>
+
+        {/* Search */}
+        <div className="relative">
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={isEn ? 'Search speaker or speech...' : 'Tìm diễn giả hoặc bài nói...'}
+            className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+          />
+        </div>
+
+        {/* Category Pills */}
+        <div className="flex flex-wrap gap-1">
+          {SPEECH_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`px-2 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
+                selectedCategory === cat.id
+                  ? `bg-gradient-to-r ${cat.badgeColor} text-white shadow-2xs`
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {isEn ? cat.labelEn : cat.labelVi}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Speech List */}
+      <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+        {filteredSpeeches.map((sp) => {
+          const isSelected = sp.id === currentSpeech?.id;
+          const isDone = Boolean(completedMap[sp.id]);
+          return (
+            <button
+              key={sp.id}
+              type="button"
+              onClick={() => {
+                handleSelectSpeech(sp.id);
+                if (isMobileSheet) setIsMobileLibraryOpen(false);
+              }}
+              className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
+                isSelected
+                  ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-400 dark:border-amber-500 shadow-2xs'
+                  : 'bg-white dark:bg-slate-900/70 border-slate-200/70 dark:border-slate-800 hover:border-amber-300 dark:hover:border-slate-700'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-2">
+                    {isEn ? sp.titleEn : sp.titleVi}
+                  </div>
+                  <div className="mt-1 text-[11px] font-bold text-amber-700 dark:text-amber-400 truncate">
+                    {sp.speaker}
+                  </div>
+                  <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                    {isEn ? sp.eventEn : sp.eventVi} • {sp.lines.length} {isEn ? 'segments' : 'đoạn'}
+                  </div>
+                </div>
+                {isDone && (
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center sm:p-2 animate-in fade-in duration-150">
+      <div
+        className={`bg-white dark:bg-slate-900 flex flex-col overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 transition-all ${
+          isFullscreen
+            ? 'w-full h-full sm:rounded-2xl'
+            : 'w-full max-w-7xl h-[92dvh] rounded-2xl'
+        }`}
+      >
+        {/* 1. TOP STUDIO HEADER */}
+        <header className="px-3 sm:px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center space-x-2 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsSidebarCollapsed((p) => !p)}
+              className="hidden lg:inline-flex p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+              title={isEn ? 'Toggle Speech Library' : 'Ẩn/Hiện danh sách bài'}
+            >
+              {isSidebarCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileLibraryOpen(true)}
+              className="lg:hidden px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-extrabold cursor-pointer shrink-0"
+            >
+              {isEn ? 'Speeches' : 'Kho Bài'}
+            </button>
+
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-xs shrink-0">
+              <Mic className="w-4 h-4" />
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex items-center space-x-1.5">
+                <h2 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white truncate">
+                  {speechTitle}
+                </h2>
+                <span className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[10px] font-black">
+                  /speech
+                </span>
+              </div>
+              <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                {currentSpeech?.speaker} • {isEn ? currentSpeech?.accentEn : currentSpeech?.accentVi}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center space-x-1.5 shrink-0">
+            {onOpenShadowing && (
+              <button
+                type="button"
+                onClick={onOpenShadowing}
+                className="hidden md:inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/50 hover:bg-purple-100 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-xs font-bold cursor-pointer"
+                title={isEn ? 'Switch to IELTS Speech Shadowing' : 'Chuyển sang IELTS Shadowing'}
+              >
+                <span>IELTS Shadowing</span>
+              </button>
+            )}
+
+            <div className="hidden xl:flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-[11px] font-extrabold text-slate-700 dark:text-slate-200">
+              <Flame className="w-3.5 h-3.5 text-orange-500" />
+              <span>{streakCount}d</span>
+              <span className="text-slate-400">•</span>
+              <span>{tierInfo?.badge} Lv.{levelProgress.level}</span>
+              <span className="text-slate-400">•</span>
+              <span className="text-amber-600 dark:text-amber-400">{wallet?.gold || 0}G</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleShareLink}
+              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold inline-flex items-center space-x-1 cursor-pointer"
+              title={isEn ? 'Copy direct link' : 'Sao chép link bài này'}
+            >
+              {isCopiedLink ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Share2 className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{isCopiedLink ? (isEn ? 'Copied' : 'Đã chép') : (isEn ? 'Share' : 'Chia sẻ')}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsFullscreen((p) => !p)}
+              className="hidden sm:inline-flex p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+            >
+              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-slate-600 dark:text-slate-300 hover:text-rose-600 cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </header>
+
+        {/* 2. BODY: SIDEBAR + TELEPROMPTER WORKSPACE */}
+        <div className="flex-1 flex min-h-0 overflow-hidden">
+          {!isSidebarCollapsed && (
+            <aside className="hidden lg:flex w-72 xl:w-80 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex-col min-h-0 shrink-0">
+              {renderLibraryList(false)}
+            </aside>
+          )}
+
+          {/* Main Workspace */}
+          <div className="flex-1 flex flex-col min-w-0 min-h-0">
+            {/* Teleprompter Sub-Toolbar */}
+            <div className="px-3 sm:px-5 py-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center space-x-1.5 flex-wrap gap-y-1">
+                {/* Video Stage vs PiP toggle (Desktop) */}
+                <button
+                  type="button"
+                  onClick={() => setVideoLayoutMode((m) => (m === 'stage' ? 'pip' : 'stage'))}
+                  className="hidden lg:inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                  title={isEn ? 'Switch video layout (Stage vs Compact PiP)' : 'Đổi kiểu khung video (Rộng / Thu nhỏ)'}
+                >
+                  {videoLayoutMode === 'stage' ? (
+                    <PictureInPicture2 className="w-3.5 h-3.5 text-amber-600" />
+                  ) : (
+                    <MonitorPlay className="w-3.5 h-3.5 text-amber-600" />
+                  )}
+                  <span>
+                    {videoLayoutMode === 'stage'
+                      ? isEn ? 'Compact PiP' : 'Thu nhỏ Video'
+                      : isEn ? 'Stage View' : 'Khung Sân Khấu'}
+                  </span>
+                </button>
+
+                {/* Font Size Switch */}
+                <div className="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                  {[
+                    { id: 'sm', label: 'A-' },
+                    { id: 'md', label: 'A' },
+                    { id: 'lg', label: 'A+' }
+                  ].map((sz) => (
+                    <button
+                      key={sz.id}
+                      type="button"
+                      onClick={() => setFontSizeScale(sz.id)}
+                      className={`px-2 py-1 rounded-lg text-[11px] font-black cursor-pointer transition-all ${
+                        fontSizeScale === sz.id
+                          ? 'bg-white dark:bg-slate-900 text-amber-700 dark:text-amber-300 shadow-2xs'
+                          : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
+                      {sz.label}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Mark Practiced Button */}
+                <button
+                  type="button"
+                  onClick={handleMarkPracticed}
+                  className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer transition-all ${
+                    completedMap[currentSpeech?.id]
+                      ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+                      : 'bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+                  }`}
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>
+                    {completedMap[currentSpeech?.id]
+                      ? isEn ? 'Practiced' : 'Đã Luyện Xong'
+                      : isEn ? 'Mark Complete (+25G)' : 'Hoàn Thành (+25G)'}
+                  </span>
+                </button>
+              </div>
+
+              <div className="flex items-center space-x-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowVocabDrawer((p) => !p)}
+                  className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl border text-xs font-bold cursor-pointer ${
+                    showVocabDrawer
+                      ? 'bg-indigo-600 text-white border-indigo-500'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                  }`}
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">{isEn ? 'Focus & Vocab' : 'Trọng Tâm & Từ Vựng'}</span>
+                </button>
+
+                {/* Prosody Display Options Dropdown */}
+                <div className="relative" ref={desktopOptionsRef}>
+                  <button
+                    type="button"
+                    onClick={() => setIsDesktopOptionsOpen((p) => !p)}
+                    className={`inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer ${
+                      isDesktopOptionsOpen
+                        ? 'bg-amber-500 text-slate-950 border-amber-400'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                    }`}
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5" />
+                    <span>{isEn ? 'Prosody' : 'Hiển Thị'}</span>
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isDesktopOptionsOpen ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {isDesktopOptionsOpen && (
+                    <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl z-50 p-1.5 space-y-1">
+                      {[
+                        {
+                          label: isEn ? 'Breath & Dramatic Pauses (/ //)' : 'Ngắt nhịp (/ và //)',
+                          state: showPauses,
+                          toggle: () => setShowPauses((p) => !p)
+                        },
+                        {
+                          label: isEn ? 'Pitch Arrows & Power Words' : 'Lên xuống giọng & Từ nhấn',
+                          state: showPitchAndStress,
+                          toggle: () => setShowPitchAndStress((p) => !p)
+                        },
+                        {
+                          label: isEn ? 'Connected Linking (‿)' : 'Ký hiệu nối âm (‿)',
+                          state: showLinking,
+                          toggle: () => setShowLinking((p) => !p)
+                        },
+                        {
+                          label: isEn ? 'Delivery Cues & WPM' : 'Chỉ dẫn phong thái & WPM',
+                          state: showDeliveryCues,
+                          toggle: () => setShowDeliveryCues((p) => !p)
+                        },
+                        {
+                          label: isEn ? 'Auto-Scroll Teleprompter' : 'Tự động cuộn chữ theo video',
+                          state: autoScroll,
+                          toggle: () => setAutoScroll((p) => !p)
+                        }
+                      ].map((opt, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={opt.toggle}
+                          className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                        >
+                          <span className="text-left pr-2">{opt.label}</span>
+                          <span
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-black shrink-0 ${
+                              opt.state
+                                ? 'bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300'
+                                : 'bg-slate-200 dark:bg-slate-700 text-slate-500'
+                            }`}
+                          >
+                            {opt.state ? 'ON' : 'OFF'}
+                          </span>
+                        </button>
+                      ))}
+
+                      {!isEn && (
+                        <button
+                          type="button"
+                          onClick={() => setShowTranslation((p) => !p)}
+                          className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                        >
+                          <span className="inline-flex items-center space-x-1.5">
+                            <Languages className="w-3.5 h-3.5 text-sky-500" />
+                            <span>Dịch nghĩa tiếng Việt</span>
+                          </span>
+                          <span
+                            className={`px-1.5 py-0.5 rounded text-[10px] font-black ${
+                              showTranslation
+                                ? 'bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300'
+                                : 'bg-slate-200 dark:bg-slate-700 text-slate-500'
+                            }`}
+                          >
+                            {showTranslation ? 'ON' : 'OFF'}
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Optional Focus & Rhetorical Vocab Drawer */}
+            {showVocabDrawer && (
+              <div className="px-4 py-3 bg-indigo-50/70 dark:bg-indigo-950/30 border-b border-indigo-200/80 dark:border-indigo-800/60 space-y-2 shrink-0">
+                <div className="flex items-start space-x-2 text-xs text-indigo-900 dark:text-indigo-200">
+                  <Sparkles className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+                  <p className="font-semibold">{speechFocus}</p>
+                </div>
+                {Array.isArray(currentSpeech?.vocabHighlights) && currentSpeech.vocabHighlights.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {currentSpeech.vocabHighlights.map((v, i) => {
+                      const isSaved = Boolean(savedVocabSet[v.phrase]);
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => {
+                            onSaveToNotebook?.({
+                              id: `speech-voc-${Date.now()}-${i}`,
+                              phrase: v.phrase,
+                              meaningVi: isEn ? v.meaningEn : (v.meaningVi || v.meaningEn),
+                              example: v.example,
+                              topic: 'Public Speaking'
+                            });
+                            setSavedVocabSet((prev) => ({ ...prev, [v.phrase]: true }));
+                          }}
+                          className={`px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center space-x-1.5 cursor-pointer transition-colors ${
+                            isSaved
+                              ? 'bg-emerald-100 dark:bg-emerald-900/50 border-emerald-300 text-emerald-800 dark:text-emerald-200'
+                              : 'bg-white dark:bg-slate-900 border-indigo-200 dark:border-indigo-700 text-slate-800 dark:text-slate-200 hover:border-indigo-400'
+                          }`}
+                          title={isEn ? v.meaningEn : v.meaningVi}
+                        >
+                          <span>{v.phrase}</span>
+                          <span className="text-[10px] text-indigo-500 font-black">
+                            {isSaved ? '✓' : '+'}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Video + Full-Transcript Teleprompter Split / PiP Area */}
+            <div
+              className={`relative flex-1 flex min-h-0 overflow-hidden ${
+                videoLayoutMode === 'stage' ? 'flex-col lg:flex-row' : 'flex-col'
+              }`}
+            >
+              {/* YouTube Video Container */}
+              <div
+                className={
+                  videoLayoutMode === 'stage'
+                    ? 'bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-800 shrink-0 flex flex-col lg:w-[380px] xl:w-[440px]'
+                    : 'bg-slate-950 border-b border-slate-800 px-3 py-1.5 flex items-center justify-between gap-2 shrink-0 lg:p-0 lg:bg-black lg:block lg:absolute lg:bottom-3 lg:right-4 lg:z-20 lg:w-64 lg:h-[144px] lg:rounded-xl lg:overflow-hidden lg:shadow-2xl lg:border-2 lg:border-slate-700'
+                }
+              >
+                <div
+                  className={
+                    videoLayoutMode === 'stage'
+                      ? 'w-full aspect-video bg-black shrink-0'
+                      : 'w-28 h-16 lg:w-full lg:h-full rounded-lg lg:rounded-none overflow-hidden bg-black shrink-0'
+                  }
+                >
+                  <div ref={ytAudioEngine.containerRef} className="w-full h-full" />
+                </div>
+
+                {videoLayoutMode === 'stage' ? (
+                  <div className="hidden lg:flex flex-col p-4 space-y-3 text-slate-200 overflow-y-auto">
+                    <div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-400">
+                        {isEn ? 'Now Delivering' : 'Đang Diễn Thuyết'}
+                      </span>
+                      <p className="mt-1 text-sm font-bold text-white leading-snug">
+                        {lines[activeLineIndex]?.text}
+                      </p>
+                    </div>
+                    {lines[activeLineIndex]?.targetWpm && (
+                      <div className="flex items-center space-x-2 text-xs text-slate-400">
+                        <Gauge className="w-4 h-4 text-indigo-400" />
+                        <span>
+                          {isEn ? 'Target Pace:' : 'Nhịp mục tiêu:'}{' '}
+                          <strong className="text-white">~{lines[activeLineIndex].targetWpm} WPM</strong>
+                        </span>
+                      </div>
+                    )}
+                    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                      <div className="font-extrabold text-amber-300 mb-1">
+                        {isEn ? 'Teleprompter Tip' : 'Mẹo Tập Đọc Đuổi'}
+                      </div>
+                      {isEn
+                        ? 'Keep your eyes on the highlighted card, match the speaker’s breath pauses (/), and drop your pitch cleanly on ↘ arrows.'
+                        : 'Nhìn theo thẻ chữ đang sáng, lấy hơi đúng dấu (/) và giữ khoảng lặng tự tin ở các dấu (//) để tạo sức nặng.'}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="min-w-0 flex-1 text-xs text-slate-300 lg:hidden">
+                    <div className="font-bold text-white truncate">{speechTitle}</div>
+                    <div className="text-[11px] text-amber-400 font-semibold truncate">
+                      {currentSpeech?.speaker}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Full-Transcript Teleprompter */}
+              <SpeechTeleprompterCanvas
+                lines={lines}
+                activeLineIndex={activeLineIndex}
+                isPlaying={ytAudioEngine.isPlaying}
+                isEn={isEn}
+                fontSizeScale={fontSizeScale}
+                showPauses={showPauses}
+                showPitchAndStress={showPitchAndStress}
+                showLinking={showLinking}
+                showDeliveryCues={showDeliveryCues}
+                showTranslation={showTranslation}
+                autoScroll={autoScroll}
+                onSeekToLine={handleSeekToLine}
+                onReplayLine={handleReplayLine}
+              />
+            </div>
+
+            {/* Bottom Audio / Teleprompter Transport Dock (Reused from Music Studio) */}
+            <MusicAudioControlDock
+              audioEngine={ytAudioEngine}
+              lines={lines}
+              activeLineIndex={activeLineIndex}
+              onSelectLineIndex={handleSeekToLine}
+              onReplayActiveLine={() => handleReplayLine(activeLineIndex)}
+              isAutoLoopLine={isAutoLoopLine}
+              onToggleAutoLoopLine={() => setIsAutoLoopLine((p) => !p)}
+              isAutoPauseLine={isAutoPauseLine}
+              onToggleAutoPauseLine={() => setIsAutoPauseLine((p) => !p)}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Speech Library Sheet */}
+      {isMobileLibraryOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden bg-slate-950/70 backdrop-blur-xs flex items-end sm:items-center justify-center">
+          <div className="bg-white dark:bg-slate-900 w-full sm:max-w-md h-[82dvh] rounded-t-3xl sm:rounded-2xl flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl">
+            <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <span className="font-black text-sm text-slate-900 dark:text-white">
+                {isEn ? 'Speech Oratory Library' : 'Kho Bài Diễn Thuyết'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsMobileLibraryOpen(false)}
+                className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            {renderLibraryList(true)}
+          </div>
+        </div>
+      )}
+
+      {/* Suggest YouTube Video Modal */}
+      <SpeechSuggestModal
+        isOpen={isSuggestModalOpen}
+        onClose={() => setIsSuggestModalOpen(false)}
+        currentUser={currentUser}
+      />
+    </div>
+  );
+}

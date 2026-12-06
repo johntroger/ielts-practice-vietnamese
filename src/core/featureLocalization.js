@@ -44,6 +44,19 @@ export const BADGE_LOCALIZATION_EN = {
 };
 
 export const FEATURE_LOCALIZATION_EN = {
+  'feat-speech-oratory-studio': {
+    title: 'Speech & Oratory Teleprompter Studio (/speech)',
+    shortDesc: 'Fullscreen YouTube public-speaking studio (TED Talks, Commencement Speeches, Keynotes) featuring a 100% full-transcript teleprompter with breath pauses (/), dramatic pauses (//), pitch contours (↗ ↘), power stress, and linking cues.',
+    badge: 'New Release',
+    highlights: [
+      'Full-Transcript Teleprompter (/speech): Displays the complete speech script upfront with smooth auto-scrolling synced to the YouTube video at 0.75x - 1.15x speed.',
+      '4-Layer Prosody Markup: Toggleable breath pauses (/), dramatic pauses (//), rising/falling pitch arrows (↗ ↘ ↝), highlighted Power Words, connected linking (‿), and target WPM.',
+      'Stage View & Compact PiP: Watch the speaker’s body language and mouth shape in Stage View or switch to Compact PiP for maximum script space.',
+      'Suggest a YouTube Speech: Submit any YouTube speech link directly for Admin curation with verified pauses and intonation guides.'
+    ],
+    usageGuide: 'Open the "Shadowing" menu on the Navbar or click the "/speech" button inside Speech Shadowing to navigate directly to /speech.',
+    quickActionLabel: 'Open Speech Oratory Studio'
+  },
   'feat-music-listening-studio': {
     title: 'Music & Lyrics Dictation Studio (/music-listening)',
     shortDesc: 'Master natural connected speech across 12 English vocal songs in 6 musical genres hosted on Cloudflare R2 with 4 dictation modes: Full Song Dictation, Sentence Blanks, Word Gap-Fill, and Hybrid Mixed.',

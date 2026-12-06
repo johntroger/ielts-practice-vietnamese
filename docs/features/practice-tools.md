@@ -1,15 +1,39 @@
 # 🛠️ Kho Đề Thi & Bộ Công Cụ Luyện Tập 4 Kỹ Năng
 
-> **Chuyên mục**: `practice_tools` | **Số lượng**: **16 tính năng**  
+> **Chuyên mục**: `practice_tools` | **Số lượng**: **17 tính năng**  
 > **Tổng quan**: Bộ sưu tập công cụ hỗ trợ người học: nạp đề từ ảnh chụp Task 1 (OCR), ma trận phát triển ý tưởng, từ điển đồng nghĩa và phân tầng trình độ.
 
 [← Quay lại Trung Tâm Tính Năng](README.md)
 
 ---
 
+<a id="feat-speech-oratory-studio"></a>
+
+## 1. Phòng Luyện Diễn Thuyết & Teleprompter YouTube (/speech)
+
+> **Phiên bản**: `v3.8` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Speaking** • **Listening** | **Phím tắt**: _Không có_
+
+### 📝 Mô Tả Tính Năng
+Studio toàn màn hình luyện diễn thuyết qua video YouTube (TED Talks, Stanford Commencement, Keynote) với 100% transcript chạy đuổi (Teleprompter), ký hiệu ngắt nhịp (/ và //), lên xuống giọng (↗ ↘), nhấn từ quyền lực và nối âm.
+
+### 💎 Điểm Nổi Bật & Giá Trị Học Thuật
+- Full-Transcript Teleprompter (/speech): Hiển thị toàn bộ kịch bản bài diễn thuyết ngay từ đầu, tự động cuộn mượt theo video YouTube với tốc độ tùy chỉnh 0.75x - 1.15x.
+- Ký Hiệu Diễn Thuyết 4 Lớp: Ngắt nhịp lấy hơi (/), dừng tạo sức nặng (//), mũi tên cao độ (↗ ↘ ↝), tô sáng Power Words và ký hiệu nối âm (‿) kèm chỉ dẫn phong thái & WPM.
+- 2 Chế Độ Khung Video Linh Hoạt: Chế độ Sân Khấu (Stage View) để quan sát khẩu hình/ngôn ngữ cơ thể diễn giả hoặc thu nhỏ PiP tối đa hóa không gian đọc chữ.
+- Đề Xuất Video YouTube: Người học có thể gửi link YouTube yêu thích để Admin biên tập chuẩn ngắt nghỉ và bổ sung vào kho chính thức.
+
+### 🎯 Hướng Dẫn Thao Tác Từng Bước
+```text
+Mở menu "Shadowing" trên thanh Navbar hoặc bấm nút "/speech" trong phòng Speech Shadowing để truy cập trực tiếp đường dẫn /speech.
+```
+
+> 💡 **Thao tác nhanh trên Web**: Tính năng này được tích hợp sẵn 1-click action **"Mở Phòng Luyện Diễn Thuyết"** trong giao diện làm bài.
+
+---
+
 <a id="feat-music-listening-studio"></a>
 
-## 1. Phòng Luyện Nghe Nhạc & Chép Lời Tiếng Anh (/music-listening)
+## 2. Phòng Luyện Nghe Nhạc & Chép Lời Tiếng Anh (/music-listening)
 
 > **Phiên bản**: `v3.7` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Listening** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -33,7 +57,7 @@ Mở menu "Công Cụ" trên thanh Navbar và chọn "Luyện Nghe Nhạc & Ché
 
 <a id="feat-conversation-studio"></a>
 
-## 2. Phòng Luyện Hội Thoại & Speech Shadowing (/conversation)
+## 3. Phòng Luyện Hội Thoại & Speech Shadowing (/conversation)
 
 > **Phiên bản**: `v3.6` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Speaking** • **Listening** | **Phím tắt**: _Không có_
 
@@ -57,7 +81,7 @@ Mở menu "Công Cụ" trên thanh Navbar và chọn "Luyện Hội Thoại Đ�
 
 <a id="feat-pronunciation-studio"></a>
 
-## 3. Phòng Luyện Phát Âm & Ngữ Điệu Chuẩn Cambridge (/pronunciation)
+## 4. Phòng Luyện Phát Âm & Ngữ Điệu Chuẩn Cambridge (/pronunciation)
 
 > **Phiên bản**: `v3.5` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Speaking** • **Listening** | **Phím tắt**: _Không có_
 
@@ -81,7 +105,7 @@ Truy cập menu "Công Cụ" trên thanh Navbar và chọn "Luyện Phát Âm & 
 
 <a id="feat-beginner-foundation-hub"></a>
 
-## 4. Trung Tâm Khởi Động Cho Người Mới Bắt Đầu (Beginner Foundation Hub)
+## 5. Trung Tâm Khởi Động Cho Người Mới Bắt Đầu (Beginner Foundation Hub)
 
 > **Phiên bản**: `v3.4` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Writing** • **Speaking** • **Reading** • **Listening** | **Phím tắt**: _Không có_
 
@@ -105,7 +129,7 @@ Bấm vào nút "🌱 Người Mới" trên thanh Navbar hoặc thẻ "Bắt Đ�
 
 <a id="feat-adaptive-30min-sprint"></a>
 
-## 5. Huấn Luyện Viên Cá Nhân Hóa (Adaptive 30-Min Sprint Coach)
+## 6. Huấn Luyện Viên Cá Nhân Hóa (Adaptive 30-Min Sprint Coach)
 
 > **Phiên bản**: `v3.3` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Writing** • **Speaking** • **Reading** • **Listening** | **Phím tắt**: _Không có_
 
@@ -129,7 +153,7 @@ Tại thanh Navbar mục "Luyện Tập" hoặc banner trên trang chủ, bấm 
 
 <a id="feat-in-situ-lexical-upgrader"></a>
 
-## 6. Nâng Cấp Từ Vựng Ngữ Cảnh 1-Chạm (In-situ Lexical Upgrader)
+## 7. Nâng Cấp Từ Vựng Ngữ Cảnh 1-Chạm (In-situ Lexical Upgrader)
 
 > **Phiên bản**: `v3.2` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Writing** | **Phím tắt**: _Không có_
 
@@ -153,7 +177,7 @@ Trong phòng luyện IELTS Writing, bôi đen từ cần nâng cấp trong bài 
 
 <a id="feat-band-55-60-expansion"></a>
 
-## 7. Mở Rộng Phân Tầng Trình Độ: Dải Điểm Band 5.5 - 6.0
+## 8. Mở Rộng Phân Tầng Trình Độ: Dải Điểm Band 5.5 - 6.0
 
 > **Phiên bản**: `v2.6` | **Huy hiệu**: `Học Thuật` | **Kỹ năng**: **Writing** • **Reading** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -177,7 +201,7 @@ Mở "Vocab & Lỗi Sai" -> Chọn tab "📗 Band 5.5 - 6.0" hoặc mở "Cẩm 
 
 <a id="feat-task1-image-upload"></a>
 
-## 8. Tải Lên & Dán Trực Tiếp Ảnh Biểu Đồ Writing Task 1 (Ctrl + V)
+## 9. Tải Lên & Dán Trực Tiếp Ảnh Biểu Đồ Writing Task 1 (Ctrl + V)
 
 > **Phiên bản**: `v2.5` | **Huy hiệu**: `Hot` | **Kỹ năng**: **Writing** | **Phím tắt**: `Ctrl + V`
 
@@ -201,7 +225,7 @@ Vào "Kho Đề Thi" -> Bấm "Nạp Đề Cá Nhân Mới (Task 1)" -> Dán ả
 
 <a id="feat-ai-generator-pro"></a>
 
-## 9. Trình Sinh Đề & Bài Mẫu AI (AI Prompt & Task Generator)
+## 10. Trình Sinh Đề & Bài Mẫu AI (AI Prompt & Task Generator)
 
 > **Phiên bản**: `v2.2` | **Huy hiệu**: `AI Pro` | **Kỹ năng**: **Writing** • **Reading** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -224,7 +248,7 @@ Bấm nút "Sinh Đề (AI)" trên thanh điều hướng hoặc trong Menu Côn
 
 <a id="feat-idea-matrix"></a>
 
-## 10. Ma Trận Phát Triển Ý Tưởng (Idea Matrix & Critical Thinking)
+## 11. Ma Trận Phát Triển Ý Tưởng (Idea Matrix & Critical Thinking)
 
 > **Phiên bản**: `v2.1` | **Huy hiệu**: `Tư Duy` | **Kỹ năng**: **Writing** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -247,7 +271,7 @@ Bấm nút "Ma Trận Ý" trên thanh điều hướng hoặc trong Menu Luyện
 
 <a id="feat-paraphrase-helper"></a>
 
-## 11. Trợ Thủ Paraphrase Học Thuật C1-C2 (Academic Rewriter)
+## 12. Trợ Thủ Paraphrase Học Thuật C1-C2 (Academic Rewriter)
 
 > **Phiên bản**: `v2.1` | **Huy hiệu**: `Từ Vựng` | **Kỹ năng**: **Writing** • **Speaking** • **Reading** | **Phím tắt**: _Không có_
 
@@ -270,7 +294,7 @@ Nhấn vào "Trợ Thủ Paraphrase" trong Menu Công Cụ hoặc bấm vào bi�
 
 <a id="feat-micro-drills-studio"></a>
 
-## 12. Phòng Luyện Phản Xạ Vi Mô (Micro-Drills Studio)
+## 13. Phòng Luyện Phản Xạ Vi Mô (Micro-Drills Studio)
 
 > **Phiên bản**: `v2.0` | **Huy hiệu**: `Bài Tập Nhanh` | **Kỹ năng**: **Writing** • **Reading** • **Speaking** • **Listening** | **Phím tắt**: _Không có_
 
@@ -293,7 +317,7 @@ Bấm nút "Phòng Luyện" trên Navbar -> Chọn dạng bài tập bạn muố
 
 <a id="feat-raw-task-ingest"></a>
 
-## 13. Công Cụ Nạp Đề & Bài Mẫu Thô Hàng Loạt (Raw Task Ingest)
+## 14. Công Cụ Nạp Đề & Bài Mẫu Thô Hàng Loạt (Raw Task Ingest)
 
 > **Phiên bản**: `v2.3` | **Huy hiệu**: `Nạp Đề Nhanh` | **Kỹ năng**: **Writing** • **Reading** | **Phím tắt**: _Không có_
 
@@ -315,7 +339,7 @@ Mở Menu Công Cụ -> Chọn "Nạp Đề & Bài Mẫu Thô" -> Dán nội dun
 
 <a id="feat-daily-error-prescription"></a>
 
-## 14. Đơn Thuốc Sửa Lỗi Sai Mỗi Ngày (Spaced Repetition Micro-Drill)
+## 15. Đơn Thuốc Sửa Lỗi Sai Mỗi Ngày (Spaced Repetition Micro-Drill)
 
 > **Phiên bản**: `v3.0` | **Huy hiệu**: `Đơn Thuốc Lỗi` | **Kỹ năng**: **Writing** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -339,7 +363,7 @@ Vào Toolbar Writing -> Bấm "Tiện Ích Khác" -> Chọn "Đơn Thuốc Sửa
 
 <a id="feat-smart-filters-social-proof"></a>
 
-## 15. Bộ Lọc Đa Chiều & Đánh Giá Sao Xã Hội (Smart Discovery & Rating)
+## 16. Bộ Lọc Đa Chiều & Đánh Giá Sao Xã Hội (Smart Discovery & Rating)
 
 > **Phiên bản**: `2.5.0` | **Huy hiệu**: `Đột Phá 2.0` | **Kỹ năng**: **Writing** • **Reading** • **Listening** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -364,7 +388,7 @@ Mở Kho Đề Thi, Phòng Micro-Drills hoặc Luyện Từ Vựng/Ngữ Pháp. 
 
 <a id="feat-smart-recommendation-engine"></a>
 
-## 16. Thẻ Gợi Ý Bài Tập Thông Minh Hàng Ngày (Smart Daily Recommendation)
+## 17. Thẻ Gợi Ý Bài Tập Thông Minh Hàng Ngày (Smart Daily Recommendation)
 
 > **Phiên bản**: `v4.5` | **Huy hiệu**: `Định Hướng AI` | **Kỹ năng**: **Writing** • **Reading** • **Listening** • **Speaking** | **Phím tắt**: _Không có_
 

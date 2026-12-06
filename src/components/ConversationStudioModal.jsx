@@ -89,6 +89,7 @@ export default function ConversationStudioModal({
   onOpenPronunciation,
   onOpenAuth,
   onOpenArena,
+  onOpenSpeechOratory,
   initialOptions = null
 }) {
   const { isEn } = useTranslation();
@@ -1713,6 +1714,20 @@ export default function ConversationStudioModal({
                 <Headphones className="w-3.5 h-3.5 shrink-0" />
                 <span>Speech Shadowing</span>
               </button>
+              {onOpenSpeechOratory && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopAllAudio();
+                    onOpenSpeechOratory();
+                  }}
+                  className="px-2.5 py-1 rounded-lg text-[11px] font-black flex items-center space-x-1.5 transition-all cursor-pointer whitespace-nowrap text-amber-300 hover:text-white hover:bg-amber-600/30"
+                  title={isEn ? 'Open Speech & Oratory Teleprompter (/speech)' : 'Mở Phòng Luyện Diễn Thuyết (/speech)'}
+                >
+                  <Mic className="w-3.5 h-3.5 shrink-0" />
+                  <span>/speech</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -1966,6 +1981,19 @@ export default function ConversationStudioModal({
                 <span>{isEn ? 'Speech Shadowing' : 'Speech Shadowing'}</span>
                 <span className="hidden sm:inline px-1.5 py-0.2 rounded-full text-[9px] font-black bg-amber-400 text-slate-950">NEW</span>
               </button>
+              {onOpenSpeechOratory && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopAllAudio();
+                    onOpenSpeechOratory();
+                  }}
+                  className="px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black flex items-center justify-center space-x-1 transition-all cursor-pointer whitespace-nowrap text-amber-300 hover:text-white hover:bg-amber-600/30"
+                >
+                  <Mic className="w-3.5 h-3.5 shrink-0" />
+                  <span>/speech</span>
+                </button>
+              )}
             </div>
 
             {/* Mobile Settings Toggle Pill (< sm) */}

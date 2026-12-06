@@ -38,6 +38,7 @@ const AtlasEnglishArenaModal = React.lazy(() => import('../arena/AtlasEnglishAre
 const PronunciationStudioModal = React.lazy(() => import('../PronunciationStudioModal'));
 const ConversationStudioModal = React.lazy(() => import('../ConversationStudioModal'));
 const MusicListeningStudioModal = React.lazy(() => import('../MusicListeningStudioModal'));
+const SpeechOratoryStudioModal = React.lazy(() => import('../SpeechOratoryStudioModal'));
 
 // 3. System & Profile Cluster
 const SettingsModal = React.lazy(() => import('../SettingsModal'));
@@ -296,6 +297,30 @@ export default function AppModalHost({
             onOpenPronunciation={(opts) => {
               closeModal('conversation');
               openModal('pronunciation', opts && typeof opts === 'object' ? opts : true);
+            }}
+            onOpenSpeechOratory={() => {
+              closeModal('conversation');
+              openModal('speechOratory', true);
+            }}
+          />
+        </WorkspaceErrorBoundary>
+      )}
+
+      {/* 2.1.e Speech & Oratory Teleprompter Studio (/speech) */}
+      {Boolean(modals.speechOratory) && (
+        <WorkspaceErrorBoundary skillName="Speech & Oratory Teleprompter Studio">
+          <SpeechOratoryStudioModal
+            isOpen={Boolean(modals.speechOratory)}
+            initialOptions={typeof modals.speechOratory === 'object' && modals.speechOratory !== null ? modals.speechOratory : null}
+            onClose={() => closeModal('speechOratory')}
+            currentUser={currentUser}
+            onSaveToNotebook={(v) => {
+              if (!addVocabUnique(vocabList, v, setVocabList)) return;
+              if (onSaveUserVocab) onSaveUserVocab(v);
+            }}
+            onOpenShadowing={() => {
+              closeModal('speechOratory');
+              openModal('conversation', { tab: 'shadowing' });
             }}
           />
         </WorkspaceErrorBoundary>

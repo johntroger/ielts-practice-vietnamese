@@ -76,6 +76,31 @@ export const FEATURE_CATEGORIES = [
 export const FEATURE_REGISTRY = [
   // --- NHÓM 1: CÁC TÍNH NĂNG MỚI NHẤT (PHASE 2026 RELEASES) ---
   {
+    id: 'feat-speech-oratory-studio',
+    version: 'v3.8',
+    status: 'new',
+    badge: 'Mới Ra Mắt',
+    category: 'practice_tools',
+    targetSkills: ['speaking', 'listening'],
+    title: 'Phòng Luyện Diễn Thuyết & Teleprompter YouTube (/speech)',
+    shortDesc: 'Studio toàn màn hình luyện diễn thuyết qua video YouTube (TED Talks, Stanford Commencement, Keynote) với 100% transcript chạy đuổi (Teleprompter), ký hiệu ngắt nhịp (/ và //), lên xuống giọng (↗ ↘), nhấn từ quyền lực và nối âm.',
+    icon: 'Mic',
+    shortcut: null,
+    updatedAt: '2026-12-06',
+    highlights: [
+      'Full-Transcript Teleprompter (/speech): Hiển thị toàn bộ kịch bản bài diễn thuyết ngay từ đầu, tự động cuộn mượt theo video YouTube với tốc độ tùy chỉnh 0.75x - 1.15x.',
+      'Ký Hiệu Diễn Thuyết 4 Lớp: Ngắt nhịp lấy hơi (/), dừng tạo sức nặng (//), mũi tên cao độ (↗ ↘ ↝), tô sáng Power Words và ký hiệu nối âm (‿) kèm chỉ dẫn phong thái & WPM.',
+      '2 Chế Độ Khung Video Linh Hoạt: Chế độ Sân Khấu (Stage View) để quan sát khẩu hình/ngôn ngữ cơ thể diễn giả hoặc thu nhỏ PiP tối đa hóa không gian đọc chữ.',
+      'Đề Xuất Video YouTube: Người học có thể gửi link YouTube yêu thích để Admin biên tập chuẩn ngắt nghỉ và bổ sung vào kho chính thức.'
+    ],
+    usageGuide: 'Mở menu "Shadowing" trên thanh Navbar hoặc bấm nút "/speech" trong phòng Speech Shadowing để truy cập trực tiếp đường dẫn /speech.',
+    quickAction: {
+      type: 'open_modal',
+      target: 'speechOratory',
+      label: 'Mở Phòng Luyện Diễn Thuyết'
+    }
+  },
+  {
     id: 'feat-music-listening-studio',
     version: 'v3.7',
     status: 'new',

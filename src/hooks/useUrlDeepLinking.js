@@ -758,4 +758,81 @@ export function useUrlDeepLinking({
       }
     }
   }, [modals.musicListening]);
+
+  // 9. Speech & Oratory Teleprompter Studio (/speech & /shadowing/speech)
+  const extractSpeechParams = () => {
+    const search = new URLSearchParams(window.location.search);
+    const category = search.get('category');
+    const talk = search.get('talk');
+    return (category || talk)
+      ? {
+          category: category || undefined,
+          talk: talk || undefined
+        }
+      : true;
+  };
+
+  useRouteListener(
+    () => {
+      const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+      const hash = window.location.hash.toLowerCase();
+      const search = new URLSearchParams(window.location.search);
+      const isPathMatch =
+        pathname === '/speech' || pathname.endsWith('/speech') || pathname.startsWith('/speech/') ||
+        pathname === '/shadowing/speech' || pathname.endsWith('/shadowing/speech');
+      const isHashMatch =
+        hash === '#speech' || hash.startsWith('#speech?') || hash === '#shadowing/speech';
+      const modal = search.get('modal');
+      const isSearchMatch =
+        ['speechOratory', 'speech'].includes(modal) ||
+        search.get('mode') === 'speech' ||
+        search.get('view') === 'speech' ||
+        search.get('page') === 'speech';
+      return isPathMatch || isHashMatch || isSearchMatch;
+    },
+    () => {
+      openModal('speechOratory', extractSpeechParams());
+      trackModalView('speechOratory', '/speech', 'Speech & Oratory Teleprompter Studio | IELTS Studio');
+    },
+    () => closeModal('speechOratory'),
+    [openModal, closeModal]
+  );
+
+  const speechMountedRef = useRef(false);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!speechMountedRef.current) {
+      speechMountedRef.current = true;
+      return;
+    }
+    const isSpeechOpen = Boolean(modals.speechOratory);
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const hash = window.location.hash.toLowerCase();
+    const isCurrentlyOnSpeechUrl =
+      pathname === '/speech' || pathname.endsWith('/speech') || pathname.startsWith('/speech/') ||
+      pathname === '/shadowing/speech' || pathname.endsWith('/shadowing/speech') ||
+      hash === '#speech' || hash.startsWith('#speech?') || hash === '#shadowing/speech';
+
+    if (isSpeechOpen && !isCurrentlyOnSpeechUrl) {
+      const speechTitle = 'Speech & Oratory Teleprompter Studio | IELTS Studio';
+      setDocumentTitle(speechTitle);
+      try {
+        window.history.pushState({ modal: 'speechOratory' }, '', '/speech');
+      } catch (e) {
+        window.location.hash = 'speech';
+      }
+      trackModalView('speechOratory', '/speech', speechTitle);
+    } else if (!isSpeechOpen && isCurrentlyOnSpeechUrl) {
+      restoreSkillTitle();
+      try {
+        if (hash.startsWith('#speech') || hash === '#shadowing/speech') {
+          window.history.pushState(null, '', window.location.pathname + window.location.search);
+        } else {
+          window.history.pushState(null, '', '/');
+        }
+      } catch (e) {
+        window.history.replaceState(null, '', '/');
+      }
+    }
+  }, [modals.speechOratory]);
 }
