@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { trackSkillView } from '../services/analyticsService.js';
+import { trackSkillView, trackModalView, setDocumentTitle, SKILL_TITLES } from '../services/analyticsService.js';
 
 /**
  * Helper to bind a two-way route (mount check + popstate/hashchange listener)
@@ -45,8 +45,14 @@ export function useUrlDeepLinking({
   openModal,
   closeModal,
   isAboutViewOpen,
-  setIsAboutViewOpen
+  setIsAboutViewOpen,
+  isFounderViewOpen,
+  setIsFounderViewOpen,
+  activeSkill = 'writing'
 }) {
+  const restoreSkillTitle = () => {
+    setDocumentTitle(SKILL_TITLES[activeSkill] || SKILL_TITLES.writing);
+  };
   // 1. Atlas Arena (/atlas-arena & /arena)
   useRouteListener(
     () => {
@@ -64,7 +70,10 @@ export function useUrlDeepLinking({
         search.get('mode') === 'arena'
       );
     },
-    () => openModal('atlasArena'),
+    () => {
+      openModal('atlasArena');
+      trackModalView('atlasArena', '/atlas-arena', 'Atlas English Arena (High-Speed eSports Reflex) | IELTS Studio');
+    },
     () => closeModal('atlasArena'),
     [openModal, closeModal]
   );
@@ -83,12 +92,16 @@ export function useUrlDeepLinking({
       hash === '#arena';
 
     if (isArenaOpen && !isCurrentlyOnArenaUrl) {
+      const title = 'Atlas English Arena (High-Speed eSports Reflex) | IELTS Studio';
+      setDocumentTitle(title);
       try {
         window.history.pushState({ modal: 'atlasArena' }, '', '/atlas-arena');
       } catch (e) {
         window.location.hash = 'atlas-arena';
       }
+      trackModalView('atlasArena', '/atlas-arena', title);
     } else if (!isArenaOpen && isCurrentlyOnArenaUrl) {
+      restoreSkillTitle();
       try {
         if (hash === '#atlas-arena' || hash === '#arena') {
           window.history.pushState(null, '', window.location.pathname + window.location.search);
@@ -120,6 +133,11 @@ export function useUrlDeepLinking({
         pathname === '/dong-tu-bat-quy-tac' ||
         hash === '#irregular-verbs';
       openModal('notebook', isIrregular ? { tab: 'irregular' } : true);
+      trackModalView(
+        'notebook',
+        isIrregular ? '/irregular-verbs' : '/vocab-vault',
+        isIrregular ? 'Irregular Verbs Mastery | IELTS Studio' : 'C1-C2 Vocabulary Vault | IELTS Studio'
+      );
     },
     () => closeModal('notebook'),
     [openModal, closeModal]
@@ -141,10 +159,18 @@ export function useUrlDeepLinking({
         ? '/irregular-verbs'
         : '/vocab-vault';
 
+    const isIrregular = targetUrl === '/irregular-verbs';
+    const vaultTitle = isIrregular
+      ? 'Irregular Verbs Mastery | IELTS Studio'
+      : 'C1-C2 Vocabulary Vault | IELTS Studio';
+
     try {
       if (isOpen && !onVaultUrl) {
+        setDocumentTitle(vaultTitle);
         window.history.pushState({ modal: 'notebook' }, '', targetUrl);
+        trackModalView('notebook', targetUrl, vaultTitle);
       } else if (!isOpen && onVaultUrl) {
+        restoreSkillTitle();
         window.history.pushState(null, '', '/');
       }
     } catch (e) {}
@@ -188,6 +214,7 @@ export function useUrlDeepLinking({
       hash === '#gioi-thieu';
 
     if (isAboutViewOpen && !isCurrentlyOnAboutUrl) {
+      setDocumentTitle(SKILL_TITLES.about);
       try {
         window.history.pushState({ page: 'about' }, '', '/about');
       } catch (e) {
@@ -195,6 +222,9 @@ export function useUrlDeepLinking({
       }
       trackSkillView('about');
     } else if (!isAboutViewOpen && isCurrentlyOnAboutUrl) {
+      if (!isFounderViewOpen) {
+        restoreSkillTitle();
+      }
       try {
         if (hash === '#about' || hash === '#gioi-thieu') {
           window.history.pushState(null, '', window.location.pathname + window.location.search);
@@ -206,6 +236,54 @@ export function useUrlDeepLinking({
       }
     }
   }, [isAboutViewOpen]);
+
+  // 3b. Founder / Admin profile (/founder, /admin, /tac-gia)
+  const FOUNDER_PATHS = ['/founder', '/admin', '/tac-gia'];
+  const isFounderPath = () => {
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const hash = window.location.hash.toLowerCase();
+    return (
+      FOUNDER_PATHS.some(p => pathname === p || pathname.endsWith(p)) ||
+      hash === '#founder' ||
+      hash === '#tac-gia'
+    );
+  };
+
+  useRouteListener(
+    () => !!setIsFounderViewOpen && isFounderPath(),
+    () => {
+      setIsAboutViewOpen(false);
+      setIsFounderViewOpen && setIsFounderViewOpen(true);
+      trackSkillView('founder');
+    },
+    () => setIsFounderViewOpen && setIsFounderViewOpen(false),
+    []
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !setIsFounderViewOpen) return;
+    const onFounder = isFounderPath();
+    if (isFounderViewOpen && !onFounder) {
+      setDocumentTitle(SKILL_TITLES.founder);
+      try {
+        window.history.pushState({ page: 'founder' }, '', '/founder');
+      } catch (e) {
+        window.location.hash = 'founder';
+      }
+      trackSkillView('founder');
+    } else if (!isFounderViewOpen && onFounder) {
+      if (isAboutViewOpen) {
+        setDocumentTitle(SKILL_TITLES.about);
+      } else {
+        restoreSkillTitle();
+      }
+      try {
+        window.history.pushState(null, '', isAboutViewOpen ? '/about' : '/');
+      } catch (e) {
+        window.history.replaceState(null, '', '/');
+      }
+    }
+  }, [isFounderViewOpen]);
 
   // 4. Micro-Drills (/micro-drills, /micro-drill, /drills)
   const extractDrillParams = () => {
@@ -253,7 +331,11 @@ export function useUrlDeepLinking({
         ['drills', 'micro-drills'].includes(modal);
       return isPathMatch || isHashMatch || isSearchMatch;
     },
-    () => openModal('drills', extractDrillParams()),
+    () => {
+      const params = extractDrillParams();
+      openModal('drills', params);
+      trackModalView('drills', params?.room ? `/micro-drills?room=${params.room}` : '/micro-drills', 'Targeted Micro-Drills Studio | IELTS Studio');
+    },
     () => closeModal('drills'),
     [openModal, closeModal]
   );
@@ -277,14 +359,18 @@ export function useUrlDeepLinking({
       hash === '#luyen-phan-xa' || hash.startsWith('#micro-drills') || hash.startsWith('#drills');
 
     if (isDrillsOpen && !isCurrentlyOnDrillsUrl) {
+      const drillsTitle = 'Targeted Micro-Drills Studio | IELTS Studio';
+      setDocumentTitle(drillsTitle);
+      const drillsPayload = typeof modals.drills === 'object' && modals.drills !== null ? modals.drills : null;
+      const targetUrl = drillsPayload?.room ? `/micro-drills?room=${drillsPayload.room}` : '/micro-drills';
       try {
-        const drillsPayload = typeof modals.drills === 'object' && modals.drills !== null ? modals.drills : null;
-        const targetUrl = drillsPayload?.room ? `/micro-drills?room=${drillsPayload.room}` : '/micro-drills';
         window.history.pushState({ modal: 'drills' }, '', targetUrl);
       } catch (e) {
         window.location.hash = 'micro-drills';
       }
+      trackModalView('drills', targetUrl, drillsTitle);
     } else if (!isDrillsOpen && isCurrentlyOnDrillsUrl) {
+      restoreSkillTitle();
       try {
         if (hash.startsWith('#micro-drill') || hash.startsWith('#drills') || hash === '#drill' || hash === '#luyen-phan-xa') {
           window.history.pushState(null, '', window.location.pathname + window.location.search);
@@ -345,6 +431,11 @@ export function useUrlDeepLinking({
     () => {
       const { tab } = extractVocabStudioParams();
       openModal('vocabGrammar', tab ? { tab } : true);
+      trackModalView(
+        'vocabGrammar',
+        tab && tab !== 'spelling' ? `/vocab-studio?tab=${tab}` : '/vocab-studio',
+        tab === 'grammar' ? 'Cambridge Grammar Architecture Studio | IELTS Studio' : 'Vocab, Grammar & Spelling Studio | IELTS Studio'
+      );
     },
     () => closeModal('vocabGrammar'),
     [openModal, closeModal]
@@ -366,17 +457,23 @@ export function useUrlDeepLinking({
       hash === '#studio' || hash.startsWith('#vocab-studio') || hash.startsWith('#grammar-studio');
 
     if (isVocabOpen && !isCurrentlyOnVocabStudioUrl) {
+      const payloadTab = typeof modals.vocabGrammar === 'object' && modals.vocabGrammar !== null ? modals.vocabGrammar.tab : null;
+      let targetUrl = '/vocab-studio';
+      if (payloadTab && payloadTab !== 'spelling') {
+        targetUrl = `/vocab-studio?tab=${payloadTab}`;
+      }
+      const vocabTitle = payloadTab === 'grammar'
+        ? 'Cambridge Grammar Architecture Studio | IELTS Studio'
+        : 'Vocab, Grammar & Spelling Studio | IELTS Studio';
+      setDocumentTitle(vocabTitle);
       try {
-        const payloadTab = typeof modals.vocabGrammar === 'object' && modals.vocabGrammar !== null ? modals.vocabGrammar.tab : null;
-        let targetUrl = '/vocab-studio';
-        if (payloadTab && payloadTab !== 'spelling') {
-          targetUrl = `/vocab-studio?tab=${payloadTab}`;
-        }
         window.history.pushState({ modal: 'vocabGrammar' }, '', targetUrl);
       } catch (e) {
         window.location.hash = 'vocab-studio';
       }
+      trackModalView('vocabGrammar', targetUrl, vocabTitle);
     } else if (!isVocabOpen && isCurrentlyOnVocabStudioUrl) {
+      restoreSkillTitle();
       try {
         if (hash.startsWith('#vocab-studio') || hash.startsWith('#grammar-studio') || hash === '#studio') {
           window.history.pushState(null, '', window.location.pathname + window.location.search);
@@ -420,6 +517,11 @@ export function useUrlDeepLinking({
     () => {
       const { tab } = extractPronunciationParams();
       openModal('pronunciation', tab ? { tab } : true);
+      trackModalView(
+        'pronunciation',
+        tab && tab !== 'words' ? `/pronunciation?tab=${tab}` : '/pronunciation',
+        'Pronunciation & Intonation Studio | IELTS Studio'
+      );
     },
     () => closeModal('pronunciation'),
     [openModal, closeModal]
@@ -436,17 +538,21 @@ export function useUrlDeepLinking({
       hash === '#pronunciation' || hash === '#luyen-phat-am' || hash.startsWith('#pronunciation');
 
     if (isPronOpen && !isCurrentlyOnPronunciationUrl) {
+      const payloadTab = typeof modals.pronunciation === 'object' && modals.pronunciation !== null ? modals.pronunciation.tab : null;
+      let targetUrl = '/pronunciation';
+      if (payloadTab && payloadTab !== 'words') {
+        targetUrl = `/pronunciation?tab=${payloadTab}`;
+      }
+      const pronTitle = 'Pronunciation & Intonation Studio | IELTS Studio';
+      setDocumentTitle(pronTitle);
       try {
-        const payloadTab = typeof modals.pronunciation === 'object' && modals.pronunciation !== null ? modals.pronunciation.tab : null;
-        let targetUrl = '/pronunciation';
-        if (payloadTab && payloadTab !== 'words') {
-          targetUrl = `/pronunciation?tab=${payloadTab}`;
-        }
         window.history.pushState({ modal: 'pronunciation' }, '', targetUrl);
       } catch (e) {
         window.location.hash = 'pronunciation';
       }
+      trackModalView('pronunciation', targetUrl, pronTitle);
     } else if (!isPronOpen && isCurrentlyOnPronunciationUrl) {
+      restoreSkillTitle();
       try {
         if (hash.startsWith('#pronunciation') || hash === '#luyen-phat-am') {
           window.history.pushState(null, '', window.location.pathname + window.location.search);
@@ -510,7 +616,15 @@ export function useUrlDeepLinking({
         ['conversation', 'shadowing'].includes(view) || page === 'conversation';
       return isPathMatch || isHashMatch || isSearchMatch;
     },
-    () => openModal('conversation', extractConversationParams()),
+    () => {
+      const params = extractConversationParams();
+      openModal('conversation', params);
+      trackModalView(
+        'conversation',
+        params?.tab === 'shadowing' ? '/conversation?tab=shadowing' : '/conversation',
+        params?.tab === 'shadowing' ? 'Speech Shadowing Studio | IELTS Studio' : 'Conversation Roleplay Studio | IELTS Studio'
+      );
+    },
     () => closeModal('conversation'),
     [openModal, closeModal]
   );
@@ -529,19 +643,25 @@ export function useUrlDeepLinking({
       hash === '#luyen-hoi-thoai' || hash.startsWith('#conversation') || hash.startsWith('#shadowing');
 
     if (isConvOpen && !isCurrentlyOnConversationUrl) {
+      const payload = typeof modals.conversation === 'object' && modals.conversation !== null ? modals.conversation : null;
+      let targetUrl = '/conversation';
+      if (payload?.tab === 'shadowing') {
+        targetUrl = '/conversation?tab=shadowing';
+      } else if (payload?.track && payload.track !== 'all') {
+        targetUrl = `/conversation?track=${payload.track}`;
+      }
+      const convTitle = payload?.tab === 'shadowing'
+        ? 'Speech Shadowing Studio | IELTS Studio'
+        : 'Conversation Roleplay Studio | IELTS Studio';
+      setDocumentTitle(convTitle);
       try {
-        const payload = typeof modals.conversation === 'object' && modals.conversation !== null ? modals.conversation : null;
-        let targetUrl = '/conversation';
-        if (payload?.tab === 'shadowing') {
-          targetUrl = '/conversation?tab=shadowing';
-        } else if (payload?.track && payload.track !== 'all') {
-          targetUrl = `/conversation?track=${payload.track}`;
-        }
         window.history.pushState({ modal: 'conversation' }, '', targetUrl);
       } catch (e) {
         window.location.hash = 'conversation';
       }
+      trackModalView('conversation', targetUrl, convTitle);
     } else if (!isConvOpen && isCurrentlyOnConversationUrl) {
+      restoreSkillTitle();
       try {
         if (hash.startsWith('#conversation') || hash.startsWith('#shadowing') || hash === '#speech-shadowing' || hash === '#luyen-hoi-thoai') {
           window.history.pushState(null, '', window.location.pathname + window.location.search);
@@ -591,7 +711,10 @@ export function useUrlDeepLinking({
         search.get('page') === 'music-listening';
       return isPathMatch || isHashMatch || isSearchMatch;
     },
-    () => openModal('musicListening', extractMusicParams()),
+    () => {
+      openModal('musicListening', extractMusicParams());
+      trackModalView('musicListening', '/music-listening', 'Music & Lyrics Dictation Studio | IELTS Studio');
+    },
     () => closeModal('musicListening'),
     [openModal, closeModal]
   );
@@ -614,12 +737,16 @@ export function useUrlDeepLinking({
       hash === '#luyen-nghe-nhac' || hash.startsWith('#music-listening');
 
     if (isMusicOpen && !isCurrentlyOnMusicUrl) {
+      const musicTitle = 'Music & Lyrics Dictation Studio | IELTS Studio';
+      setDocumentTitle(musicTitle);
       try {
         window.history.pushState({ modal: 'musicListening' }, '', '/music-listening');
       } catch (e) {
         window.location.hash = 'music-listening';
       }
+      trackModalView('musicListening', '/music-listening', musicTitle);
     } else if (!isMusicOpen && isCurrentlyOnMusicUrl) {
+      restoreSkillTitle();
       try {
         if (hash.startsWith('#music-') || hash === '#luyen-nghe-nhac') {
           window.history.pushState(null, '', window.location.pathname + window.location.search);

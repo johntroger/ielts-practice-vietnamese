@@ -7,6 +7,7 @@ const ReadingWorkspace = React.lazy(() => import('./components/reading/ReadingWo
 const ListeningWorkspace = React.lazy(() => import('./components/listening/ListeningWorkspace'));
 const SpeakingWorkspace = React.lazy(() => import('./components/speaking/SpeakingWorkspace'));
 const AboutPage = React.lazy(() => import('./pages/AboutPage'));
+const FounderPage = React.lazy(() => import('./pages/FounderPage'));
 
 import AppModalHost from './components/modals/AppModalHost';
 import { useStudyData } from './hooks/useStudyData';
@@ -76,10 +77,19 @@ export default function App() {
   const [isApiKeyBannerDismissed, setIsApiKeyBannerDismissed] = useState(() => safeGet('ielts_dismiss_api_banner', false));
   const [isBeginnerBannerDismissed, setIsBeginnerBannerDismissed] = useState(() => safeGet('ielts_dismiss_beginner_banner', false));
   const [isAboutViewOpen, setIsAboutViewOpen] = useState(false);
+  const [isFounderViewOpen, setIsFounderViewOpen] = useState(false);
 
   // Keep active skill in localStorage safely & track virtual pageview in GA4
+  const isFirstSkillMountRef = React.useRef(true);
   useEffect(() => {
     safeSet('ielts_active_skill', activeSkill);
+    if (isFirstSkillMountRef.current) {
+      isFirstSkillMountRef.current = false;
+      const p = typeof window !== 'undefined' ? window.location.pathname.toLowerCase().replace(/\/+$/, '') : '';
+      if (p && p !== '/' && !['/writing', '/reading', '/listening', '/speaking'].includes(p)) {
+        return;
+      }
+    }
     trackSkillView(activeSkill);
   }, [activeSkill]);
 
@@ -505,7 +515,10 @@ export default function App() {
     openModal,
     closeModal,
     isAboutViewOpen,
-    setIsAboutViewOpen
+    setIsAboutViewOpen,
+    isFounderViewOpen,
+    setIsFounderViewOpen,
+    activeSkill
   });
 
   // 5. Automated Content Deduplication & Sanitization & Theme init on startup
@@ -680,9 +693,29 @@ export default function App() {
     <div 
       data-cdi-font={cdiFontSize}
       data-cdi-contrast={cdiContrast}
-      className={`${isAboutViewOpen ? 'min-h-[100dvh] overflow-y-auto' : activeSkill === 'writing' ? 'min-h-[100dvh] md:h-[100dvh] md:overflow-hidden' : 'h-[100dvh] overflow-hidden'} flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-red-100 selection:text-red-900 relative overflow-x-clip w-full max-w-full`}>
+      className={`${(isAboutViewOpen || isFounderViewOpen) ? 'min-h-[100dvh] overflow-y-auto' : activeSkill === 'writing' ? 'min-h-[100dvh] md:h-[100dvh] md:overflow-hidden' : 'h-[100dvh] overflow-hidden'} flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-red-100 selection:text-red-900 relative overflow-x-clip w-full max-w-full`}>
       
-      {isAboutViewOpen ? (
+      {isFounderViewOpen ? (
+        <React.Suspense fallback={
+          <div className="min-h-screen flex items-center justify-center p-12 text-slate-500 font-bold text-sm bg-slate-50 dark:bg-slate-950">
+            <div className="flex items-center space-x-2">
+              <span className="w-3 h-3 rounded-full bg-blue-600 animate-ping" />
+              <span>{language === 'en' ? 'Loading Founder profile...' : 'Đang tải hồ sơ Admin & Founder...'}</span>
+            </div>
+          </div>
+        }>
+          <FounderPage
+            onBackToAbout={() => {
+              setIsFounderViewOpen(false);
+              setIsAboutViewOpen(true);
+            }}
+            onStartPractice={() => {
+              setIsFounderViewOpen(false);
+              setIsAboutViewOpen(false);
+            }}
+          />
+        </React.Suspense>
+      ) : isAboutViewOpen ? (
         <React.Suspense fallback={
           <div className="min-h-screen flex items-center justify-center p-12 text-slate-500 font-bold text-sm bg-slate-50 dark:bg-slate-950">
             <div className="flex items-center space-x-2">
@@ -708,6 +741,10 @@ export default function App() {
             onOpenModal={(modalName) => {
               setIsAboutViewOpen(false);
               openModal(modalName);
+            }}
+            onOpenFounder={() => {
+              setIsAboutViewOpen(false);
+              setIsFounderViewOpen(true);
             }}
           />
         </React.Suspense>

@@ -38,7 +38,8 @@ export default function AboutPage({
   onSelectSkill,
   onOpenArena,
   onOpenGitBook,
-  onOpenModal
+  onOpenModal,
+  onOpenFounder
 }) {
   const { t, language, setLanguage } = useTranslation();
   const [currentTheme, setCurrentTheme] = useState(() => getTheme());
@@ -1329,9 +1330,24 @@ export default function AboutPage({
       {/* FOOTER */}
       <footer className="py-8 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center space-x-2 font-semibold text-slate-700 dark:text-slate-300">
-            <Sparkles className="w-4 h-4 text-indigo-500" />
-            <span>IELTS Studio Master • Local-First Learning</span>
+          <div className="flex flex-col items-center sm:items-start space-y-1.5">
+            <div className="flex items-center space-x-2 font-semibold text-slate-700 dark:text-slate-300">
+              <img src="/logo.png" alt="VNEconomics" className="w-5 h-5 object-contain rounded" />
+              <span>IELTS Studio Master • Local-First Learning</span>
+            </div>
+            <a
+              href="/founder"
+              onClick={(e) => {
+                if (onOpenFounder) {
+                  e.preventDefault();
+                  onOpenFounder();
+                }
+              }}
+              className="inline-flex items-center space-x-1 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
+            >
+              <span>{isEn ? 'Admin & Founder: Tran Thanh Tung, MBA' : 'Admin & Nhà sáng lập: ThS. Trần Thanh Tùng'}</span>
+              <ArrowUpRight className="w-3 h-3" />
+            </a>
           </div>
           <div>
             {t('about.authorCredit', 'Được phát triển với tâm huyết vì cộng đồng IELTS Việt Nam')}
