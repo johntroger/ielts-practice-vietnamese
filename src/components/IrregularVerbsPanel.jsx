@@ -119,7 +119,7 @@ export default function IrregularVerbsPanel({ vocabList = [], isEn, onAddVocab }
       return true;
     });
     if (sortAz) {
-      return [...list].sort((a, b) => a.v1.localeCompare(b.v1, 'en'));
+      return list.toSorted((a, b) => a.v1.localeCompare(b.v1, 'en'));
     }
     return list;
   }, [query, pattern, ieltsOnly, beginnerOnly, isBeginnerTab, savedOnly, savedSet, sortAz]);

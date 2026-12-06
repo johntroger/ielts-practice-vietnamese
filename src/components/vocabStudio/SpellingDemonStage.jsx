@@ -50,7 +50,7 @@ export default function SpellingDemonStage({
     setIsChecked(false);
 
     const allChoices = [trap.correct, ...(trap.distractors || [])];
-    const shuffled = [...allChoices].sort(() => 0.5 - Math.random());
+    const shuffled = allChoices.toSorted(() => 0.5 - Math.random());
     setOptions(shuffled);
   }, [trap.id]);
 
@@ -73,7 +73,10 @@ export default function SpellingDemonStage({
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
-        if (e.key === 'Enter') handleCheckAnswer();
+        if (e.key === 'Enter') {
+          if (e.isComposing || e.keyCode === 229) return;
+          handleCheckAnswer();
+        }
         return;
       }
       if (e.key === '1' && options[0]) setSelectedChoice(options[0]);

@@ -800,7 +800,7 @@ export function useSpeechEngine({
       } else if (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError') {
         throw new Error('Không tìm thấy thiết bị Microphone nào được cắm vào máy tính/điện thoại của bạn.');
       } else {
-        throw new Error('Không thể kết nối Micro: ' + (err.message || err.name));
+        throw new Error('Không thể kết nối Micro: ' + (err.message || err.name), { cause: err });
       }
     }
 

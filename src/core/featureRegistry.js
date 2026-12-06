@@ -1342,8 +1342,8 @@ export function getFeaturesByCategory(categoryId) {
  * Sắp xếp giảm dần theo ngày cập nhật updatedAt
  */
 export function getRecentChangelog(limit = 10) {
-  return [...FEATURE_REGISTRY]
-    .sort((a, b) => new Date(b.updatedAt || '2026-01-01') - new Date(a.updatedAt || '2026-01-01'))
+  return FEATURE_REGISTRY
+    .toSorted((a, b) => new Date(b.updatedAt || '2026-01-01') - new Date(a.updatedAt || '2026-01-01'))
     .slice(0, limit);
 }
 

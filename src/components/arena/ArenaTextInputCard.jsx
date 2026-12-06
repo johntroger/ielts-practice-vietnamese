@@ -69,6 +69,7 @@ export default function ArenaTextInputCard({
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
+      if (e.nativeEvent?.isComposing || e.isComposing || e.keyCode === 229) return;
       if (activeValue.trim()) {
         activeSubmit?.();
       }

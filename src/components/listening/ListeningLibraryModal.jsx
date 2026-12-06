@@ -203,14 +203,14 @@ export default function ListeningLibraryModal({
 
   const sortedTests = useMemo(() => {
     if (sortBy === 'rating-desc') {
-      return [...filteredTests].sort((a, b) => {
+      return filteredTests.toSorted((a, b) => {
         const rA = getItemMetrics(a.id, a.title);
         const rB = getItemMetrics(b.id, b.title);
         return (rB.rating || 0) - (rA.rating || 0);
       });
     }
     if (sortBy === 'attempts-desc') {
-      return [...filteredTests].sort((a, b) => {
+      return filteredTests.toSorted((a, b) => {
         const rA = getItemMetrics(a.id, a.title);
         const rB = getItemMetrics(b.id, b.title);
         return (rB.attemptsCount || 0) - (rA.attemptsCount || 0);

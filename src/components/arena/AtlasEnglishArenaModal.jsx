@@ -432,7 +432,7 @@ export default function AtlasEnglishArenaModal({
 
     // Battle, Elite, or Boss
     const questions = getQuestionsByTierAndTopic(floor.difficulty || 'medium');
-    const shuffled = [...questions].sort(() => 0.5 - Math.random()).slice(0, floor.type === TOWER_NODE_TYPES.BOSS ? 5 : 3);
+    const shuffled = questions.toSorted(() => 0.5 - Math.random()).slice(0, floor.type === TOWER_NODE_TYPES.BOSS ? 5 : 3);
     if (floor.type === TOWER_NODE_TYPES.BOSS) {
       setTowerBossState(floor.boss);
     }

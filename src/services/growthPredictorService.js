@@ -113,7 +113,7 @@ export function analyzeSkillGaps(skillBands = {}, targetBand = 7.0) {
   gaps.sort((a, b) => b.gap - a.gap);
 
   const primaryBottleneck = gaps.find(g => g.gap > 0) || null;
-  const strongestSkill = [...gaps].sort((a, b) => b.currentBand - a.currentBand)[0] || null;
+  const strongestSkill = gaps.toSorted((a, b) => b.currentBand - a.currentBand)[0] || null;
 
   return {
     gaps,

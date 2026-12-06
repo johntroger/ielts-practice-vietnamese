@@ -87,8 +87,7 @@ export function useYouTubeAudioEngine({
 
       // Create fresh YT.Player inside containerRef
       const mountEl = document.createElement('div');
-      containerRef.current.innerHTML = '';
-      containerRef.current.appendChild(mountEl);
+      containerRef.current.replaceChildren(mountEl);
 
       playerRef.current = new YT.Player(mountEl, {
         videoId: youtubeId,

@@ -166,7 +166,7 @@ export function generateRevengeSprintQuestions({ count = 10, rng = Math.random }
   if (allMistakes.length === 0) return [];
 
   // Shuffle and pick up to count
-  const shuffled = [...allMistakes].sort(() => rng() - 0.5);
+  const shuffled = allMistakes.toSorted(() => rng() - 0.5);
   const picked = shuffled.slice(0, count).map(m => ({
     ...m.question,
     isRevengeQuestion: true,

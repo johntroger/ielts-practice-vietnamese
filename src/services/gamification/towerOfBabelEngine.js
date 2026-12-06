@@ -379,7 +379,7 @@ export function generateThreeRandomRelics(currentRelicIds = []) {
   const available = TOWER_RELICS_CATALOG.filter(r => !currentRelicIds.includes(r.id));
   if (available.length <= 3) return available;
 
-  const shuffled = [...available].sort(() => 0.5 - Math.random());
+  const shuffled = available.toSorted(() => 0.5 - Math.random());
   return shuffled.slice(0, 3);
 }
 

@@ -39,12 +39,7 @@ export default function QuestionPaletteBar({
     }
 
     // Group questions by their passageNumber
-    const grouped = {};
-    questionsData.forEach(q => {
-      const pNum = q.passageNumber || 1;
-      if (!grouped[pNum]) grouped[pNum] = [];
-      grouped[pNum].push(q);
-    });
+    const grouped = Object.groupBy(questionsData, (q) => q.passageNumber || 1);
 
     const passageNumbers = Object.keys(grouped).map(Number).sort((a, b) => a - b);
     

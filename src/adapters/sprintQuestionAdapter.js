@@ -566,7 +566,7 @@ export function generateArenaSprintQuestions({
 
   if (selected.length < count) {
     // Soft Recycling: Borrow mastered questions sorted by least-recently-seen
-    const sortedMastered = [...masteredPool].sort((a, b) => {
+    const sortedMastered = masteredPool.toSorted((a, b) => {
       const timeA = getQuestionMeta(a.id)?.lastAttemptTime || 0;
       const timeB = getQuestionMeta(b.id)?.lastAttemptTime || 0;
       return timeA - timeB;

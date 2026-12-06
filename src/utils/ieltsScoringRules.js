@@ -31,7 +31,7 @@ import {
 export function applyCambridgeWritingHardCaps({ task, essayText, evaluation }) {
   if (!evaluation || !evaluation.criteria) return evaluation;
 
-  const cloned = JSON.parse(JSON.stringify(evaluation));
+  const cloned = structuredClone(evaluation);
   const isTask1 = task?.taskNumber === 1 || Boolean(task?.isTask1);
   const words = sanitizeWords(essayText || '');
   const wordCount = words.length;

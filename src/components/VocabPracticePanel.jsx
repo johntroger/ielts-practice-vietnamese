@@ -204,6 +204,7 @@ export default function VocabPracticePanel({ vocabList, isEn, onUpdateVocab }) {
       const inInput = tag === 'INPUT' || tag === 'TEXTAREA';
 
       if (e.key === 'Enter' && result) {
+        if (e.isComposing || e.keyCode === 229) return;
         e.preventDefault();
         next();
         return;

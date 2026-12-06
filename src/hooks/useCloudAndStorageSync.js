@@ -113,7 +113,9 @@ export function useCloudAndStorageSync({
       const hash = window.location.hash;
       if (hash && hash.startsWith('#shared-task=')) {
         const raw = decodeURIComponent(hash.replace('#shared-task=', ''));
-        const jsonStr = decodeURIComponent(escape(atob(raw)));
+        const bin = atob(raw);
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        const jsonStr = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
         const parsed = JSON.parse(jsonStr);
         if (parsed && parsed.id && (parsed.prompt || parsed.title)) {
           const formatted = {

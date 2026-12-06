@@ -154,7 +154,7 @@ export function balanceQuestionsBySkill(pool = [], targetCount = 10, rng = Math.
 
   // Shuffle individual buckets
   for (const cat of Object.keys(buckets)) {
-    buckets[cat] = [...buckets[cat]].sort(() => rng() - 0.5);
+    buckets[cat] = buckets[cat].toSorted(() => rng() - 0.5);
   }
 
   const selected = [];

@@ -517,6 +517,7 @@ export default function SpeakingExaminerRoom({
 
       // [ Enter ]: Submit / Next Question
       if (e.code === 'Enter') {
+        if (e.isComposing || e.keyCode === 229) return;
         e.preventDefault();
         if (currentStage === 'greeting') {
           handleProceedToPart1();

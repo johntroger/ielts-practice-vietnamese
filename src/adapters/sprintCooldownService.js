@@ -51,7 +51,7 @@ export function filterEligibleQuestions(questions = [], minCount = 7, now = Date
   }
 
   // Graceful fallback: Sort by oldest served timestamp first
-  return [...questions].sort((a, b) => {
+  return questions.toSorted((a, b) => {
     const timeA = log[a.id] || 0;
     const timeB = log[b.id] || 0;
     return timeA - timeB;

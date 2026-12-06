@@ -95,6 +95,7 @@ const MusicLineCard = memo(function MusicLineCard({
     }
     if (e.key === 'Enter') {
       e.preventDefault();
+      if (e.nativeEvent?.isComposing || e.isComposing || e.keyCode === 229) return;
       setHasSubmittedSentence(true);
       if (sentenceEval?.isPassed) {
         onAdvanceFromBlank?.(lineIdx, null, 1);

@@ -791,6 +791,6 @@ export function getQuestionsForGate(realmId, gateId, count = 5) {
   }
 
   // 3. Shuffle with random seed and slice
-  const shuffled = [...matched].sort(() => 0.5 - Math.random());
+  const shuffled = matched.toSorted(() => 0.5 - Math.random());
   return shuffled.slice(0, count);
 }

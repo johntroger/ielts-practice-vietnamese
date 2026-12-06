@@ -213,7 +213,7 @@ export default function FeedbackModal({
     if (pedagogicalFocus === 'all') return list;
     if (pedagogicalFocus === 'foundation') {
       // Prioritize foundational grammar, punctuation, sentence fragments, spelling
-      return [...list].sort((a, b) => {
+      return list.toSorted((a, b) => {
         const isAGrammar = /grammar|spelling|punctuation|verb|tense/i.test(a.type || '');
         const isBGrammar = /grammar|spelling|punctuation|verb|tense/i.test(b.type || '');
         if (isAGrammar && !isBGrammar) return -1;
@@ -223,7 +223,7 @@ export default function FeedbackModal({
     }
     if (pedagogicalFocus === 'advanced') {
       // Prioritize vocabulary, style, hedging, cohesion
-      return [...list].sort((a, b) => {
+      return list.toSorted((a, b) => {
         const isAAdv = /vocab|lexical|style|cohesion|tone|hedging/i.test(a.type || '');
         const isBAdv = /vocab|lexical|style|cohesion|tone|hedging/i.test(b.type || '');
         if (isAAdv && !isBAdv) return -1;
@@ -242,7 +242,7 @@ export default function FeedbackModal({
     let targetBand = evaluation.actionPlan?.estimatedBandTarget;
 
     const criteriaEntries = Object.entries(evaluation.criteria || {});
-    const sortedCriteria = [...criteriaEntries].sort((a, b) => (a[1]?.band || 0) - (b[1]?.band || 0));
+    const sortedCriteria = criteriaEntries.toSorted((a, b) => (a[1]?.band || 0) - (b[1]?.band || 0));
     const weakest = sortedCriteria[0];
     const secondWeakest = sortedCriteria[1];
 

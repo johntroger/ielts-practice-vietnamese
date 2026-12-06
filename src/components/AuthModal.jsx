@@ -248,11 +248,15 @@ export default function AuthModal({ isOpen, onClose, user, onAuthSuccess }) {
 
               {/* Email Input */}
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700 block">Email:</label>
+                <label htmlFor="auth-email" className="text-xs font-bold text-slate-700 block">Email:</label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
+                    id="auth-email"
+                    name="email"
                     type="email"
+                    autoComplete="username"
+                    spellCheck={false}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={isEn ? 'yourname@email.com' : 'tenban@email.com'}
@@ -264,11 +268,14 @@ export default function AuthModal({ isOpen, onClose, user, onAuthSuccess }) {
 
               {/* Password Input */}
               <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700 block">{isEn ? 'Password:' : 'Mật khẩu:'}</label>
+                <label htmlFor="auth-password" className="text-xs font-bold text-slate-700 block">{isEn ? 'Password:' : 'Mật khẩu:'}</label>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
+                    id="auth-password"
+                    name="password"
                     type="password"
+                    autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={isEn ? 'Minimum 6 characters' : 'Tối thiểu 6 ký tự'}
