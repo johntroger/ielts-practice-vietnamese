@@ -50,10 +50,6 @@ export default function SpeechTeleprompterCanvas({
           <span>{isEn ? 'Rise / Fall Pitch' : 'Lên / Hạ giọng'}</span>
         </span>
         <span className="inline-flex items-center space-x-1">
-          <span className="px-1 rounded bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-black underline decoration-amber-400">WORD</span>
-          <span>{isEn ? 'Power Stress' : 'Từ nhấn lực'}</span>
-        </span>
-        <span className="inline-flex items-center space-x-1">
           <span className="text-cyan-600 dark:text-cyan-400 font-black">‿</span>
           <span>{isEn ? 'Linking' : 'Nối âm'}</span>
         </span>

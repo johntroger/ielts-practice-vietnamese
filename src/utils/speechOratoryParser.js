@@ -46,8 +46,8 @@ export function parseSpeechProsodyTokens(prosodyText = '', fallbackText = '') {
       continue;
     }
 
-    // Check if token has trailing pitch arrow attached (e.g. "hungry.↘" or "now,↗")
-    let working = part;
+    // Strip any ** stress markers if present so literal ** never renders
+    let working = part.replace(/\*\*/g, '');
     let trailingPitch = null;
     if (working.endsWith('↗')) {
       trailingPitch = { type: 'pitch_up', value: '↗' };
@@ -60,15 +60,7 @@ export function parseSpeechProsodyTokens(prosodyText = '', fallbackText = '') {
       working = working.slice(0, -1);
     }
 
-    // Check for **POWER** word (may have trailing punctuation like **FOOLISH**.)
-    const stressMatch = working.match(/^\*\*([^*]+)\*\*([.,!?;:]*)$/);
-    if (stressMatch) {
-      tokens.push({
-        type: 'stress',
-        value: stressMatch[1],
-        punct: stressMatch[2] || ''
-      });
-    } else if (working.includes('‿')) {
+    if (working.includes('‿')) {
       const subParts = working.split('‿');
       subParts.forEach((sub, subIdx) => {
         if (sub) {

@@ -114,7 +114,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Warm, grounded tone • Smile slightly • Pause after "honored"',
         deliveryCueVi: 'Giọng ấm áp, điềm tĩnh • Ngắt nhẹ sau "honored"',
         text: "I am honored to be with you today at your commencement from one of the finest universities in the world.",
-        prosodyText: "I am **HONORED** ↗ / to be‿with you to**DAY** / at your com**MENCE**ment ↗ / from one of the **FINEST** uni**VER**sities in the **WORLD**. ↘",
+        prosodyText: "I am honored ↗ / to be‿with you today / at your commencement ↗ / from one of the finest universities in the world. ↘",
         translationVi: 'Tôi rất vinh dự được có mặt cùng các bạn hôm nay tại lễ tốt nghiệp ở một trong những đại học danh giá nhất thế giới.',
         coachTipEn: 'Link "be with" smoothly and let pitch fall decisively on "WORLD".',
         coachTipVi: 'Nối nhẹ "be with" và hạ giọng dứt khoát ở chữ "WORLD".'
@@ -128,7 +128,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Playful lift • Pause 1.2s for audience laughter after "college"',
         deliveryCueVi: 'Nhấn nhẹ dí dỏm • Dừng 1.2 giây chờ khán giả cười sau "college"',
         text: "I never graduated from college. Truth be told, this is the closest I've ever gotten to a college graduation.",
-        prosodyText: "I **NEVER** graduated from **COL**lege. ↘ // Truth be **TOLD**, ↗ / this is the **CLOSEST** I've ever gotten / to a college gradu**A**tion. ↘",
+        prosodyText: "I never graduated from college. ↘ // Truth be told, ↗ / this is the closest I've ever gotten / to a college graduation. ↘",
         translationVi: 'Tôi chưa từng tốt nghiệp đại học. Thú thật là đây là lần tôi tiến gần nhất tới một buổi lễ tốt nghiệp đại học.',
         coachTipEn: 'Use a clean 1-second pause after "college." before delivering "Truth be told".',
         coachTipVi: 'Ngắt trọn 1 giây sau "college." trước khi vào câu "Truth be told".'
@@ -142,7 +142,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Steady, structural pacing • Count clearly on "three"',
         deliveryCueVi: 'Nhịp rành mạch định hình bố cục • Nhấn mạnh chữ "three"',
         text: "Today I want to tell you three stories from my life. That's it. No big deal. Just three stories.",
-        prosodyText: "To**DAY** ↗ / I want to tell you **THREE** stories from my **LIFE**. ↘ // **THAT'S** it. ↘ / No big **DEAL**. ↘ / Just **THREE** stories. ↘",
+        prosodyText: "Today ↗ / I want to tell you three stories from my life. ↘ // That's it. ↘ / No big deal. ↘ / Just three stories. ↘",
         translationVi: 'Hôm nay tôi muốn kể cho các bạn ba câu chuyện từ cuộc đời mình. Thế thôi. Không có gì to tát. Chỉ ba câu chuyện.',
         coachTipEn: 'Short staccato sentences ("That\'s it. No big deal.") need crisp falling endings.',
         coachTipVi: 'Ba cụm ngắn cuối câu ("That\'s it. No big deal. Just three stories.") ngắt gọn và hạ giọng đều.'
@@ -156,7 +156,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Reflective, slow down 10% • Contrast "forward" vs "backwards"',
         deliveryCueVi: 'Sâu lắng, chậm lại 10% • Tương phản "forward" với "backwards"',
         text: "Again, you can't connect the dots looking forward; you can only connect them looking backwards.",
-        prosodyText: "A**GAIN**, ↗ / you **CAN'T** connect the dots looking **FOR**ward; ↝ // you can **ONLY** connect them / looking **BACK**wards. ↘",
+        prosodyText: "Again, ↗ / you can't connect the dots looking forward; ↝ // you can only connect them / looking backwards. ↘",
         translationVi: 'Một lần nữa, bạn không thể nối các điểm lại khi nhìn về phía trước; bạn chỉ có thể nối chúng khi nhìn lại phía sau.',
         coachTipEn: 'Hold a slight rising-flat inflection on "forward;" so the listener expects the resolution.',
         coachTipVi: 'Giữ giọng hơi treo ở "forward;" để tạo thế đối xứng cho vế sau "backwards".'
@@ -170,7 +170,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Sincere conviction • Lean into "trust"',
         deliveryCueVi: 'Chân thành, quả quyết • Nhấn lực vào "trust"',
         text: "So you have to trust that the dots will somehow connect in your future.",
-        prosodyText: "So you **HAVE** to **TRUST** ↗ / that the dots will **SOME**how con**NECT** / in your **FU**ture. ↘",
+        prosodyText: "So you have to trust ↗ / that the dots will somehow connect / in your future. ↘",
         translationVi: 'Vì vậy bạn phải tin rằng các điểm đó bằng cách nào đó sẽ tự nối lại trong tương lai của bạn.',
         coachTipEn: 'Give "TRUST" extra breath support and lengthen its vowel slightly.',
         coachTipVi: 'Đẩy hơi chắc vào "TRUST" và kéo nhẹ nguyên âm để tạo độ tin cậy.'
@@ -184,7 +184,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Iconic closing • Pause 1.2s between the two imperatives',
         deliveryCueVi: 'Câu kết kinh điển • Dừng hẳn 1.2 giây giữa hai vế',
         text: "Stay hungry. Stay foolish. Thank you all very much.",
-        prosodyText: "Stay **HUN**gry. ↘ // Stay **FOOL**ish. ↘ // Thank you‿all **VE**ry much. ↘",
+        prosodyText: "Stay hungry. ↘ // Stay foolish. ↘ // Thank you‿all very much. ↘",
         translationVi: 'Hãy luôn khát khao. Hãy luôn dại khờ. Xin cảm ơn tất cả các bạn rất nhiều.',
         coachTipEn: 'Never rush "Stay hungry. Stay foolish." — let the silence carry the weight.',
         coachTipVi: 'Không đọc liền tù tì — khoảng lặng giữa hai câu mới là thứ tạo nên dư âm.'
@@ -234,7 +234,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Crisp, analytical • Stress "WHAT", "HOW", "WHY" cleanly',
         deliveryCueVi: 'Rành mạch, sắc nét • Nhấn tách bạch "WHAT", "HOW", "WHY"',
         text: "Every single person, every single organization on the planet knows what they do, 100 percent.",
-        prosodyText: "**EV**ery single person, ↗ / **EV**ery single organi**ZA**tion on the planet ↗ / knows **WHAT** they do, ↘ / a hundred per**CENT**. ↘",
+        prosodyText: "Every single person, ↗ / every single organization on the planet ↗ / knows what they do, ↘ / a hundred percent. ↘",
         translationVi: 'Mỗi cá nhân, mọi tổ chức trên hành tinh này đều biết họ làm gì, chắc chắn 100 phần trăm.',
         coachTipEn: 'Repeat "every single" with identical rhythm to build rhetorical momentum.',
         coachTipVi: 'Lặp cụm "every single" cùng một nhịp điệu để tạo lực đẩy cho câu.'
@@ -248,7 +248,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Drop slightly in volume on "very few" for intrigue',
         deliveryCueVi: 'Hạ nhẹ âm lượng ở "very few" để gây tò mò',
         text: "Some know how they do it. But very, very few people or organizations know why they do what they do.",
-        prosodyText: "Some know **HOW** they do‿it. ↘ // But **VE**ry, **VE**ry few people or organizations / know **WHY** they do what they do. ↘",
+        prosodyText: "Some know how they do‿it. ↘ // But very, very few people or organizations / know why they do what they do. ↘",
         translationVi: 'Một số biết họ làm điều đó như thế nào. Nhưng rất, rất ít người hay tổ chức biết vì sao họ lại làm công việc đó.',
         coachTipEn: 'Stretch the second "very" slightly to emphasize rarity.',
         coachTipVi: 'Kéo nhẹ chữ "very" thứ hai để làm nổi bật sự hiếm hoi.'
@@ -262,7 +262,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Firm dismissal of misconception • Pause before "That\'s a result"',
         deliveryCueVi: 'Dứt khoát bác bỏ hiểu lầm • Dừng nhẹ trước "That\'s a result"',
         text: "And by why, I don't mean to make a profit. That's a result. It's always a result.",
-        prosodyText: "And by **WHY**, ↗ / I **DON'T** mean to make a **PRO**fit. ↘ // That's a re**SULT**. ↘ / It's **AL**ways a result. ↘",
+        prosodyText: "And by why, ↗ / I don't mean to make a profit. ↘ // That's a result. ↘ / It's always a result. ↘",
         translationVi: 'Và ý tôi khi nói "vì sao" không phải là để kiếm lợi nhuận. Đó chỉ là kết quả. Nó luôn luôn chỉ là kết quả.',
         coachTipEn: 'Use a downward chop on "That\'s a result." to sound authoritative.',
         coachTipVi: 'Hạ giọng dứt khoát ở "That\'s a result." để tạo âm sắc khẳng định.'
@@ -276,7 +276,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Inquisitive rising tone on the three questions',
         deliveryCueVi: 'Lên giọng gợi mở ở cả ba câu hỏi liên tiếp',
         text: "By why, I mean: what's your purpose? What's your cause? What's your belief? Why does your organization exist?",
-        prosodyText: "By **WHY**, I mean: ↝ / what's your **PUR**pose? ↗ / what's your **CAUSE**? ↗ / what's your be**LIEF**? ↗ // **WHY** does your organization ex**IST**? ↘",
+        prosodyText: "By why, I mean: ↝ / what's your purpose? ↗ / what's your cause? ↗ / what's your belief? ↗ // Why does your organization exist? ↘",
         translationVi: 'Ý tôi là: mục đích của bạn là gì? Lý tưởng của bạn là gì? Niềm tin của bạn là gì? Vì sao tổ chức của bạn tồn tại?',
         coachTipEn: 'Keep the pitch rising through the first three short questions, then land firmly on "EXIST?".',
         coachTipVi: 'Giữ nhịp đi lên qua ba câu hỏi ngắn đầu tiên rồi đáp chắc chắn xuống chữ "EXIST?".'
@@ -290,7 +290,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Slow, rhythmic contrast • Signature Sinek cadence',
         deliveryCueVi: 'Chậm rãi, tương phản rõ • Nhịp điệu đặc trưng của Sinek',
         text: "People don't buy what you do; they buy why you do it.",
-        prosodyText: "People **DON'T** buy **WHAT** you do; ↝ // they **BUY** **WHY** you do‿it. ↘",
+        prosodyText: "People don't buy what you do; ↝ // they buy why you do‿it. ↘",
         translationVi: 'Người ta không mua thứ bạn làm; họ mua lý do vì sao bạn làm điều đó.',
         coachTipEn: 'Pause 0.7s after "do;" and link "do it" naturally.',
         coachTipVi: 'Ngắt 0.7 giây sau "do;" và nối mượt "do it".'
@@ -340,7 +340,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Clear, earnest eye-contact pacing • Stress "YOUR"',
         deliveryCueVi: 'Chân thành, rõ ràng • Nhấn chữ "YOUR"',
         text: "Today we are launching a campaign called HeForShe. I am reaching out to you because I need your help.",
-        prosodyText: "To**DAY** ↗ / we are launching a cam**PAIGN** called HeFor**SHE**. ↘ // I am **REACH**ing out to you ↗ / because I **NEED** **YOUR** help. ↘",
+        prosodyText: "Today ↗ / we are launching a campaign called HeForShe. ↘ // I am reaching out to you ↗ / because I need your help. ↘",
         translationVi: 'Hôm nay chúng tôi phát động chiến dịch mang tên HeForShe. Tôi đang tìm đến các bạn vì tôi cần sự giúp đỡ của các bạn.',
         coachTipEn: 'Enunciate the /t/ in "out to" cleanly without rushing into "because".',
         coachTipVi: 'Giữ âm rõ ở "out to" và đừng lướt quá nhanh vào "because".'
@@ -354,7 +354,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Broaden tone • Emphasize "galvanize"',
         deliveryCueVi: 'Mở rộng âm lượng • Nhấn mạnh "galvanize"',
         text: "We want to end gender inequality, and to do that we need everyone to be involved.",
-        prosodyText: "We **WANT** to end **GEN**der inequal**I**ty, ↗ / and to **DO** that ↗ / we need **EV**eryone to be in**VOLVED**. ↘",
+        prosodyText: "We want to end gender inequality, ↗ / and to do that ↗ / we need everyone to be involved. ↘",
         translationVi: 'Chúng tôi muốn chấm dứt bất bình đẳng giới, và để làm được điều đó, chúng tôi cần tất cả mọi người cùng tham gia.',
         coachTipEn: 'Stress "EVERYONE" to make the invitation feel personal to every listener.',
         coachTipVi: 'Nhấn rõ "EVERYONE" để mỗi người nghe đều cảm thấy mình được gọi tên.'
@@ -368,7 +368,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Poised, rhythmic binary questions • Strong pause before "If not now"',
         deliveryCueVi: 'Nhịp đối xứng mạnh mẽ • Ngắt rõ trước "If not now"',
         text: "If not me, who? If not now, when?",
-        prosodyText: "If not **ME**, ↗ / **WHO**? ↘ // If not **NOW**, ↗ / **WHEN**? ↘",
+        prosodyText: "If not me, ↗ / who? ↘ // If not now, ↗ / when? ↘",
         translationVi: 'Nếu không phải tôi, thì là ai? Nếu không phải bây giờ, thì là bao giờ?',
         coachTipEn: 'Rise slightly on the condition ("ME", "NOW") and drop sharply on the single-word question ("WHO?", "WHEN?").',
         coachTipVi: 'Lên nhẹ ở vế điều kiện ("ME", "NOW") và rơi dứt khoát ở từ hỏi ("WHO?", "WHEN?").'
@@ -418,7 +418,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Firm, calm authority • Pause cleanly after "world"',
         deliveryCueVi: 'Vững vàng, uy lực • Dừng gọn sau "world"',
         text: "If you want to change the world, start off by making your bed.",
-        prosodyText: "If you **WANT** to change the **WORLD**, ↗ // start **OFF** by **MAK**ing your **BED**. ↘",
+        prosodyText: "If you want to change the world, ↗ // start off by making your bed. ↘",
         translationVi: 'Nếu bạn muốn thay đổi thế giới, hãy bắt đầu bằng việc dọn giường mỗi sáng.',
         coachTipEn: 'Hold the comma pause after "WORLD" for half a second to set up the surprisingly simple action.',
         coachTipVi: 'Giữ nhịp nghỉ nửa giây sau "WORLD" để tạo bất ngờ cho hành động giản dị phía sau.'
@@ -432,7 +432,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Measured, encouraging pace • Link "task of"',
         deliveryCueVi: 'Nhịp vừa phải, khích lệ • Nối mượt "task of"',
         text: "If you make your bed every morning, you will have accomplished the first task of the day.",
-        prosodyText: "If you **MAKE** your bed every **MORN**ing, ↗ / you will have ac**COM**plished / the **FIRST** task‿of the **DAY**. ↘",
+        prosodyText: "If you make your bed every morning, ↗ / you will have accomplished / the first task‿of the day. ↘",
         translationVi: 'Nếu bạn dọn giường mỗi sáng, bạn sẽ hoàn thành được nhiệm vụ đầu tiên trong ngày.',
         coachTipEn: 'Pronounce "ac-COM-plished" with a crisp /t/ ending.',
         coachTipVi: 'Nhấn âm hai ở "ac-COM-plished" và bật nhẹ âm /t/ cuối.'
@@ -446,7 +446,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Warm, reassuring tone • Slight emphasis on "small"',
         deliveryCueVi: 'Ấm áp, vỗ về • Nhấn nhẹ ở "small"',
         text: "It will give you a small sense of pride, and it will encourage you to do another task, and another, and another.",
-        prosodyText: "It will give you a **SMALL** sense of **PRIDE**, ↗ / and it will en**COUR**age you to do an**O**ther task, ↗ / and an**O**ther, ↗ / and an**O**ther. ↘",
+        prosodyText: "It will give you a small sense of pride, ↗ / and it will encourage you to do another task, ↗ / and another, ↗ / and another. ↘",
         translationVi: 'Nó sẽ mang lại cho bạn một niềm tự hào nhỏ, và khích lệ bạn làm tiếp nhiệm vụ khác, rồi việc khác nữa, và việc khác nữa.',
         coachTipEn: 'Step the pitch slightly higher on each "and another" before dropping on the final one.',
         coachTipVi: 'Nhích nhẹ cao độ qua từng cụm "and another" rồi hạ xuống ở cụm cuối.'
@@ -496,7 +496,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Gentle, reflective cadence • Stretch "impressionable"',
         deliveryCueVi: 'Nhẹ nhàng, chiêm nghiệm • Nhả chậm chữ "impressionable"',
         text: "What this demonstrates, I think, is how impressionable and vulnerable we are in the face of a story, particularly as children.",
-        prosodyText: "What this **DEM**onstrates, I think, ↗ / is how im**PRES**sionable and **VUL**nerable we are / in the face‿of a **STO**ry, ↝ / par**TIC**ularly as **CHIL**dren. ↘",
+        prosodyText: "What this demonstrates, I think, ↗ / is how impressionable and vulnerable we are / in the face‿of a story, ↝ / particularly as children. ↘",
         translationVi: 'Điều này cho thấy chúng ta dễ bị ảnh hưởng và dễ tổn thương đến mức nào trước một câu chuyện, đặc biệt là khi còn nhỏ.',
         coachTipEn: 'Insert tiny micro-pauses around "I think" to sound natural and unhurried.',
         coachTipVi: 'Ngắt rất nhẹ quanh cụm "I think" để giọng nghe tự nhiên, ung dung.'
@@ -510,7 +510,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Calm, crystalline clarity • Contrast "untrue" vs "incomplete"',
         deliveryCueVi: 'Trong trẻo, sắc bén • Đối chiếu "untrue" với "incomplete"',
         text: "The problem with stereotypes is not that they are untrue, but that they are incomplete.",
-        prosodyText: "The **PROB**lem with **STE**reotypes ↗ / is **NOT** that they are un**TRUE**, ↝ // but that they are incom**PLETE**. ↘",
+        prosodyText: "The problem with stereotypes ↗ / is not that they are untrue, ↝ // but that they are incomplete. ↘",
         translationVi: 'Vấn đề của những định kiến không phải là chúng sai sự thật, mà là chúng không đầy đủ.',
         coachTipEn: 'Pause cleanly after "untrue," and land heavily on "incom-PLETE".',
         coachTipVi: 'Ngắt gọn sau "untrue," rồi đặt trọng âm dứt khoát vào "incom-PLETE".'
@@ -524,7 +524,7 @@ export const CURATED_SPEECH_BANK = [
         deliveryCueEn: 'Quiet conviction • Let "only" resonate',
         deliveryCueVi: 'Điềm tĩnh đầy sức nặng • Nhấn chữ "only"',
         text: "They make one story become the only story.",
-        prosodyText: "They make **ONE** story / become the **ON**ly story. ↘",
+        prosodyText: "They make one story / become the only story. ↘",
         translationVi: 'Chúng biến một câu chuyện trở thành câu chuyện duy nhất.',
         coachTipEn: 'Slow down on "the ONLY story" so the sentence lands with quiet power.',
         coachTipVi: 'Chậm lại ở "the ONLY story" để câu chốt lắng đọng.'
