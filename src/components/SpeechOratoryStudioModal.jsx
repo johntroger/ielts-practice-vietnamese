@@ -106,7 +106,7 @@ export default function SpeechOratoryStudioModal({
 
   // Video & Teleprompter Display Toggles
   const [videoLayoutMode, setVideoLayoutMode] = useState('stage'); // 'stage' | 'pip'
-  const [isMobileVideoCollapsed, setIsMobileVideoCollapsed] = useState(false);
+  const [isMobileVideoExpanded, setIsMobileVideoExpanded] = useState(false);
   const [fontSizeScale, setFontSizeScale] = useState('md'); // 'sm' | 'md' | 'lg'
   const [showPauses, setShowPauses] = useState(true);
   const [showPitchAndStress, setShowPitchAndStress] = useState(true);
@@ -708,14 +708,14 @@ export default function SpeechOratoryStudioModal({
                   <span>{isEn ? (ytAudioEngine.isMuted ? 'Solo ON' : 'Solo Stage') : (ytAudioEngine.isMuted ? 'Đang Solo' : 'Tập Solo')}</span>
                 </button>
 
-                {/* Mobile Video Collapse Toggle */}
+                {/* Mobile Video Expand/Compact Toggle */}
                 <button
                   type="button"
-                  onClick={() => setIsMobileVideoCollapsed((p) => !p)}
-                  className="lg:hidden inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer"
+                  onClick={() => setIsMobileVideoExpanded((p) => !p)}
+                  className="lg:hidden inline-flex items-center space-x-1 px-2 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-[11px] font-bold cursor-pointer"
                 >
-                  {isMobileVideoCollapsed ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
-                  <span>{isEn ? (isMobileVideoCollapsed ? 'Show Video' : 'Hide Video') : (isMobileVideoCollapsed ? 'Hiện Video' : 'Thu Video')}</span>
+                  {isMobileVideoExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  <span>{isEn ? (isMobileVideoExpanded ? 'Mini Video' : 'Full Video') : (isMobileVideoExpanded ? 'Thu Video' : 'Video Lớn')}</span>
                 </button>
 
                 {/* Mark Practiced Button */}
@@ -870,25 +870,37 @@ export default function SpeechOratoryStudioModal({
                 videoLayoutMode === 'stage' ? 'flex-col lg:flex-row' : 'flex-col'
               }`}
             >
-              {/* YouTube Video Container */}
+              {/* YouTube Video Container (On Mobile defaults to compact mini-row like Music Studio so script fills 75% of screen!) */}
               <div
                 className={
                   videoLayoutMode === 'stage'
-                    ? 'bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-800 shrink-0 flex flex-col lg:w-[380px] xl:w-[440px]'
-                    : 'bg-slate-950 border-b border-slate-800 px-3 py-1.5 flex items-center justify-between gap-2 shrink-0 lg:p-0 lg:bg-black lg:block lg:absolute lg:bottom-3 lg:right-4 lg:z-20 lg:w-64 lg:h-[144px] lg:rounded-xl lg:overflow-hidden lg:shadow-2xl lg:border-2 lg:border-slate-700'
+                    ? isMobileVideoExpanded
+                      ? 'bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-800 shrink-0 flex flex-col lg:w-[380px] xl:w-[440px]'
+                      : 'bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-800 px-2.5 py-1.5 flex items-center gap-2.5 shrink-0 lg:p-0 lg:flex-col lg:items-stretch lg:w-[380px] xl:w-[440px]'
+                    : 'bg-slate-950 border-b border-slate-800 px-2.5 py-1.5 flex items-center justify-between gap-2 shrink-0 lg:p-0 lg:bg-black lg:block lg:absolute lg:bottom-3 lg:right-4 lg:z-20 lg:w-64 lg:h-[144px] lg:rounded-xl lg:overflow-hidden lg:shadow-2xl lg:border-2 lg:border-slate-700'
                 }
               >
                 <div
                   className={
                     videoLayoutMode === 'stage'
-                      ? isMobileVideoCollapsed
-                        ? 'w-full h-14 lg:h-auto lg:aspect-video bg-black shrink-0 overflow-hidden'
-                        : 'w-full aspect-video bg-black shrink-0'
-                      : 'w-28 h-16 lg:w-full lg:h-full rounded-lg lg:rounded-none overflow-hidden bg-black shrink-0'
+                      ? isMobileVideoExpanded
+                        ? 'w-full aspect-video bg-black shrink-0'
+                        : 'w-24 h-14 rounded-lg overflow-hidden bg-black shrink-0 lg:w-full lg:h-auto lg:rounded-none lg:aspect-video'
+                      : 'w-24 h-14 lg:w-full lg:h-full rounded-lg lg:rounded-none overflow-hidden bg-black shrink-0'
                   }
                 >
                   <div ref={ytAudioEngine.containerRef} className="w-full h-full" />
                 </div>
+
+                {/* Mobile Mini-bar info when video is compact */}
+                {!isMobileVideoExpanded && (
+                  <div className="min-w-0 flex-1 text-xs text-slate-300 lg:hidden">
+                    <div className="font-bold text-white truncate">{speechTitle}</div>
+                    <div className="text-[11px] text-amber-400 font-semibold truncate">
+                      {currentSpeech?.speaker}
+                    </div>
+                  </div>
+                )}
 
                 {videoLayoutMode === 'stage' ? (
                   <div className="hidden lg:flex flex-col p-4 space-y-3 text-slate-200 overflow-y-auto">
