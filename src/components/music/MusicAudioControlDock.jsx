@@ -33,8 +33,10 @@ export default function MusicAudioControlDock({
   onToggleAutoLoopLine,
   isAutoPauseLine = false,
   onToggleAutoPauseLine,
-  isKeyboardOpen = false
+  isKeyboardOpen = false,
+  variant = 'music' // 'music' | 'speech'
 }) {
+  const isSpeech = variant === 'speech';
   const { isEn } = useTranslation();
   const [isSpeedOpen, setIsSpeedOpen] = useState(false);
 
@@ -188,11 +190,11 @@ export default function MusicAudioControlDock({
             <span className="text-slate-200 font-medium truncate">
               {isDuringIntro
                 ? (isEn
-                    ? `Intro • Vocals at ${formatClock(skipTargetLine.start)}`
-                    : `Nhạc dạo • Vào lời lúc ${formatClock(skipTargetLine.start)}`)
+                    ? (isSpeech ? `Opening • Speech at ${formatClock(skipTargetLine.start)}` : `Intro • Vocals at ${formatClock(skipTargetLine.start)}`)
+                    : (isSpeech ? `Mở màn • Diễn giả bắt đầu lúc ${formatClock(skipTargetLine.start)}` : `Nhạc dạo • Vào lời lúc ${formatClock(skipTargetLine.start)}`))
                 : (isEn
-                    ? `Interlude • Next line at ${formatClock(skipTargetLine.start)}`
-                    : `Nhạc dạo • Câu tiếp lúc ${formatClock(skipTargetLine.start)}`)}
+                    ? (isSpeech ? `Pause • Next line at ${formatClock(skipTargetLine.start)}` : `Interlude • Next line at ${formatClock(skipTargetLine.start)}`)
+                    : (isSpeech ? `Khoảng lặng • Câu tiếp lúc ${formatClock(skipTargetLine.start)}` : `Nhạc dạo • Câu tiếp lúc ${formatClock(skipTargetLine.start)}`))}
             </span>
           </div>
           <button
@@ -204,7 +206,7 @@ export default function MusicAudioControlDock({
             className="ml-2 px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[11px] flex items-center space-x-1 cursor-pointer shrink-0"
           >
             <FastForward className="w-3 h-3 fill-current" />
-            <span>{isDuringIntro ? (isEn ? 'Skip Intro' : 'Bỏ nhạc dạo') : (isEn ? 'Skip' : 'Tới lời')}</span>
+            <span>{isDuringIntro ? (isEn ? 'Skip Intro' : (isSpeech ? 'Vào bài nói' : 'Bỏ nhạc dạo')) : (isEn ? 'Skip' : 'Tới lời')}</span>
           </button>
         </div>
       )}
@@ -241,7 +243,7 @@ export default function MusicAudioControlDock({
             onClick={handlePrevLine}
             disabled={activeLineIndex <= 0}
             className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-slate-300 hover:text-white border border-slate-800 flex items-center justify-center transition-colors cursor-pointer"
-            title={isEn ? 'Previous lyric line' : 'Câu hát trước'}
+            title={isEn ? (isSpeech ? 'Previous line' : 'Previous lyric line') : (isSpeech ? 'Câu trước' : 'Câu hát trước')}
           >
             <SkipBack className="w-3.5 h-3.5" />
           </button>
@@ -254,7 +256,7 @@ export default function MusicAudioControlDock({
                 ? 'bg-emerald-600 hover:bg-emerald-500 ring-2 ring-emerald-400/40'
                 : 'bg-gradient-to-r from-rose-600 to-purple-600 hover:from-rose-500 hover:to-purple-500'
             }`}
-            title={isPlaying ? (isEn ? 'Pause song' : 'Tạm dừng nhạc') : (isEn ? 'Play song' : 'Phát nhạc')}
+            title={isPlaying ? (isEn ? (isSpeech ? 'Pause speech' : 'Pause song') : (isSpeech ? 'Tạm dừng' : 'Tạm dừng nhạc')) : (isEn ? (isSpeech ? 'Play speech' : 'Play song') : (isSpeech ? 'Phát bài nói' : 'Phát nhạc'))}
           >
             {isLoading ? (
               <RefreshCw className="w-4 h-4 animate-spin" />
@@ -270,7 +272,7 @@ export default function MusicAudioControlDock({
             onClick={handleNextLine}
             disabled={activeLineIndex >= lines.length - 1}
             className="w-8 h-8 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-slate-300 hover:text-white border border-slate-800 flex items-center justify-center transition-colors cursor-pointer"
-            title={isEn ? 'Next lyric line' : 'Câu hát tiếp theo'}
+            title={isEn ? (isSpeech ? 'Next line' : 'Next lyric line') : (isSpeech ? 'Câu tiếp theo' : 'Câu hát tiếp theo')}
           >
             <SkipForward className="w-3.5 h-3.5" />
           </button>
@@ -294,7 +296,7 @@ export default function MusicAudioControlDock({
           <div
             onClick={handleProgressBarClick}
             className="group relative flex-1 h-2 bg-slate-800 hover:h-2.5 rounded-full overflow-hidden cursor-pointer transition-all"
-            title={isEn ? 'Click anywhere to seek song timeline' : 'Bấm vị trí bất kỳ để tua bài hát'}
+            title={isEn ? (isSpeech ? 'Click anywhere to seek speech timeline' : 'Click anywhere to seek song timeline') : (isSpeech ? 'Bấm vị trí bất kỳ để tua bài diễn thuyết' : 'Bấm vị trí bất kỳ để tua bài hát')}
           >
             <div
               className="absolute left-0 top-0 bottom-0 bg-slate-700/70 transition-all duration-300"

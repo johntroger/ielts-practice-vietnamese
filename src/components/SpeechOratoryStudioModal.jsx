@@ -13,13 +13,15 @@ import {
   Flame,
   Sparkles,
   CheckCircle2,
-  Languages,
   SlidersHorizontal,
   ChevronDown,
   MonitorPlay,
   PictureInPicture2,
   BookOpen,
-  Gauge
+  Gauge,
+  VolumeX,
+  Volume2,
+  ChevronUp
 } from 'lucide-react';
 import {
   SPEECH_CATEGORIES,
@@ -94,12 +96,12 @@ export default function SpeechOratoryStudioModal({
 
   // Video & Teleprompter Display Toggles
   const [videoLayoutMode, setVideoLayoutMode] = useState('stage'); // 'stage' | 'pip'
+  const [isMobileVideoCollapsed, setIsMobileVideoCollapsed] = useState(false);
   const [fontSizeScale, setFontSizeScale] = useState('md'); // 'sm' | 'md' | 'lg'
   const [showPauses, setShowPauses] = useState(true);
   const [showPitchAndStress, setShowPitchAndStress] = useState(true);
   const [showLinking, setShowLinking] = useState(true);
   const [showDeliveryCues, setShowDeliveryCues] = useState(true);
-  const [showTranslation, setShowTranslation] = useState(true);
   const [autoScroll, setAutoScroll] = useState(true);
 
   // Audio assist switches
@@ -317,6 +319,37 @@ export default function SpeechOratoryStudioModal({
     setIsCopiedLink(true);
     setTimeout(() => setIsCopiedLink(false), 2000);
   };
+
+  // Desktop Keyboard Shortcuts for Teleprompter Control
+  useEffect(() => {
+    if (!isOpen || isSuggestModalOpen) return;
+    const handleKeyDown = (e) => {
+      const tag = (e.target?.tagName || '').toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        ytAudioEngine.togglePlay();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        handleSeekToLine(Math.max(0, activeLineIndexRef.current - 1), true);
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        handleSeekToLine(Math.min(Math.max(0, lines.length - 1), activeLineIndexRef.current + 1), true);
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        handleReplayLine(activeLineIndexRef.current);
+      } else if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        setIsAutoLoopLine((p) => !p);
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        ytAudioEngine.toggleMute();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, isSuggestModalOpen, ytAudioEngine, handleSeekToLine, handleReplayLine, lines.length]);
 
   if (!isOpen) return null;
 
@@ -565,6 +598,39 @@ export default function SpeechOratoryStudioModal({
                   ))}
                 </div>
 
+                {/* Solo Stage (Mute Speaker to Deliver Solo) */}
+                <button
+                  type="button"
+                  onClick={ytAudioEngine.toggleMute}
+                  className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer transition-all ${
+                    ytAudioEngine.isMuted
+                      ? 'bg-rose-600 text-white border-rose-500 shadow-xs'
+                      : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700'
+                  }`}
+                  title={
+                    isEn
+                      ? 'Solo Stage (M): Mute speaker audio so you deliver solo with the teleprompter'
+                      : 'Chế độ Solo (M): Tắt tiếng diễn giả để bạn tự diễn thuyết theo chữ chạy'
+                  }
+                >
+                  {ytAudioEngine.isMuted ? (
+                    <VolumeX className="w-3.5 h-3.5" />
+                  ) : (
+                    <Volume2 className="w-3.5 h-3.5 text-amber-600" />
+                  )}
+                  <span>{isEn ? (ytAudioEngine.isMuted ? 'Solo ON' : 'Solo Stage') : (ytAudioEngine.isMuted ? 'Đang Solo' : 'Tập Solo')}</span>
+                </button>
+
+                {/* Mobile Video Collapse Toggle */}
+                <button
+                  type="button"
+                  onClick={() => setIsMobileVideoCollapsed((p) => !p)}
+                  className="lg:hidden inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold cursor-pointer"
+                >
+                  {isMobileVideoCollapsed ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
+                  <span>{isEn ? (isMobileVideoCollapsed ? 'Show Video' : 'Hide Video') : (isMobileVideoCollapsed ? 'Hiện Video' : 'Thu Video')}</span>
+                </button>
+
                 {/* Mark Practiced Button */}
                 <button
                   type="button"
@@ -623,7 +689,7 @@ export default function SpeechOratoryStudioModal({
                           toggle: () => setShowPauses((p) => !p)
                         },
                         {
-                          label: isEn ? 'Pitch Arrows & Power Words' : 'Lên xuống giọng & Từ nhấn',
+                          label: isEn ? 'Pitch Arrows (↗ ↘ ↝)' : 'Mũi tên lên xuống giọng (↗ ↘)',
                           state: showPitchAndStress,
                           toggle: () => setShowPitchAndStress((p) => !p)
                         },
@@ -633,7 +699,7 @@ export default function SpeechOratoryStudioModal({
                           toggle: () => setShowLinking((p) => !p)
                         },
                         {
-                          label: isEn ? 'Delivery Cues & WPM' : 'Chỉ dẫn phong thái & WPM',
+                          label: isEn ? 'Speaker WPM Badge' : 'Nhãn tốc độ nói (WPM)',
                           state: showDeliveryCues,
                           toggle: () => setShowDeliveryCues((p) => !p)
                         },
@@ -661,28 +727,6 @@ export default function SpeechOratoryStudioModal({
                           </span>
                         </button>
                       ))}
-
-                      {!isEn && (
-                        <button
-                          type="button"
-                          onClick={() => setShowTranslation((p) => !p)}
-                          className="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
-                        >
-                          <span className="inline-flex items-center space-x-1.5">
-                            <Languages className="w-3.5 h-3.5 text-sky-500" />
-                            <span>Dịch nghĩa tiếng Việt</span>
-                          </span>
-                          <span
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-black ${
-                              showTranslation
-                                ? 'bg-sky-100 dark:bg-sky-900/60 text-sky-700 dark:text-sky-300'
-                                : 'bg-slate-200 dark:bg-slate-700 text-slate-500'
-                            }`}
-                          >
-                            {showTranslation ? 'ON' : 'OFF'}
-                          </span>
-                        </button>
-                      )}
                     </div>
                   )}
                 </div>
@@ -750,7 +794,9 @@ export default function SpeechOratoryStudioModal({
                 <div
                   className={
                     videoLayoutMode === 'stage'
-                      ? 'w-full aspect-video bg-black shrink-0'
+                      ? isMobileVideoCollapsed
+                        ? 'w-full h-14 lg:h-auto lg:aspect-video bg-black shrink-0 overflow-hidden'
+                        : 'w-full aspect-video bg-black shrink-0'
                       : 'w-28 h-16 lg:w-full lg:h-full rounded-lg lg:rounded-none overflow-hidden bg-black shrink-0'
                   }
                 >
@@ -759,31 +805,36 @@ export default function SpeechOratoryStudioModal({
 
                 {videoLayoutMode === 'stage' ? (
                   <div className="hidden lg:flex flex-col p-4 space-y-3 text-slate-200 overflow-y-auto">
-                    <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-400">
-                        {isEn ? 'Now Delivering' : 'Đang Diễn Thuyết'}
-                      </span>
-                      <p className="mt-1 text-sm font-bold text-white leading-snug">
-                        {lines[activeLineIndex]?.text}
-                      </p>
-                    </div>
-                    {lines[activeLineIndex]?.targetWpm && (
-                      <div className="flex items-center space-x-2 text-xs text-slate-400">
-                        <Gauge className="w-4 h-4 text-indigo-400" />
+                    <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+                      <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-amber-400">
+                        <span>{isEn ? 'Stage Focus' : 'Trọng Tâm Bài Nói'}</span>
                         <span>
-                          {isEn ? 'Target Pace:' : 'Nhịp mục tiêu:'}{' '}
+                          {activeLineIndex + 1}/{lines.length}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">{speechFocus}</p>
+                    </div>
+
+                    {lines[activeLineIndex + 1] && (
+                      <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800/80 space-y-1">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-cyan-400">
+                          {isEn ? 'Up Next' : 'Câu Sắp Tới'}
+                        </span>
+                        <p className="text-xs text-slate-300 leading-snug line-clamp-3">
+                          {lines[activeLineIndex + 1].text}
+                        </p>
+                      </div>
+                    )}
+
+                    {lines[activeLineIndex]?.targetWpm && (
+                      <div className="flex items-center space-x-2 text-xs text-slate-400 px-1">
+                        <Gauge className="w-4 h-4 text-indigo-400 shrink-0" />
+                        <span>
+                          {isEn ? 'Speaker Pace:' : 'Tốc độ diễn giả:'}{' '}
                           <strong className="text-white">~{lines[activeLineIndex].targetWpm} WPM</strong>
                         </span>
                       </div>
                     )}
-                    <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-                      <div className="font-extrabold text-amber-300 mb-1">
-                        {isEn ? 'Teleprompter Tip' : 'Mẹo Tập Đọc Đuổi'}
-                      </div>
-                      {isEn
-                        ? 'Keep your eyes on the highlighted card, match the speaker’s breath pauses (/), and drop your pitch cleanly on ↘ arrows.'
-                        : 'Nhìn theo thẻ chữ đang sáng, lấy hơi đúng dấu (/) và giữ khoảng lặng tự tin ở các dấu (//) để tạo sức nặng.'}
-                    </div>
                   </div>
                 ) : (
                   <div className="min-w-0 flex-1 text-xs text-slate-300 lg:hidden">
@@ -798,7 +849,9 @@ export default function SpeechOratoryStudioModal({
               {/* Full-Transcript Teleprompter */}
               <SpeechTeleprompterCanvas
                 lines={lines}
+                chapters={currentSpeech?.chapters || []}
                 activeLineIndex={activeLineIndex}
+                currentTime={ytAudioEngine.currentTime}
                 isPlaying={ytAudioEngine.isPlaying}
                 isEn={isEn}
                 fontSizeScale={fontSizeScale}
@@ -806,14 +859,13 @@ export default function SpeechOratoryStudioModal({
                 showPitchAndStress={showPitchAndStress}
                 showLinking={showLinking}
                 showDeliveryCues={showDeliveryCues}
-                showTranslation={showTranslation}
                 autoScroll={autoScroll}
                 onSeekToLine={handleSeekToLine}
                 onReplayLine={handleReplayLine}
               />
             </div>
 
-            {/* Bottom Audio / Teleprompter Transport Dock (Reused from Music Studio) */}
+            {/* Bottom Audio / Teleprompter Transport Dock (Speech Variant) */}
             <MusicAudioControlDock
               audioEngine={ytAudioEngine}
               lines={lines}
@@ -824,6 +876,7 @@ export default function SpeechOratoryStudioModal({
               onToggleAutoLoopLine={() => setIsAutoLoopLine((p) => !p)}
               isAutoPauseLine={isAutoPauseLine}
               onToggleAutoPauseLine={() => setIsAutoPauseLine((p) => !p)}
+              variant="speech"
             />
           </div>
         </div>

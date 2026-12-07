@@ -85,6 +85,13 @@ export const CURATED_SPEECH_BANK = [
       'Master deliberate dramatic pauses (//) before punchlines, clear consonant release, and warm storytelling cadence.',
     pedagogicalFocusVi:
       'Làm chủ nhịp ngắt nghỉ tạo sức nặng (//) trước câu chốt, nhả âm phụ âm cuối rõ và nhịp kể chuyện trầm ấm.',
+    chapters: [
+      { lineIndex: 0, labelEn: 'Opening', labelVi: 'Mở đầu' },
+      { lineIndex: 4, labelEn: '1. Connecting the Dots', labelVi: '1. Nối các điểm' },
+      { lineIndex: 42, labelEn: '2. Love & Loss', labelVi: '2. Tình yêu & Mất mát' },
+      { lineIndex: 80, labelEn: '3. Death', labelVi: '3. Cái chết' },
+      { lineIndex: 122, labelEn: 'Stay Hungry, Stay Foolish', labelVi: 'Stay Hungry, Stay Foolish' }
+    ],
     vocabHighlights: [
       {
         phrase: 'connect the dots',
@@ -126,6 +133,13 @@ export const CURATED_SPEECH_BANK = [
       'Practice rhetorical contrast ("what" vs "how" vs "why"), conversational phrasing, and high-clarity pacing.',
     pedagogicalFocusVi:
       'Luyện tương phản tu từ ("what" – "how" – "why"), ngắt cụm tự nhiên như trò chuyện và giữ nhịp thuyết phục.',
+    chapters: [
+      { lineIndex: 0, labelEn: 'The Big Question', labelVi: 'Câu hỏi lớn' },
+      { lineIndex: 19, labelEn: 'The Golden Circle', labelVi: 'Vòng Tròn Vàng' },
+      { lineIndex: 36, labelEn: 'How Apple Communicates', labelVi: 'Cách Apple truyền thông' },
+      { lineIndex: 73, labelEn: 'Biology of Trust', labelVi: 'Sinh học niềm tin' },
+      { lineIndex: 94, labelEn: 'The Wright Brothers', labelVi: 'Anh em nhà Wright' }
+    ],
     vocabHighlights: [
       {
         phrase: 'the Golden Circle',
@@ -161,6 +175,11 @@ export const CURATED_SPEECH_BANK = [
       'Refine British RP crispness, poised diplomatic pacing, and inclusive direct address ("I am reaching out to you").',
     pedagogicalFocusVi:
       'Luyện phát âm Anh-Anh chuẩn mực, nhịp độ ngoại giao điềm tĩnh và cách kết nối trực tiếp với thính giả.',
+    chapters: [
+      { lineIndex: 3, labelEn: 'HeForShe Launch', labelVi: 'Khởi động HeForShe' },
+      { lineIndex: 25, labelEn: 'Men & Stereotypes', labelVi: 'Nam giới & Định kiến' },
+      { lineIndex: 77, labelEn: 'If Not Me, Who?', labelVi: 'Nếu không phải tôi?' }
+    ],
     vocabHighlights: [
       {
         phrase: 'reach out to',
@@ -196,6 +215,12 @@ export const CURATED_SPEECH_BANK = [
       'Build authoritative chest resonance, disciplined pauses after conditional clauses, and clean cadence.',
     pedagogicalFocusVi:
       'Rèn nội lực giọng trầm vững, ngắt nhịp kỷ luật sau mệnh đề điều kiện và nhịp điệu đều đặn.',
+    chapters: [
+      { lineIndex: 0, labelEn: 'Opening', labelVi: 'Mở đầu' },
+      { lineIndex: 12, labelEn: 'Make Your Bed', labelVi: 'Dọn giường mỗi sáng' },
+      { lineIndex: 45, labelEn: 'The Sugar Cookie', labelVi: 'Bài học Sugar Cookie' },
+      { lineIndex: 78, labelEn: 'Never Ring the Bell', labelVi: 'Đừng bao giờ rung chuông' }
+    ],
     vocabHighlights: [
       {
         phrase: 'accomplish a task',
@@ -231,6 +256,12 @@ export const CURATED_SPEECH_BANK = [
       'Practice expressive storytelling intonation, deliberate syllable clarity, and nuanced emotional contrast.',
     pedagogicalFocusVi:
       'Luyện ngữ điệu kể chuyện giàu biểu cảm, phát âm tròn vành rõ chữ và sự tinh tế trong tương phản cảm xúc.',
+    chapters: [
+      { lineIndex: 0, labelEn: 'Childhood Books', labelVi: 'Sách tuổi thơ' },
+      { lineIndex: 55, labelEn: 'Single Story of Africa', labelVi: 'Câu chuyện về châu Phi' },
+      { lineIndex: 76, labelEn: 'Power & Nkali', labelVi: 'Quyền lực & Nkali' },
+      { lineIndex: 135, labelEn: 'Regaining Paradise', labelVi: 'Tìm lại thiên đường' }
+    ],
     vocabHighlights: [
       {
         phrase: 'impressionable',

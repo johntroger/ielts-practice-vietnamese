@@ -1,18 +1,11 @@
 {
   "speech-steve-jobs-stanford": [
     {
-      "start": 7.47,
-      "end": 10.37,
-      "text": "This program is brought to you by Stanford University.",
-      "prosodyText": "This program is brought to you by Stanford University. ↘",
-      "targetWpm": 186
-    },
-    {
-      "start": 10.47,
+      "start": 22.49,
       "end": 32.74,
-      "text": "Please visit us at stanford.edu Thank You. I am honored to be with you today at your commencement from one of the finest universities in the world.",
-      "prosodyText": "Please visit us at stanford.edu Thank‿You. I am honored to be with you today at your commencement from one of‿the finest universities in‿the world. ↘",
-      "targetWpm": 75
+      "text": "Thank You. I am honored to be with you today at your commencement from one of the finest universities in the world.",
+      "prosodyText": "Thank‿You. I am honored to be with you today at your commencement from one of‿the finest universities in‿the world. ↘",
+      "targetWpm": 129
     },
     {
       "start": 35.56,
@@ -46,7 +39,7 @@
       "start": 61.01,
       "end": 68.73,
       "text": "I dropped out of Reed College after the first 6 months, but then stayed around as a drop-in for another 18 months or so before I really quit.",
-      "prosodyText": "I dropped out of Reed College after the first 6 months, ↗ / but then stayed around as a drop-in for another 18 months or so before I really quit. ↘",
+      "prosodyText": "I dropped out of Reed College after the first 6 months, ↗ // but then stayed around as a drop-in for another 18 months or so before I really quit. ↘",
       "targetWpm": 210
     },
     {
@@ -67,14 +60,14 @@
       "start": 75.25,
       "end": 81.35,
       "text": "My biological mother was a young, unwed graduate student, and she decided to put me up for adoption.",
-      "prosodyText": "My biological mother was‿a young, ↗ / unwed graduate student, ↗ / and she decided to put me up for adoption. ↘",
+      "prosodyText": "My biological mother was‿a young, ↗ // unwed graduate student, ↗ / and she decided to put me up for adoption. ↘",
       "targetWpm": 177
     },
     {
       "start": 82.36,
       "end": 91.1,
       "text": "She felt very strongly that I should be adopted by college graduates, so everything was all set for me to be adopted at birth by a lawyer and his wife.",
-      "prosodyText": "She felt very strongly that I should be adopted by college graduates, ↗ / so everything was all set for me to be adopted at birth by a lawyer and his wife. ↘",
+      "prosodyText": "She felt very strongly that I should be adopted by college graduates, ↗ // so everything was all set for me to be adopted at birth by a lawyer and his wife. ↘",
       "targetWpm": 206
     },
     {
@@ -114,23 +107,16 @@
     },
     {
       "start": 132.54,
-      "end": 144.31,
-      "text": "And 17 years later I did go to college. But I naively chose a college that was almost as expensive as Stanford, and all of my working-class parents'",
-      "prosodyText": "And 17 years later I did go to college. But I naively chose a college that was almost as expensive as Stanford, ↗ / and all of my working-class parents' ↘",
-      "targetWpm": 143
-    },
-    {
-      "start": 144.31,
       "end": 146.78,
-      "text": "savings were being spent on my college tuition.",
-      "prosodyText": "savings were being spent on my college tuition. ↘",
-      "targetWpm": 194
+      "text": "And 17 years later I did go to college. But I naively chose a college that was almost as expensive as Stanford, and all of my working-class parents' savings were being spent on my college tuition.",
+      "prosodyText": "And 17 years later I did go to college. But I naively chose a college that was almost as expensive as Stanford, ↗ // and all of my working-class parents' savings were being spent on my college tuition. ↘",
+      "targetWpm": 152
     },
     {
       "start": 147.61,
       "end": 150.41,
       "text": "After six months, I couldn't see the value in it.",
-      "prosodyText": "After six months, ↗ / I couldn't see the value in‿it. ↘",
+      "prosodyText": "After six months, ↗ // I couldn't see the value in‿it. ↘",
       "targetWpm": 210
     },
     {
@@ -165,22 +151,22 @@
       "start": 174.08,
       "end": 183.6,
       "text": "The minute I dropped out I could stop taking the required classes that didn't interest me, and begin dropping in on the ones that looked interesting.",
-      "prosodyText": "The minute I dropped out I could stop taking the required classes that didn't interest me, ↗ / and begin dropping in on‿the ones that looked interesting. ↘",
+      "prosodyText": "The minute I dropped out I could stop taking the required classes that didn't interest me, ↗ // and begin dropping in on‿the ones that looked interesting. ↘",
       "targetWpm": 164
     },
     {
       "start": 184.76,
-      "end": 194.18,
-      "text": "It wasn't all romantic. I didn't have a dorm room, so I slept on the floor in friends' rooms, I returned coke bottles for the 5 cent deposits to buy food with,",
-      "prosodyText": "It wasn't all romantic. I didn't have a dorm room, ↗ / so I slept on‿the floor in friends' rooms, ↗ / I returned coke bottles for‿the 5 cent deposits to buy food with, ↘",
-      "targetWpm": 204
+      "end": 197.28,
+      "text": "It wasn't all romantic. I didn't have a dorm room, so I slept on the floor in friends' rooms, I returned coke bottles for the 5 cent deposits to buy food with, and I would walk the 7 miles across town every Sunday",
+      "prosodyText": "It wasn't all romantic. I didn't have a dorm room, ↗ // so I slept on‿the floor in friends' rooms, ↗ / I returned coke bottles for‿the 5 cent deposits to buy food with, ↗ / and I would walk the 7 miles across town every Sunday ↘",
+      "targetWpm": 206
     },
     {
-      "start": 194.72,
+      "start": 197.28,
       "end": 203.08,
-      "text": "and I would walk the 7 miles across town every Sunday night to get one good meal a week at the Hare Krishna temple. I loved it.",
-      "prosodyText": "and I would walk the 7 miles across town every Sunday night to get one good meal a week at‿the Hare Krishna temple. I loved it. ↘",
-      "targetWpm": 194
+      "text": "night to get one good meal a week at the Hare Krishna temple. I loved it.",
+      "prosodyText": "night to get one good meal a week at‿the Hare Krishna temple. I loved it. ↘",
+      "targetWpm": 166
     },
     {
       "start": 203.85,
@@ -207,7 +193,7 @@
       "start": 225.39,
       "end": 232.68,
       "text": "Because I had dropped out and didn't have to take the normal classes, I decided to take a calligraphy class to learn how to do this.",
-      "prosodyText": "Because I had dropped out and didn't have to take the normal classes, ↗ / I decided to take a calligraphy class to learn how to do this. ↘",
+      "prosodyText": "Because I had dropped out and didn't have to take the normal classes, ↗ // I decided to take a calligraphy class to learn how to do this. ↘",
       "targetWpm": 210
     },
     {
@@ -221,7 +207,7 @@
       "start": 243.44,
       "end": 251.45,
       "text": "It was beautiful, historical, artistically subtle in a way that science can't capture, and I found it fascinating.",
-      "prosodyText": "It was beautiful, ↗ / historical, ↗ / artistically subtle in‿a way that science can't capture, ↗ / and I found it fascinating. ↘",
+      "prosodyText": "It was beautiful, ↗ // historical, ↗ / artistically subtle in‿a way that science can't capture, ↗ / and I found it fascinating. ↘",
       "targetWpm": 135
     },
     {
@@ -235,7 +221,7 @@
       "start": 257.57,
       "end": 265.47,
       "text": "But ten years later, when we were designing the first Macintosh computer, it all came back to me. And we designed it all into the Mac.",
-      "prosodyText": "But ten years later, ↗ / when we were designing the first Macintosh computer, ↗ / it all came back to me. And we designed it all into the Mac. ↘",
+      "prosodyText": "But ten years later, ↗ // when we were designing the first Macintosh computer, ↗ / it all came back to me. And we designed it all into the Mac. ↘",
       "targetWpm": 197
     },
     {
@@ -263,7 +249,7 @@
       "start": 287.07,
       "end": 300.52,
       "text": "If I had never dropped out, I would have never dropped in on this calligraphy class, and personal computers might not have the wonderful typography that they do. Of course it was impossible to connect",
-      "prosodyText": "If I had never dropped out, ↗ / I would have never dropped in on this calligraphy class, ↗ / and personal computers might not have the wonderful typography that they do. Of course it was impossible to connect ↘",
+      "prosodyText": "If I had never dropped out, ↗ // I would have never dropped in on this calligraphy class, ↗ / and personal computers might not have the wonderful typography that they do. Of course it was impossible to connect ↘",
       "targetWpm": 156
     },
     {
@@ -305,7 +291,7 @@
       "start": 322.35,
       "end": 333.35,
       "text": "Beleiveing that the dots will connect down the road will give you the confidence to follow your heart Even when it leads you off the well worn path, and that will make all the difference.",
-      "prosodyText": "Beleiveing that the dots will connect down the road will give you the confidence to follow your heart Even when it leads you off the well worn path, ↗ / and that will make all the difference. ↘",
+      "prosodyText": "Beleiveing that the dots will connect down the road will give you the confidence to follow your heart Even when it leads you off the well worn path, ↗ // and that will make all the difference. ↘",
       "targetWpm": 191
     },
     {
@@ -452,7 +438,7 @@
       "start": 434.91,
       "end": 440.32,
       "text": "I didn't see it then, but it turned out that getting fired from Apple was the best thing that could have ever happened to me.",
-      "prosodyText": "I didn't see it then, ↗ / but it turned out that getting fired from Apple was the best thing that could have ever happened to me. ↘",
+      "prosodyText": "I didn't see it then, ↗ // but it turned out that getting fired from Apple was the best thing that could have ever happened to me. ↘",
       "targetWpm": 210
     },
     {
@@ -585,14 +571,14 @@
       "start": 549.27,
       "end": 557.97,
       "text": "When I was 17, I read a quote that went something like: \"If you live each day as if it was your last, someday you'll most certainly be right.\"",
-      "prosodyText": "When I was 17, ↗ / I read a quote that went something like: \"If you live each day as if it was your last, ↗ / someday you'll most certainly be right.\" ↘",
+      "prosodyText": "When I was 17, ↗ // I read a quote that went something like: \"If you live each day as if it was your last, ↗ / someday you'll most certainly be right.\" ↘",
       "targetWpm": 200
     },
     {
       "start": 560.86,
       "end": 570.02,
       "text": "It made an impression on me, and since then, for the past 33 years, I have looked in the mirror every morning and asked myself: \"If today were the last day of my life,",
-      "prosodyText": "It made an impression on me, ↗ / and since then, ↗ / for‿the past 33 years, ↗ / I have looked in‿the mirror every morning and asked myself: \"If today were the last day of my life, ↘",
+      "prosodyText": "It made an impression on me, ↗ // and since then, ↗ / for‿the past 33 years, ↗ / I have looked in‿the mirror every morning and asked myself: \"If today were the last day of my life, ↘",
       "targetWpm": 210
     },
     {
@@ -669,7 +655,7 @@
       "start": 635.84,
       "end": 642.91,
       "text": "My doctor advised me to go home and get my affairs in order, which is doctor's code for prepare to die.",
-      "prosodyText": "My doctor advised me to go home and get my affairs in order, ↗ / which is doctor's code for prepare to die. ↘",
+      "prosodyText": "My doctor advised me to go home and get my affairs in order, ↗ // which is doctor's code for prepare to die. ↘",
       "targetWpm": 178
     },
     {
@@ -709,17 +695,10 @@
     },
     {
       "start": 674.48,
-      "end": 684.5,
-      "text": "I was sedated, but my wife, who was there, told me that when they viewed the cells under a microscope the doctors started crying because it turned out to be",
-      "prosodyText": "I was sedated, ↗ / but my wife, ↗ / who was there, ↗ / told me that when they viewed the cells under a microscope the doctors started crying / because it turned out to be ↘",
-      "targetWpm": 180
-    },
-    {
-      "start": 684.5,
       "end": 688.47,
-      "text": "a very rare form of pancreatic cancer that is curable with surgery.",
-      "prosodyText": "a very rare form of pancreatic cancer that is curable with surgery. ↘",
-      "targetWpm": 181
+      "text": "I was sedated, but my wife, who was there, told me that when they viewed the cells under a microscope the doctors started crying because it turned out to be a very rare form of pancreatic cancer that is curable with surgery.",
+      "prosodyText": "I was sedated, ↗ / but my wife, ↗ / who was there, ↗ / told me that when they viewed the cells under a microscope the doctors started crying / because it turned out to be a very rare form of pancreatic cancer that is curable with surgery. ↘",
+      "targetWpm": 180
     },
     {
       "start": 689,
@@ -732,22 +711,15 @@
       "start": 700.8,
       "end": 706.44,
       "text": "This was the closest I've been to facing death, and I hope its the closest I get for a few more decades.",
-      "prosodyText": "This was the closest I've been to facing death, ↗ / and I hope its the closest I get for‿a few more decades. ↘",
+      "prosodyText": "This was the closest I've been to facing death, ↗ // and I hope its the closest I get for‿a few more decades. ↘",
       "targetWpm": 210
     },
     {
       "start": 706.86,
-      "end": 715.32,
-      "text": "Having lived through it, I can now say this to you with a bit more certainty than when death was a useful but purely intellectual concept:",
-      "prosodyText": "Having lived through it, ↗ / I can now say this to you with‿a bit more certainty than when death was‿a useful but purely intellectual concept: ↘",
-      "targetWpm": 184
-    },
-    {
-      "start": 715.42,
       "end": 717.87,
-      "text": "No one wants to die.",
-      "prosodyText": "No one wants to die. ↘",
-      "targetWpm": 122
+      "text": "Having lived through it, I can now say this to you with a bit more certainty than when death was a useful but purely intellectual concept: No one wants to die.",
+      "prosodyText": "Having lived through it, ↗ / I can now say this to you with‿a bit more certainty than when death was‿a useful but purely intellectual concept: No one wants to die. ↘",
+      "targetWpm": 169
     },
     {
       "start": 718.26,
@@ -788,21 +760,21 @@
       "start": 739.87,
       "end": 747.76,
       "text": "Right now the new is you, but someday not too long from now, you will gradually become the old and be cleared away.",
-      "prosodyText": "Right now the new is you, ↗ / but someday not too long from now, ↗ / you will gradually become the old and be cleared away. ↘",
+      "prosodyText": "Right now the new is you, ↗ // but someday not too long from now, ↗ / you will gradually become the old and be cleared away. ↘",
       "targetWpm": 175
     },
     {
       "start": 748.53,
       "end": 751.01,
       "text": "Sorry to be so dramatic, but it is quite true.",
-      "prosodyText": "Sorry to be so dramatic, ↗ / but it is quite true. ↘",
+      "prosodyText": "Sorry to be so dramatic, ↗ // but it is quite true. ↘",
       "targetWpm": 210
     },
     {
       "start": 752.15,
       "end": 757.29,
       "text": "Your time is limited, so don't waste it living someone else's life.",
-      "prosodyText": "Your time is limited, ↗ / so don't waste it living someone else's life. ↘",
+      "prosodyText": "Your time is limited, ↗ // so don't waste it living someone else's life. ↘",
       "targetWpm": 140
     },
     {
@@ -837,7 +809,7 @@
       "start": 789.72,
       "end": 797.79,
       "text": "When I was young, there was an amazing publication called The Whole Earth Catalog, which was one of the bibles of my generation.",
-      "prosodyText": "When I was young, ↗ / there was‿an amazing publication called The Whole Earth Catalog, ↗ / which was one of‿the bibles of my generation. ↘",
+      "prosodyText": "When I was young, ↗ // there was‿an amazing publication called The Whole Earth Catalog, ↗ / which was one of‿the bibles of my generation. ↘",
       "targetWpm": 171
     },
     {
@@ -865,7 +837,7 @@
       "start": 825.49,
       "end": 832.91,
       "text": "Stewart and his team put out several issues of The Whole Earth Catalog, and then when it had run its course, they put out a final issue.",
-      "prosodyText": "Stewart and his team put out several issues of‿The Whole Earth Catalog, ↗ / and then when it had run its course, ↗ / they put out a final issue. ↘",
+      "prosodyText": "Stewart and his team put out several issues of‿The Whole Earth Catalog, ↗ // and then when it had run its course, ↗ / they put out a final issue. ↘",
       "targetWpm": 210
     },
     {
@@ -879,7 +851,7 @@
       "start": 838.72,
       "end": 848.19,
       "text": "On the back cover of their final issue was a photograph of an early morning country road, the kind you might find yourself hitchhiking on if you were so adventurous.",
-      "prosodyText": "On‿the back cover of their final issue was‿a photograph of‿an early morning country road, ↗ / the kind you might find yourself hitchhiking on if you were so adventurous. ↘",
+      "prosodyText": "On‿the back cover of their final issue was‿a photograph of‿an early morning country road, ↗ // the kind you might find yourself hitchhiking on if you were so adventurous. ↘",
       "targetWpm": 190
     },
     {
@@ -907,7 +879,7 @@
       "start": 863.75,
       "end": 868.54,
       "text": "And now, as you graduate to begin anew, I wish that for you.",
-      "prosodyText": "And now, ↗ / as you graduate to begin anew, ↗ / I wish that for you. ↘",
+      "prosodyText": "And now, ↗ // as you graduate to begin anew, ↗ / I wish that for you. ↘",
       "targetWpm": 163
     },
     {
@@ -930,13 +902,6 @@
       "text": "The preceding program is copyrighted by Stanford University.",
       "prosodyText": "The preceding program is copyrighted by Stanford University. ↘",
       "targetWpm": 142
-    },
-    {
-      "start": 901.08,
-      "end": 903.76,
-      "text": "Please visit us at stanford.edu",
-      "prosodyText": "Please visit us at stanford.edu ↘",
-      "targetWpm": 112
     }
   ],
   "speech-simon-sinek-why": [
@@ -1012,17 +977,17 @@
     },
     {
       "start": 61.02,
-      "end": 73.29,
-      "text": "Why him? And why is it that the Wright brothers were able to figure out controlled, powered man flight when there were certainly other teams who were better qualified, better funded --",
-      "prosodyText": "Why him? And why is‿it that the Wright brothers were able to figure out controlled, ↗ / powered man flight when there were certainly other teams who were better qualified, ↗ / better funded -- ↘",
-      "targetWpm": 156
+      "end": 76.22,
+      "text": "Why him? And why is it that the Wright brothers were able to figure out controlled, powered man flight when there were certainly other teams who were better qualified, better funded -- and they didn't achieve powered man flight,",
+      "prosodyText": "Why him? And why is‿it that the Wright brothers were able to figure out controlled, ↗ / powered man flight when there were certainly other teams who were better qualified, ↗ / better funded -- and they didn't achieve powered man flight, ↘",
+      "targetWpm": 154
     },
     {
-      "start": 73.32,
+      "start": 76.26,
       "end": 78.22,
-      "text": "and they didn't achieve powered man flight, and the Wright brothers beat them to it.",
-      "prosodyText": "and they didn't achieve powered man flight, ↗ / and the Wright brothers beat them to‿it. ↘",
-      "targetWpm": 184
+      "text": "and the Wright brothers beat them to it.",
+      "prosodyText": "and the Wright brothers beat them to‿it. ↘",
+      "targetWpm": 210
     },
     {
       "start": 78.26,
@@ -1035,7 +1000,7 @@
       "start": 81.39,
       "end": 85.22,
       "text": "About three and a half years ago, I made a discovery.",
-      "prosodyText": "About three and a half years ago, ↗ / I made a discovery. ↘",
+      "prosodyText": "About three and a half years ago, ↗ // I made a discovery. ↘",
       "targetWpm": 172
     },
     {
@@ -1049,7 +1014,7 @@
       "start": 97.26,
       "end": 100.22,
       "text": "As it turns out, there's a pattern.",
-      "prosodyText": "As it turns out, ↗ / there's a pattern. ↘",
+      "prosodyText": "As it turns out, ↗ // there's a pattern. ↘",
       "targetWpm": 142
     },
     {
@@ -1105,7 +1070,7 @@
       "start": 149.26,
       "end": 156.22,
       "text": "Some know how they do it, whether you call it your differentiated value proposition or your proprietary process or your USP.",
-      "prosodyText": "Some know how they do‿it, ↗ / whether you call it your differentiated value proposition or your proprietary process or your USP. ↘",
+      "prosodyText": "Some know how they do‿it, ↗ // whether you call it your differentiated value proposition or your proprietary process or your USP. ↘",
       "targetWpm": 181
     },
     {
@@ -1210,7 +1175,7 @@
       "start": 211.26,
       "end": 215.22,
       "text": "They're beautifully designed, simple to use and user friendly.",
-      "prosodyText": "They're beautifully designed, ↗ / simple to use and user friendly. ↘",
+      "prosodyText": "They're beautifully designed, ↗ // simple to use and user friendly. ↘",
       "targetWpm": 136
     },
     {
@@ -1273,7 +1238,7 @@
       "start": 248.26,
       "end": 253.22,
       "text": "\"Everything we do, we believe in challenging the status quo.",
-      "prosodyText": "\"Everything we do, ↗ / we believe in challenging the status quo. ↘",
+      "prosodyText": "\"Everything we do, ↗ // we believe in challenging the status quo. ↘",
       "targetWpm": 121
     },
     {
@@ -1308,7 +1273,7 @@
       "start": 268.16,
       "end": 271.42,
       "text": "Totally different, right? You're ready to buy a computer from me.",
-      "prosodyText": "Totally different, ↗ / right? You're ready to buy a computer from me. ↘",
+      "prosodyText": "Totally different, ↗ // right? You're ready to buy a computer from me. ↘",
       "targetWpm": 202
     },
     {
@@ -1392,7 +1357,7 @@
       "start": 313.26,
       "end": 330.06,
       "text": "Nobody bought one. Dell came out with MP3 players and PDAs, and they make great quality products, and they can make perfectly well-designed products -- and nobody bought one.",
-      "prosodyText": "Nobody bought one. Dell came out with MP3 players and PDAs, ↗ / and they make great quality products, ↗ / and they can make perfectly well-designed products -- and nobody bought one. ↘",
+      "prosodyText": "Nobody bought one. Dell came out with MP3 players and PDAs, ↗ // and they make great quality products, ↗ / and they can make perfectly well-designed products -- and nobody bought one. ↘",
       "targetWpm": 104
     },
     {
@@ -1453,17 +1418,10 @@
     },
     {
       "start": 358.26,
-      "end": 367.22,
-      "text": "Not psychology, biology. If you look at a cross-section of the human brain, from the top down, the human brain is actually broken into three major components",
-      "prosodyText": "Not psychology, ↗ / biology. If you look at‿a cross-section of‿the human brain, ↗ / from‿the top down, ↗ / the human brain is actually broken into three major components ↘",
-      "targetWpm": 181
-    },
-    {
-      "start": 367.26,
       "end": 370.22,
-      "text": "that correlate perfectly with the golden circle.",
-      "prosodyText": "that correlate perfectly with‿the golden circle. ↘",
-      "targetWpm": 142
+      "text": "Not psychology, biology. If you look at a cross-section of the human brain, from the top down, the human brain is actually broken into three major components that correlate perfectly with the golden circle.",
+      "prosodyText": "Not psychology, ↗ / biology. If you look at‿a cross-section of‿the human brain, ↗ / from‿the top down, ↗ / the human brain is actually broken into three major components that correlate perfectly with‿the golden circle. ↘",
+      "targetWpm": 171
     },
     {
       "start": 370.26,
@@ -1572,16 +1530,16 @@
     },
     {
       "start": 453.72,
-      "end": 462.22,
-      "text": "But if you don't know why you do what you do, and people respond to why you do what you do, then how will you ever get people",
-      "prosodyText": "But if you don't know why you do what you do, ↗ / and people respond to why you do what you do, ↗ / then how will you ever get people ↘",
-      "targetWpm": 198
+      "end": 464.29,
+      "text": "But if you don't know why you do what you do, and people respond to why you do what you do, then how will you ever get people to vote for you, or buy something from you,",
+      "prosodyText": "But if you don't know why you do what you do, ↗ / and people respond to why you do what you do, ↗ / then how will you ever get people to vote for you, ↗ / or buy something from you, ↘",
+      "targetWpm": 210
     },
     {
-      "start": 462.26,
+      "start": 464.32,
       "end": 469.22,
-      "text": "to vote for you, or buy something from you, or, more importantly, be loyal and want to be a part of what it is that you do.",
-      "prosodyText": "to vote for you, ↗ / or buy something from you, ↗ / or, ↗ / more importantly, ↗ / be loyal and want to be a part of what it is that you do. ↘",
+      "text": "or, more importantly, be loyal and want to be a part of what it is that you do.",
+      "prosodyText": "or, ↗ / more importantly, ↗ / be loyal and want to be a part of what it is that you do. ↘",
       "targetWpm": 210
     },
     {
@@ -1600,17 +1558,10 @@
     },
     {
       "start": 482.26,
-      "end": 492.06,
-      "text": "I always say that, you know, if you hire people just because they can do a job, they'll work for your money, but if they believe what you believe,",
-      "prosodyText": "I always say that, ↗ / you know, ↗ / if you hire people just / because they can do‿a job, ↗ / they'll work for your money, ↗ / but if they believe what you believe, ↘",
-      "targetWpm": 178
-    },
-    {
-      "start": 492.06,
       "end": 494.52,
-      "text": "they'll work for you with blood and sweat and tears.",
-      "prosodyText": "they'll work for you with blood and sweat and tears. ↘",
-      "targetWpm": 210
+      "text": "I always say that, you know, if you hire people just because they can do a job, they'll work for your money, but if they believe what you believe, they'll work for you with blood and sweat and tears.",
+      "prosodyText": "I always say that, ↗ / you know, ↗ / if you hire people just / because they can do‿a job, ↗ / they'll work for your money, ↗ / but if they believe what you believe, ↗ / they'll work for you with blood and sweat and tears. ↘",
+      "targetWpm": 191
     },
     {
       "start": 494.52,
@@ -1714,7 +1665,7 @@
       "start": 559.76,
       "end": 568.22,
       "text": "A few hundred miles away in Dayton, Ohio, Orville and Wilbur Wright, they had none of what we consider to be the recipe for success.",
-      "prosodyText": "A few hundred miles away in Dayton, ↗ / Ohio, ↗ / Orville and Wilbur Wright, ↗ / they had none of what we consider to be the recipe for success. ↘",
+      "prosodyText": "A few hundred miles away in Dayton, ↗ // Ohio, ↗ / Orville and Wilbur Wright, ↗ / they had none of what we consider to be the recipe for success. ↘",
       "targetWpm": 177
     },
     {
@@ -1812,7 +1763,7 @@
       "start": 623.92,
       "end": 632.29,
       "text": "And, eventually, on December 17th, 1903, the Wright brothers took flight, and no one was there to even experience it.",
-      "prosodyText": "And, ↗ / eventually, ↗ / on December 17th, ↗ / 1903, ↗ / the Wright brothers took flight, ↗ / and no one was there to even experience it. ↘",
+      "prosodyText": "And, ↗ // eventually, ↗ / on December 17th, ↗ / 1903, ↗ / the Wright brothers took flight, ↗ / and no one was there to even experience it. ↘",
       "targetWpm": 143
     },
     {
@@ -1826,7 +1777,7 @@
       "start": 636.02,
       "end": 643.42,
       "text": "And further proof that Langley was motivated by the wrong thing: the day the Wright brothers took flight, he quit.",
-      "prosodyText": "And further proof that Langley was motivated by the wrong thing: the day the Wright brothers took flight, ↗ / he quit. ↘",
+      "prosodyText": "And further proof that Langley was motivated by the wrong thing: the day the Wright brothers took flight, ↗ // he quit. ↘",
       "targetWpm": 162
     },
     {
@@ -1868,7 +1819,7 @@
       "start": 667.66,
       "end": 672.76,
       "text": "Something called the law of diffusion of innovation, if you don't know the law, you know the terminology.",
-      "prosodyText": "Something called the law of diffusion of innovation, ↗ / if you don't know the law, ↗ / you know the terminology. ↘",
+      "prosodyText": "Something called the law of diffusion of innovation, ↗ // if you don't know the law, ↗ / you know the terminology. ↘",
       "targetWpm": 210
     },
     {
@@ -1889,7 +1840,7 @@
       "start": 682.52,
       "end": 686.72,
       "text": "The next 34% are your early majority, your late majority and your laggards.",
-      "prosodyText": "The next 34% are your early majority, ↗ / your late majority and your laggards. ↘",
+      "prosodyText": "The next 34% are your early majority, ↗ // your late majority and your laggards. ↘",
       "targetWpm": 186
     },
     {
@@ -1903,7 +1854,7 @@
       "start": 694.26,
       "end": 705.22,
       "text": "We all sit at various places at various times on this scale, but what the law of diffusion of innovation tells us is that if you want mass-market success or mass-market acceptance of an idea,",
-      "prosodyText": "We all sit at various places at various times on this scale, ↗ / but what the law of diffusion of innovation tells us is that if you want mass-market success or mass-market acceptance of‿an idea, ↘",
+      "prosodyText": "We all sit at various places at various times on this scale, ↗ // but what the law of diffusion of innovation tells us is that if you want mass-market success or mass-market acceptance of‿an idea, ↘",
       "targetWpm": 192
     },
     {
@@ -1964,17 +1915,10 @@
     },
     {
       "start": 734.69,
-      "end": 744.22,
-      "text": "So it's this here, this little gap that you have to close, as Jeffrey Moore calls it, \"Crossing the Chasm\" -- because, you see, the early majority will not try something",
-      "prosodyText": "So it's this here, ↗ / this little gap that you have to close, ↗ / as Jeffrey Moore calls it, ↗ / \"Crossing the Chasm\" -- because, ↗ / you see, ↗ / the early majority will not try something ↘",
-      "targetWpm": 195
-    },
-    {
-      "start": 744.26,
       "end": 748.22,
-      "text": "until someone else has tried it first.",
-      "prosodyText": "until someone else has tried it first. ↘",
-      "targetWpm": 106
+      "text": "So it's this here, this little gap that you have to close, as Jeffrey Moore calls it, \"Crossing the Chasm\" -- because, you see, the early majority will not try something until someone else has tried it first.",
+      "prosodyText": "So it's this here, ↗ / this little gap that you have to close, ↗ / as Jeffrey Moore calls it, ↗ / \"Crossing the Chasm\" -- because, ↗ / you see, ↗ / the early majority will not try something until someone else has tried it first. ↘",
+      "targetWpm": 169
     },
     {
       "start": 748.26,
@@ -2034,23 +1978,16 @@
     },
     {
       "start": 796.26,
-      "end": 805.62,
-      "text": "The reason that person bought the iPhone in the first six hours, stood in line for six hours, was because of what they believed about the world,",
-      "prosodyText": "The reason that person bought the iPhone in‿the first six hours, ↗ / stood in line for six hours, ↗ / was / because of what they believed about the world, ↘",
-      "targetWpm": 173
+      "end": 807.66,
+      "text": "The reason that person bought the iPhone in the first six hours, stood in line for six hours, was because of what they believed about the world, and how they wanted everybody to see them:",
+      "prosodyText": "The reason that person bought the iPhone in‿the first six hours, ↗ / stood in line for six hours, ↗ / was / because of what they believed about the world, ↗ / and how they wanted everybody to see them: ↘",
+      "targetWpm": 184
     },
     {
-      "start": 805.66,
-      "end": 808.72,
-      "text": "and how they wanted everybody to see them: they were first.",
-      "prosodyText": "and how they wanted everybody to see them: they were first. ↘",
-      "targetWpm": 210
-    },
-    {
-      "start": 808.76,
+      "start": 807.69,
       "end": 811.22,
-      "text": "People don't buy what you do; they buy why you do it.",
-      "prosodyText": "People don't buy what you do; ↝ // they buy why you do‿it. ↘",
+      "text": "they were first. People don't buy what you do; they buy why you do it.",
+      "prosodyText": "they were first. People don't buy what you do; ↝ // they buy why you do‿it. ↘",
       "targetWpm": 210
     },
     {
@@ -2090,17 +2027,10 @@
     },
     {
       "start": 828.69,
-      "end": 837.92,
-      "text": "Look at TiVo. From the time TiVo came out about eight or nine years ago to this current day, they are the single highest-quality product on the market,",
-      "prosodyText": "Look at TiVo. From‿the time TiVo came out about eight or nine years ago to this current day, ↗ / they are the single highest-quality product on‿the market, ↘",
-      "targetWpm": 182
-    },
-    {
-      "start": 837.92,
       "end": 839.79,
-      "text": "hands down, there is no dispute.",
-      "prosodyText": "hands down, ↗ / there is no dispute. ↘",
-      "targetWpm": 193
+      "text": "Look at TiVo. From the time TiVo came out about eight or nine years ago to this current day, they are the single highest-quality product on the market, hands down, there is no dispute.",
+      "prosodyText": "Look at TiVo. From‿the time TiVo came out about eight or nine years ago to this current day, ↗ / they are the single highest-quality product on‿the market, ↗ / hands down, ↗ / there is no dispute. ↘",
+      "targetWpm": 184
     },
     {
       "start": 840.86,
@@ -2176,7 +2106,7 @@
       "start": 883.42,
       "end": 887.22,
       "text": "And the cynical majority said, \"We don't believe you.",
-      "prosodyText": "And the cynical majority said, ↗ / \"We don't believe you. ↘",
+      "prosodyText": "And the cynical majority said, ↗ // \"We don't believe you. ↘",
       "targetWpm": 142
     },
     {
@@ -2188,17 +2118,10 @@
     },
     {
       "start": 889.82,
-      "end": 901.22,
-      "text": "You're scaring us.\" What if they had said, \"If you're the kind of person who likes to have total control over every aspect of your life,",
-      "prosodyText": "You're scaring us.\" What if they had said, ↗ / \"If you're the kind of person who likes to have total control over every aspect of your life, ↘",
-      "targetWpm": 137
-    },
-    {
-      "start": 901.26,
       "end": 904.22,
-      "text": "boy, do we have a product for you.",
-      "prosodyText": "boy, ↗ / do we have a product for you. ↘",
-      "targetWpm": 162
+      "text": "You're scaring us.\" What if they had said, \"If you're the kind of person who likes to have total control over every aspect of your life, boy, do we have a product for you.",
+      "prosodyText": "You're scaring us.\" What if they had said, ↗ // \"If you're the kind of person who likes to have total control over every aspect of your life, ↗ / boy, ↗ / do we have a product for you. ↘",
+      "targetWpm": 142
     },
     {
       "start": 904.26,
@@ -2225,14 +2148,14 @@
       "start": 921.26,
       "end": 929.92,
       "text": "In the summer of 1963, 250,000 people showed up on the mall in Washington to hear Dr. King speak.",
-      "prosodyText": "In‿the summer of 1963, ↗ / 250,000 people showed up on‿the mall in Washington to hear Dr. King speak. ↘",
+      "prosodyText": "In‿the summer of 1963, ↗ // 250,000 people showed up on‿the mall in Washington to hear Dr. King speak. ↘",
       "targetWpm": 132
     },
     {
       "start": 931.42,
       "end": 937.22,
       "text": "They sent out no invitations, and there was no website to check the date.",
-      "prosodyText": "They sent out no invitations, ↗ / and there was no website to check the date. ↘",
+      "prosodyText": "They sent out no invitations, ↗ // and there was no website to check the date. ↘",
       "targetWpm": 145
     },
     {
@@ -2379,7 +2302,7 @@
       "start": 1035.26,
       "end": 1038.46,
       "text": "Listen to politicians now, with their comprehensive 12-point plans.",
-      "prosodyText": "Listen to politicians now, ↗ / with their comprehensive 12-point plans. ↘",
+      "prosodyText": "Listen to politicians now, ↗ // with their comprehensive 12-point plans. ↘",
       "targetWpm": 169
     },
     {
@@ -2407,14 +2330,14 @@
       "start": 1051.79,
       "end": 1059.09,
       "text": "Whether they're individuals or organizations, we follow those who lead, not because we have to, but because we want to.",
-      "prosodyText": "Whether they're individuals or organizations, ↗ / we follow those who lead, ↗ / not / because we have to, ↗ / but / because we want to. ↘",
+      "prosodyText": "Whether they're individuals or organizations, ↗ // we follow those who lead, ↗ / not / because we have to, ↗ / but / because we want to. ↘",
       "targetWpm": 164
     },
     {
       "start": 1060.06,
       "end": 1064.49,
       "text": "We follow those who lead, not for them, but for ourselves.",
-      "prosodyText": "We follow those who lead, ↗ / not for them, ↗ / but for ourselves. ↘",
+      "prosodyText": "We follow those who lead, ↗ // not for them, ↗ / but for ourselves. ↘",
       "targetWpm": 149
     },
     {
@@ -2433,20 +2356,6 @@
     }
   ],
   "speech-emma-watson-un": [
-    {
-      "start": 0,
-      "end": 6.6,
-      "text": "And now let's turn to a young woman who has chosen to lend her voice to this very important solidarity movement.",
-      "prosodyText": "And now let's turn to‿a young woman who has chosen to lend her voice to this very important solidarity movement. ↘",
-      "targetWpm": 191
-    },
-    {
-      "start": 6.6,
-      "end": 15.56,
-      "text": "She's a leading British actor, an advocate for gender equality in her own right. She's been involved with a promotion of girl's education for several years.",
-      "prosodyText": "She's a leading British actor, ↗ / an advocate for gender equality in her own right. She's been involved with‿a promotion of girl's education for several years. ↘",
-      "targetWpm": 174
-    },
     {
       "start": 15.56,
       "end": 21.26,
@@ -2469,24 +2378,17 @@
       "targetWpm": 171
     },
     {
-      "start": 35.76,
-      "end": 49.8,
-      "text": "*clapping* *handshakes* *more clapping* *clapping dies down*",
-      "prosodyText": "*clapping* *handshakes* *more clapping* *clapping dies down* ↘",
-      "targetWpm": 75
-    },
-    {
       "start": 53.74,
       "end": 67.28,
       "text": "Your Excellencies, UN Secretary General, President of the General Assembly, Executive Director of UN Women, and distinguished guests.",
-      "prosodyText": "Your Excellencies, ↗ / UN Secretary General, ↗ / President of‿the General Assembly, ↗ / Executive Director of UN Women, ↗ / and distinguished guests. ↘",
+      "prosodyText": "Your Excellencies, ↗ // UN Secretary General, ↗ / President of‿the General Assembly, ↗ / Executive Director of UN Women, ↗ / and distinguished guests. ↘",
       "targetWpm": 80
     },
     {
       "start": 68.96,
       "end": 74.14,
       "text": "Today, we are launching a campaign called HeForShe.",
-      "prosodyText": "Today, ↗ / we are launching a campaign called HeForShe. ↘",
+      "prosodyText": "Today, ↗ // we are launching a campaign called HeForShe. ↘",
       "targetWpm": 93
     },
     {
@@ -2500,7 +2402,7 @@
       "start": 79.58,
       "end": 86.84,
       "text": "We want to end gender inequality, and to do this we need everyone involved.",
-      "prosodyText": "We want to end gender inequality, ↗ / and to do this we need everyone involved. ↘",
+      "prosodyText": "We want to end gender inequality, ↗ // and to do this we need everyone involved. ↘",
       "targetWpm": 116
     },
     {
@@ -2521,7 +2423,7 @@
       "start": 98.9,
       "end": 104.08,
       "text": "And we don't just want to talk about it, we want to try to make sure that its tangible.",
-      "prosodyText": "And we don't just want to talk about it, ↗ / we want to try to make sure that its tangible. ↘",
+      "prosodyText": "And we don't just want to talk about it, ↗ // we want to try to make sure that its tangible. ↘",
       "targetWpm": 210
     },
     {
@@ -2535,28 +2437,28 @@
       "start": 111.62,
       "end": 123.12,
       "text": "And the more I've spoken about feminism, the more I have realized that fighting for women's rights has too often become synonymous with man hating.",
-      "prosodyText": "And the more I've spoken about feminism, ↗ / the more I have realized that fighting for women's rights has too often become synonymous with man hating. ↘",
+      "prosodyText": "And the more I've spoken about feminism, ↗ // the more I have realized that fighting for women's rights has too often become synonymous with man hating. ↘",
       "targetWpm": 130
     },
     {
       "start": 124.84,
       "end": 132.92,
       "text": "If there is one thing I know for certain, it is that this has to stop.",
-      "prosodyText": "If there is one thing I know for certain, ↗ / it is that this has to stop. ↘",
+      "prosodyText": "If there is one thing I know for certain, ↗ // it is that this has to stop. ↘",
       "targetWpm": 119
     },
     {
       "start": 134.54,
       "end": 144.56,
       "text": "For the record, feminism by definition is the belief that men and women should have equal rights and opportunities.",
-      "prosodyText": "For‿the record, ↗ / feminism by definition is the belief that men and women should have equal rights and opportunities. ↘",
+      "prosodyText": "For‿the record, ↗ // feminism by definition is the belief that men and women should have equal rights and opportunities. ↘",
       "targetWpm": 114
     },
     {
       "start": 145.62,
       "end": 152.42,
       "text": "It is the theory of political, economic, and social equality of the sexes.",
-      "prosodyText": "It is the theory of political, ↗ / economic, ↗ / and social equality of‿the sexes. ↘",
+      "prosodyText": "It is the theory of political, ↗ // economic, ↗ / and social equality of‿the sexes. ↘",
       "targetWpm": 115
     },
     {
@@ -2598,21 +2500,21 @@
       "start": 172.7,
       "end": 177.26,
       "text": "When at fourteen, I started to be sexualized by certain elements of the media.",
-      "prosodyText": "When at fourteen, ↗ / I started to be sexualized by certain elements of‿the media. ↘",
+      "prosodyText": "When at fourteen, ↗ // I started to be sexualized by certain elements of‿the media. ↘",
       "targetWpm": 184
     },
     {
       "start": 178.62,
       "end": 186.04,
       "text": "When at fifteen, my girlfriends started dropping out of their beloved sports teams because they didn't want to appear \"muscle-y\".",
-      "prosodyText": "When at fifteen, ↗ / my girlfriends started dropping out of their beloved sports teams / because they didn't want to appear \"muscle-y\". ↘",
+      "prosodyText": "When at fifteen, ↗ // my girlfriends started dropping out of their beloved sports teams / because they didn't want to appear \"muscle-y\". ↘",
       "targetWpm": 162
     },
     {
       "start": 187.34,
       "end": 192.74,
       "text": "When at eighteen, my male friends were unable to express their feelings.",
-      "prosodyText": "When at eighteen, ↗ / my male friends were unable to express their feelings. ↘",
+      "prosodyText": "When at eighteen, ↗ // my male friends were unable to express their feelings. ↘",
       "targetWpm": 133
     },
     {
@@ -2674,9 +2576,9 @@
     {
       "start": 259.86,
       "end": 280.4,
-      "text": "I think- *cut off by applause* *lots of clapping* I think it is right that women be involved on my behalf in the policies and the decisions that will affect my life.",
-      "prosodyText": "I think- *cut off by applause* *lots of clapping* I think it is right that women be involved on my behalf in‿the policies and the decisions that will affect my life. ↘",
-      "targetWpm": 93
+      "text": "I think- I think it is right that women be involved on my behalf in the policies and the decisions that will affect my life.",
+      "prosodyText": "I think- I think it is right that women be involved on my behalf in‿the policies and the decisions that will affect my life. ↘",
+      "targetWpm": 75
     },
     {
       "start": 280.46,
@@ -2703,7 +2605,7 @@
       "start": 309.72,
       "end": 313.32,
       "text": "These rights, I consider to be human rights.",
-      "prosodyText": "These rights, ↗ / I consider to be human rights. ↘",
+      "prosodyText": "These rights, ↗ // I consider to be human rights. ↘",
       "targetWpm": 133
     },
     {
@@ -2819,10 +2721,10 @@
       "targetWpm": 83
     },
     {
-      "start": 426.8,
+      "start": 438.26,
       "end": 443.36,
-      "text": "*really loud applause* *applause dies down* Gender equality is your issue too.",
-      "prosodyText": "*really loud applause* *applause dies down* Gender equality is your issue too. ↘",
+      "text": "Gender equality is your issue too.",
+      "prosodyText": "Gender equality is your issue too. ↘",
       "targetWpm": 75
     },
     {
@@ -2919,9 +2821,9 @@
     {
       "start": 548.32,
       "end": 564.22,
-      "text": "If- *gets cutoff again* *clapping* If we stop defining each other by what we are not and start defining ourselves by who we are we can all be free-er.",
-      "prosodyText": "If- *gets cutoff again* *clapping* If we stop defining each other by what we are not and start defining ourselves by who we are we can all be free-er. ↘",
-      "targetWpm": 109
+      "text": "If- If we stop defining each other by what we are not and start defining ourselves by who we are we can all be free-er.",
+      "prosodyText": "If- If we stop defining each other by what we are not and start defining ourselves by who we are we can all be free-er. ↘",
+      "targetWpm": 94
     },
     {
       "start": 565.4,
@@ -2934,7 +2836,7 @@
       "start": 569.84,
       "end": 579.66,
       "text": "It's about freedom. I want men to take up this mantle, so that their daughters, sisters, and mothers can be free from prejudice.",
-      "prosodyText": "It's about freedom. I want men to take up this mantle, ↗ / so that their daughters, ↗ / sisters, ↗ / and mothers can be free from prejudice. ↘",
+      "prosodyText": "It's about freedom. I want men to take up this mantle, ↗ // so that their daughters, ↗ / sisters, ↗ / and mothers can be free from prejudice. ↘",
       "targetWpm": 141
     },
     {
@@ -3046,7 +2948,7 @@
       "start": 708.8,
       "end": 721.06,
       "text": "If you believe in equality, you might be one of those inadvertent feminists that I spoke of earlier and for this I applaud you.",
-      "prosodyText": "If you believe in equality, ↗ / you might be one of those inadvertent feminists that I spoke of earlier and for this I applaud you. ↘",
+      "prosodyText": "If you believe in equality, ↗ // you might be one of those inadvertent feminists that I spoke of earlier and for this I applaud you. ↘",
       "targetWpm": 117
     },
     {
@@ -3067,7 +2969,7 @@
       "start": 734.2,
       "end": 746.14,
       "text": "I am inviting you to step forward, to be seen, and to ask yourself \"If not me, who?\"",
-      "prosodyText": "I am inviting you to step forward, ↗ / to be seen, ↗ / and to ask yourself \"If not me, ↗ / who?\" ↘",
+      "prosodyText": "I am inviting you to step forward, ↗ // to be seen, ↗ / and to ask yourself \"If not me, ↗ / who?\" ↘",
       "targetWpm": 90
     },
     {
@@ -3085,11 +2987,11 @@
       "targetWpm": 200
     },
     {
-      "start": 752.42,
+      "start": 789.04,
       "end": 793.68,
-      "text": "*applause* *standing ovation* *claps* What a beautiful beautiful speech--Ah--What a beautiful thought, Emma.",
-      "prosodyText": "*applause* *standing ovation* *claps* What a beautiful beautiful speech--Ah--What a beautiful thought, ↗ / Emma. ↘",
-      "targetWpm": 75
+      "text": "What a beautiful beautiful speech--Ah--What a beautiful thought, Emma.",
+      "prosodyText": "What a beautiful beautiful speech--Ah--What a beautiful thought, ↗ // Emma. ↘",
+      "targetWpm": 116
     },
     {
       "start": 793.86,
@@ -3102,24 +3004,17 @@
   "speech-mcraven-make-bed": [
     {
       "start": 0.24,
-      "end": 19.96,
-      "text": "Thank you very much. Thank you. Well, thank you, President Powers, Provost Fenves, deans, members of the faculty, family, and friends, and most importantly, the class of 2014. It",
-      "prosodyText": "Thank‿you very much. Thank‿you. Well, ↗ / thank‿you, ↗ / President Powers, ↗ / Provost Fenves, ↗ / deans, ↗ / members of‿the faculty, ↗ / family, ↗ / and friends, ↗ / and most importantly, ↗ / the class of 2014. It ↘",
-      "targetWpm": 75
+      "end": 26.56,
+      "text": "Thank you very much. Thank you. Well, thank you, President Powers, Provost Fenves, deans, members of the faculty, family, and friends, and most importantly, the class of 2014. It is it is indeed an honor for me to be here tonight. It's been almost 37 years",
+      "prosodyText": "Thank‿you very much. Thank‿you. Well, ↗ / thank‿you, ↗ / President Powers, ↗ / Provost Fenves, ↗ / deans, ↗ / members of‿the faculty, ↗ / family, ↗ / and friends, ↗ / and most importantly, ↗ / the class of 2014. It is‿it is indeed an honor for me to be here tonight. It's been almost 37 years ↘",
+      "targetWpm": 93
     },
     {
-      "start": 19.96,
-      "end": 29.84,
-      "text": "is it is indeed an honor for me to be here tonight. It's been almost 37 years to the day that I graduated from UT. I",
-      "prosodyText": "is‿it is indeed an honor for me to be here tonight. It's been almost 37 years to the day that I graduated from UT. I ↘",
-      "targetWpm": 121
-    },
-    {
-      "start": 29.84,
+      "start": 26.56,
       "end": 32.88,
-      "text": "remember a lot of things about that day.",
-      "prosodyText": "remember a lot of things about that day. ↘",
-      "targetWpm": 86
+      "text": "to the day that I graduated from UT. I remember a lot of things about that day.",
+      "prosodyText": "to the day that I graduated from UT. I remember a lot of things about that day. ↘",
+      "targetWpm": 115
     },
     {
       "start": 32.88,
@@ -3130,31 +3025,24 @@
     },
     {
       "start": 40.76,
-      "end": 51.6,
-      "text": "before. I remember I had a serious girlfriend who I later married. That's important to remember, by the way. And I remember I was getting commissioned in the Navy that day. But",
-      "prosodyText": "before. I remember I had a serious girlfriend who I later married. That's important to remember, ↗ / by the way. And I remember I was getting commissioned in‿the Navy that day. But ↘",
-      "targetWpm": 141
+      "end": 54.4,
+      "text": "before. I remember I had a serious girlfriend who I later married. That's important to remember, by the way. And I remember I was getting commissioned in the Navy that day. But of all the things I remember, I don't",
+      "prosodyText": "before. I remember I had a serious girlfriend who I later married. That's important to remember, ↗ / by the way. And I remember I was getting commissioned in‿the Navy that day. But of all the things I remember, ↗ / I don't ↘",
+      "targetWpm": 157
     },
     {
-      "start": 51.6,
-      "end": 60.8,
-      "text": "of all the things I remember, I don't have a clue who the commencement speaker was. and I certainly don't remember anything they said. So, acknowledging",
-      "prosodyText": "of all the things I remember, ↗ / I don't have a clue who the commencement speaker was. and I certainly don't remember anything they said. So, ↗ / acknowledging ↘",
-      "targetWpm": 141
+      "start": 54.4,
+      "end": 70.32,
+      "text": "have a clue who the commencement speaker was. and I certainly don't remember anything they said. So, acknowledging that fact, if I can't make this commencement speech memorable, I will at least try to make it short. So, the university slogan is what",
+      "prosodyText": "have a clue who the commencement speaker was. and I certainly don't remember anything they said. So, ↗ / acknowledging that fact, ↗ / if I can't make this commencement speech memorable, ↗ / I will at least try to make it short. So, ↗ / the university slogan is what ↘",
+      "targetWpm": 149
     },
     {
-      "start": 60.8,
-      "end": 71.76,
-      "text": "that fact, if I can't make this commencement speech memorable, I will at least try to make it short. So, the university slogan is what starts here changes the world. Well,",
-      "prosodyText": "that fact, ↗ / if I can't make this commencement speech memorable, ↗ / I will at least try to make it short. So, ↗ / the university slogan is what starts here changes the world. Well, ↘",
-      "targetWpm": 143
-    },
-    {
-      "start": 71.76,
+      "start": 70.32,
       "end": 73.84,
-      "text": "I've got to admit, I kind of like it.",
-      "prosodyText": "I've got to admit, ↗ / I kind of like it. ↘",
-      "targetWpm": 111
+      "text": "starts here changes the world. Well, I've got to admit, I kind of like it.",
+      "prosodyText": "starts here changes the world. Well, ↗ / I've got to admit, ↗ / I kind of like it. ↘",
+      "targetWpm": 142
     },
     {
       "start": 73.84,
@@ -3165,66 +3053,52 @@
     },
     {
       "start": 76.64,
-      "end": 89.2,
-      "text": "Tonight, there are almost 8,000 students or there are more than 8,000 students graduated from UT. So that great paragon of analytical rigor, ask.com says that the average American",
-      "prosodyText": "Tonight, ↗ / there are almost 8,000 students or there are more than 8,000 students graduated from UT. So that great paragon of analytical rigor, ↗ / ask.com says that the average American ↘",
-      "targetWpm": 110
+      "end": 97.36,
+      "text": "Tonight, there are almost 8,000 students or there are more than 8,000 students graduated from UT. So that great paragon of analytical rigor, ask.com says that the average American will meet 10,000 people in their lifetime. 10,000 people. That's a lot of folks. But if every one of you changed",
+      "prosodyText": "Tonight, ↗ / there are almost 8,000 students or there are more than 8,000 students graduated from UT. So that great paragon of analytical rigor, ↗ / ask.com says that the average American will meet 10,000 people in their lifetime. 10,000 people. That's a lot of folks. But if every one of you changed ↘",
+      "targetWpm": 121
     },
     {
-      "start": 89.2,
-      "end": 101.44,
-      "text": "will meet 10,000 people in their lifetime. 10,000 people. That's a lot of folks. But if every one of you changed the lives of just 10 people and each one",
-      "prosodyText": "will meet 10,000 people in their lifetime. 10,000 people. That's a lot of folks. But if every one of you changed the lives of just 10 people and each one ↘",
-      "targetWpm": 122
+      "start": 97.36,
+      "end": 118.6,
+      "text": "the lives of just 10 people and each one of those people changed the lives of another 10 people and another 10, then in five generations, 125 years, the class of 2014 will have changed the lives of 800 million people. 800 million",
+      "prosodyText": "the lives of just 10 people and each one of those people changed the lives of another 10 people and another 10, ↗ / then in five generations, ↗ / 125 years, ↗ / the class of 2014 will have changed the lives of 800 million people. 800 million ↘",
+      "targetWpm": 103
     },
     {
-      "start": 101.44,
-      "end": 113.96,
-      "text": "of those people changed the lives of another 10 people and another 10, then in five generations, 125 years, the class of 2014 will have changed the lives of",
-      "prosodyText": "of those people changed the lives of another 10 people and another 10, ↗ / then in five generations, ↗ / 125 years, ↗ / the class of 2014 will have changed the lives of ↘",
-      "targetWpm": 101
+      "start": 118.6,
+      "end": 130.56,
+      "text": "people. Think about it. Over twice the population of the United States. Go one more generation and you can change the entire population of the world. 8 billion people. If you think it's hard",
+      "prosodyText": "people. Think about it. Over twice the population of‿the United States. Go one more generation and you can change the entire population of‿the world. 8 billion people. If you think it's hard ↘",
+      "targetWpm": 141
     },
     {
-      "start": 113.96,
-      "end": 126.16,
-      "text": "800 million people. 800 million people. Think about it. Over twice the population of the United States. Go one more generation and you can change the",
-      "prosodyText": "800 million people. 800 million people. Think about it. Over twice the population of‿the United States. Go one more generation and you can change the ↘",
-      "targetWpm": 110
+      "start": 130.56,
+      "end": 142.48,
+      "text": "to change the lives of 10 people, change their lives forever, you're wrong. I saw it happen every day in Iraq and Afghanistan. A young army officer makes a decision to go left instead of right",
+      "prosodyText": "to change the lives of 10 people, ↗ / change their lives forever, ↗ / you're wrong. I saw it happen every day in Iraq and Afghanistan. A young army officer makes a decision to go left instead of right ↘",
+      "targetWpm": 164
     },
     {
-      "start": 126.16,
-      "end": 136.24,
-      "text": "entire population of the world. 8 billion people. If you think it's hard to change the lives of 10 people, change their lives forever, you're wrong. I saw",
-      "prosodyText": "entire population of‿the world. 8 billion people. If you think it's hard to change the lives of 10 people, ↗ / change their lives forever, ↗ / you're wrong. I saw ↘",
-      "targetWpm": 142
-    },
-    {
-      "start": 136.24,
-      "end": 146.24,
-      "text": "it happen every day in Iraq and Afghanistan. A young army officer makes a decision to go left instead of right down a road in Baghdad, and the 10 soldiers with him",
-      "prosodyText": "it happen every day in Iraq and Afghanistan. A young army officer makes a decision to go left instead of right down a road in Baghdad, ↗ / and the 10 soldiers with him ↘",
-      "targetWpm": 149
-    },
-    {
-      "start": 146.24,
+      "start": 142.48,
       "end": 158.12,
-      "text": "are saved from a close-in ambush. In Kandahar Province, Afghanistan, a non-commission officer from the female engagement team senses that something isn't right and directs the infantry",
-      "prosodyText": "are saved from‿a close-in ambush. In Kandahar Province, ↗ / Afghanistan, ↗ / a non-commission officer from‿the female engagement team senses that something isn't right and directs the infantry ↘",
-      "targetWpm": 102
+      "text": "down a road in Baghdad, and the 10 soldiers with him are saved from a close-in ambush. In Kandahar Province, Afghanistan, a non-commission officer from the female engagement team senses that something isn't right and directs the infantry",
+      "prosodyText": "down a road in Baghdad, ↗ / and the 10 soldiers with him are saved from‿a close-in ambush. In Kandahar Province, ↗ / Afghanistan, ↗ / a non-commission officer from‿the female engagement team senses that something isn't right and directs the infantry ↘",
+      "targetWpm": 116
     },
     {
       "start": 158.12,
-      "end": 168.4,
-      "text": "platoon away from a 500 lb IED, saving the lives of a dozen soldiers. But if you think about it, not only were those soldiers saved by the",
-      "prosodyText": "platoon away from‿a 500 lb IED, ↗ / saving the lives of‿a dozen soldiers. But if you think about it, ↗ / not only were those soldiers saved by the ↘",
-      "targetWpm": 132
+      "end": 173.16,
+      "text": "platoon away from a 500 lb IED, saving the lives of a dozen soldiers. But if you think about it, not only were those soldiers saved by the decisions of one person, but their children were saved and their children's",
+      "prosodyText": "platoon away from‿a 500 lb IED, ↗ / saving the lives of‿a dozen soldiers. But if you think about it, ↗ / not only were those soldiers saved by the decisions of one person, ↗ / but their children were saved and their children's ↘",
+      "targetWpm": 128
     },
     {
-      "start": 168.4,
+      "start": 173.16,
       "end": 179.04,
-      "text": "decisions of one person, but their children were saved and their children's children. Generations were saved by one decision, one person.",
-      "prosodyText": "decisions of one person, ↗ / but their children were saved and their children's children. Generations were saved by one decision, ↗ / one person. ↘",
-      "targetWpm": 104
+      "text": "children. Generations were saved by one decision, one person.",
+      "prosodyText": "children. Generations were saved by one decision, ↗ / one person. ↘",
+      "targetWpm": 75
     },
     {
       "start": 179.04,
@@ -3235,24 +3109,17 @@
     },
     {
       "start": 185.68,
-      "end": 193.92,
-      "text": "But the question is what will the world look like after you change it? Well, I'm confident that it will look much, much better. But if",
-      "prosodyText": "But the question is what will the world look like after you change it? Well, ↗ / I'm confident that it will look much, ↗ / much better. But if ↘",
-      "targetWpm": 156
+      "end": 199.2,
+      "text": "But the question is what will the world look like after you change it? Well, I'm confident that it will look much, much better. But if you'll humor this old sailor for just a moment, I have a few suggestions that might help you on your way to a better",
+      "prosodyText": "But the question is what will the world look like after you change it? Well, ↗ / I'm confident that it will look much, ↗ / much better. But if you'll humor this old sailor for just a moment, ↗ / I have a few suggestions that might help you on your way to‿a better ↘",
+      "targetWpm": 192
     },
     {
-      "start": 193.92,
-      "end": 201.28,
-      "text": "you'll humor this old sailor for just a moment, I have a few suggestions that might help you on your way to a better world. And while these lessons were",
-      "prosodyText": "you'll humor this old sailor for just a moment, ↗ / I have a few suggestions that might help you on your way to‿a better world. And / while these lessons were ↘",
-      "targetWpm": 184
-    },
-    {
-      "start": 201.28,
+      "start": 199.2,
       "end": 210.24,
-      "text": "learned during my time in the military, I can assure you that it matters not whether you ever served a day in uniform. It matters not your gender,",
-      "prosodyText": "learned during my time in‿the military, ↗ / I can assure you that it matters not whether you ever served a day in uniform. It matters not your gender, ↘",
-      "targetWpm": 158
+      "text": "world. And while these lessons were learned during my time in the military, I can assure you that it matters not whether you ever served a day in uniform. It matters not your gender,",
+      "prosodyText": "world. And / while these lessons were learned during my time in‿the military, ↗ / I can assure you that it matters not whether you ever served a day in uniform. It matters not your gender, ↘",
+      "targetWpm": 160
     },
     {
       "start": 210.24,
@@ -3277,108 +3144,73 @@
     },
     {
       "start": 233.36,
-      "end": 242.8,
-      "text": "Basic SEAL training is six months of long torturous runs in the soft sand, midnight swims in the cold water off San Diego, obstacle courses, unending",
-      "prosodyText": "Basic SEAL training is six months of long torturous runs in‿the soft sand, ↗ / midnight swims in‿the cold water off San Diego, ↗ / obstacle courses, ↗ / unending ↘",
-      "targetWpm": 134
-    },
-    {
-      "start": 242.8,
       "end": 246.88,
-      "text": "calisthenics, days without sleep, and always being cold, wet, and miserable.",
-      "prosodyText": "calisthenics, ↗ / days without sleep, ↗ / and always being cold, ↗ / wet, ↗ / and miserable. ↘",
-      "targetWpm": 94
-    },
-    {
-      "start": 246.88,
-      "end": 258.48,
-      "text": "It is six months of being constantly harassed by professionally trained warriors who seek to find the weak of mind and body and and eliminate them",
-      "prosodyText": "It is six months of being constantly harassed by professionally trained warriors who seek to find the weak of mind and body and and eliminate them ↘",
-      "targetWpm": 102
-    },
-    {
-      "start": 258.48,
-      "end": 270.44,
-      "text": "from ever becoming a Navy Seal. But the training also seeks to find those students who can lead in an environment of constant stress, chaos, failure, and",
-      "prosodyText": "from ever becoming a Navy Seal. But the training also seeks to find those students who can lead in‿an environment of constant stress, ↗ / chaos, ↗ / failure, ↗ / and ↘",
-      "targetWpm": 113
-    },
-    {
-      "start": 270.44,
-      "end": 279.04,
-      "text": "hardships. To me, basic SEAL training was a lifetime of challenges crammed into six months. So, here are the 10 lessons I learned from basic SEAL",
-      "prosodyText": "hardships. To me, ↗ / basic SEAL training was‿a lifetime of challenges crammed into six months. So, ↗ / here are the 10 lessons I learned from basic SEAL ↘",
-      "targetWpm": 143
-    },
-    {
-      "start": 279.04,
-      "end": 288.64,
-      "text": "training that hopefully will be of value to you as you move forward in life. Every morning in SEAL training, my instructors, who at the time were all",
-      "prosodyText": "training that hopefully will be of value to you as you move forward in life. Every morning in SEAL training, ↗ / my instructors, ↗ / who at‿the time were all ↘",
-      "targetWpm": 139
-    },
-    {
-      "start": 288.64,
-      "end": 297.92,
-      "text": "Vietnam veterans, would show up in my barracks room, and the first thing they'd do was inspect my bed. If you did it right, the corners would be square,",
-      "prosodyText": "Vietnam veterans, ↗ / would show up in my barracks room, ↗ / and the first thing they'd do was inspect my bed. If you did it right, ↗ / the corners would be square, ↘",
-      "targetWpm": 156
-    },
-    {
-      "start": 297.92,
-      "end": 305.84,
-      "text": "the covers would be pulled tight, the pillow centered just under the headboard, and the extra blanket folded neatly at the foot of the rack. It was a",
-      "prosodyText": "the covers would be pulled tight, ↗ / the pillow centered just under the headboard, ↗ / and the extra blanket folded neatly at‿the foot of‿the rack. It was‿a ↘",
-      "targetWpm": 153
-    },
-    {
-      "start": 305.84,
-      "end": 315.76,
-      "text": "simple task, mundane at best. But every morning we were required to make our bed to perfection. It seemed a little ridiculous at the time, particularly in",
-      "prosodyText": "simple task, ↗ / mundane at best. But every morning we were required to make our bed to perfection. It seemed a little ridiculous at‿the time, ↗ / particularly in ↘",
+      "text": "Basic SEAL training is six months of long torturous runs in the soft sand, midnight swims in the cold water off San Diego, obstacle courses, unending calisthenics, days without sleep, and always being cold, wet, and miserable.",
+      "prosodyText": "Basic SEAL training is six months of long torturous runs in‿the soft sand, ↗ / midnight swims in‿the cold water off San Diego, ↗ / obstacle courses, ↗ / unending calisthenics, ↗ / days without sleep, ↗ / and always being cold, ↗ / wet, ↗ / and miserable. ↘",
       "targetWpm": 135
     },
     {
-      "start": 315.76,
-      "end": 326.08,
-      "text": "light of the fact that we were aspiring to be real warriors, tough, battleh hardened seals. But the wisdom of this simple act has been proven to me many",
-      "prosodyText": "light of‿the fact that we were aspiring to be real warriors, ↗ / tough, ↗ / battleh hardened seals. But the wisdom of this simple act has been proven to me many ↘",
-      "targetWpm": 155
+      "start": 246.88,
+      "end": 266.72,
+      "text": "It is six months of being constantly harassed by professionally trained warriors who seek to find the weak of mind and body and and eliminate them from ever becoming a Navy Seal. But the training also seeks to find those students who can lead in an environment",
+      "prosodyText": "It is six months of being constantly harassed by professionally trained warriors who seek to find the weak of mind and body and and eliminate them from ever becoming a Navy Seal. But the training also seeks to find those students who can lead in‿an environment ↘",
+      "targetWpm": 120
     },
     {
-      "start": 326.08,
-      "end": 336.56,
-      "text": "times over. If you make your bed every morning, you will have accomplished the first task of the day. It will give you a small sense of pride and it will",
-      "prosodyText": "times over. If you make your bed every morning, ↗ / you will have accomplished the first task of‿the day. It will give you‿a small sense of pride and it will ↘",
-      "targetWpm": 147
+      "start": 266.72,
+      "end": 281.36,
+      "text": "of constant stress, chaos, failure, and hardships. To me, basic SEAL training was a lifetime of challenges crammed into six months. So, here are the 10 lessons I learned from basic SEAL training that hopefully will be of value",
+      "prosodyText": "of constant stress, ↗ / chaos, ↗ / failure, ↗ / and hardships. To me, ↗ / basic SEAL training was‿a lifetime of challenges crammed into six months. So, ↗ / here are the 10 lessons I learned from basic SEAL training that hopefully will be of value ↘",
+      "targetWpm": 140
     },
     {
-      "start": 336.56,
+      "start": 281.36,
+      "end": 293.04,
+      "text": "to you as you move forward in life. Every morning in SEAL training, my instructors, who at the time were all Vietnam veterans, would show up in my barracks room, and the first thing",
+      "prosodyText": "to you as you move forward in life. Every morning in SEAL training, ↗ / my instructors, ↗ / who at‿the time were all Vietnam veterans, ↗ / would show up in my barracks room, ↗ / and the first thing ↘",
+      "targetWpm": 142
+    },
+    {
+      "start": 293.04,
+      "end": 303.36,
+      "text": "they'd do was inspect my bed. If you did it right, the corners would be square, the covers would be pulled tight, the pillow centered just under the headboard, and the extra blanket folded",
+      "prosodyText": "they'd do was inspect my bed. If you did it right, ↗ / the corners would be square, ↗ / the covers would be pulled tight, ↗ / the pillow centered just under the headboard, ↗ / and the extra blanket folded ↘",
+      "targetWpm": 159
+    },
+    {
+      "start": 303.36,
+      "end": 317.84,
+      "text": "neatly at the foot of the rack. It was a simple task, mundane at best. But every morning we were required to make our bed to perfection. It seemed a little ridiculous at the time, particularly in light of the fact that we were aspiring",
+      "prosodyText": "neatly at‿the foot of‿the rack. It was‿a simple task, ↗ / mundane at best. But every morning we were required to make our bed to perfection. It seemed a little ridiculous at‿the time, ↗ / particularly in light of‿the fact that we were aspiring ↘",
+      "targetWpm": 161
+    },
+    {
+      "start": 317.84,
+      "end": 334.16,
+      "text": "to be real warriors, tough, battleh hardened seals. But the wisdom of this simple act has been proven to me many times over. If you make your bed every morning, you will have accomplished the first task of the day. It will give you",
+      "prosodyText": "to be real warriors, ↗ / tough, ↗ / battleh hardened seals. But the wisdom of this simple act has been proven to me many times over. If you make your bed every morning, ↗ / you will have accomplished the first task of‿the day. It will give you ↘",
+      "targetWpm": 141
+    },
+    {
+      "start": 334.16,
       "end": 345.76,
-      "text": "encourage you to do another task and another and another and by the end of the day that one task completed will have turned into many tasks completed.",
-      "prosodyText": "encourage you to do another task and another and another and by the end of‿the day that one task completed will have turned into many tasks completed. ↘",
-      "targetWpm": 149
+      "text": "a small sense of pride and it will encourage you to do another task and another and another and by the end of the day that one task completed will have turned into many tasks completed.",
+      "prosodyText": "a small sense of pride and it will encourage you to do another task and another and another and by the end of‿the day that one task completed will have turned into many tasks completed. ↘",
+      "targetWpm": 158
     },
     {
       "start": 345.76,
-      "end": 354.4,
-      "text": "Making your bed will also reinforce the fact that the little things in life matter. If you can't do the little things right, you'll never be able to do",
-      "prosodyText": "Making your bed will also reinforce the fact that the little things in life matter. If you can't do the little things right, ↗ / you'll never be able to do ↘",
-      "targetWpm": 155
+      "end": 356.96,
+      "text": "Making your bed will also reinforce the fact that the little things in life matter. If you can't do the little things right, you'll never be able to do the big things right. And if by chance",
+      "prosodyText": "Making your bed will also reinforce the fact that the little things in life matter. If you can't do the little things right, ↗ / you'll never be able to do the big things right. And if by chance ↘",
+      "targetWpm": 162
     },
     {
-      "start": 354.4,
-      "end": 365.92,
-      "text": "the big things right. And if by chance you have a miserable day, you will come home to a bed that is made that you made. And a made bed gives you",
-      "prosodyText": "the big things right. And if by chance you have a miserable day, ↗ / you will come home to‿a bed that is made that you made. And a made bed gives you ↘",
-      "targetWpm": 144
-    },
-    {
-      "start": 365.92,
+      "start": 356.96,
       "end": 378.64,
-      "text": "encouragement that tomorrow will be better. So if you want to change the world, start off by making your bed. During SEAL training, the students during training, the students",
-      "prosodyText": "encouragement that tomorrow will be better. So if you want to change the world, ↗ / start off by making your bed. During SEAL training, ↗ / the students during training, ↗ / the students ↘",
-      "targetWpm": 119
+      "text": "you have a miserable day, you will come home to a bed that is made that you made. And a made bed gives you encouragement that tomorrow will be better. So if you want to change the world, start off by making your bed. During SEAL training, the students during training, the students",
+      "prosodyText": "you have a miserable day, ↗ / you will come home to‿a bed that is made that you made. And a made bed gives you encouragement that tomorrow will be better. So if you want to change the world, ↗ / start off by making your bed. During SEAL training, ↗ / the students during training, ↗ / the students ↘",
+      "targetWpm": 135
     },
     {
       "start": 378.64,
@@ -3389,129 +3221,101 @@
     },
     {
       "start": 380.56,
-      "end": 389.28,
-      "text": "Each crew is seven students, three on each side of a small rubber boat and one coxin to help guide the dinghy. Every day, your boat crew forms up on the",
-      "prosodyText": "Each crew is seven students, ↗ / three on each side of‿a small rubber boat and one coxin to help guide the dinghy. Every day, ↗ / your boat crew forms up on‿the ↘",
-      "targetWpm": 175
+      "end": 391.2,
+      "text": "Each crew is seven students, three on each side of a small rubber boat and one coxin to help guide the dinghy. Every day, your boat crew forms up on the beach and is instructed to get through",
+      "prosodyText": "Each crew is seven students, ↗ / three on each side of‿a small rubber boat and one coxin to help guide the dinghy. Every day, ↗ / your boat crew forms up on‿the beach and is instructed to get through ↘",
+      "targetWpm": 184
     },
     {
-      "start": 389.28,
-      "end": 397.84,
-      "text": "beach and is instructed to get through the surf zone and paddle several miles down the coast. In the winter, the surf off San Diego can get to be 8 to 10 ft",
-      "prosodyText": "beach and is instructed to get through the surf zone and paddle several miles down the coast. In‿the winter, ↗ / the surf off San Diego can get to be 8 to 10 ft ↘",
-      "targetWpm": 171
+      "start": 391.2,
+      "end": 402.88,
+      "text": "the surf zone and paddle several miles down the coast. In the winter, the surf off San Diego can get to be 8 to 10 ft high. And it is exceedingly difficult to paddle through the plunging surf unless",
+      "prosodyText": "the surf zone and paddle several miles down the coast. In‿the winter, ↗ / the surf off San Diego can get to be 8 to 10 ft high. And it is exceedingly difficult to paddle through the plunging surf unless ↘",
+      "targetWpm": 148
     },
     {
-      "start": 397.84,
-      "end": 408.56,
-      "text": "high. And it is exceedingly difficult to paddle through the plunging surf unless everyone digs in. Every paddle must be synchronized to the stroke count of the",
-      "prosodyText": "high. And it is exceedingly difficult to paddle through the plunging surf unless everyone digs in. Every paddle must be synchronized to the stroke count of‿the ↘",
-      "targetWpm": 114
+      "start": 402.88,
+      "end": 421.24,
+      "text": "everyone digs in. Every paddle must be synchronized to the stroke count of the coxin. Everyone must exert equal effort or the boat will turn against the wave and be unceremoniously dumped back on the beach. For the boat to make it to its destination, everyone must",
+      "prosodyText": "everyone digs in. Every paddle must be synchronized to the stroke count of‿the coxin. Everyone must exert equal effort or the boat will turn against the wave and be unceremoniously dumped back on‿the beach. For‿the boat to make it to its destination, ↗ / everyone must ↘",
+      "targetWpm": 137
     },
     {
-      "start": 408.56,
-      "end": 418.24,
-      "text": "coxin. Everyone must exert equal effort or the boat will turn against the wave and be unceremoniously dumped back on the beach. For the boat to make it to",
-      "prosodyText": "coxin. Everyone must exert equal effort or the boat will turn against the wave and be unceremoniously dumped back on‿the beach. For‿the boat to make it to ↘",
-      "targetWpm": 165
-    },
-    {
-      "start": 418.24,
-      "end": 430.12,
-      "text": "its destination, everyone must paddle. You can't change the world alone. You will need some help. And to truly get from your starting point to your destination takes friends,",
-      "prosodyText": "its destination, ↗ / everyone must paddle. You can't change the world alone. You will need some help. And to truly get from your starting point to your destination takes friends, ↘",
-      "targetWpm": 116
-    },
-    {
-      "start": 430.12,
-      "end": 439.72,
-      "text": "colleagues, the goodwill of strangers, and a strong coxin to guide you. If you want to change the world, find someone to help you paddle.",
-      "prosodyText": "colleagues, ↗ / the goodwill of strangers, ↗ / and a strong coxin to guide you. If you want to change the world, ↗ / find someone to help you paddle. ↘",
-      "targetWpm": 120
-    },
-    {
-      "start": 439.72,
-      "end": 451.52,
-      "text": "Over a few weeks of difficult training, my SEAL class, which started with 150 men, was down to just 42. There were now six boat crews of seven men each. I was",
-      "prosodyText": "Over a few weeks of difficult training, ↗ / my SEAL class, ↗ / which started with 150 men, ↗ / was down to just 42. There were now six boat crews of seven men each. I was ↘",
-      "targetWpm": 134
-    },
-    {
-      "start": 451.52,
-      "end": 462.48,
-      "text": "in the boat with the tall guys, but the best boat crew we had was made up of the little guys, the Munchkin crew, we called them. No one was over 5'5.",
-      "prosodyText": "in‿the boat with‿the tall guys, ↗ / but the best boat crew we had was made up of‿the little guys, ↗ / the Munchkin crew, ↗ / we called them. No one was over 5'5. ↘",
+      "start": 421.24,
+      "end": 435.52,
+      "text": "paddle. You can't change the world alone. You will need some help. And to truly get from your starting point to your destination takes friends, colleagues, the goodwill of strangers, and a strong coxin to guide you. If you",
+      "prosodyText": "paddle. You can't change the world alone. You will need some help. And to truly get from your starting point to your destination takes friends, ↗ / colleagues, ↗ / the goodwill of strangers, ↗ / and a strong coxin to guide you. If you ↘",
       "targetWpm": 142
     },
     {
+      "start": 435.52,
+      "end": 439.72,
+      "text": "want to change the world, find someone to help you paddle.",
+      "prosodyText": "want to change the world, ↗ / find someone to help you paddle. ↘",
+      "targetWpm": 93
+    },
+    {
+      "start": 439.72,
+      "end": 458.72,
+      "text": "Over a few weeks of difficult training, my SEAL class, which started with 150 men, was down to just 42. There were now six boat crews of seven men each. I was in the boat with the tall guys, but the best boat crew we had was made up of the little guys, the Munchkin crew, we",
+      "prosodyText": "Over a few weeks of difficult training, ↗ / my SEAL class, ↗ / which started with 150 men, ↗ / was down to just 42. There were now six boat crews of seven men each. I was in‿the boat with‿the tall guys, ↗ / but the best boat crew we had was made up of‿the little guys, ↗ / the Munchkin crew, ↗ / we ↘",
+      "targetWpm": 150
+    },
+    {
+      "start": 458.72,
+      "end": 462.48,
+      "text": "called them. No one was over 5'5.",
+      "prosodyText": "called them. No one was over 5'5. ↘",
+      "targetWpm": 75
+    },
+    {
       "start": 462.48,
-      "end": 474.04,
-      "text": "The Munchkin boat crew had one American Indian, one African-American, one Polish American, one Greek American, one Italian American, and two tough kids from the Midwest. They out paddled,",
-      "prosodyText": "The Munchkin boat crew had one American Indian, ↗ / one African-American, ↗ / one Polish American, ↗ / one Greek American, ↗ / one Italian American, ↗ / and two tough kids from‿the Midwest. They out paddled, ↘",
-      "targetWpm": 121
+      "end": 476.88,
+      "text": "The Munchkin boat crew had one American Indian, one African-American, one Polish American, one Greek American, one Italian American, and two tough kids from the Midwest. They out paddled, outran, and out swam all the other boat",
+      "prosodyText": "The Munchkin boat crew had one American Indian, ↗ / one African-American, ↗ / one Polish American, ↗ / one Greek American, ↗ / one Italian American, ↗ / and two tough kids from‿the Midwest. They out paddled, ↗ / outran, ↗ / and out swam all the other boat ↘",
+      "targetWpm": 136
     },
     {
-      "start": 474.04,
-      "end": 485.92,
-      "text": "outran, and out swam all the other boat crews. The big men and the other boat crews would always make goodnatured fun of the tiny little flippers the Munchins",
-      "prosodyText": "outran, ↗ / and out swam all the other boat crews. The big men and the other boat crews would always make goodnatured fun of‿the tiny little flippers the Munchins ↘",
-      "targetWpm": 120
-    },
-    {
-      "start": 485.92,
+      "start": 476.88,
       "end": 490.24,
-      "text": "put on their tiny little feet prior to every swim.",
-      "prosodyText": "put on their tiny little feet prior to every swim. ↘",
-      "targetWpm": 91
+      "text": "crews. The big men and the other boat crews would always make goodnatured fun of the tiny little flippers the Munchins put on their tiny little feet prior to every swim.",
+      "prosodyText": "crews. The big men and the other boat crews would always make goodnatured fun of‿the tiny little flippers the Munchins put on their tiny little feet prior to every swim. ↘",
+      "targetWpm": 119
     },
     {
       "start": 490.24,
-      "end": 497.92,
-      "text": "But somehow these little guys from every corner of the nation and the world always had the last laugh, swinging faster than everyone and reaching the",
-      "prosodyText": "But somehow these little guys from every corner of‿the nation and the world always had the last laugh, ↗ / swinging faster than everyone and reaching the ↘",
-      "targetWpm": 146
+      "end": 500.96,
+      "text": "But somehow these little guys from every corner of the nation and the world always had the last laugh, swinging faster than everyone and reaching the shore long before the rest of us. Seal",
+      "prosodyText": "But somehow these little guys from every corner of‿the nation and the world always had the last laugh, ↗ / swinging faster than everyone and reaching the shore long before the rest of‿us. Seal ↘",
+      "targetWpm": 150
     },
     {
-      "start": 497.92,
-      "end": 507.68,
-      "text": "shore long before the rest of us. Seal training was a great equalizer. Nothing mattered but your will to succeed. Not your color, not your ethnic background,",
-      "prosodyText": "shore long before the rest of‿us. Seal training was‿a great equalizer. Nothing mattered but your will to succeed. Not your color, ↗ / not your ethnic background, ↘",
-      "targetWpm": 141
+      "start": 500.96,
+      "end": 518.4,
+      "text": "training was a great equalizer. Nothing mattered but your will to succeed. Not your color, not your ethnic background, not your education, not your social status. If you want to change the world, measure a person by the size of their heart, not by the size of their flippers.",
+      "prosodyText": "training was‿a great equalizer. Nothing mattered but your will to succeed. Not your color, ↗ / not your ethnic background, ↗ / not your education, ↗ / not your social status. If you want to change the world, ↗ / measure a person by the size of their heart, ↗ / not by the size of their flippers. ↘",
+      "targetWpm": 145
     },
     {
-      "start": 507.68,
-      "end": 516.24,
-      "text": "not your education, not your social status. If you want to change the world, measure a person by the size of their heart, not by the size of their",
-      "prosodyText": "not your education, ↗ / not your social status. If you want to change the world, ↗ / measure a person by the size of their heart, ↗ / not by the size of their ↘",
-      "targetWpm": 162
+      "start": 518.4,
+      "end": 532,
+      "text": "Several times a week, the instructors would line up the class and do a uniform inspection. It was exceptionally thorough. Your hat had to be perfectly starched, your uniform immaculately pressed, your belt buckle shiny and void",
+      "prosodyText": "Several times a week, ↗ / the instructors would line up the class and do‿a uniform inspection. It was exceptionally thorough. Your hat had to be perfectly starched, ↗ / your uniform immaculately pressed, ↗ / your belt buckle shiny and void ↘",
+      "targetWpm": 152
     },
     {
-      "start": 516.24,
-      "end": 527.36,
-      "text": "flippers. Several times a week, the instructors would line up the class and do a uniform inspection. It was exceptionally thorough. Your hat had to be perfectly",
-      "prosodyText": "flippers. Several times a week, ↗ / the instructors would line up the class and do‿a uniform inspection. It was exceptionally thorough. Your hat had to be perfectly ↘",
-      "targetWpm": 123
+      "start": 532,
+      "end": 542.8,
+      "text": "of any smudges. But it seemed that no matter how much effort you put into starching your hat or pressing your uniform or polishing your belt buckle, it just wasn't good enough. The instructors",
+      "prosodyText": "of any smudges. But it seemed that no matter how much effort you put into starching your hat or pressing your uniform or polishing your belt buckle, ↗ / it just wasn't good enough. The instructors ↘",
+      "targetWpm": 150
     },
     {
-      "start": 527.36,
-      "end": 536.88,
-      "text": "starched, your uniform immaculately pressed, your belt buckle shiny and void of any smudges. But it seemed that no matter how much effort you put into starching",
-      "prosodyText": "starched, ↗ / your uniform immaculately pressed, ↗ / your belt buckle shiny and void of any smudges. But it seemed that no matter how much effort you put into starching ↘",
-      "targetWpm": 146
-    },
-    {
-      "start": 536.88,
-      "end": 547.84,
-      "text": "your hat or pressing your uniform or polishing your belt buckle, it just wasn't good enough. The instructors would find something wrong. For failing uniform inspection, the student had to",
-      "prosodyText": "your hat or pressing your uniform or polishing your belt buckle, ↗ / it just wasn't good enough. The instructors would find something wrong. For failing uniform inspection, ↗ / the student had to ↘",
-      "targetWpm": 124
-    },
-    {
-      "start": 547.84,
+      "start": 542.8,
       "end": 557.92,
-      "text": "run fully clothed into the surf zone, then wet from head to toe, roll around on the beach until every part of your body was covered with sand. The effect",
-      "prosodyText": "run fully clothed into the surf zone, ↗ / then wet from head to toe, ↗ / roll around on‿the beach until every part of your body was covered with sand. The effect ↘",
-      "targetWpm": 138
+      "text": "would find something wrong. For failing uniform inspection, the student had to run fully clothed into the surf zone, then wet from head to toe, roll around on the beach until every part of your body was covered with sand. The effect",
+      "prosodyText": "would find something wrong. For failing uniform inspection, ↗ / the student had to run fully clothed into the surf zone, ↗ / then wet from head to toe, ↗ / roll around on‿the beach until every part of your body was covered with sand. The effect ↘",
+      "targetWpm": 139
     },
     {
       "start": 557.92,
@@ -3522,129 +3326,94 @@
     },
     {
       "start": 566.64,
-      "end": 573.24,
-      "text": "There were many a student who just couldn't accept the fact that all their efforts were in vain. That no matter how hard they tried to get the uniform",
-      "prosodyText": "There were many a student who just couldn't accept the fact that all their efforts were in vain. That no matter how hard they tried to get the uniform ↘",
-      "targetWpm": 206
+      "end": 577.76,
+      "text": "There were many a student who just couldn't accept the fact that all their efforts were in vain. That no matter how hard they tried to get the uniform right, it went unappreciated. Those students didn't",
+      "prosodyText": "There were many a student who just couldn't accept the fact that all their efforts were in vain. That no matter how hard they tried to get the uniform right, ↗ / it went unappreciated. Those students didn't ↘",
+      "targetWpm": 172
     },
     {
-      "start": 573.24,
+      "start": 577.76,
       "end": 584.64,
-      "text": "right, it went unappreciated. Those students didn't make it through training. Those students didn't understand the purpose of the drill. You were never going to succeed.",
-      "prosodyText": "right, ↗ / it went unappreciated. Those students didn't make it through training. Those students didn't understand the purpose of‿the drill. You were never going to succeed. ↘",
-      "targetWpm": 122
+      "text": "make it through training. Those students didn't understand the purpose of the drill. You were never going to succeed.",
+      "prosodyText": "make it through training. Those students didn't understand the purpose of‿the drill. You were never going to succeed. ↘",
+      "targetWpm": 138
     },
     {
       "start": 584.64,
-      "end": 592.84,
-      "text": "You were never going to have a perfect uniform. The instructors weren't going to allow it. Sometimes, no matter how well you prepare or how well you",
-      "prosodyText": "You were never going to have a perfect uniform. The instructors weren't going to allow it. Sometimes, ↗ / no matter how well you prepare or how well you ↘",
-      "targetWpm": 152
+      "end": 595.32,
+      "text": "You were never going to have a perfect uniform. The instructors weren't going to allow it. Sometimes, no matter how well you prepare or how well you perform, you still end up as a sugar",
+      "prosodyText": "You were never going to have a perfect uniform. The instructors weren't going to allow it. Sometimes, ↗ / no matter how well you prepare or how well you perform, ↗ / you still end up as a sugar ↘",
+      "targetWpm": 158
     },
     {
-      "start": 592.84,
-      "end": 603.04,
-      "text": "perform, you still end up as a sugar cookie. It's just the way life is sometimes. If you want to change the world, get over being a sugar cookie and",
-      "prosodyText": "perform, ↗ / you still end up as a sugar cookie. It's just the way life is sometimes. If you want to change the world, ↗ / get over being a sugar cookie and ↘",
-      "targetWpm": 157
+      "start": 595.32,
+      "end": 608.96,
+      "text": "cookie. It's just the way life is sometimes. If you want to change the world, get over being a sugar cookie and keep moving forward. Every day during training, you were challenged with multiple physical",
+      "prosodyText": "cookie. It's just the way life is sometimes. If you want to change the world, ↗ / get over being a sugar cookie and keep moving forward. Every day during training, ↗ / you were challenged with multiple physical ↘",
+      "targetWpm": 135
     },
     {
-      "start": 603.04,
+      "start": 608.96,
       "end": 615.36,
-      "text": "keep moving forward. Every day during training, you were challenged with multiple physical events, long runs, long swims, obstacle courses, hours of calisthenics, something designed to test your metal.",
-      "prosodyText": "keep moving forward. Every day during training, ↗ / you were challenged with multiple physical events, ↗ / long runs, ↗ / long swims, ↗ / obstacle courses, ↗ / hours of calisthenics, ↗ / something designed to test your metal. ↘",
-      "targetWpm": 119
+      "text": "events, long runs, long swims, obstacle courses, hours of calisthenics, something designed to test your metal.",
+      "prosodyText": "events, ↗ / long runs, ↗ / long swims, ↗ / obstacle courses, ↗ / hours of calisthenics, ↗ / something designed to test your metal. ↘",
+      "targetWpm": 110
     },
     {
       "start": 615.36,
-      "end": 624.08,
-      "text": "Every event had standards, times you had to meet. If you failed to meet those times, those standards, your name was posted on a list. And at the end of the",
-      "prosodyText": "Every event had standards, ↗ / times you had to meet. If you failed to meet those times, ↗ / those standards, ↗ / your name was posted on‿a list. And at‿the end of‿the ↘",
-      "targetWpm": 147
+      "end": 632.4,
+      "text": "Every event had standards, times you had to meet. If you failed to meet those times, those standards, your name was posted on a list. And at the end of the day, those on the list were invited to a circus. A circus was two hours of additional calisthenics designed to wear",
+      "prosodyText": "Every event had standards, ↗ / times you had to meet. If you failed to meet those times, ↗ / those standards, ↗ / your name was posted on‿a list. And at‿the end of‿the day, ↗ / those on‿the list were invited to‿a circus. A circus was two hours of additional calisthenics designed to wear ↘",
+      "targetWpm": 168
     },
     {
-      "start": 624.08,
-      "end": 633.92,
-      "text": "day, those on the list were invited to a circus. A circus was two hours of additional calisthenics designed to wear you down, to break your spirit, to force",
-      "prosodyText": "day, ↗ / those on‿the list were invited to‿a circus. A circus was two hours of additional calisthenics designed to wear you down, ↗ / to break your spirit, ↗ / to force ↘",
-      "targetWpm": 128
+      "start": 632.4,
+      "end": 645.2,
+      "text": "you down, to break your spirit, to force you to quit. No one wanted a circus. A circus meant that for that day, you didn't measure up. A circus meant more fatigue, and more fatigue meant that the following day would be more difficult,",
+      "prosodyText": "you down, ↗ / to break your spirit, ↗ / to force you to quit. No one wanted a circus. A circus meant that for that day, ↗ / you didn't measure up. A circus meant more fatigue, ↗ / and more fatigue meant that the following day would be more difficult, ↘",
+      "targetWpm": 169
     },
     {
-      "start": 633.92,
-      "end": 643.92,
-      "text": "you to quit. No one wanted a circus. A circus meant that for that day, you didn't measure up. A circus meant more fatigue, and more fatigue meant that the",
-      "prosodyText": "you to quit. No one wanted a circus. A circus meant that for that day, ↗ / you didn't measure up. A circus meant more fatigue, ↗ / and more fatigue meant that the ↘",
-      "targetWpm": 160
-    },
-    {
-      "start": 643.92,
-      "end": 656.64,
-      "text": "following day would be more difficult, and more circuses were likely. But at some time during SEAL training, everyone everyone made the circus list. But an interesting an interesting",
-      "prosodyText": "following day would be more difficult, ↗ / and more circuses were likely. But at some time during SEAL training, ↗ / everyone everyone made the circus list. But an interesting an interesting ↘",
-      "targetWpm": 119
-    },
-    {
-      "start": 656.64,
+      "start": 645.2,
       "end": 669.2,
-      "text": "thing happened to those who were constantly on the list. Over time, those students who did two hours of extracalisthenics got stronger and stronger. The pain of the circuses built",
-      "prosodyText": "thing happened to those who were constantly on‿the list. Over time, ↗ / those students who did two hours of extracalisthenics got stronger and stronger. The pain of‿the circuses built ↘",
+      "text": "and more circuses were likely. But at some time during SEAL training, everyone everyone made the circus list. But an interesting an interesting thing happened to those who were constantly on the list. Over time, those students who did two hours of extracalisthenics got stronger and stronger. The pain of the circuses built",
+      "prosodyText": "and more circuses were likely. But at some time during SEAL training, ↗ / everyone everyone made the circus list. But an interesting an interesting thing happened to those who were constantly on‿the list. Over time, ↗ / those students who did two hours of extracalisthenics got stronger and stronger. The pain of‿the circuses built ↘",
       "targetWpm": 121
     },
     {
       "start": 669.2,
-      "end": 682.56,
-      "text": "inner strength and physical resiliency. Life is filled with circuses. You will fail. You will likely fail often. It will be painful. It will be discouraging. At times, it will test",
-      "prosodyText": "inner strength and physical resiliency. Life is filled with circuses. You will fail. You will likely fail often. It will be painful. It will be discouraging. At times, ↗ / it will test ↘",
-      "targetWpm": 113
+      "end": 685.68,
+      "text": "inner strength and physical resiliency. Life is filled with circuses. You will fail. You will likely fail often. It will be painful. It will be discouraging. At times, it will test you to your very core. But if you don't",
+      "prosodyText": "inner strength and physical resiliency. Life is filled with circuses. You will fail. You will likely fail often. It will be painful. It will be discouraging. At times, ↗ / it will test you to your very core. But if you don't ↘",
+      "targetWpm": 128
     },
     {
-      "start": 682.56,
-      "end": 691.68,
-      "text": "you to your very core. But if you don't if you want to change the world, don't be afraid of the circuses. At least twice a week, the",
-      "prosodyText": "you to your very core. But if you don't if you want to change the world, ↗ / don't be afraid of‿the circuses. At least twice a week, ↗ / the ↘",
-      "targetWpm": 160
+      "start": 685.68,
+      "end": 703.12,
+      "text": "if you want to change the world, don't be afraid of the circuses. At least twice a week, the trainees were required to run the obstacle course. The obstacle course contained 25 obstacles, including a 10-ft wall, a 30-foot cargo net, a barbwire crawl, to name a few. But the most challenging",
+      "prosodyText": "if you want to change the world, ↗ / don't be afraid of‿the circuses. At least twice a week, ↗ / the trainees were required to run the obstacle course. The obstacle course contained 25 obstacles, ↗ / including a 10-ft wall, ↗ / a 30-foot cargo net, ↗ / a barbwire crawl, ↗ / to name a few. But the most challenging ↘",
+      "targetWpm": 151
     },
     {
-      "start": 691.68,
-      "end": 701.76,
-      "text": "trainees were required to run the obstacle course. The obstacle course contained 25 obstacles, including a 10-ft wall, a 30-foot cargo net, a barbwire crawl, to",
-      "prosodyText": "trainees were required to run the obstacle course. The obstacle course contained 25 obstacles, ↗ / including a 10-ft wall, ↗ / a 30-foot cargo net, ↗ / a barbwire crawl, ↗ / to ↘",
-      "targetWpm": 136
+      "start": 703.12,
+      "end": 719.92,
+      "text": "obstacle was the slide for life. It had a three-level 30-foot tower at one end and a onele tower at the other. In between was a 200t long rope. You had to climb the three tiered tower and once at the top you grabbed the rope, swung",
+      "prosodyText": "obstacle was the slide for life. It had a three-level 30-foot tower at one end and a onele tower at‿the other. In between was‿a 200t long rope. You had to climb the three tiered tower and once at‿the top you grabbed the rope, ↗ / swung ↘",
+      "targetWpm": 146
     },
     {
-      "start": 701.76,
-      "end": 711.44,
-      "text": "name a few. But the most challenging obstacle was the slide for life. It had a three-level 30-foot tower at one end and a onele tower at the other. In",
-      "prosodyText": "name a few. But the most challenging obstacle was the slide for life. It had a three-level 30-foot tower at one end and a onele tower at‿the other. In ↘",
-      "targetWpm": 140
-    },
-    {
-      "start": 711.44,
-      "end": 722.48,
-      "text": "between was a 200t long rope. You had to climb the three tiered tower and once at the top you grabbed the rope, swung underneath the rope and pulled yourself",
-      "prosodyText": "between was‿a 200t long rope. You had to climb the three tiered tower and once at‿the top you grabbed the rope, ↗ / swung underneath the rope and pulled yourself ↘",
-      "targetWpm": 137
-    },
-    {
-      "start": 722.48,
+      "start": 719.92,
       "end": 732.16,
-      "text": "hand overhand until you got to the other end. The record for the obstacle course had stood for years when my class began in 1977. The record seemed unbeatable",
-      "prosodyText": "hand overhand until you got to the other end. The record for‿the obstacle course had stood for years when my class began in 1977. The record seemed unbeatable ↘",
+      "text": "underneath the rope and pulled yourself hand overhand until you got to the other end. The record for the obstacle course had stood for years when my class began in 1977. The record seemed unbeatable",
+      "prosodyText": "underneath the rope and pulled yourself hand overhand until you got to the other end. The record for‿the obstacle course had stood for years when my class began in 1977. The record seemed unbeatable ↘",
       "targetWpm": 141
     },
     {
       "start": 732.16,
-      "end": 741.12,
-      "text": "until one day a student decided to go down the slide for life headirst. Instead of swinging his body underneath the rope and inching his way",
-      "prosodyText": "until one day a student decided to go down the slide for life headirst. Instead of swinging his body underneath the rope and inching his way ↘",
-      "targetWpm": 139
-    },
-    {
-      "start": 741.12,
       "end": 751.28,
-      "text": "down, he bravely mounted the top of the rope and thrust himself forward. It was a dangerous move, seemingly foolish and fraught with risk. Failure could mean",
-      "prosodyText": "down, ↗ / he bravely mounted the top of‿the rope and thrust himself forward. It was‿a dangerous move, ↗ / seemingly foolish and fraught with risk. Failure could mean ↘",
-      "targetWpm": 144
+      "text": "until one day a student decided to go down the slide for life headirst. Instead of swinging his body underneath the rope and inching his way down, he bravely mounted the top of the rope and thrust himself forward. It was a dangerous move, seemingly foolish and fraught with risk. Failure could mean",
+      "prosodyText": "until one day a student decided to go down the slide for life headirst. Instead of swinging his body underneath the rope and inching his way down, ↗ / he bravely mounted the top of‿the rope and thrust himself forward. It was‿a dangerous move, ↗ / seemingly foolish and fraught with risk. Failure could mean ↘",
+      "targetWpm": 157
     },
     {
       "start": 751.28,
@@ -3655,122 +3424,87 @@
     },
     {
       "start": 757.2,
-      "end": 767.68,
-      "text": "Instead of several minutes, it only took him half that time. And by the end of the course, he had broken the record. If you want to change the world,",
-      "prosodyText": "Instead of several minutes, ↗ / it only took him half that time. And by the end of‿the course, ↗ / he had broken the record. If you want to change the world, ↘",
-      "targetWpm": 152
+      "end": 771,
+      "text": "Instead of several minutes, it only took him half that time. And by the end of the course, he had broken the record. If you want to change the world, sometimes you have to slide down the obstacles head",
+      "prosodyText": "Instead of several minutes, ↗ / it only took him half that time. And by the end of‿the course, ↗ / he had broken the record. If you want to change the world, ↗ / sometimes you have to slide down the obstacles head ↘",
+      "targetWpm": 143
     },
     {
-      "start": 767.68,
-      "end": 777.12,
-      "text": "sometimes you have to slide down the obstacles head first. During the land warfare phase of training, the students are flown out to Sanini Island, which lies off the coast",
-      "prosodyText": "sometimes you have to slide down the obstacles head first. During the land warfare phase of training, ↗ / the students are flown out to Sanini Island, ↗ / which lies off the coast ↘",
-      "targetWpm": 147
+      "start": 771,
+      "end": 781.2,
+      "text": "first. During the land warfare phase of training, the students are flown out to Sanini Island, which lies off the coast of San Diego. The waters off San Clemeni are a breeding ground for the great",
+      "prosodyText": "first. During the land warfare phase of training, ↗ / the students are flown out to Sanini Island, ↗ / which lies off the coast of San Diego. The waters off San Clemeni are‿a breeding ground for‿the great ↘",
+      "targetWpm": 168
     },
     {
-      "start": 777.12,
-      "end": 785.36,
-      "text": "of San Diego. The waters off San Clemeni are a breeding ground for the great white sharks. To pass SEAL training, there are a series of long swims that",
-      "prosodyText": "of San Diego. The waters off San Clemeni are‿a breeding ground for‿the great white sharks. To pass SEAL training, ↗ / there are‿a series of long swims that ↘",
-      "targetWpm": 166
+      "start": 781.2,
+      "end": 798.84,
+      "text": "white sharks. To pass SEAL training, there are a series of long swims that must be completed. One is the night swim. Before the swim, the instructors joyfully brief the students on all the species of sharks that inhabit the waters off San Clemeni. They assure you,",
+      "prosodyText": "white sharks. To pass SEAL training, ↗ / there are‿a series of long swims that must be completed. One is the night swim. Before the swim, ↗ / the instructors joyfully brief the students on all the species of sharks that inhabit the waters off San Clemeni. They assure you, ↘",
+      "targetWpm": 132
     },
     {
-      "start": 785.36,
-      "end": 795.76,
-      "text": "must be completed. One is the night swim. Before the swim, the instructors joyfully brief the students on all the species of sharks that inhabit the",
-      "prosodyText": "must be completed. One is the night swim. Before the swim, ↗ / the instructors joyfully brief the students on all the species of sharks that inhabit the ↘",
-      "targetWpm": 116
+      "start": 798.84,
+      "end": 814.8,
+      "text": "however, that no student has ever been eaten by a shark, at least not that they can remember. But you are also taught that if a shark begins to circle your position, stand your ground. Do not swim",
+      "prosodyText": "however, ↗ / that no student has ever been eaten by a shark, ↗ / at least not that they can remember. But you are also taught that if a shark begins to circle your position, ↗ / stand your ground. Do not swim ↘",
+      "targetWpm": 124
     },
     {
-      "start": 795.76,
-      "end": 809.52,
-      "text": "waters off San Clemeni. They assure you, however, that no student has ever been eaten by a shark, at least not that they can remember. But you are also taught that",
-      "prosodyText": "waters off San Clemeni. They assure you, ↗ / however, ↗ / that no student has ever been eaten by a shark, ↗ / at least not that they can remember. But you are also taught that ↘",
-      "targetWpm": 119
-    },
-    {
-      "start": 809.52,
-      "end": 820.08,
-      "text": "if a shark begins to circle your position, stand your ground. Do not swim away. Do not act afraid. And if the shark hungry for a",
-      "prosodyText": "if a shark begins to circle your position, ↗ / stand your ground. Do not swim away. Do not act afraid. And if the shark hungry for‿a ↘",
-      "targetWpm": 121
-    },
-    {
-      "start": 820.08,
-      "end": 830.6,
-      "text": "midnight snack darts towards you, then summons up all your strength and punch him in the snout and he will turn and swim away. There are a lot of sharks in the",
-      "prosodyText": "midnight snack darts towards you, ↗ / then summons up all your strength and punch him in‿the snout and he will turn and swim away. There are‿a lot of sharks in‿the ↘",
-      "targetWpm": 138
-    },
-    {
-      "start": 830.6,
-      "end": 842.32,
-      "text": "world. If you hope to complete the swim, you will have to deal with them. So if you want to change the world, don't back down from the sharks.",
-      "prosodyText": "world. If you hope to complete the swim, ↗ / you will have to deal with them. So if you want to change the world, ↗ / don't back down from‿the sharks. ↘",
-      "targetWpm": 125
-    },
-    {
-      "start": 842.32,
-      "end": 852.88,
-      "text": "As Navy Seals, one of our jobs is to conduct underwater attacks against enemy shipping. We practice this technique extensively during training. The ship attack mission is where a pair of SEAL",
-      "prosodyText": "As Navy Seals, ↗ / one of‿our jobs is to conduct underwater attacks against enemy shipping. We practice this technique extensively during training. The ship attack mission is where a pair of SEAL ↘",
-      "targetWpm": 156
-    },
-    {
-      "start": 852.88,
-      "end": 862.68,
-      "text": "divers is dropped off outside an enemy harbor and then swims well over two miles underwater using nothing but a depth gauge and a compass to get to the",
-      "prosodyText": "divers is dropped off outside an enemy harbor and then swims well over two miles underwater using nothing but a depth gauge and a compass to get to the ↘",
+      "start": 814.8,
+      "end": 828.28,
+      "text": "away. Do not act afraid. And if the shark hungry for a midnight snack darts towards you, then summons up all your strength and punch him in the snout and he will turn and swim",
+      "prosodyText": "away. Do not act afraid. And if the shark hungry for‿a midnight snack darts towards you, ↗ / then summons up all your strength and punch him in‿the snout and he will turn and swim ↘",
       "targetWpm": 133
     },
     {
-      "start": 862.68,
-      "end": 873.92,
-      "text": "target. During the entire swim, even well below the surface, there is some light that comes through. It is comforting to know that there is open",
-      "prosodyText": "target. During the entire swim, ↗ / even well below the surface, ↗ / there is some light that comes through. It is comforting to know that there is open ↘",
-      "targetWpm": 127
+      "start": 828.28,
+      "end": 842.32,
+      "text": "away. There are a lot of sharks in the world. If you hope to complete the swim, you will have to deal with them. So if you want to change the world, don't back down from the sharks.",
+      "prosodyText": "away. There are‿a lot of sharks in‿the world. If you hope to complete the swim, ↗ / you will have to deal with them. So if you want to change the world, ↗ / don't back down from‿the sharks. ↘",
+      "targetWpm": 141
     },
     {
-      "start": 873.92,
-      "end": 884.56,
-      "text": "water above you. But as you approach the ship, which is tied to appear, the light begins to fade. The steel structure of the ship blocks the moonlight. It blocks the",
-      "prosodyText": "water above you. But as you approach the ship, ↗ / which is tied to appear, ↗ / the light begins to fade. The steel structure of‿the ship blocks the moonlight. It blocks the ↘",
-      "targetWpm": 131
+      "start": 842.32,
+      "end": 854.64,
+      "text": "As Navy Seals, one of our jobs is to conduct underwater attacks against enemy shipping. We practice this technique extensively during training. The ship attack mission is where a pair of SEAL divers is dropped off outside an enemy",
+      "prosodyText": "As Navy Seals, ↗ / one of‿our jobs is to conduct underwater attacks against enemy shipping. We practice this technique extensively during training. The ship attack mission is where a pair of SEAL divers is dropped off outside an enemy ↘",
+      "targetWpm": 161
     },
     {
-      "start": 884.56,
-      "end": 894.88,
-      "text": "surrounding street lamps. It blocks all ambient light. To be successful in your mission, you have to swim under the ship and find the keel, the center line, and",
-      "prosodyText": "surrounding street lamps. It blocks all ambient light. To be successful in your mission, ↗ / you have to swim under the ship and find the keel, ↗ / the center line, ↗ / and ↘",
-      "targetWpm": 144
-    },
-    {
-      "start": 894.88,
-      "end": 902.8,
-      "text": "the deepest part of the ship. This is your objective. But the keel is also the darkest part of the ship, where you cannot see your hand in front of your",
-      "prosodyText": "the deepest part of‿the ship. This is your objective. But the keel is also the darkest part of‿the ship, ↗ / where you cannot see your hand in front of your ↘",
-      "targetWpm": 188
-    },
-    {
-      "start": 902.8,
-      "end": 913.6,
-      "text": "face, where the noise from the ship's machinery is deafening, and where it gets to be easily disoriented and you can fail. Every SEAL knows that under",
-      "prosodyText": "face, ↗ / where the noise from‿the ship's machinery is deafening, ↗ / and where it gets to be easily disoriented and you can fail. Every SEAL knows that under ↘",
+      "start": 854.64,
+      "end": 868.84,
+      "text": "harbor and then swims well over two miles underwater using nothing but a depth gauge and a compass to get to the target. During the entire swim, even well below the surface, there is some",
+      "prosodyText": "harbor and then swims well over two miles underwater using nothing but a depth gauge and a compass to get to the target. During the entire swim, ↗ / even well below the surface, ↗ / there is some ↘",
       "targetWpm": 122
     },
     {
-      "start": 913.6,
-      "end": 925.2,
-      "text": "the keel at that darkest moment of the mission is a time when you need to be calm. When you must be calm, when you must be composed. When all your tactical",
-      "prosodyText": "the keel at that darkest moment of‿the mission is‿a time when you need to be calm. When you must be calm, ↗ / when you must be composed. When all your tactical ↘",
-      "targetWpm": 140
+      "start": 868.84,
+      "end": 882.4,
+      "text": "light that comes through. It is comforting to know that there is open water above you. But as you approach the ship, which is tied to appear, the light begins to fade. The steel structure of the ship",
+      "prosodyText": "light that comes through. It is comforting to know that there is open water above you. But as you approach the ship, ↗ / which is tied to appear, ↗ / the light begins to fade. The steel structure of‿the ship ↘",
+      "targetWpm": 145
     },
     {
-      "start": 925.2,
+      "start": 882.4,
+      "end": 901.28,
+      "text": "blocks the moonlight. It blocks the surrounding street lamps. It blocks all ambient light. To be successful in your mission, you have to swim under the ship and find the keel, the center line, and the deepest part of the ship. This is your objective. But the keel is also the darkest part of the ship, where you",
+      "prosodyText": "blocks the moonlight. It blocks the surrounding street lamps. It blocks all ambient light. To be successful in your mission, ↗ / you have to swim under the ship and find the keel, ↗ / the center line, ↗ / and the deepest part of‿the ship. This is your objective. But the keel is also the darkest part of‿the ship, ↗ / where you ↘",
+      "targetWpm": 171
+    },
+    {
+      "start": 901.28,
+      "end": 913.6,
+      "text": "cannot see your hand in front of your face, where the noise from the ship's machinery is deafening, and where it gets to be easily disoriented and you can fail. Every SEAL knows that under",
+      "prosodyText": "cannot see your hand in front of your face, ↗ / where the noise from‿the ship's machinery is deafening, ↗ / and where it gets to be easily disoriented and you can fail. Every SEAL knows that under ↘",
+      "targetWpm": 142
+    },
+    {
+      "start": 913.6,
       "end": 931.12,
-      "text": "skills, your physical power, and your inner strength must be brought to bear.",
-      "prosodyText": "skills, ↗ / your physical power, ↗ / and your inner strength must be brought to bear. ↘",
-      "targetWpm": 91
+      "text": "the keel at that darkest moment of the mission is a time when you need to be calm. When you must be calm, when you must be composed. When all your tactical skills, your physical power, and your inner strength must be brought to bear.",
+      "prosodyText": "the keel at that darkest moment of‿the mission is‿a time when you need to be calm. When you must be calm, ↗ / when you must be composed. When all your tactical skills, ↗ / your physical power, ↗ / and your inner strength must be brought to bear. ↘",
+      "targetWpm": 134
     },
     {
       "start": 931.12,
@@ -3781,136 +3515,101 @@
     },
     {
       "start": 938.16,
-      "end": 948.32,
-      "text": "The ninth week of training is referred to as hell week. It is six days of no sleep, constant physical and mental harassment, and one special day at the",
-      "prosodyText": "The ninth week of training is referred to as hell week. It is six days of no sleep, ↗ / constant physical and mental harassment, ↗ / and one special day at‿the ↘",
-      "targetWpm": 139
+      "end": 950.64,
+      "text": "The ninth week of training is referred to as hell week. It is six days of no sleep, constant physical and mental harassment, and one special day at the mud flats. The mud flats are an area",
+      "prosodyText": "The ninth week of training is referred to as hell week. It is six days of no sleep, ↗ / constant physical and mental harassment, ↗ / and one special day at‿the mud flats. The mud flats are‿an area ↘",
+      "targetWpm": 157
     },
     {
-      "start": 948.32,
-      "end": 957.52,
-      "text": "mud flats. The mud flats are an area between San Diego and Tijana where the run water runs off and creates the Tijana slooh, a swampy patch of terrain",
-      "prosodyText": "mud flats. The mud flats are‿an area between San Diego and Tijana where the run water runs off and creates the Tijana slooh, ↗ / a swampy patch of terrain ↘",
+      "start": 950.64,
+      "end": 962.32,
+      "text": "between San Diego and Tijana where the run water runs off and creates the Tijana slooh, a swampy patch of terrain where the mud will engulf you. It is on Wednesday of hell week that you paddle",
+      "prosodyText": "between San Diego and Tijana where the run water runs off and creates the Tijana slooh, ↗ / a swampy patch of terrain where the mud will engulf you. It is on Wednesday of hell week that you paddle ↘",
+      "targetWpm": 168
+    },
+    {
+      "start": 962.32,
+      "end": 973.36,
+      "text": "down in the mud flats and spend the next 15 hours trying to survive this freezing cold, the howling wind, and the incessant pressure to quit from the instructors. As the sun began to set",
+      "prosodyText": "down in‿the mud flats and spend the next 15 hours trying to survive this freezing cold, ↗ / the howling wind, ↗ / and the incessant pressure to quit from‿the instructors. As the sun began to set ↘",
+      "targetWpm": 157
+    },
+    {
+      "start": 973.36,
+      "end": 996.36,
+      "text": "that Wednesday evening, my training class, having committed some egregious infraction of the rules, was ordered into the mud. The mud consumed each man till there was nothing visible but our heads. The instructors told us we could leave the mud if only five men would quit. Only five men. Just five men and we could get out of the oppressive",
+      "prosodyText": "that Wednesday evening, ↗ / my training class, ↗ / having committed some egregious infraction of‿the rules, ↗ / was ordered into the mud. The mud consumed each man till there was nothing visible but our heads. The instructors told us we could leave the mud if only five men would quit. Only five men. Just five men and we could get out of‿the oppressive ↘",
       "targetWpm": 145
     },
     {
-      "start": 957.52,
-      "end": 966.16,
-      "text": "where the mud will engulf you. It is on Wednesday of hell week that you paddle down in the mud flats and spend the next 15 hours trying to survive this freezing",
-      "prosodyText": "where the mud will engulf you. It is on Wednesday of hell week that you paddle down in‿the mud flats and spend the next 15 hours trying to survive this freezing ↘",
-      "targetWpm": 170
-    },
-    {
-      "start": 966.16,
-      "end": 978.08,
-      "text": "cold, the howling wind, and the incessant pressure to quit from the instructors. As the sun began to set that Wednesday evening, my training class, having committed some egregious",
-      "prosodyText": "cold, ↗ / the howling wind, ↗ / and the incessant pressure to quit from‿the instructors. As the sun began to set that Wednesday evening, ↗ / my training class, ↗ / having committed some egregious ↘",
-      "targetWpm": 120
-    },
-    {
-      "start": 978.08,
-      "end": 989.44,
-      "text": "infraction of the rules, was ordered into the mud. The mud consumed each man till there was nothing visible but our heads. The instructors told us we could",
-      "prosodyText": "infraction of‿the rules, ↗ / was ordered into the mud. The mud consumed each man till there was nothing visible but our heads. The instructors told us we could ↘",
-      "targetWpm": 128
-    },
-    {
-      "start": 989.44,
-      "end": 998.56,
-      "text": "leave the mud if only five men would quit. Only five men. Just five men and we could get out of the oppressive cold. Looking around the mud flat, it",
-      "prosodyText": "leave the mud if only five men would quit. Only five men. Just five men and we could get out of‿the oppressive cold. Looking around the mud flat, ↗ / it ↘",
-      "targetWpm": 174
-    },
-    {
-      "start": 998.56,
+      "start": 996.36,
       "end": 1009.04,
-      "text": "was apparent that some students were about to give up. It was still over eight hours till the sun came up. Eight more hours of bone chilling cold. The chattering teeth",
-      "prosodyText": "was apparent that some students were about to give up. It was still over eight hours till the sun came up. Eight more hours of bone chilling cold. The chattering teeth ↘",
-      "targetWpm": 155
+      "text": "cold. Looking around the mud flat, it was apparent that some students were about to give up. It was still over eight hours till the sun came up. Eight more hours of bone chilling cold. The chattering teeth",
+      "prosodyText": "cold. Looking around the mud flat, ↗ / it was apparent that some students were about to give up. It was still over eight hours till the sun came up. Eight more hours of bone chilling cold. The chattering teeth ↘",
+      "targetWpm": 161
     },
     {
       "start": 1009.04,
-      "end": 1021.08,
-      "text": "and the shivering moans of the trainees were so loud it was hard to hear anything. And then one voice began to echo through the night. One voice raised in",
-      "prosodyText": "and the shivering moans of‿the trainees were so loud it was hard to hear anything. And then one voice began to echo through the night. One voice raised in ↘",
-      "targetWpm": 113
-    },
-    {
-      "start": 1021.08,
-      "end": 1033.52,
-      "text": "song. The song was terribly out of tune, but sung with great enthusiasm. One voice became two, and two became three, and before long, everyone in the class was singing. The",
-      "prosodyText": "song. The song was terribly out of tune, ↗ / but sung with great enthusiasm. One voice became two, ↗ / and two became three, ↗ / and before long, ↗ / everyone in‿the class was singing. The ↘",
-      "targetWpm": 131
-    },
-    {
-      "start": 1033.52,
-      "end": 1042.56,
-      "text": "instructors threatened us with more time in the mud if we kept up the singing, but the singing persisted. And somehow the mud seemed a little warmer and the",
-      "prosodyText": "instructors threatened us with more time in‿the mud if we kept up the singing, ↗ / but the singing persisted. And somehow the mud seemed a little warmer and the ↘",
-      "targetWpm": 149
-    },
-    {
-      "start": 1042.56,
-      "end": 1054.64,
-      "text": "wind a little tamer and the dawn not so far away. If I have learned anything in my time traveling the world, it is the power of hope. The power of one person,",
-      "prosodyText": "wind a little tamer and the dawn not so far away. If I have learned anything in my time traveling the world, ↗ / it is the power of hope. The power of one person, ↘",
-      "targetWpm": 131
-    },
-    {
-      "start": 1054.64,
-      "end": 1065.52,
-      "text": "a Washington, a Lincoln, King, Mandela, and even a young girl from Pakistan, Malala. One person can change the world by giving people hope. So if you want to",
-      "prosodyText": "a Washington, ↗ / a Lincoln, ↗ / King, ↗ / Mandela, ↗ / and even a young girl from Pakistan, ↗ / Malala. One person can change the world by giving people hope. So if you want to ↘",
+      "end": 1024.96,
+      "text": "and the shivering moans of the trainees were so loud it was hard to hear anything. And then one voice began to echo through the night. One voice raised in song. The song was terribly out of tune,",
+      "prosodyText": "and the shivering moans of‿the trainees were so loud it was hard to hear anything. And then one voice began to echo through the night. One voice raised in song. The song was terribly out of tune, ↘",
       "targetWpm": 129
     },
     {
-      "start": 1065.52,
-      "end": 1076.16,
-      "text": "change the world, start singing when you're up to your neck and mud. Finally, in SEAL training, there's a bell, a brass bell that hangs in the",
-      "prosodyText": "change the world, ↗ / start singing when you're up to your neck and mud. Finally, ↗ / in SEAL training, ↗ / there's a bell, ↗ / a brass bell that hangs in‿the ↘",
-      "targetWpm": 133
-    },
-    {
-      "start": 1076.16,
-      "end": 1082.96,
-      "text": "center of the compound for all the students to see. All you have to do to quit, all you have to do to quit is ring",
-      "prosodyText": "center of‿the compound for all the students to see. All you have to do to quit, ↗ / all you have to do to quit is ring ↘",
+      "start": 1024.96,
+      "end": 1036.88,
+      "text": "but sung with great enthusiasm. One voice became two, and two became three, and before long, everyone in the class was singing. The instructors threatened us with more time in the mud if we kept up the singing,",
+      "prosodyText": "but sung with great enthusiasm. One voice became two, ↗ / and two became three, ↗ / and before long, ↗ / everyone in‿the class was singing. The instructors threatened us with more time in‿the mud if we kept up the singing, ↘",
       "targetWpm": 156
     },
     {
-      "start": 1082.96,
-      "end": 1090.64,
-      "text": "the bell. Ring the bell and you no longer have to wake up at 5:00. Ring the bell and you no longer have to be in the",
-      "prosodyText": "the bell. Ring the bell and you no longer have to wake up at 5:00. Ring the bell and you no longer have to be in‿the ↘",
+      "start": 1036.88,
+      "end": 1054.64,
+      "text": "but the singing persisted. And somehow the mud seemed a little warmer and the wind a little tamer and the dawn not so far away. If I have learned anything in my time traveling the world, it is the power of hope. The power of one person,",
+      "prosodyText": "but the singing persisted. And somehow the mud seemed a little warmer and the wind a little tamer and the dawn not so far away. If I have learned anything in my time traveling the world, ↗ / it is the power of hope. The power of one person, ↘",
+      "targetWpm": 136
+    },
+    {
+      "start": 1054.64,
+      "end": 1072.48,
+      "text": "a Washington, a Lincoln, King, Mandela, and even a young girl from Pakistan, Malala. One person can change the world by giving people hope. So if you want to change the world, start singing when you're up to your neck and mud. Finally, in SEAL training, there's",
+      "prosodyText": "a Washington, ↗ / a Lincoln, ↗ / King, ↗ / Mandela, ↗ / and even a young girl from Pakistan, ↗ / Malala. One person can change the world by giving people hope. So if you want to change the world, ↗ / start singing when you're up to your neck and mud. Finally, ↗ / in SEAL training, ↗ / there's ↘",
       "targetWpm": 150
     },
     {
-      "start": 1090.64,
-      "end": 1101.4,
-      "text": "freezing cold swims. Ring the bell and you no longer have to do the runs, the obstacle course, the PT, and you no longer have to endure the hardships of",
-      "prosodyText": "freezing cold swims. Ring the bell and you no longer have to do the runs, ↗ / the obstacle course, ↗ / the PT, ↗ / and you no longer have to endure the hardships of ↘",
-      "targetWpm": 139
+      "start": 1072.48,
+      "end": 1082.96,
+      "text": "a bell, a brass bell that hangs in the center of the compound for all the students to see. All you have to do to quit, all you have to do to quit is ring",
+      "prosodyText": "a bell, ↗ / a brass bell that hangs in‿the center of‿the compound for all the students to see. All you have to do to quit, ↗ / all you have to do to quit is ring ↘",
+      "targetWpm": 154
     },
     {
-      "start": 1101.4,
+      "start": 1082.96,
+      "end": 1097.92,
+      "text": "the bell. Ring the bell and you no longer have to wake up at 5:00. Ring the bell and you no longer have to be in the freezing cold swims. Ring the bell and you no longer have to do the runs, the obstacle course, the PT, and you no",
+      "prosodyText": "the bell. Ring the bell and you no longer have to wake up at 5:00. Ring the bell and you no longer have to be in‿the freezing cold swims. Ring the bell and you no longer have to do the runs, ↗ / the obstacle course, ↗ / the PT, ↗ / and you no ↘",
+      "targetWpm": 163
+    },
+    {
+      "start": 1097.92,
       "end": 1112.96,
-      "text": "training. All you have to do is ring the bell to get out. If you want to change the world, don't ever, ever ring the bell.",
-      "prosodyText": "training. All you have to do is ring the bell to get out. If you want to change the world, ↗ / don't ever, ↗ / ever ring the bell. ↘",
-      "targetWpm": 115
+      "text": "longer have to endure the hardships of training. All you have to do is ring the bell to get out. If you want to change the world, don't ever, ever ring the bell.",
+      "prosodyText": "longer have to endure the hardships of training. All you have to do is ring the bell to get out. If you want to change the world, ↗ / don't ever, ↗ / ever ring the bell. ↘",
+      "targetWpm": 116
     },
     {
       "start": 1112.96,
-      "end": 1121.92,
-      "text": "To the class of 2014, you are moments away from graduating, moments away from beginning your journey through life, moments away from starting to change the",
-      "prosodyText": "To the class of 2014, ↗ / you are moments away from graduating, ↗ / moments away from beginning your journey through life, ↗ / moments away from starting to change the ↘",
-      "targetWpm": 137
+      "end": 1129.2,
+      "text": "To the class of 2014, you are moments away from graduating, moments away from beginning your journey through life, moments away from starting to change the world for the better. It will not be easy, but you are the class of 2014, the class that can affect the lives of 800",
+      "prosodyText": "To the class of 2014, ↗ / you are moments away from graduating, ↗ / moments away from beginning your journey through life, ↗ / moments away from starting to change the world for‿the better. It will not be easy, ↗ / but you are the class of 2014, ↗ / the class that can affect the lives of 800 ↘",
+      "targetWpm": 167
     },
     {
-      "start": 1121.92,
+      "start": 1129.2,
       "end": 1131.28,
-      "text": "world for the better. It will not be easy, but you are the class of 2014, the class that can affect the lives of 800 million people in the next century.",
-      "prosodyText": "world for‿the better. It will not be easy, ↗ / but you are the class of 2014, ↗ / the class that can affect the lives of 800 million people in‿the next century. ↘",
-      "targetWpm": 156
+      "text": "million people in the next century.",
+      "prosodyText": "million people in‿the next century. ↘",
+      "targetWpm": 78
     },
     {
       "start": 1131.28,
@@ -3928,24 +3627,17 @@
     },
     {
       "start": 1135.68,
-      "end": 1145.2,
-      "text": "Respect everyone. Know that life is not fair and that you will fail often. But if you take some risks, step up when the times are the toughest, face down the",
-      "prosodyText": "Respect everyone. Know that life is not fair and that you will fail often. But if you take some risks, ↗ / step up when the times are the toughest, ↗ / face down the ↘",
-      "targetWpm": 164
+      "end": 1159.76,
+      "text": "Respect everyone. Know that life is not fair and that you will fail often. But if you take some risks, step up when the times are the toughest, face down the bullies, lift up the downtrodden, and never ever give up. If you do these things, the next generation and the generations that follow will live in a world far better than the one we have today. And what started here will indeed",
+      "prosodyText": "Respect everyone. Know that life is not fair and that you will fail often. But if you take some risks, ↗ / step up when the times are the toughest, ↗ / face down the bullies, ↗ / lift up the downtrodden, ↗ / and never ever give up. If you do these things, ↗ / the next generation and the generations that follow will live in‿a world far better than the one we have today. And what started here will indeed ↘",
+      "targetWpm": 160
     },
     {
-      "start": 1145.2,
-      "end": 1154.56,
-      "text": "bullies, lift up the downtrodden, and never ever give up. If you do these things, the next generation and the generations that follow will live in a",
-      "prosodyText": "bullies, ↗ / lift up the downtrodden, ↗ / and never ever give up. If you do these things, ↗ / the next generation and the generations that follow will live in‿a ↘",
-      "targetWpm": 147
-    },
-    {
-      "start": 1154.56,
+      "start": 1159.76,
       "end": 1163.04,
-      "text": "world far better than the one we have today. And what started here will indeed have changed the world for the better.",
-      "prosodyText": "world far better than the one we have today. And what started here will indeed have changed the world for‿the better. ↘",
-      "targetWpm": 102
+      "text": "have changed the world for the better.",
+      "prosodyText": "have changed the world for‿the better. ↘",
+      "targetWpm": 75
     },
     {
       "start": 1163.04,
@@ -3981,22 +3673,22 @@
       "start": 33.91,
       "end": 39.14,
       "text": "So I was an early reader, and what I read were British and American children's books.",
-      "prosodyText": "So I was‿an early reader, ↗ / and what I read were British and American children's books. ↘",
+      "prosodyText": "So I was‿an early reader, ↗ // and what I read were British and American children's books. ↘",
       "targetWpm": 184
     },
     {
       "start": 39.87,
-      "end": 51.76,
-      "text": "I was also an early writer, and when I began to write, at about the age of seven, stories in pencil with crayon illustrations that my poor mother was obligated to read,",
-      "prosodyText": "I was also an early writer, ↗ / and when I began to write, ↗ / at about the age of seven, ↗ / stories in pencil with crayon illustrations that my poor mother was obligated to read, ↘",
-      "targetWpm": 161
+      "end": 55.36,
+      "text": "I was also an early writer, and when I began to write, at about the age of seven, stories in pencil with crayon illustrations that my poor mother was obligated to read, I wrote exactly the kinds of stories I was reading:",
+      "prosodyText": "I was also an early writer, ↗ / and when I began to write, ↗ / at about the age of seven, ↗ / stories in pencil with crayon illustrations that my poor mother was obligated to read, ↗ / I wrote exactly the kinds of stories I was reading: ↘",
+      "targetWpm": 163
     },
     {
-      "start": 51.79,
+      "start": 55.38,
       "end": 64.58,
-      "text": "I wrote exactly the kinds of stories I was reading: All my characters were white and blue-eyed, they played in the snow, they ate apples,",
-      "prosodyText": "I wrote exactly the kinds of stories I was reading: All my characters were white and blue-eyed, ↗ / they played in‿the snow, ↗ / they ate apples, ↘",
-      "targetWpm": 117
+      "text": "All my characters were white and blue-eyed, they played in the snow, they ate apples,",
+      "prosodyText": "All my characters were white and blue-eyed, ↗ // they played in‿the snow, ↗ / they ate apples, ↘",
+      "targetWpm": 98
     },
     {
       "start": 66.17,
@@ -4009,7 +3701,7 @@
       "start": 72.56,
       "end": 75.69,
       "text": "Now, this despite the fact that I lived in Nigeria.",
-      "prosodyText": "Now, ↗ / this despite the fact that I lived in Nigeria. ↘",
+      "prosodyText": "Now, ↗ // this despite the fact that I lived in Nigeria. ↘",
       "targetWpm": 192
     },
     {
@@ -4023,7 +3715,7 @@
       "start": 79.3,
       "end": 86.14,
       "text": "We didn't have snow, we ate mangoes, and we never talked about the weather, because there was no need to.",
-      "prosodyText": "We didn't have snow, ↗ / we ate mangoes, ↗ / and we never talked about the weather, ↗ / / because there was no need to. ↘",
+      "prosodyText": "We didn't have snow, ↗ // we ate mangoes, ↗ / and we never talked about the weather, ↗ / / because there was no need to. ↘",
       "targetWpm": 175
     },
     {
@@ -4044,7 +3736,7 @@
       "start": 97.72,
       "end": 102.14,
       "text": "And for many years afterwards, I would have a desperate desire to taste ginger beer.",
-      "prosodyText": "And for many years afterwards, ↗ / I would have a desperate desire to taste ginger beer. ↘",
+      "prosodyText": "And for many years afterwards, ↗ // I would have a desperate desire to taste ginger beer. ↘",
       "targetWpm": 204
     },
     {
@@ -4063,30 +3755,23 @@
     },
     {
       "start": 113.8,
-      "end": 122.91,
-      "text": "Because all I had read were books in which characters were foreign, I had become convinced that books by their very nature had to have foreigners in them",
-      "prosodyText": "Because all I had read were books in which characters were foreign, ↗ / I had become convinced that books by their very nature had to have foreigners in them ↘",
-      "targetWpm": 184
-    },
-    {
-      "start": 122.93,
       "end": 126.65,
-      "text": "and had to be about things with which I could not personally identify.",
-      "prosodyText": "and had to be about things with which I could not personally identify. ↘",
-      "targetWpm": 210
+      "text": "Because all I had read were books in which characters were foreign, I had become convinced that books by their very nature had to have foreigners in them and had to be about things with which I could not personally identify.",
+      "prosodyText": "Because all I had read were books in which characters were foreign, ↗ // I had become convinced that books by their very nature had to have foreigners in them and had to be about things with which I could not personally identify. ↘",
+      "targetWpm": 191
     },
     {
       "start": 127.76,
       "end": 130.38,
       "text": "Now, things changed when I discovered African books.",
-      "prosodyText": "Now, ↗ / things changed when I discovered African books. ↘",
+      "prosodyText": "Now, ↗ // things changed when I discovered African books. ↘",
       "targetWpm": 183
     },
     {
       "start": 131.16,
       "end": 136.03,
       "text": "There weren't many of them available, and they weren't quite as easy to find as the foreign books.",
-      "prosodyText": "There weren't many of them available, ↗ / and they weren't quite as easy to find as the foreign books. ↘",
+      "prosodyText": "There weren't many of them available, ↗ // and they weren't quite as easy to find as the foreign books. ↘",
       "targetWpm": 210
     },
     {
@@ -4114,7 +3799,7 @@
       "start": 156.9,
       "end": 160.14,
       "text": "Now, I loved those American and British books I read.",
-      "prosodyText": "Now, ↗ / I loved those American and British books I read. ↘",
+      "prosodyText": "Now, ↗ // I loved those American and British books I read. ↘",
       "targetWpm": 185
     },
     {
@@ -4142,7 +3827,7 @@
       "start": 179.16,
       "end": 182.14,
       "text": "I come from a conventional, middle-class Nigerian family.",
-      "prosodyText": "I come from‿a conventional, ↗ / middle-class Nigerian family. ↘",
+      "prosodyText": "I come from‿a conventional, ↗ // middle-class Nigerian family. ↘",
       "targetWpm": 161
     },
     {
@@ -4163,7 +3848,7 @@
       "start": 187.53,
       "end": 194.7,
       "text": "And so we had, as was the norm, live-in domestic help, who would often come from nearby rural villages.",
-      "prosodyText": "And so we had, ↗ / as was the norm, ↗ / live-in domestic help, ↗ / who would often come from nearby rural villages. ↘",
+      "prosodyText": "And so we had, ↗ // as was the norm, ↗ / live-in domestic help, ↗ / who would often come from nearby rural villages. ↘",
       "targetWpm": 159
     },
     {
@@ -4191,7 +3876,7 @@
       "start": 207.16,
       "end": 212.14,
       "text": "My mother sent yams and rice, and our old clothes, to his family.",
-      "prosodyText": "My mother sent yams and rice, ↗ / and our old clothes, ↗ / to his family. ↘",
+      "prosodyText": "My mother sent yams and rice, ↗ // and our old clothes, ↗ / to his family. ↘",
       "targetWpm": 157
     },
     {
@@ -4240,7 +3925,7 @@
       "start": 253.16,
       "end": 258.39,
       "text": "Years later, I thought about this when I left Nigeria to go to university in the United States.",
-      "prosodyText": "Years later, ↗ / I thought about this when I left Nigeria to go to university in‿the United States. ↘",
+      "prosodyText": "Years later, ↗ // I thought about this when I left Nigeria to go to university in‿the United States. ↘",
       "targetWpm": 207
     },
     {
@@ -4254,7 +3939,7 @@
       "start": 264.16,
       "end": 272.6,
       "text": "She asked where I had learned to speak English so well, and was confused when I said that Nigeria happened to have English as its official language.",
-      "prosodyText": "She asked where I had learned to speak English so well, ↗ / and was confused when I said that Nigeria happened to have English as its official language. ↘",
+      "prosodyText": "She asked where I had learned to speak English so well, ↗ // and was confused when I said that Nigeria happened to have English as its official language. ↘",
       "targetWpm": 192
     },
     {
@@ -4324,56 +4009,56 @@
       "start": 333.16,
       "end": 338.14,
       "text": "But I did come to embrace this new identity, and in many ways I think of myself now as African.",
-      "prosodyText": "But I did come to embrace this new identity, ↗ / and in many ways I think of myself now as African. ↘",
+      "prosodyText": "But I did come to embrace this new identity, ↗ // and in many ways I think of myself now as African. ↘",
       "targetWpm": 210
     },
     {
       "start": 338.16,
-      "end": 347.45,
-      "text": "Although I still get quite irritable when Africa is referred to as a country, the most recent example being my otherwise wonderful flight from Lagos two days ago,",
-      "prosodyText": "Although I still get quite irritable when Africa is referred to as a country, ↗ / the most recent example being my otherwise wonderful flight from Lagos two days ago, ↘",
-      "targetWpm": 181
+      "end": 350.35,
+      "text": "Although I still get quite irritable when Africa is referred to as a country, the most recent example being my otherwise wonderful flight from Lagos two days ago, in which there was an announcement on the Virgin flight",
+      "prosodyText": "Although I still get quite irritable when Africa is referred to as a country, ↗ / the most recent example being my otherwise wonderful flight from Lagos two days ago, ↗ / in which there was‿an announcement on‿the Virgin flight ↘",
+      "targetWpm": 187
     },
     {
-      "start": 347.47,
+      "start": 350.38,
       "end": 355.14,
-      "text": "in which there was an announcement on the Virgin flight about the charity work in \"India, Africa and other countries.\"",
-      "prosodyText": "in which there was‿an announcement on‿the Virgin flight about the charity work in \"India, ↗ / Africa and other countries.\" ↘",
-      "targetWpm": 156
+      "text": "about the charity work in \"India, Africa and other countries.\"",
+      "prosodyText": "about the charity work in \"India, ↗ / Africa and other countries.\" ↘",
+      "targetWpm": 126
     },
     {
       "start": 356.64,
       "end": 363.33,
       "text": "So, after I had spent some years in the U.S. as an African, I began to understand my roommate's response to me.",
-      "prosodyText": "So, ↗ / after I had spent some years in‿the U.S. as an African, ↗ / I began to understand my roommate's response to me. ↘",
+      "prosodyText": "So, ↗ // after I had spent some years in‿the U.S. as an African, ↗ / I began to understand my roommate's response to me. ↘",
       "targetWpm": 197
     },
     {
       "start": 364.16,
-      "end": 374.55,
-      "text": "If I had not grown up in Nigeria, and if all I knew about Africa were from popular images, I too would think that Africa was a place of beautiful landscapes,",
-      "prosodyText": "If I had not grown up in Nigeria, ↗ / and if all I knew about Africa were from popular images, ↗ / I too would think that Africa was‿a place of beautiful landscapes, ↘",
-      "targetWpm": 179
+      "end": 378.14,
+      "text": "If I had not grown up in Nigeria, and if all I knew about Africa were from popular images, I too would think that Africa was a place of beautiful landscapes, beautiful animals, and incomprehensible people,",
+      "prosodyText": "If I had not grown up in Nigeria, ↗ // and if all I knew about Africa were from popular images, ↗ / I too would think that Africa was‿a place of beautiful landscapes, ↗ / beautiful animals, ↗ / and incomprehensible people, ↘",
+      "targetWpm": 155
     },
     {
-      "start": 374.57,
+      "start": 378.16,
       "end": 388.31,
-      "text": "beautiful animals, and incomprehensible people, fighting senseless wars, dying of poverty and AIDS, unable to speak for themselves and waiting to be saved by a kind, white foreigner.",
-      "prosodyText": "beautiful animals, ↗ / and incomprehensible people, ↗ / fighting senseless wars, ↗ / dying of poverty and AIDS, ↗ / unable to speak for themselves and waiting to be saved by a kind, ↗ / white foreigner. ↘",
-      "targetWpm": 122
+      "text": "fighting senseless wars, dying of poverty and AIDS, unable to speak for themselves and waiting to be saved by a kind, white foreigner.",
+      "prosodyText": "fighting senseless wars, ↗ / dying of poverty and AIDS, ↗ / unable to speak for themselves and waiting to be saved by a kind, ↗ / white foreigner. ↘",
+      "targetWpm": 136
     },
     {
       "start": 389.09,
       "end": 393.98,
       "text": "I would see Africans in the same way that I, as a child, had seen Fide's family.",
-      "prosodyText": "I would see Africans in‿the same way that I, ↗ / as a child, ↗ / had seen Fide's family. ↘",
+      "prosodyText": "I would see Africans in‿the same way that I, ↗ // as a child, ↗ / had seen Fide's family. ↘",
       "targetWpm": 209
     },
     {
       "start": 395.16,
       "end": 399.14,
       "text": "This single story of Africa ultimately comes, I think, from Western literature.",
-      "prosodyText": "This single story of Africa ultimately comes, ↗ / I think, ↗ / from Western literature. ↘",
+      "prosodyText": "This single story of Africa ultimately comes, ↗ // I think, ↗ / from Western literature. ↘",
       "targetWpm": 181
     },
     {
@@ -4387,14 +4072,14 @@
       "start": 412.36,
       "end": 424.13,
       "text": "After referring to the black Africans as \"beasts who have no houses,\" he writes, \"They are also people without heads, having their mouth and eyes in their breasts.\"",
-      "prosodyText": "After referring to the black Africans as \"beasts who have no houses,\" he writes, ↗ / \"They are also people without heads, ↗ / having their mouth and eyes in their breasts.\" ↘",
+      "prosodyText": "After referring to the black Africans as \"beasts who have no houses,\" he writes, ↗ // \"They are also people without heads, ↗ / having their mouth and eyes in their breasts.\" ↘",
       "targetWpm": 143
     },
     {
       "start": 425.16,
       "end": 427.26,
       "text": "Now, I've laughed every time I've read this.",
-      "prosodyText": "Now, ↗ / I've laughed every time I've read this. ↘",
+      "prosodyText": "Now, ↗ // I've laughed every time I've read this. ↘",
       "targetWpm": 210
     },
     {
@@ -4406,45 +4091,38 @@
     },
     {
       "start": 431.53,
-      "end": 441.53,
-      "text": "But what is important about his writing is that it represents the beginning of a tradition of telling African stories in the West: A tradition of Sub-Saharan Africa as a place of negatives,",
-      "prosodyText": "But what is important about his writing is that it represents the beginning of‿a tradition of telling African stories in‿the West: A tradition of Sub-Saharan Africa as a place of negatives, ↘",
-      "targetWpm": 198
+      "end": 443.79,
+      "text": "But what is important about his writing is that it represents the beginning of a tradition of telling African stories in the West: A tradition of Sub-Saharan Africa as a place of negatives, of difference, of darkness,",
+      "prosodyText": "But what is important about his writing is that it represents the beginning of‿a tradition of telling African stories in‿the West: A tradition of Sub-Saharan Africa as a place of negatives, ↗ // of difference, ↗ / of darkness, ↘",
+      "targetWpm": 181
     },
     {
-      "start": 441.64,
+      "start": 443.82,
       "end": 451.1,
-      "text": "of difference, of darkness, of people who, in the words of the wonderful poet Rudyard Kipling, are \"half devil, half child.\"",
-      "prosodyText": "of difference, ↗ / of darkness, ↗ / of people who, ↗ / in‿the words of‿the wonderful poet Rudyard Kipling, ↗ / are \"half devil, ↗ / half child.\" ↘",
-      "targetWpm": 133
+      "text": "of people who, in the words of the wonderful poet Rudyard Kipling, are \"half devil, half child.\"",
+      "prosodyText": "of people who, ↗ / in‿the words of‿the wonderful poet Rudyard Kipling, ↗ / are \"half devil, ↗ / half child.\" ↘",
+      "targetWpm": 140
     },
     {
       "start": 452.37,
-      "end": 463.14,
-      "text": "And so, I began to realize that my American roommate must have throughout her life seen and heard different versions of this single story, as had a professor,",
-      "prosodyText": "And so, ↗ / I began to realize that my American roommate must have throughout her life seen and heard different versions of this single story, ↗ / as had a professor, ↘",
-      "targetWpm": 156
-    },
-    {
-      "start": 463.16,
       "end": 466.93,
-      "text": "who once told me that my novel was not \"authentically African.\"",
-      "prosodyText": "who once told me that my novel was not \"authentically African.\" ↘",
-      "targetWpm": 175
+      "text": "And so, I began to realize that my American roommate must have throughout her life seen and heard different versions of this single story, as had a professor, who once told me that my novel was not \"authentically African.\"",
+      "prosodyText": "And so, ↗ // I began to realize that my American roommate must have throughout her life seen and heard different versions of this single story, ↗ / as had a professor, ↗ / who once told me that my novel was not \"authentically African.\" ↘",
+      "targetWpm": 161
     },
     {
       "start": 468.03,
-      "end": 476.14,
-      "text": "Now, I was quite willing to contend that there were a number of things wrong with the novel, that it had failed in a number of places,",
-      "prosodyText": "Now, ↗ / I was quite willing to contend that there were‿a number of things wrong with‿the novel, ↗ / that it had failed in‿a number of places, ↘",
-      "targetWpm": 200
+      "end": 478.4,
+      "text": "Now, I was quite willing to contend that there were a number of things wrong with the novel, that it had failed in a number of places, but I had not quite imagined that it had failed",
+      "prosodyText": "Now, ↗ // I was quite willing to contend that there were‿a number of things wrong with‿the novel, ↗ / that it had failed in‿a number of places, ↗ / but I had not quite imagined that it had failed ↘",
+      "targetWpm": 210
     },
     {
-      "start": 476.16,
+      "start": 478.42,
       "end": 481.14,
-      "text": "but I had not quite imagined that it had failed at achieving something called African authenticity.",
-      "prosodyText": "but I had not quite imagined that it had failed at achieving something called African authenticity. ↘",
-      "targetWpm": 193
+      "text": "at achieving something called African authenticity.",
+      "prosodyText": "at achieving something called African authenticity. ↘",
+      "targetWpm": 132
     },
     {
       "start": 481.16,
@@ -4457,7 +4135,7 @@
       "start": 486.16,
       "end": 492.56,
       "text": "The professor told me that my characters were too much like him, an educated and middle-class man.",
-      "prosodyText": "The professor told me that my characters were too much like him, ↗ / an educated and middle-class man. ↘",
+      "prosodyText": "The professor told me that my characters were too much like him, ↗ // an educated and middle-class man. ↘",
       "targetWpm": 159
     },
     {
@@ -4492,14 +4170,14 @@
       "start": 507.16,
       "end": 510.15,
       "text": "A few years ago, I visited Mexico from the U.S.",
-      "prosodyText": "A few years ago, ↗ / I visited Mexico from‿the U.S. ↘",
+      "prosodyText": "A few years ago, ↗ // I visited Mexico from‿the U.S. ↘",
       "targetWpm": 201
     },
     {
       "start": 511.16,
       "end": 517.14,
       "text": "The political climate in the U.S. at the time was tense, and there were debates going on about immigration.",
-      "prosodyText": "The political climate in‿the U.S. at‿the time was tense, ↗ / and there were debates going on about immigration. ↘",
+      "prosodyText": "The political climate in‿the U.S. at‿the time was tense, ↗ // and there were debates going on about immigration. ↘",
       "targetWpm": 191
     },
     {
@@ -4520,7 +4198,7 @@
       "start": 534.32,
       "end": 544.13,
       "text": "I remember walking around on my first day in Guadalajara, watching the people going to work, rolling up tortillas in the marketplace, smoking, laughing.",
-      "prosodyText": "I remember walking around on my first day in Guadalajara, ↗ / watching the people going to work, ↗ / rolling up tortillas in‿the marketplace, ↗ / smoking, ↗ / laughing. ↘",
+      "prosodyText": "I remember walking around on my first day in Guadalajara, ↗ // watching the people going to work, ↗ / rolling up tortillas in‿the marketplace, ↗ / smoking, ↗ / laughing. ↘",
       "targetWpm": 147
     },
     {
@@ -4569,7 +4247,7 @@
       "start": 583.66,
       "end": 590.29,
       "text": "There is a word, an Igbo word, that I think about whenever I think about the power structures of the world, and it is \"nkali.\"",
-      "prosodyText": "There is‿a word, ↗ / an Igbo word, ↗ / that I think about whenever I think about the power structures of‿the world, ↗ / and it is \"nkali.\" ↘",
+      "prosodyText": "There is‿a word, ↗ // an Igbo word, ↗ / that I think about whenever I think about the power structures of‿the world, ↗ / and it is \"nkali.\" ↘",
       "targetWpm": 210
     },
     {
@@ -4581,23 +4259,16 @@
     },
     {
       "start": 595.71,
-      "end": 608.4,
-      "text": "Like our economic and political worlds, stories too are defined by the principle of nkali: How they are told, who tells them, when they're told, how many stories are told,",
-      "prosodyText": "Like our economic and political worlds, ↗ / stories too are defined by the principle of nkali: How they are told, ↗ / who tells them, ↗ / when they're told, ↗ / how many stories are told, ↘",
-      "targetWpm": 142
-    },
-    {
-      "start": 608.42,
       "end": 610.63,
-      "text": "are really dependent on power.",
-      "prosodyText": "are really dependent on power. ↘",
-      "targetWpm": 136
+      "text": "Like our economic and political worlds, stories too are defined by the principle of nkali: How they are told, who tells them, when they're told, how many stories are told, are really dependent on power.",
+      "prosodyText": "Like our economic and political worlds, ↗ / stories too are defined by the principle of nkali: How they are told, ↗ / who tells them, ↗ / when they're told, ↗ / how many stories are told, ↗ / are really dependent on power. ↘",
+      "targetWpm": 141
     },
     {
       "start": 612.16,
       "end": 619.14,
       "text": "Power is the ability not just to tell the story of another person, but to make it the definitive story of that person.",
-      "prosodyText": "Power is the ability not just to tell the story of another person, ↗ / but to make it the definitive story of that person. ↘",
+      "prosodyText": "Power is the ability not just to tell the story of another person, ↗ // but to make it the definitive story of that person. ↘",
       "targetWpm": 198
     },
     {
@@ -4611,7 +4282,7 @@
       "start": 630.64,
       "end": 640.14,
       "text": "Start the story with the arrows of the Native Americans, and not with the arrival of the British, and you have an entirely different story.",
-      "prosodyText": "Start the story with‿the arrows of‿the Native Americans, ↗ / and not with‿the arrival of‿the British, ↗ / and you have an entirely different story. ↘",
+      "prosodyText": "Start the story with‿the arrows of‿the Native Americans, ↗ // and not with‿the arrival of‿the British, ↗ / and you have an entirely different story. ↘",
       "targetWpm": 158
     },
     {
@@ -4646,22 +4317,15 @@
       "start": 685.16,
       "end": 688.14,
       "text": "Now, obviously I said this in a fit of mild irritation.",
-      "prosodyText": "Now, ↗ / obviously I said this in‿a fit of mild irritation. ↘",
+      "prosodyText": "Now, ↗ // obviously I said this in‿a fit of mild irritation. ↘",
       "targetWpm": 210
     },
     {
       "start": 690.16,
-      "end": 696.14,
-      "text": "But it would never have occurred to me to think that just because I had read a novel in which a character was a serial killer",
-      "prosodyText": "But it would never have occurred to me to think that just / because I had read a novel in which a character was‿a serial killer ↘",
-      "targetWpm": 210
-    },
-    {
-      "start": 696.16,
       "end": 700.14,
-      "text": "that he was somehow representative of all Americans.",
-      "prosodyText": "that he was somehow representative of all Americans. ↘",
-      "targetWpm": 121
+      "text": "But it would never have occurred to me to think that just because I had read a novel in which a character was a serial killer that he was somehow representative of all Americans.",
+      "prosodyText": "But it would never have occurred to me to think that just / because I had read a novel in which a character was‿a serial killer that he was somehow representative of all Americans. ↘",
+      "targetWpm": 204
     },
     {
       "start": 700.16,
@@ -4688,14 +4352,14 @@
       "start": 715.83,
       "end": 728.16,
       "text": "When I learned, some years ago, that writers were expected to have had really unhappy childhoods to be successful, I began to think about how I could invent horrible things my parents had done to me.",
-      "prosodyText": "When I learned, ↗ / some years ago, ↗ / that writers were expected to have had really unhappy childhoods to be successful, ↗ / I began to think about how I could invent horrible things my parents had done to me. ↘",
+      "prosodyText": "When I learned, ↗ // some years ago, ↗ / that writers were expected to have had really unhappy childhoods to be successful, ↗ / I began to think about how I could invent horrible things my parents had done to me. ↘",
       "targetWpm": 175
     },
     {
       "start": 730.16,
       "end": 737.14,
       "text": "But the truth is that I had a very happy childhood, full of laughter and love, in a very close-knit family.",
-      "prosodyText": "But the truth is that I had a very happy childhood, ↗ / full of laughter and love, ↗ / in‿a very close-knit family. ↘",
+      "prosodyText": "But the truth is that I had a very happy childhood, ↗ // full of laughter and love, ↗ / in‿a very close-knit family. ↘",
       "targetWpm": 181
     },
     {
@@ -4737,7 +4401,7 @@
       "start": 771.16,
       "end": 776.52,
       "text": "And most of all, a kind of normalized political fear invaded our lives.",
-      "prosodyText": "And most of all, ↗ / a kind of normalized political fear invaded our lives. ↘",
+      "prosodyText": "And most of all, ↗ // a kind of normalized political fear invaded our lives. ↘",
       "targetWpm": 146
     },
     {
@@ -4772,14 +4436,14 @@
       "start": 805.16,
       "end": 817.31,
       "text": "Of course, Africa is a continent full of catastrophes: There are immense ones, such as the horrific rapes in Congo and depressing ones, such as the fact that 5,000 people apply for one job vacancy in Nigeria.",
-      "prosodyText": "Of course, ↗ / Africa is‿a continent full of catastrophes: There are immense ones, ↗ / such as the horrific rapes in Congo and depressing ones, ↗ / such as the fact that 5,000 people apply for one job vacancy in Nigeria. ↘",
+      "prosodyText": "Of course, ↗ // Africa is‿a continent full of catastrophes: There are immense ones, ↗ / such as the horrific rapes in Congo and depressing ones, ↗ / such as the fact that 5,000 people apply for one job vacancy in Nigeria. ↘",
       "targetWpm": 183
     },
     {
       "start": 818.16,
       "end": 825.14,
       "text": "But there are other stories that are not about catastrophe, and it is very important, it is just as important, to talk about them.",
-      "prosodyText": "But there are other stories that are not about catastrophe, ↗ / and it is very important, ↗ / it is just as important, ↗ / to talk about them. ↘",
+      "prosodyText": "But there are other stories that are not about catastrophe, ↗ // and it is very important, ↗ / it is just as important, ↗ / to talk about them. ↘",
       "targetWpm": 206
     },
     {
@@ -4814,7 +4478,7 @@
       "start": 849.16,
       "end": 857.14,
       "text": "So what if before my Mexican trip, I had followed the immigration debate from both sides, the U.S. and the Mexican?",
-      "prosodyText": "So what if before my Mexican trip, ↗ / I had followed the immigration debate from both sides, ↗ / the U.S. and the Mexican? ↗",
+      "prosodyText": "So what if before my Mexican trip, ↗ // I had followed the immigration debate from both sides, ↗ / the U.S. and the Mexican? ↗",
       "targetWpm": 158
     },
     {
@@ -4905,14 +4569,14 @@
       "start": 926.06,
       "end": 932.64,
       "text": "She had not only read the book, but she had taken ownership of it and felt justified in telling me what to write in the sequel.",
-      "prosodyText": "She had not only read the book, ↗ / but she had taken ownership of‿it and felt justified in telling me what to write in‿the sequel. ↘",
+      "prosodyText": "She had not only read the book, ↗ // but she had taken ownership of‿it and felt justified in telling me what to write in‿the sequel. ↘",
       "targetWpm": 210
     },
     {
       "start": 933.74,
       "end": 943.16,
       "text": "Now, what if my roommate knew about my friend Funmi Iyanda, a fearless woman who hosts a TV show in Lagos, and is determined to tell the stories that we prefer to forget?",
-      "prosodyText": "Now, ↗ / what if my roommate knew about my friend Funmi Iyanda, ↗ / a fearless woman who hosts a TV show in Lagos, ↗ / and is determined to tell the stories that we prefer to forget? ↗",
+      "prosodyText": "Now, ↗ // what if my roommate knew about my friend Funmi Iyanda, ↗ / a fearless woman who hosts a TV show in Lagos, ↗ / and is determined to tell the stories that we prefer to forget? ↗",
       "targetWpm": 210
     },
     {
@@ -4924,31 +4588,17 @@
     },
     {
       "start": 950.16,
-      "end": 963.14,
-      "text": "What if my roommate knew about contemporary Nigerian music, talented people singing in English and Pidgin, and Igbo and Yoruba and Ijo, mixing influences from Jay-Z to Fela",
-      "prosodyText": "What if my roommate knew about contemporary Nigerian music, ↗ / talented people singing in English and Pidgin, ↗ / and Igbo and Yoruba and Ijo, ↗ / mixing influences from Jay-Z to Fela ↘",
-      "targetWpm": 129
-    },
-    {
-      "start": 963.16,
       "end": 965.34,
-      "text": "to Bob Marley to their grandfathers.",
-      "prosodyText": "to Bob Marley to their grandfathers. ↘",
-      "targetWpm": 165
+      "text": "What if my roommate knew about contemporary Nigerian music, talented people singing in English and Pidgin, and Igbo and Yoruba and Ijo, mixing influences from Jay-Z to Fela to Bob Marley to their grandfathers.",
+      "prosodyText": "What if my roommate knew about contemporary Nigerian music, ↗ / talented people singing in English and Pidgin, ↗ / and Igbo and Yoruba and Ijo, ↗ / mixing influences from Jay-Z to Fela to Bob Marley to their grandfathers. ↘",
+      "targetWpm": 134
     },
     {
       "start": 966.16,
-      "end": 975.14,
-      "text": "What if my roommate knew about the female lawyer who recently went to court in Nigeria to challenge a ridiculous law that required women to get their husband's consent",
-      "prosodyText": "What if my roommate knew about the female lawyer who recently went to court in Nigeria to challenge a ridiculous law that required women to get their husband's consent ↘",
-      "targetWpm": 194
-    },
-    {
-      "start": 975.16,
       "end": 978.14,
-      "text": "before renewing their passports?",
-      "prosodyText": "before renewing their passports? ↗",
-      "targetWpm": 81
+      "text": "What if my roommate knew about the female lawyer who recently went to court in Nigeria to challenge a ridiculous law that required women to get their husband's consent before renewing their passports?",
+      "prosodyText": "What if my roommate knew about the female lawyer who recently went to court in Nigeria to challenge a ridiculous law that required women to get their husband's consent before renewing their passports? ↗",
+      "targetWpm": 165
     },
     {
       "start": 978.16,
@@ -4973,44 +4623,37 @@
     },
     {
       "start": 1007.16,
-      "end": 1017.68,
-      "text": "Every time I am home I am confronted with the usual sources of irritation for most Nigerians: our failed infrastructure, our failed government, but also by the incredible resilience",
-      "prosodyText": "Every time I am home I am confronted with‿the usual sources of irritation for most Nigerians: our failed infrastructure, ↗ / our failed government, ↗ / but also by the incredible resilience ↘",
-      "targetWpm": 165
+      "end": 1021.14,
+      "text": "Every time I am home I am confronted with the usual sources of irritation for most Nigerians: our failed infrastructure, our failed government, but also by the incredible resilience of people who thrive despite the government,",
+      "prosodyText": "Every time I am home I am confronted with‿the usual sources of irritation for most Nigerians: our failed infrastructure, ↗ // our failed government, ↗ / but also by the incredible resilience of people who thrive despite the government, ↘",
+      "targetWpm": 155
     },
     {
-      "start": 1017.71,
-      "end": 1022.42,
-      "text": "of people who thrive despite the government, rather than because of it.",
-      "prosodyText": "of people who thrive despite the government, ↗ / rather than / because of‿it. ↘",
-      "targetWpm": 153
+      "start": 1021.16,
+      "end": 1022.66,
+      "text": "rather than because of it.",
+      "prosodyText": "rather than / because of‿it. ↘",
+      "targetWpm": 200
     },
     {
       "start": 1023.53,
       "end": 1033.55,
       "text": "I teach writing workshops in Lagos every summer, and it is amazing to me how many people apply, how many people are eager to write, to tell stories.",
-      "prosodyText": "I teach writing workshops in Lagos every summer, ↗ / and it is amazing to me how many people apply, ↗ / how many people are eager to write, ↗ / to tell stories. ↘",
+      "prosodyText": "I teach writing workshops in Lagos every summer, ↗ // and it is amazing to me how many people apply, ↗ / how many people are eager to write, ↗ / to tell stories. ↘",
       "targetWpm": 168
     },
     {
       "start": 1034.43,
-      "end": 1044.3,
-      "text": "My Nigerian publisher and I have just started a non-profit called Farafina Trust, and we have big dreams of building libraries and refurbishing libraries that already exist",
-      "prosodyText": "My Nigerian publisher and I have just started a non-profit called Farafina Trust, ↗ / and we have big dreams of building libraries and refurbishing libraries that already exist ↘",
-      "targetWpm": 164
+      "end": 1049.26,
+      "text": "My Nigerian publisher and I have just started a non-profit called Farafina Trust, and we have big dreams of building libraries and refurbishing libraries that already exist and providing books for state schools that don't have anything in their libraries,",
+      "prosodyText": "My Nigerian publisher and I have just started a non-profit called Farafina Trust, ↗ // and we have big dreams of building libraries and refurbishing libraries that already exist and providing books for state schools that don't have anything in their libraries, ↘",
+      "targetWpm": 162
     },
     {
-      "start": 1044.33,
-      "end": 1053.14,
-      "text": "and providing books for state schools that don't have anything in their libraries, and also of organizing lots and lots of workshops, in reading and writing,",
-      "prosodyText": "and providing books for state schools that don't have anything in their libraries, ↗ / and also of organizing lots and lots of workshops, ↗ / in reading and writing, ↘",
-      "targetWpm": 177
-    },
-    {
-      "start": 1053.16,
+      "start": 1049.28,
       "end": 1056.36,
-      "text": "for all the people who are eager to tell our many stories.",
-      "prosodyText": "for all the people who are eager to tell our many stories. ↘",
+      "text": "and also of organizing lots and lots of workshops, in reading and writing, for all the people who are eager to tell our many stories.",
+      "prosodyText": "and also of organizing lots and lots of workshops, ↗ / in reading and writing, ↗ / for all the people who are eager to tell our many stories. ↘",
       "targetWpm": 210
     },
     {
@@ -5052,22 +4695,15 @@
       "start": 1087.75,
       "end": 1096.69,
       "text": "\"They sat around, reading the book themselves, listening to me read the book, and a kind of paradise was regained.\"",
-      "prosodyText": "\"They sat around, ↗ / reading the book themselves, ↗ / listening to me read the book, ↗ / and a kind of paradise was regained.\" ↘",
+      "prosodyText": "\"They sat around, ↗ // reading the book themselves, ↗ / listening to me read the book, ↗ / and a kind of paradise was regained.\" ↘",
       "targetWpm": 134
     },
     {
       "start": 1097.74,
-      "end": 1108.6,
-      "text": "I would like to end with this thought: That when we reject the single story, when we realize that there is never a single story about any place,",
-      "prosodyText": "I would like to end with this thought: That when we reject the single story, ↗ / when we realize that there is never a single story about any place, ↘",
-      "targetWpm": 155
-    },
-    {
-      "start": 1108.63,
       "end": 1110.14,
-      "text": "we regain a kind of paradise.",
-      "prosodyText": "we regain a kind of paradise. ↘",
-      "targetWpm": 210
+      "text": "I would like to end with this thought: That when we reject the single story, when we realize that there is never a single story about any place, we regain a kind of paradise.",
+      "prosodyText": "I would like to end with this thought: That when we reject the single story, ↗ // when we realize that there is never a single story about any place, ↗ / we regain a kind of paradise. ↘",
+      "targetWpm": 165
     },
     {
       "start": 1110.86,
