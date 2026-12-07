@@ -21,26 +21,51 @@ export default function SpeechTeleprompterCanvas({
   const containerRef = useRef(null);
   const [userScrolledAway, setUserScrolledAway] = useState(false);
 
-  // Auto-scroll active line into center unless user manually scrolled away
-  useEffect(() => {
-    if (!autoScroll || userScrolledAway || !containerRef.current) return;
-    const activeCard = containerRef.current.querySelector(
-      `[data-speech-line-index="${activeLineIndex}"]`
-    );
-    if (activeCard) {
-      activeCard.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
-    }
-  }, [activeLineIndex, autoScroll, userScrolledAway]);
+  const scrollActiveLineIntoEyeZone = useCallback(
+    (behavior = 'smooth') => {
+      const container = containerRef.current;
+      if (!container) return;
+      const activeCard = container.querySelector(
+        `[data-speech-line-index="${activeLineIndex}"]`
+      );
+      if (!activeCard) return;
 
-  // Reset userScrolledAway when switching speech
+      // Position active line at ~28% from the top so upcoming lines roll upward naturally
+      const containerRect = container.getBoundingClientRect();
+      const cardRect = activeCard.getBoundingClientRect();
+      const relativeTop = cardRect.top - containerRect.top + container.scrollTop;
+      const targetScrollTop = Math.max(0, relativeTop - container.clientHeight * 0.28);
+
+      container.scrollTo({
+        top: targetScrollTop,
+        behavior
+      });
+    },
+    [activeLineIndex]
+  );
+
+  // Auto-roll upward whenever activeLineIndex advances
+  useEffect(() => {
+    if (!autoScroll || userScrolledAway) return;
+    scrollActiveLineIntoEyeZone('smooth');
+  }, [activeLineIndex, autoScroll, userScrolledAway, scrollActiveLineIntoEyeZone]);
+
+  // Reset userScrolledAway when switching speech or toggling autoScroll ON
   useEffect(() => {
     setUserScrolledAway(false);
-  }, [lines[0]?.text]);
+  }, [lines[0]?.text, autoScroll]);
 
-  const handleManualScrollIntent = useCallback(() => {
+  const handleWheelIntent = useCallback(
+    (e) => {
+      // Ignore tiny accidental trackpad micro-brushes
+      if (autoScroll && !userScrolledAway && Math.abs(e.deltaY) >= 24) {
+        setUserScrolledAway(true);
+      }
+    },
+    [autoScroll, userScrolledAway]
+  );
+
+  const handleTouchMoveIntent = useCallback(() => {
     if (autoScroll && !userScrolledAway) {
       setUserScrolledAway(true);
     }
@@ -48,17 +73,8 @@ export default function SpeechTeleprompterCanvas({
 
   const handleResumeSync = useCallback(() => {
     setUserScrolledAway(false);
-    if (!containerRef.current) return;
-    const activeCard = containerRef.current.querySelector(
-      `[data-speech-line-index="${activeLineIndex}"]`
-    );
-    if (activeCard) {
-      activeCard.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
-    }
-  }, [activeLineIndex]);
+    scrollActiveLineIntoEyeZone('smooth');
+  }, [scrollActiveLineIntoEyeZone]);
 
   const activeLine = lines[activeLineIndex];
   const activeDuration = activeLine ? Math.max(0.5, (activeLine.end || 0) - (activeLine.start || 0)) : 1;
@@ -128,12 +144,12 @@ export default function SpeechTeleprompterCanvas({
         </div>
       )}
 
-      {/* Full-Transcript Clean Flow Teleprompter List */}
+      {/* Full-Transcript Clean Flow Teleprompter List (bottom padding lets last lines roll up cleanly) */}
       <div
         ref={containerRef}
-        onWheel={handleManualScrollIntent}
-        onTouchMove={handleManualScrollIntent}
-        className="flex-1 overflow-y-auto px-2.5 py-3 sm:px-6 sm:py-4 space-y-1.5"
+        onWheel={handleWheelIntent}
+        onTouchMove={handleTouchMoveIntent}
+        className="flex-1 overflow-y-auto px-2.5 pt-3 pb-[45vh] sm:px-6 sm:pt-4 space-y-1.5"
       >
         {lines.map((line) => (
           <SpeechTeleprompterLineCard
