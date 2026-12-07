@@ -83,7 +83,7 @@ export const FEATURE_REGISTRY = [
     category: 'practice_tools',
     targetSkills: ['speaking', 'listening'],
     title: 'Phòng Luyện Diễn Thuyết & Teleprompter YouTube (/speech)',
-    shortDesc: 'Studio toàn màn hình luyện diễn thuyết qua video YouTube (TED Talks, Stanford Commencement, Keynote) với 100% transcript chạy đuổi (Teleprompter), ký hiệu ngắt nhịp (/ và //), lên xuống giọng (↗ ↘), nhấn từ quyền lực và nối âm.',
+    shortDesc: 'Studio toàn màn hình luyện diễn thuyết miễn phí qua 50 bài nói kinh điển trên YouTube (TED Talks, Diễn văn tốt nghiệp, Keynote, Hùng biện) với 100% transcript tự chạy đuổi (Teleprompter), ký hiệu ngắt nhịp (/ và //), lên xuống giọng (↗ ↘) và nối âm.',
     icon: 'Mic',
     shortcut: null,
     updatedAt: '2026-12-06',

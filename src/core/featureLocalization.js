@@ -46,7 +46,7 @@ export const BADGE_LOCALIZATION_EN = {
 export const FEATURE_LOCALIZATION_EN = {
   'feat-speech-oratory-studio': {
     title: 'Speech & Oratory Teleprompter Studio (/speech)',
-    shortDesc: 'Fullscreen YouTube public-speaking studio (TED Talks, Commencement Speeches, Keynotes) featuring a 100% full-transcript teleprompter with breath pauses (/), dramatic pauses (//), pitch contours (↗ ↘), power stress, and linking cues.',
+    shortDesc: 'Free fullscreen YouTube public-speaking studio featuring 50 iconic speeches (TED Talks, Commencement Speeches, Keynotes, Civic Oratory) with an auto-rolling full-transcript teleprompter, breath pauses (/), dramatic pauses (//), pitch contours (↗ ↘), and linking cues.',
     badge: 'New Release',
     highlights: [
       'Full-Transcript Teleprompter (/speech): Displays the complete speech script upfront with smooth auto-scrolling synced to the YouTube video at 0.75x - 1.15x speed.',

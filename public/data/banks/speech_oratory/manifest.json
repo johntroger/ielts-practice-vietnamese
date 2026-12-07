@@ -1,0 +1,1986 @@
+{
+  "version": 1,
+  "totalExpansion": 45,
+  "items": [
+    {
+      "id": "speech-ken-robinson-creativity",
+      "categoryId": "ted_talk",
+      "title": "Do Schools Kill Creativity?",
+      "titleEn": "Do Schools Kill Creativity?",
+      "titleVi": "Trường Học Có Giết Chết Sự Sáng Tạo?",
+      "speaker": "Sir Ken Robinson",
+      "eventEn": "TED2006",
+      "eventVi": "Diễn đàn TED2006",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Witty & Story-Driven",
+      "accentVi": "Anh-Anh • Hóm Hỉnh & Giàu Hình Ảnh",
+      "youtubeId": "iG9CE55wbtY",
+      "audioDuration": 1203,
+      "pedagogicalFocusEn": "Practice Sir Ken Robinson's natural phrasing, breath pauses (/), and pitch contours across the full 20-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Sir Ken Robinson xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 58,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 127,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 190,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 232,
+      "shardIndex": 0,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-amy-cuddy-body-language",
+      "categoryId": "ted_talk",
+      "title": "Your Body Language May Shape Who You Are",
+      "titleEn": "Your Body Language May Shape Who You Are",
+      "titleVi": "Ngôn Ngữ Cơ Thể Định Hình Con Người Bạn",
+      "speaker": "Amy Cuddy",
+      "eventEn": "TEDGlobal 2012",
+      "eventVi": "Diễn đàn TEDGlobal 2012",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Empathetic & Clear",
+      "accentVi": "Giọng Mỹ • Chân Thành & Rõ Ràng",
+      "youtubeId": "Ks-_Mh1QhMc",
+      "audioDuration": 1263,
+      "pedagogicalFocusEn": "Practice Amy Cuddy's natural phrasing, breath pauses (/), and pitch contours across the full 21-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Amy Cuddy xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 60,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 133,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 199,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 243,
+      "shardIndex": 0,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-brene-brown-vulnerability",
+      "categoryId": "ted_talk",
+      "title": "The Power of Vulnerability",
+      "titleEn": "The Power of Vulnerability",
+      "titleVi": "Sức Mạnh Của Sự Tổn Thương",
+      "speaker": "Brené Brown",
+      "eventEn": "TEDxHouston 2010",
+      "eventVi": "TEDxHouston 2010",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "American • Warm & Conversational",
+      "accentVi": "Giọng Mỹ • Ấm Áp & Gần Gũi",
+      "youtubeId": "iCvmsMzlF7o",
+      "audioDuration": 1250,
+      "pedagogicalFocusEn": "Practice Brené Brown's natural phrasing, breath pauses (/), and pitch contours across the full 21-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Brené Brown xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 53,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 117,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 174,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 213,
+      "shardIndex": 0,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-julian-treasure-listen",
+      "categoryId": "ted_talk",
+      "title": "How to Speak So That People Want to Listen",
+      "titleEn": "How to Speak So That People Want to Listen",
+      "titleVi": "Cách Nói Để Người Khác Muốn Lắng Nghe",
+      "speaker": "Julian Treasure",
+      "eventEn": "TEDGlobal 2013",
+      "eventVi": "Diễn đàn TEDGlobal 2013",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Vocal Mastery",
+      "accentVi": "Anh-Anh • Chuẩn Mực Thanh Giọng",
+      "youtubeId": "eIho2S0ZahI",
+      "audioDuration": 598,
+      "pedagogicalFocusEn": "Practice Julian Treasure's natural phrasing, breath pauses (/), and pitch contours across the full 10-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Julian Treasure xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 32,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 70,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 104,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 128,
+      "shardIndex": 0,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-tim-urban-procrastinator",
+      "categoryId": "ted_talk",
+      "title": "Inside the Mind of a Master Procrastinator",
+      "titleEn": "Inside the Mind of a Master Procrastinator",
+      "titleVi": "Bên Trong Tâm Trí Kẻ Trì Hoãn Bậc Thầy",
+      "speaker": "Tim Urban",
+      "eventEn": "TED2016",
+      "eventVi": "Diễn đàn TED2016",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Fast & Humorous",
+      "accentVi": "Giọng Mỹ • Nhanh Nhẹn & Hài Hước",
+      "youtubeId": "arj7oStGLkU",
+      "audioDuration": 844,
+      "pedagogicalFocusEn": "Practice Tim Urban's natural phrasing, breath pauses (/), and pitch contours across the full 14-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Tim Urban xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 36,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 79,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 118,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 144,
+      "shardIndex": 0,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-dan-pink-motivation",
+      "categoryId": "ted_talk",
+      "title": "The Puzzle of Motivation",
+      "titleEn": "The Puzzle of Motivation",
+      "titleVi": "Bài Toán Về Động Lực Làm Việc",
+      "speaker": "Dan Pink",
+      "eventEn": "TEDGlobal 2009",
+      "eventVi": "Diễn đàn TEDGlobal 2009",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Persuasive & Crisp",
+      "accentVi": "Giọng Mỹ • Thuyết Phục & Sắc Sảo",
+      "youtubeId": "rrkrvAUbU9Y",
+      "audioDuration": 1117,
+      "pedagogicalFocusEn": "Practice Dan Pink's natural phrasing, breath pauses (/), and pitch contours across the full 19-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Dan Pink xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 50,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 111,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 165,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 202,
+      "shardIndex": 0,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-angela-duckworth-grit",
+      "categoryId": "ted_talk",
+      "title": "Grit: The Power of Passion and Perseverance",
+      "titleEn": "Grit: The Power of Passion and Perseverance",
+      "titleVi": "Grit: Sức Mạnh Của Đam Mê & Bền Bỉ",
+      "speaker": "Angela Duckworth",
+      "eventEn": "TED Talks Education 2013",
+      "eventVi": "TED Giáo Dục 2013",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Crisp & Academic",
+      "accentVi": "Giọng Mỹ • Rành Mạch & Học Thuật",
+      "youtubeId": "H14bBuluwB8",
+      "audioDuration": 373,
+      "pedagogicalFocusEn": "Practice Angela Duckworth's natural phrasing, breath pauses (/), and pitch contours across the full 6-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Angela Duckworth xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 13,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 30,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 45,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 55,
+      "shardIndex": 0,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-shawn-achor-happy-secret",
+      "categoryId": "ted_talk",
+      "title": "The Happy Secret to Better Work",
+      "titleEn": "The Happy Secret to Better Work",
+      "titleVi": "Bí Mật Hạnh Phúc Giúp Làm Việc Tốt Hơn",
+      "speaker": "Shawn Achor",
+      "eventEn": "TEDxBloomington 2011",
+      "eventVi": "TEDxBloomington 2011",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • High-Energy",
+      "accentVi": "Giọng Mỹ • Năng Lượng Cao",
+      "youtubeId": "fLJsdqxnZb0",
+      "audioDuration": 741,
+      "pedagogicalFocusEn": "Practice Shawn Achor's natural phrasing, breath pauses (/), and pitch contours across the full 12-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Shawn Achor xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 34,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 74,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 111,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 136,
+      "shardIndex": 0,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-jill-bolte-taylor-stroke",
+      "categoryId": "ted_talk",
+      "title": "My Stroke of Insight",
+      "titleEn": "My Stroke of Insight",
+      "titleVi": "Khoảnh Khắc Giác Ngộ Từ Cơn Đột Quỵ",
+      "speaker": "Jill Bolte Taylor",
+      "eventEn": "TED2008",
+      "eventVi": "Diễn đàn TED2008",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Dramatic & Vivid",
+      "accentVi": "Giọng Mỹ • Kịch Tính & Sống Động",
+      "youtubeId": "UyyjU8fzEYU",
+      "audioDuration": 1211,
+      "pedagogicalFocusEn": "Practice Jill Bolte Taylor's natural phrasing, breath pauses (/), and pitch contours across the full 20-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Jill Bolte Taylor xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 40,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 89,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 133,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 163,
+      "shardIndex": 0,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-susan-cain-introverts",
+      "categoryId": "ted_talk",
+      "title": "The Power of Introverts",
+      "titleEn": "The Power of Introverts",
+      "titleVi": "Sức Mạnh Của Người Hướng Nội",
+      "speaker": "Susan Cain",
+      "eventEn": "TED2012",
+      "eventVi": "Diễn đàn TED2012",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Calm & Thoughtful",
+      "accentVi": "Giọng Mỹ • Điềm Tĩnh & Sâu Sắc",
+      "youtubeId": "c0KYU2j0TM4",
+      "audioDuration": 1144,
+      "pedagogicalFocusEn": "Practice Susan Cain's natural phrasing, breath pauses (/), and pitch contours across the full 19-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Susan Cain xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 43,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 95,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 141,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 173,
+      "shardIndex": 1,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-kelly-mcgonigal-stress",
+      "categoryId": "ted_talk",
+      "title": "How to Make Stress Your Friend",
+      "titleEn": "How to Make Stress Your Friend",
+      "titleVi": "Cách Biến Áp Lực Thành Bạn Đồng Hành",
+      "speaker": "Kelly McGonigal",
+      "eventEn": "TEDGlobal 2013",
+      "eventVi": "Diễn đàn TEDGlobal 2013",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Clear & Engaging",
+      "accentVi": "Giọng Mỹ • Rõ Ràng & Lôi Cuốn",
+      "youtubeId": "RcGyVTAoXEU",
+      "audioDuration": 869,
+      "pedagogicalFocusEn": "Practice Kelly McGonigal's natural phrasing, breath pauses (/), and pitch contours across the full 14-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Kelly McGonigal xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 32,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 71,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 106,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 130,
+      "shardIndex": 1,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-elizabeth-gilbert-creativity",
+      "categoryId": "ted_talk",
+      "title": "Your Elusive Creative Genius",
+      "titleEn": "Your Elusive Creative Genius",
+      "titleVi": "Thiên Tài Sáng Tạo Ẩn Giấu Trong Bạn",
+      "speaker": "Elizabeth Gilbert",
+      "eventEn": "TED2009",
+      "eventVi": "Diễn đàn TED2009",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Literary & Expressive",
+      "accentVi": "Giọng Mỹ • Giàu Chất Văn & Biểu Cảm",
+      "youtubeId": "86x-u-tz0MA",
+      "audioDuration": 1169,
+      "pedagogicalFocusEn": "Practice Elizabeth Gilbert's natural phrasing, breath pauses (/), and pitch contours across the full 19-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Elizabeth Gilbert xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 46,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 101,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 150,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 184,
+      "shardIndex": 1,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-sam-berns-happy-life",
+      "categoryId": "ted_talk",
+      "title": "My Philosophy for a Happy Life",
+      "titleEn": "My Philosophy for a Happy Life",
+      "titleVi": "Triết Lý Cho Một Cuộc Đời Hạnh Phúc",
+      "speaker": "Sam Berns",
+      "eventEn": "TEDxMidAtlantic 2013",
+      "eventVi": "TEDxMidAtlantic 2013",
+      "bandTarget": "7.0 - 8.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Sincere & Inspiring",
+      "accentVi": "Giọng Mỹ • Chân Thành & Truyền Cảm Hứng",
+      "youtubeId": "36m1o-tM05g",
+      "audioDuration": 765,
+      "pedagogicalFocusEn": "Practice Sam Berns's natural phrasing, breath pauses (/), and pitch contours across the full 13-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Sam Berns xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 23,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 51,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 76,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 93,
+      "shardIndex": 1,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-celeste-headlee-conversation",
+      "categoryId": "ted_talk",
+      "title": "10 Ways to Have a Better Conversation",
+      "titleEn": "10 Ways to Have a Better Conversation",
+      "titleVi": "10 Cách Để Có Cuộc Trò Chuyện Tuyệt Vời Hơn",
+      "speaker": "Celeste Headlee",
+      "eventEn": "TEDxCreativeCoast 2015",
+      "eventVi": "TEDxCreativeCoast 2015",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Broadcast Clarity",
+      "accentVi": "Giọng Mỹ • Chuẩn Phát Thanh Viên",
+      "youtubeId": "R1vskiVDwl4",
+      "audioDuration": 704,
+      "pedagogicalFocusEn": "Practice Celeste Headlee's natural phrasing, breath pauses (/), and pitch contours across the full 12-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Celeste Headlee xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 33,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 74,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 110,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 135,
+      "shardIndex": 1,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-robert-waldinger-good-life",
+      "categoryId": "ted_talk",
+      "title": "What Makes a Good Life?",
+      "titleEn": "What Makes a Good Life?",
+      "titleVi": "Điều Gì Tạo Nên Một Cuộc Đời Tốt Đẹp?",
+      "speaker": "Robert Waldinger",
+      "eventEn": "TEDxBeaconStreet 2015",
+      "eventVi": "TEDxBeaconStreet 2015",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Warm & Reflective",
+      "accentVi": "Giọng Mỹ • Ấm Áp & Chiêm Nghiệm",
+      "youtubeId": "8KkKuTCFvzI",
+      "audioDuration": 767,
+      "pedagogicalFocusEn": "Practice Robert Waldinger's natural phrasing, breath pauses (/), and pitch contours across the full 13-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Robert Waldinger xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 22,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 50,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 74,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 91,
+      "shardIndex": 1,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-hans-rosling-best-stats",
+      "categoryId": "ted_talk",
+      "title": "The Best Stats You've Ever Seen",
+      "titleEn": "The Best Stats You've Ever Seen",
+      "titleVi": "Những Thống Kê Tuyệt Vời Nhất Bạn Từng Thấy",
+      "speaker": "Hans Rosling",
+      "eventEn": "TED2006",
+      "eventVi": "Diễn đàn TED2006",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "intl",
+      "accentEn": "Swedish-International • Energetic",
+      "accentVi": "Anh-Quốc Tế • Sôi Nổi & Dễ Hiểu",
+      "youtubeId": "hVimVzgtD6w",
+      "audioDuration": 1236,
+      "pedagogicalFocusEn": "Practice Hans Rosling's natural phrasing, breath pauses (/), and pitch contours across the full 21-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Hans Rosling xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 18,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 41,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 61,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 75,
+      "shardIndex": 1,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-adam-grant-originals",
+      "categoryId": "ted_talk",
+      "title": "The Surprising Habits of Original Thinkers",
+      "titleEn": "The Surprising Habits of Original Thinkers",
+      "titleVi": "Thói Quen Bất Ngờ Của Người Tư Duy Độc Lập",
+      "speaker": "Adam Grant",
+      "eventEn": "TED2016",
+      "eventVi": "Diễn đàn TED2016",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Structured & Crisp",
+      "accentVi": "Giọng Mỹ • Mạch Lạc & Rõ Ràng",
+      "youtubeId": "fxbCHn6gE3U",
+      "audioDuration": 925,
+      "pedagogicalFocusEn": "Practice Adam Grant's natural phrasing, breath pauses (/), and pitch contours across the full 15-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Adam Grant xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 40,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 89,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 132,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 162,
+      "shardIndex": 1,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-sal-khan-education",
+      "categoryId": "ted_talk",
+      "title": "Let's Use Video to Reinvent Education",
+      "titleEn": "Let's Use Video to Reinvent Education",
+      "titleVi": "Dùng Video Để Tái Định Hình Giáo Dục",
+      "speaker": "Sal Khan",
+      "eventEn": "TED2011",
+      "eventVi": "Diễn đàn TED2011",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Clear & Analytical",
+      "accentVi": "Giọng Mỹ • Rõ Ràng & Phân Tích",
+      "youtubeId": "nTFEUsudhfs",
+      "audioDuration": 1227,
+      "pedagogicalFocusEn": "Practice Sal Khan's natural phrasing, breath pauses (/), and pitch contours across the full 20-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Sal Khan xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 52,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 114,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 171,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 209,
+      "shardIndex": 1,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-david-christian-history",
+      "categoryId": "ted_talk",
+      "title": "The History of Our World in 18 Minutes",
+      "titleEn": "The History of Our World in 18 Minutes",
+      "titleVi": "Lịch Sử Thế Giới Trong 18 Phút",
+      "speaker": "David Christian",
+      "eventEn": "TED2011",
+      "eventVi": "Diễn đàn TED2011",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British-Australian • Grand Narrative",
+      "accentVi": "Anh-Úc • Giọng Kể Sử Thi Cuốn Hút",
+      "youtubeId": "yqc9zX04DXs",
+      "audioDuration": 1061,
+      "pedagogicalFocusEn": "Practice David Christian's natural phrasing, breath pauses (/), and pitch contours across the full 18-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của David Christian xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 43,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 95,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 142,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 174,
+      "shardIndex": 2,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-jia-jiang-rejection",
+      "categoryId": "ted_talk",
+      "title": "What I Learned from 100 Days of Rejection",
+      "titleEn": "What I Learned from 100 Days of Rejection",
+      "titleVi": "Bài Học Từ 100 Ngày Bị Từ Chối",
+      "speaker": "Jia Jiang",
+      "eventEn": "TEDxAustin 2015",
+      "eventVi": "TEDxAustin 2015",
+      "bandTarget": "7.0 - 8.0",
+      "accentGroup": "intl",
+      "accentEn": "International-American • Charming & Clear",
+      "accentVi": "Anh-Quốc Tế • Duyên Dáng & Dễ Nghe",
+      "youtubeId": "-vZXgApsPCQ",
+      "audioDuration": 932,
+      "pedagogicalFocusEn": "Practice Jia Jiang's natural phrasing, breath pauses (/), and pitch contours across the full 16-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Jia Jiang xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 53,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 117,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 175,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 214,
+      "shardIndex": 2,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-mel-robbins-5sec",
+      "categoryId": "ted_talk",
+      "title": "How to Stop Screwing Yourself Over",
+      "titleEn": "How to Stop Screwing Yourself Over",
+      "titleVi": "Cách Ngừng Tự Hủy Hoại Bản Thân",
+      "speaker": "Mel Robbins",
+      "eventEn": "TEDxSF 2011",
+      "eventVi": "TEDxSF 2011",
+      "bandTarget": "7.0 - 8.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Direct & Punchy",
+      "accentVi": "Giọng Mỹ • Trực Diện & Mạnh Mẽ",
+      "youtubeId": "Lp7E973zozc",
+      "audioDuration": 1300,
+      "pedagogicalFocusEn": "Practice Mel Robbins's natural phrasing, breath pauses (/), and pitch contours across the full 22-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Mel Robbins xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 56,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 123,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 183,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 224,
+      "shardIndex": 2,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-esther-perel-desire",
+      "categoryId": "ted_talk",
+      "title": "The Secret to Desire in a Long-Term Relationship",
+      "titleEn": "The Secret to Desire in a Long-Term Relationship",
+      "titleVi": "Bí Mật Của Khao Khát Trong Mối Quan Hệ Dài Lâu",
+      "speaker": "Esther Perel",
+      "eventEn": "TED2013",
+      "eventVi": "Diễn đàn TED2013",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "intl",
+      "accentEn": "European-International • Expressive & Nuanced",
+      "accentVi": "Anh-Châu Âu • Tinh Tế & Giàu Cảm Xúc",
+      "youtubeId": "sa0RUmGTCYY",
+      "audioDuration": 1150,
+      "pedagogicalFocusEn": "Practice Esther Perel's natural phrasing, breath pauses (/), and pitch contours across the full 19-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Esther Perel xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 48,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 105,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 157,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 192,
+      "shardIndex": 2,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-pamela-meyer-liar",
+      "categoryId": "ted_talk",
+      "title": "How to Spot a Liar",
+      "titleEn": "How to Spot a Liar",
+      "titleVi": "Cách Nhận Biết Một Kẻ Nói Dối",
+      "speaker": "Pamela Meyer",
+      "eventEn": "TEDGlobal 2011",
+      "eventVi": "Diễn đàn TEDGlobal 2011",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Sharp & Investigative",
+      "accentVi": "Giọng Mỹ • Sắc Sảo & Lôi Cuốn",
+      "youtubeId": "P_6vDLq64gE",
+      "audioDuration": 1130,
+      "pedagogicalFocusEn": "Practice Pamela Meyer's natural phrasing, breath pauses (/), and pitch contours across the full 19-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Pamela Meyer xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 58,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 128,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 191,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 233,
+      "shardIndex": 2,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-barry-schwartz-choice",
+      "categoryId": "ted_talk",
+      "title": "The Paradox of Choice",
+      "titleEn": "The Paradox of Choice",
+      "titleVi": "Nghịch Lý Của Sự Lựa Chọn",
+      "speaker": "Barry Schwartz",
+      "eventEn": "TEDGlobal 2005",
+      "eventVi": "Diễn đàn TEDGlobal 2005",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Academic & Witty",
+      "accentVi": "Giọng Mỹ • Học Thuật & Dí Dỏm",
+      "youtubeId": "VO6XEQIsCoM",
+      "audioDuration": 1223,
+      "pedagogicalFocusEn": "Practice Barry Schwartz's natural phrasing, breath pauses (/), and pitch contours across the full 20-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Barry Schwartz xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 48,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 106,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 159,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 194,
+      "shardIndex": 2,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-mihaly-flow-happiness",
+      "categoryId": "ted_talk",
+      "title": "Flow, the Secret to Happiness",
+      "titleEn": "Flow, the Secret to Happiness",
+      "titleVi": "Trạng Thái Dòng Chảy — Bí Mật Của Hạnh Phúc",
+      "speaker": "Mihaly Csikszentmihalyi",
+      "eventEn": "TED2004",
+      "eventVi": "Diễn đàn TED2004",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "intl",
+      "accentEn": "European-American • Thoughtful & Calm",
+      "accentVi": "Anh-Quốc Tế • Sâu Lắng & Trí Tuệ",
+      "youtubeId": "fXIeFJCqsPs",
+      "audioDuration": 1136,
+      "pedagogicalFocusEn": "Practice Mihaly Csikszentmihalyi's natural phrasing, breath pauses (/), and pitch contours across the full 19-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Mihaly Csikszentmihalyi xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 29,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 63,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 95,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 116,
+      "shardIndex": 2,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-esther-perel-infidelity",
+      "categoryId": "ted_talk",
+      "title": "Rethinking Infidelity",
+      "titleEn": "Rethinking Infidelity",
+      "titleVi": "Nhìn Nhận Lại Sự Phản Bội",
+      "speaker": "Esther Perel",
+      "eventEn": "TED2015",
+      "eventVi": "Diễn đàn TED2015",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "intl",
+      "accentEn": "European-International • Poised & Deep",
+      "accentVi": "Anh-Châu Âu • Sâu Sắc & Đĩnh Đạc",
+      "youtubeId": "P2AUat93a8Q",
+      "audioDuration": 1291,
+      "pedagogicalFocusEn": "Practice Esther Perel's natural phrasing, breath pauses (/), and pitch contours across the full 22-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Esther Perel xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 40,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 88,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 131,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 160,
+      "shardIndex": 2,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-jk-rowling-harvard",
+      "categoryId": "commencement",
+      "title": "The Fringe Benefits of Failure",
+      "titleEn": "The Fringe Benefits of Failure",
+      "titleVi": "Những Lợi Ích Bất Ngờ Của Thất Bại",
+      "speaker": "J.K. Rowling",
+      "eventEn": "Harvard Commencement (2008)",
+      "eventVi": "Lễ Tốt Nghiệp Harvard (2008)",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Literary & Poised",
+      "accentVi": "Anh-Anh • Trang Nhã & Giàu Chất Văn",
+      "youtubeId": "wHGqp8lz36c",
+      "audioDuration": 1259,
+      "pedagogicalFocusEn": "Practice J.K. Rowling's natural phrasing, breath pauses (/), and pitch contours across the full 21-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của J.K. Rowling xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 29,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 63,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 95,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 116,
+      "shardIndex": 2,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-jim-carrey-miu",
+      "categoryId": "commencement",
+      "title": "Choose Love Over Fear",
+      "titleEn": "Choose Love Over Fear",
+      "titleVi": "Hãy Chọn Tình Yêu Thay Vì Nỗi Sợ",
+      "speaker": "Jim Carrey",
+      "eventEn": "Maharishi University Commencement (2014)",
+      "eventVi": "Lễ Tốt Nghiệp ĐH Maharishi (2014)",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "North American • Expressive & Heartfelt",
+      "accentVi": "Bắc Mỹ • Giàu Cảm Xúc & Hài Hước",
+      "youtubeId": "V80-gPkpH6M",
+      "audioDuration": 1568,
+      "pedagogicalFocusEn": "Practice Jim Carrey's natural phrasing, breath pauses (/), and pitch contours across the full 26-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Jim Carrey xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 49,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 109,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 163,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 199,
+      "shardIndex": 3,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-conan-obrien-dartmouth",
+      "categoryId": "commencement",
+      "title": "Embrace Failure and Reinvent Yourself",
+      "titleEn": "Embrace Failure and Reinvent Yourself",
+      "titleVi": "Đón Nhận Thất Bại & Tái Tạo Bản Thân",
+      "speaker": "Conan O'Brien",
+      "eventEn": "Dartmouth Commencement (2011)",
+      "eventVi": "Lễ Tốt Nghiệp Dartmouth (2011)",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "American • Sharp Wit & Warmth",
+      "accentVi": "Giọng Mỹ • Hóm Hỉnh & Sắc Bén",
+      "youtubeId": "ELC_e2QBQMk",
+      "audioDuration": 1473,
+      "pedagogicalFocusEn": "Practice Conan O'Brien's natural phrasing, breath pauses (/), and pitch contours across the full 25-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Conan O'Brien xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 20,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 45,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 68,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 83,
+      "shardIndex": 3,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-oprah-harvard",
+      "categoryId": "commencement",
+      "title": "How to Build a Meaningful Life",
+      "titleEn": "How to Build a Meaningful Life",
+      "titleVi": "Cách Xây Dựng Một Cuộc Đời Ý Nghĩa",
+      "speaker": "Oprah Winfrey",
+      "eventEn": "Harvard Commencement (2013)",
+      "eventVi": "Lễ Tốt Nghiệp Harvard (2013)",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "American • Soulful & Cadenced",
+      "accentVi": "Giọng Mỹ • Truyền Cảm & Nhịp Nhàng",
+      "youtubeId": "GMWFieBGR7c",
+      "audioDuration": 1738,
+      "pedagogicalFocusEn": "Practice Oprah Winfrey's natural phrasing, breath pauses (/), and pitch contours across the full 29-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Oprah Winfrey xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 55,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 122,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 182,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 223,
+      "shardIndex": 3,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-arnold-6-rules",
+      "categoryId": "commencement",
+      "title": "6 Rules of Success",
+      "titleEn": "6 Rules of Success",
+      "titleVi": "6 Nguyên Tắc Để Thành Công",
+      "speaker": "Arnold Schwarzenegger",
+      "eventEn": "USC Commencement (2009)",
+      "eventVi": "Lễ Tốt Nghiệp USC (2009)",
+      "bandTarget": "7.0 - 8.0",
+      "accentGroup": "intl",
+      "accentEn": "Austrian-American • Bold & Emphatic",
+      "accentVi": "Anh-Quốc Tế • Dứt Khoát & Đầy Khí Thế",
+      "youtubeId": "EyhOmBPtGNM",
+      "audioDuration": 268,
+      "pedagogicalFocusEn": "Practice Arnold Schwarzenegger's natural phrasing, breath pauses (/), and pitch contours across the full 4-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Arnold Schwarzenegger xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 4,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 9,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 13,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 17,
+      "shardIndex": 3,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-randy-pausch-last-lecture",
+      "categoryId": "commencement",
+      "title": "Really Achieving Your Childhood Dreams",
+      "titleEn": "Really Achieving Your Childhood Dreams",
+      "titleVi": "Thực Sự Chạm Tới Ước Mơ Tuổi Thơ",
+      "speaker": "Randy Pausch",
+      "eventEn": "Carnegie Mellon Last Lecture (2007)",
+      "eventVi": "Bài Giảng Cuối Cùng Tại CMU (2007)",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Warm & Uplifting",
+      "accentVi": "Giọng Mỹ • Ấm Áp & Lạc Quan",
+      "youtubeId": "ji5_MqicxSo",
+      "audioDuration": 4587,
+      "pedagogicalFocusEn": "Practice Randy Pausch's natural phrasing, breath pauses (/), and pitch contours across the full 76-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Randy Pausch xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 229,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 505,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 753,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 919,
+      "shardIndex": 3,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-sheryl-sandberg-lean-in",
+      "categoryId": "keynote",
+      "title": "Why We Have Too Few Women Leaders",
+      "titleEn": "Why We Have Too Few Women Leaders",
+      "titleVi": "Vì Sao Có Quá Ít Nữ Lãnh Đạo",
+      "speaker": "Sheryl Sandberg",
+      "eventEn": "TEDWomen 2010",
+      "eventVi": "Diễn đàn TEDWomen 2010",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Executive & Clear",
+      "accentVi": "Giọng Mỹ • Chuẩn Lãnh Đạo Doanh Nghiệp",
+      "youtubeId": "18uDutylDa4",
+      "audioDuration": 928,
+      "pedagogicalFocusEn": "Practice Sheryl Sandberg's natural phrasing, breath pauses (/), and pitch contours across the full 15-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Sheryl Sandberg xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 41,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 90,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 135,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 165,
+      "shardIndex": 3,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-tony-robbins-why",
+      "categoryId": "keynote",
+      "title": "Why We Do What We Do",
+      "titleEn": "Why We Do What We Do",
+      "titleVi": "Lý Do Đằng Sau Mọi Hành Động Của Chúng Ta",
+      "speaker": "Tony Robbins",
+      "eventEn": "TED2006",
+      "eventVi": "Diễn đàn TED2006",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Dynamic & Intense",
+      "accentVi": "Giọng Mỹ • Mạnh Mẽ & Đầy Lửa",
+      "youtubeId": "Cqbleas1mmo",
+      "audioDuration": 1264,
+      "pedagogicalFocusEn": "Practice Tony Robbins's natural phrasing, breath pauses (/), and pitch contours across the full 21-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Tony Robbins xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 81,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 179,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 267,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 326,
+      "shardIndex": 3,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-barack-obama-yes-we-can",
+      "categoryId": "civic",
+      "title": "Yes We Can (New Hampshire 2008)",
+      "titleEn": "Yes We Can (New Hampshire 2008)",
+      "titleVi": "Yes We Can — Chúng Ta Có Thể",
+      "speaker": "Barack Obama",
+      "eventEn": "New Hampshire Primary (2008)",
+      "eventVi": "Bài Phát Biểu New Hampshire (2008)",
+      "bandTarget": "8.5 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "American Oratory • Anaphora Mastery",
+      "accentVi": "Giọng Mỹ • Nghệ Thuật Điệp Ngữ Hùng Biện",
+      "youtubeId": "Fe751kMBwms",
+      "audioDuration": 789,
+      "pedagogicalFocusEn": "Practice Barack Obama's natural phrasing, breath pauses (/), and pitch contours across the full 13-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Barack Obama xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 8,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 19,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 28,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 35,
+      "shardIndex": 3,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-mlk-i-have-a-dream",
+      "categoryId": "civic",
+      "title": "I Have a Dream",
+      "titleEn": "I Have a Dream",
+      "titleVi": "Tôi Có Một Giấc Mơ",
+      "speaker": "Martin Luther King Jr.",
+      "eventEn": "March on Washington (1963)",
+      "eventVi": "Tuần Hành Tại Washington (1963)",
+      "bandTarget": "8.5 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "Historic American • Cadence & Metaphor",
+      "accentVi": "Giọng Mỹ Kinh Điển • Ẩn Dụ & Nhịp Điệu",
+      "youtubeId": "vP4iY1TtS3s",
+      "audioDuration": 406,
+      "pedagogicalFocusEn": "Practice Martin Luther King Jr.'s natural phrasing, breath pauses (/), and pitch contours across the full 7-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Martin Luther King Jr. xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 4,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 8,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 13,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 16,
+      "shardIndex": 3,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-charlie-chaplin-dictator",
+      "categoryId": "civic",
+      "title": "The Great Dictator Final Speech",
+      "titleEn": "The Great Dictator Final Speech",
+      "titleVi": "Bài Diễn Văn Cuối Trong Nhà Độc Tài Vĩ Đại",
+      "speaker": "Charlie Chaplin",
+      "eventEn": "The Great Dictator (1940)",
+      "eventVi": "Phim Nhà Độc Tài Vĩ Đại (1940)",
+      "bandTarget": "8.5 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "Classic British • Emotional Crescendo",
+      "accentVi": "Anh-Anh Cổ Điển • Cao Trào Cảm Xúc",
+      "youtubeId": "J7GY1Xg6X20",
+      "audioDuration": 216,
+      "pedagogicalFocusEn": "Practice Charlie Chaplin's natural phrasing, breath pauses (/), and pitch contours across the full 4-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Charlie Chaplin xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 10,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 22,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 33,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 41,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-rita-pierson-champion",
+      "categoryId": "ted_talk",
+      "title": "Every Kid Needs a Champion",
+      "titleEn": "Every Kid Needs a Champion",
+      "titleVi": "Mỗi Đứa Trẻ Đều Cần Một Người Truyền Lửa",
+      "speaker": "Rita Pierson",
+      "eventEn": "TED Talks Education 2013",
+      "eventVi": "TED Giáo Dục 2013",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "American • Warm & Commanding",
+      "accentVi": "Giọng Mỹ • Ấm Áp & Đầy Khí Phách",
+      "youtubeId": "SFnMTHhKdkw",
+      "audioDuration": 468,
+      "pedagogicalFocusEn": "Practice Rita Pierson's natural phrasing, breath pauses (/), and pitch contours across the full address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Rita Pierson xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 22,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 50,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 74,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 91,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-drew-dudley-lollipop",
+      "categoryId": "ted_talk",
+      "title": "Everyday Leadership (Lollipop Moment)",
+      "titleEn": "Everyday Leadership (Lollipop Moment)",
+      "titleVi": "Lãnh Đạo Mỗi Ngày (Khoảnh Khắc Kẹo Mút)",
+      "speaker": "Drew Dudley",
+      "eventEn": "TEDxToronto 2010",
+      "eventVi": "TEDxToronto 2010",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "Canadian-American • Humorous & Moving",
+      "accentVi": "Bắc Mỹ • Hài Hước & Cảm Động",
+      "youtubeId": "hVCBrkrFrBE",
+      "audioDuration": 381,
+      "pedagogicalFocusEn": "Practice Drew Dudley's natural phrasing, breath pauses (/), and pitch contours across the full address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Drew Dudley xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 16,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 35,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 52,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 64,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-bryan-stevenson-injustice",
+      "categoryId": "civic",
+      "title": "We Need to Talk About an Injustice",
+      "titleEn": "We Need to Talk About an Injustice",
+      "titleVi": "Chúng Ta Cần Nói Về Sự Bất Công",
+      "speaker": "Bryan Stevenson",
+      "eventEn": "TED2012",
+      "eventVi": "Diễn đàn TED2012",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "American Oratory • Soulful & Moral Clarity",
+      "accentVi": "Giọng Mỹ • Sâu Sắc & Đầy Nhân Văn",
+      "youtubeId": "c2tOp7OxyQ8",
+      "audioDuration": 1421,
+      "pedagogicalFocusEn": "Practice Bryan Stevenson's natural phrasing, breath pauses (/), and pitch contours across the full address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Bryan Stevenson xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 72,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 158,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 236,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 288,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-cameron-russell-looks",
+      "categoryId": "ted_talk",
+      "title": "Looks Aren't Everything. Believe Me, I'm a Model.",
+      "titleEn": "Looks Aren't Everything. Believe Me, I'm a Model.",
+      "titleVi": "Ngoại Hình Không Phải Tất Cả",
+      "speaker": "Cameron Russell",
+      "eventEn": "TEDxMidAtlantic 2012",
+      "eventVi": "TEDxMidAtlantic 2012",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Candid & Poised",
+      "accentVi": "Giọng Mỹ • Thẳng Thắn & Tự Tin",
+      "youtubeId": "KM4Xe6Dlp0Y",
+      "audioDuration": 578,
+      "pedagogicalFocusEn": "Practice Cameron Russell's natural phrasing, breath pauses (/), and pitch contours across the full address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Cameron Russell xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 21,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 46,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 68,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 84,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-malcolm-gladwell-spaghetti",
+      "categoryId": "keynote",
+      "title": "Choice, Happiness and Spaghetti Sauce",
+      "titleEn": "Choice, Happiness and Spaghetti Sauce",
+      "titleVi": "Sự Lựa Chọn, Hạnh Phúc & Nước Sốt Mì Ý",
+      "speaker": "Malcolm Gladwell",
+      "eventEn": "TED2004",
+      "eventVi": "Diễn đàn TED2004",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "Canadian-British • Master Storyteller",
+      "accentVi": "Anh-Canada • Bậc Thầy Kể Chuyện",
+      "youtubeId": "iIiAAhUeR6Y",
+      "audioDuration": 1096,
+      "pedagogicalFocusEn": "Practice Malcolm Gladwell's natural phrasing, breath pauses (/), and pitch contours across the full address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Malcolm Gladwell xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 49,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 107,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 160,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 196,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-apollo-robbins-misdirection",
+      "categoryId": "ted_talk",
+      "title": "The Art of Misdirection",
+      "titleEn": "The Art of Misdirection",
+      "titleVi": "Nghệ Thuật Đánh Lạc Hướng",
+      "speaker": "Apollo Robbins",
+      "eventEn": "TEDGlobal 2013",
+      "eventVi": "Diễn đàn TEDGlobal 2013",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Playful & Engaging",
+      "accentVi": "Giọng Mỹ • Tương Tác & Lôi Cuốn",
+      "youtubeId": "GZGY0wPAnus",
+      "audioDuration": 527,
+      "pedagogicalFocusEn": "Practice Apollo Robbins's natural phrasing, breath pauses (/), and pitch contours across the full address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Apollo Robbins xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 37,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 81,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 122,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 149,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-johann-hari-addiction",
+      "categoryId": "ted_talk",
+      "title": "Everything You Think You Know About Addiction Is Wrong",
+      "titleEn": "Everything You Think You Know About Addiction Is Wrong",
+      "titleVi": "Mọi Điều Bạn Nghĩ Về Nghiện Ngập Đều Sai",
+      "speaker": "Johann Hari",
+      "eventEn": "TEDGlobal London 2015",
+      "eventVi": "TEDGlobal London 2015",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British • Empathetic & Investigative",
+      "accentVi": "Anh-Anh • Truyền Cảm & Sắc Bén",
+      "youtubeId": "PY9DcIMGxMs",
+      "audioDuration": 882,
+      "pedagogicalFocusEn": "Practice Johann Hari's natural phrasing, breath pauses (/), and pitch contours across the full address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Johann Hari xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 37,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 81,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 121,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 148,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-pico-iyer-stillness",
+      "categoryId": "ted_talk",
+      "title": "The Art of Stillness",
+      "titleEn": "The Art of Stillness",
+      "titleVi": "Nghệ Thuật Của Sự Tĩnh Lặng",
+      "speaker": "Pico Iyer",
+      "eventEn": "TEDSalon NY 2014",
+      "eventVi": "TEDSalon NY 2014",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British-Indian • Lyrical & Serene",
+      "accentVi": "Anh-Ấn • Trầm Lắng & Giàu Chất Thơ",
+      "youtubeId": "aUBawr1hUwo",
+      "audioDuration": 941,
+      "pedagogicalFocusEn": "Practice Pico Iyer's natural phrasing, breath pauses (/), and pitch contours across the full address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Pico Iyer xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 25,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 56,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 83,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 102,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    }
+  ]
+}

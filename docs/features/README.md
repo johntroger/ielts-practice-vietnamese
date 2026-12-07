@@ -45,7 +45,7 @@ Dưới đây là các tính năng học thuật mới nhất được nâng c�
 
 ### ✦ [Phòng Luyện Diễn Thuyết & Teleprompter YouTube (/speech)](practice-tools.md#feat-speech-oratory-studio)
 - **Phiên bản**: `v3.8` | **Kỹ năng**: **Speaking** • **Listening**
-- **Tóm tắt**: Studio toàn màn hình luyện diễn thuyết qua video YouTube (TED Talks, Stanford Commencement, Keynote) với 100% transcript chạy đuổi (Teleprompter), ký hiệu ngắt nhịp (/ và //), lên xuống giọng (↗ ↘), nhấn từ quyền lực và nối âm.
+- **Tóm tắt**: Studio toàn màn hình luyện diễn thuyết miễn phí qua 50 bài nói kinh điển trên YouTube (TED Talks, Diễn văn tốt nghiệp, Keynote, Hùng biện) với 100% transcript tự chạy đuổi (Teleprompter), ký hiệu ngắt nhịp (/ và //), lên xuống giọng (↗ ↘) và nối âm.
 - **Cách dùng nhanh**: Mở menu "Shadowing" trên thanh Navbar hoặc bấm nút "/speech" trong phòng Speech Shadowing để truy cập trực tiếp đường dẫn /speech.
 
 ### ✦ [Phòng Luyện Nghe Nhạc & Chép Lời Tiếng Anh (/music-listening)](practice-tools.md#feat-music-listening-studio)

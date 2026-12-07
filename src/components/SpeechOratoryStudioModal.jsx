@@ -21,12 +21,18 @@ import {
   Gauge,
   VolumeX,
   Volume2,
-  ChevronUp
+  ChevronUp,
+  Loader2
 } from 'lucide-react';
 import {
   SPEECH_CATEGORIES,
   CURATED_SPEECH_BANK
 } from '../data/speechOratoryData.js';
+import {
+  loadSpeechBankManifest,
+  loadSpeechBankShard,
+  buildSpeechExpansionPlaceholders
+} from '../data/speechBank/index.js';
 import { useYouTubeAudioEngine } from '../hooks/useYouTubeAudioEngine.js';
 import { useTranslation } from '../i18n/index.js';
 import { safeGet, safeSet } from '../utils/storageService.js';
@@ -81,6 +87,10 @@ export default function SpeechOratoryStudioModal({
   const [selectedCategory, setSelectedCategory] = useState(() =>
     getInitialParam('category', SPEECH_CATEGORIES.map((c) => c.id), savedResume?.category || 'all')
   );
+  const [selectedAccent, setSelectedAccent] = useState('all'); // 'all' | 'us' | 'uk' | 'intl'
+  const [expansionPlaceholders, setExpansionPlaceholders] = useState([]);
+  const [hydratedExpansionById, setHydratedExpansionById] = useState({});
+  const [isLoadingShard, setIsLoadingShard] = useState(false);
   const [selectedSpeechId, setSelectedSpeechId] = useState(() =>
     getInitialParam('talk', null, savedResume?.speechId || CURATED_SPEECH_BANK[0]?.id)
   );
@@ -145,11 +155,32 @@ export default function SpeechOratoryStudioModal({
     };
   }, [isDesktopOptionsOpen]);
 
+  // Load expansion manifest lazily when studio opens
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    loadSpeechBankManifest().then((manifest) => {
+      if (!active || !manifest) return;
+      setExpansionPlaceholders(buildSpeechExpansionPlaceholders(manifest));
+    });
+    return () => {
+      active = false;
+    };
+  }, [isOpen]);
+
+  const allSpeeches = useMemo(() => {
+    if (expansionPlaceholders.length === 0) return CURATED_SPEECH_BANK;
+    const expanded = expansionPlaceholders.map((p) => hydratedExpansionById[p.id] || p);
+    return [...CURATED_SPEECH_BANK, ...expanded];
+  }, [expansionPlaceholders, hydratedExpansionById]);
+
   // Filter speeches
   const filteredSpeeches = useMemo(() => {
-    return CURATED_SPEECH_BANK.filter((sp) => {
+    return allSpeeches.filter((sp) => {
       const matchesCat = selectedCategory === 'all' || sp.categoryId === selectedCategory;
       if (!matchesCat) return false;
+      const matchesAccent = selectedAccent === 'all' || sp.accentGroup === selectedAccent;
+      if (!matchesAccent) return false;
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase();
       return (
@@ -159,15 +190,41 @@ export default function SpeechOratoryStudioModal({
         sp.eventEn.toLowerCase().includes(q)
       );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [allSpeeches, selectedCategory, selectedAccent, searchQuery]);
 
   const currentSpeech = useMemo(() => {
     return (
-      CURATED_SPEECH_BANK.find((s) => s.id === selectedSpeechId) ||
+      allSpeeches.find((s) => s.id === selectedSpeechId) ||
       filteredSpeeches[0] ||
       CURATED_SPEECH_BANK[0]
     );
-  }, [selectedSpeechId, filteredSpeeches]);
+  }, [allSpeeches, selectedSpeechId, filteredSpeeches]);
+
+  // Lazily hydrate shard JSON whenever user selects an expansion speech
+  useEffect(() => {
+    if (!isOpen || !currentSpeech?._isShardPlaceholder || typeof currentSpeech.shardIndex !== 'number') {
+      return;
+    }
+    let active = true;
+    setIsLoadingShard(true);
+    loadSpeechBankShard(currentSpeech.shardIndex)
+      .then((items) => {
+        if (!active || !Array.isArray(items)) return;
+        const merged = {};
+        items.forEach((sp) => {
+          if (sp?.id) merged[sp.id] = sp;
+        });
+        if (Object.keys(merged).length > 0) {
+          setHydratedExpansionById((prev) => ({ ...prev, ...merged }));
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoadingShard(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isOpen, currentSpeech?.id, currentSpeech?._isShardPlaceholder, currentSpeech?.shardIndex]);
 
   // Sync URL query params when inside /speech
   useEffect(() => {
@@ -403,6 +460,34 @@ export default function SpeechOratoryStudioModal({
             </button>
           ))}
         </div>
+
+        {/* Accent Filter + Total Count */}
+        <div className="flex items-center justify-between gap-1 pt-0.5">
+          <div className="flex items-center gap-1">
+            {[
+              { id: 'all', labelEn: 'All', labelVi: 'Mọi giọng' },
+              { id: 'us', labelEn: 'US', labelVi: 'Mỹ' },
+              { id: 'uk', labelEn: 'UK', labelVi: 'Anh' },
+              { id: 'intl', labelEn: 'Intl', labelVi: 'Quốc tế' }
+            ].map((acc) => (
+              <button
+                key={acc.id}
+                type="button"
+                onClick={() => setSelectedAccent(acc.id)}
+                className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
+                  selectedAccent === acc.id
+                    ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {isEn ? acc.labelEn : acc.labelVi}
+              </button>
+            ))}
+          </div>
+          <span className="text-[10px] font-extrabold text-slate-400">
+            {filteredSpeeches.length}/{allSpeeches.length}
+          </span>
+        </div>
       </div>
 
       {/* Speech List */}
@@ -410,6 +495,8 @@ export default function SpeechOratoryStudioModal({
         {filteredSpeeches.map((sp) => {
           const isSelected = sp.id === currentSpeech?.id;
           const isDone = Boolean(completedMap[sp.id]);
+          const mins = Math.max(1, Math.round((sp.audioDuration || 600) / 60));
+          const segCount = sp.lineCount || sp.lines?.length || 0;
           return (
             <button
               key={sp.id}
@@ -433,7 +520,7 @@ export default function SpeechOratoryStudioModal({
                     {sp.speaker}
                   </div>
                   <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                    {isEn ? sp.eventEn : sp.eventVi} • {sp.lines.length} {isEn ? 'segments' : 'đoạn'}
+                    {isEn ? sp.eventEn : sp.eventVi} • {mins}m • {segCount} {isEn ? 'lines' : 'câu'}
                   </div>
                 </div>
                 {isDone && (
@@ -847,22 +934,31 @@ export default function SpeechOratoryStudioModal({
               </div>
 
               {/* Full-Transcript Teleprompter */}
-              <SpeechTeleprompterCanvas
-                lines={lines}
-                chapters={currentSpeech?.chapters || []}
-                activeLineIndex={activeLineIndex}
-                currentTime={ytAudioEngine.currentTime}
-                isPlaying={ytAudioEngine.isPlaying}
-                isEn={isEn}
-                fontSizeScale={fontSizeScale}
-                showPauses={showPauses}
-                showPitchAndStress={showPitchAndStress}
-                showLinking={showLinking}
-                showDeliveryCues={showDeliveryCues}
-                autoScroll={autoScroll}
-                onSeekToLine={handleSeekToLine}
-                onReplayLine={handleReplayLine}
-              />
+              {isLoadingShard && lines.length === 0 ? (
+                <div className="flex-1 flex flex-col items-center justify-center p-8 text-slate-500 dark:text-slate-400 space-y-2">
+                  <Loader2 className="w-7 h-7 animate-spin text-amber-500" />
+                  <p className="text-xs font-bold">
+                    {isEn ? 'Loading speech teleprompter...' : 'Đang tải kịch bản diễn thuyết...'}
+                  </p>
+                </div>
+              ) : (
+                <SpeechTeleprompterCanvas
+                  lines={lines}
+                  chapters={currentSpeech?.chapters || []}
+                  activeLineIndex={activeLineIndex}
+                  currentTime={ytAudioEngine.currentTime}
+                  isPlaying={ytAudioEngine.isPlaying}
+                  isEn={isEn}
+                  fontSizeScale={fontSizeScale}
+                  showPauses={showPauses}
+                  showPitchAndStress={showPitchAndStress}
+                  showLinking={showLinking}
+                  showDeliveryCues={showDeliveryCues}
+                  autoScroll={autoScroll}
+                  onSeekToLine={handleSeekToLine}
+                  onReplayLine={handleReplayLine}
+                />
+              )}
             </div>
 
             {/* Bottom Audio / Teleprompter Transport Dock (Speech Variant) */}

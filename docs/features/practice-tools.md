@@ -14,7 +14,7 @@
 > **Phiên bản**: `v3.8` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Speaking** • **Listening** | **Phím tắt**: _Không có_
 
 ### 📝 Mô Tả Tính Năng
-Studio toàn màn hình luyện diễn thuyết qua video YouTube (TED Talks, Stanford Commencement, Keynote) với 100% transcript chạy đuổi (Teleprompter), ký hiệu ngắt nhịp (/ và //), lên xuống giọng (↗ ↘), nhấn từ quyền lực và nối âm.
+Studio toàn màn hình luyện diễn thuyết miễn phí qua 50 bài nói kinh điển trên YouTube (TED Talks, Diễn văn tốt nghiệp, Keynote, Hùng biện) với 100% transcript tự chạy đuổi (Teleprompter), ký hiệu ngắt nhịp (/ và //), lên xuống giọng (↗ ↘) và nối âm.
 
 ### 💎 Điểm Nổi Bật & Giá Trị Học Thuật
 - Full-Transcript Teleprompter (/speech): Hiển thị toàn bộ kịch bản bài diễn thuyết ngay từ đầu, tự động cuộn mượt theo video YouTube với tốc độ tùy chỉnh 0.75x - 1.15x.
