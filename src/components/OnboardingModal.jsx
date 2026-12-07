@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, 
   Target, 
@@ -133,6 +133,24 @@ export default function OnboardingModal({
     }
   };
 
+  const handleDismiss = () => {
+    try {
+      localStorage.setItem('ielts_user_onboarded', 'true');
+    } catch (e) {}
+    onClose();
+  };
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        handleDismiss();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
   const handleComplete = () => {
     onSaveConfig?.({
       targetBand: selectedBand,
@@ -147,13 +165,18 @@ export default function OnboardingModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) handleDismiss();
+      }}
+    >
       <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200/90 overflow-hidden flex flex-col max-h-[92dvh]">
         
         {/* Header with Progress Steps */}
         <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white p-5 sm:p-6 shrink-0 relative">
           <button
-            onClick={onClose}
+            onClick={handleDismiss}
             className="absolute top-4 right-4 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors cursor-pointer"
             title={isEn ? 'Close tour' : 'Đóng tour hướng dẫn'}
             aria-label={isEn ? 'Close' : 'Đóng'}
@@ -492,7 +515,7 @@ export default function OnboardingModal({
             ) : (
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleDismiss}
                 className="px-3 py-1.5 text-xs text-slate-400 hover:text-slate-600 font-semibold cursor-pointer"
               >
                 {isEn ? 'Skip for now' : 'Bỏ qua lúc này'}
