@@ -52,9 +52,12 @@ import { triggerHaptic } from '../utils/hapticHelper.js';
 import MusicAudioControlDock from './music/MusicAudioControlDock.jsx';
 import SpeechTeleprompterCanvas from './speech/SpeechTeleprompterCanvas.jsx';
 import SpeechSuggestModal from './speech/SpeechSuggestModal.jsx';
+import SpeechVoiceCheckPanel from './speech/SpeechVoiceCheckPanel.jsx';
 
 const SPEECH_RESUME_KEY = 'ielts_speech_oratory_resume_v1';
 const SPEECH_COMPLETED_KEY = 'ielts_speech_oratory_completed_v1';
+const SPEECH_PROGRESS_KEY = 'ielts_speech_oratory_progress_v2';
+const SPEECH_STARRED_KEY = 'ielts_speech_oratory_starred_v1';
 
 export default function SpeechOratoryStudioModal({
   isOpen,
@@ -68,6 +71,8 @@ export default function SpeechOratoryStudioModal({
 
   const savedResume = useMemo(() => safeGet(SPEECH_RESUME_KEY, null), []);
   const [completedMap, setCompletedMap] = useState(() => safeGet(SPEECH_COMPLETED_KEY, {}));
+  const [progressBySpeech, setProgressBySpeech] = useState(() => safeGet(SPEECH_PROGRESS_KEY, {}));
+  const [starredBySpeech, setStarredBySpeech] = useState(() => safeGet(SPEECH_STARRED_KEY, {}));
 
   const getInitialParam = (key, validValues, fallback) => {
     if (initialOptions && initialOptions[key]) {
@@ -88,6 +93,7 @@ export default function SpeechOratoryStudioModal({
     getInitialParam('category', SPEECH_CATEGORIES.map((c) => c.id), savedResume?.category || 'all')
   );
   const [selectedAccent, setSelectedAccent] = useState('all'); // 'all' | 'us' | 'uk' | 'intl'
+  const [selectedDuration, setSelectedDuration] = useState('all'); // 'all' | 'short' | 'medium' | 'long'
   const [expansionPlaceholders, setExpansionPlaceholders] = useState([]);
   const [hydratedExpansionById, setHydratedExpansionById] = useState({});
   const [isLoadingShard, setIsLoadingShard] = useState(false);
@@ -114,10 +120,16 @@ export default function SpeechOratoryStudioModal({
   const [showDeliveryCues, setShowDeliveryCues] = useState(true);
   const [autoScroll, setAutoScroll] = useState(true);
 
-  // Audio assist switches
+  // Audio assist switches & A-B Section Loop + Voice Check
   const [isAutoLoopLine, setIsAutoLoopLine] = useState(false);
   const [isAutoPauseLine, setIsAutoPauseLine] = useState(false);
-  const [activeLineIndex, setActiveLineIndex] = useState(0);
+  const [abLoopRange, setAbLoopRange] = useState(null); // { startIdx, endIdx } | null
+  const [voiceCheckLine, setVoiceCheckLine] = useState(null);
+  const [activeLineIndex, setActiveLineIndex] = useState(() => {
+    const urlLine = Number(getInitialParam('line', null, null));
+    if (Number.isFinite(urlLine) && urlLine >= 0) return urlLine;
+    return 0;
+  });
   const [savedVocabSet, setSavedVocabSet] = useState({});
 
   // Gamification Header Stats
@@ -181,6 +193,10 @@ export default function SpeechOratoryStudioModal({
       if (!matchesCat) return false;
       const matchesAccent = selectedAccent === 'all' || sp.accentGroup === selectedAccent;
       if (!matchesAccent) return false;
+      const mins = Math.round((sp.audioDuration || 600) / 60);
+      if (selectedDuration === 'short' && mins > 7) return false;
+      if (selectedDuration === 'medium' && (mins <= 7 || mins > 15)) return false;
+      if (selectedDuration === 'long' && mins <= 15) return false;
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase();
       return (
@@ -190,7 +206,7 @@ export default function SpeechOratoryStudioModal({
         sp.eventEn.toLowerCase().includes(q)
       );
     });
-  }, [allSpeeches, selectedCategory, selectedAccent, searchQuery]);
+  }, [allSpeeches, selectedCategory, selectedAccent, selectedDuration, searchQuery]);
 
   const currentSpeech = useMemo(() => {
     return (
@@ -264,12 +280,49 @@ export default function SpeechOratoryStudioModal({
   autoLoopRef.current = isAutoLoopLine;
   const autoPauseRef = useRef(isAutoPauseLine);
   autoPauseRef.current = isAutoPauseLine;
+  const abLoopRef = useRef(abLoopRange);
+  abLoopRef.current = abLoopRange;
   const pausedForLineRef = useRef(-1);
 
-  // Sync activeLineIndex & A-B Loop / Auto-Pause at 100ms precision
+  // Track real practice seconds & per-speech resume position (every 2s while playing)
+  useEffect(() => {
+    if (!isOpen || !currentSpeech?.id || !ytAudioEngine.isPlaying || lines.length === 0) return;
+    const timer = setInterval(() => {
+      const curIdx = activeLineIndexRef.current;
+      const pct = Math.min(100, Math.round(((curIdx + 1) / Math.max(1, lines.length)) * 100));
+      setProgressBySpeech((prev) => {
+        const old = prev[currentSpeech.id] || { lineIndex: 0, maxWatchedPct: 0, watchedSeconds: 0 };
+        const updated = {
+          ...prev,
+          [currentSpeech.id]: {
+            lineIndex: curIdx,
+            maxWatchedPct: Math.max(old.maxWatchedPct || 0, pct),
+            watchedSeconds: (old.watchedSeconds || 0) + 2
+          }
+        };
+        safeSet(SPEECH_PROGRESS_KEY, updated);
+        return updated;
+      });
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [isOpen, currentSpeech?.id, ytAudioEngine.isPlaying, lines.length]);
+
+  // Sync activeLineIndex, A-B Section Loop, Single-Line Loop, & Auto-Pause at 100ms precision
   useEffect(() => {
     const cur = ytAudioEngine.currentTime || 0;
     if (lines.length === 0) return;
+
+    // 1. Multi-line A-B Section Loop takes top priority when both A & B are set
+    const ab = abLoopRef.current;
+    if (ytAudioEngine.isPlaying && ab && ab.endIdx !== null && ab.endIdx !== undefined) {
+      const startLine = lines[ab.startIdx];
+      const endLine = lines[ab.endIdx];
+      if (startLine && endLine && cur >= endLine.end) {
+        ytAudioEngine.seek(startLine.start);
+        setActiveLineIndex(ab.startIdx);
+        return;
+      }
+    }
 
     const currentActiveLine = lines[activeLineIndexRef.current];
     if (ytAudioEngine.isPlaying && currentActiveLine) {
@@ -306,9 +359,50 @@ export default function SpeechOratoryStudioModal({
   const handleSelectSpeech = (speechId) => {
     if (speechId === selectedSpeechId) return;
     setSelectedSpeechId(speechId);
-    setActiveLineIndex(0);
+    const savedLineIdx = progressBySpeech[speechId]?.lineIndex || 0;
+    setActiveLineIndex(savedLineIdx);
+    setAbLoopRange(null);
+    setVoiceCheckLine(null);
     pausedForLineRef.current = -1;
   };
+
+  const handleToggleStarLine = useCallback(
+    (lineIdx) => {
+      if (!currentSpeech?.id) return;
+      setStarredBySpeech((prev) => {
+        const curMap = prev[currentSpeech.id] || {};
+        const nextMap = { ...curMap, [lineIdx]: !curMap[lineIdx] };
+        const updated = { ...prev, [currentSpeech.id]: nextMap };
+        safeSet(SPEECH_STARRED_KEY, updated);
+        return updated;
+      });
+    },
+    [currentSpeech?.id]
+  );
+
+  const handleToggleAbPoint = useCallback((lineIdx) => {
+    setAbLoopRange((prev) => {
+      if (!prev || (prev.endIdx !== null && prev.endIdx !== undefined)) {
+        return { startIdx: lineIdx, endIdx: null };
+      }
+      if (lineIdx < prev.startIdx) {
+        return { startIdx: lineIdx, endIdx: prev.startIdx };
+      }
+      return { startIdx: prev.startIdx, endIdx: lineIdx };
+    });
+  }, []);
+
+  const handleClearAbLoop = useCallback(() => {
+    setAbLoopRange(null);
+  }, []);
+
+  const handleOpenVoiceCheck = useCallback(
+    (lineObj) => {
+      ytAudioEngine.pause();
+      setVoiceCheckLine(lineObj);
+    },
+    [ytAudioEngine]
+  );
 
   const handleSeekToLine = useCallback(
     (lineIdx, autoPlay = true) => {
@@ -338,8 +432,18 @@ export default function SpeechOratoryStudioModal({
     [lines, ytAudioEngine]
   );
 
+  const currentSpeechProgress = progressBySpeech[currentSpeech?.id] || {
+    lineIndex: 0,
+    maxWatchedPct: 0,
+    watchedSeconds: 0
+  };
+  const canClaimComplete =
+    Boolean(completedMap[currentSpeech?.id]) ||
+    currentSpeechProgress.maxWatchedPct >= 25 ||
+    currentSpeechProgress.watchedSeconds >= 45;
+
   const handleMarkPracticed = () => {
-    if (!currentSpeech?.id) return;
+    if (!currentSpeech?.id || !canClaimComplete) return;
     const alreadyDone = Boolean(completedMap[currentSpeech.id]);
     const next = {
       ...completedMap,
@@ -369,7 +473,8 @@ export default function SpeechOratoryStudioModal({
 
   const handleShareLink = () => {
     if (typeof window === 'undefined') return;
-    const shareUrl = `${window.location.origin}/speech?talk=${encodeURIComponent(currentSpeech?.id || '')}`;
+    const lineParam = activeLineIndex > 0 ? `&line=${activeLineIndex}` : '';
+    const shareUrl = `${window.location.origin}/speech?talk=${encodeURIComponent(currentSpeech?.id || '')}${lineParam}`;
     if (navigator?.clipboard?.writeText) {
       navigator.clipboard.writeText(shareUrl).catch(() => {});
     }
@@ -379,7 +484,7 @@ export default function SpeechOratoryStudioModal({
 
   // Desktop Keyboard Shortcuts for Teleprompter Control
   useEffect(() => {
-    if (!isOpen || isSuggestModalOpen) return;
+    if (!isOpen || isSuggestModalOpen || Boolean(voiceCheckLine)) return;
     const handleKeyDown = (e) => {
       const tag = (e.target?.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || e.target?.isContentEditable) return;
@@ -406,7 +511,7 @@ export default function SpeechOratoryStudioModal({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, isSuggestModalOpen, ytAudioEngine, handleSeekToLine, handleReplayLine, lines.length]);
+  }, [isOpen, isSuggestModalOpen, voiceCheckLine, ytAudioEngine, handleSeekToLine, handleReplayLine, lines.length]);
 
   if (!isOpen) return null;
 
@@ -488,6 +593,28 @@ export default function SpeechOratoryStudioModal({
             {filteredSpeeches.length}/{allSpeeches.length}
           </span>
         </div>
+        {/* Duration Filter */}
+        <div className="flex items-center gap-1">
+          {[
+            { id: 'all', labelEn: 'Any length', labelVi: 'Mọi độ dài' },
+            { id: 'short', labelEn: '≤ 7m', labelVi: '≤ 7p' },
+            { id: 'medium', labelEn: '8–15m', labelVi: '8–15p' },
+            { id: 'long', labelEn: '> 15m', labelVi: '> 15p' }
+          ].map((dur) => (
+            <button
+              key={dur.id}
+              type="button"
+              onClick={() => setSelectedDuration(dur.id)}
+              className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
+                selectedDuration === dur.id
+                  ? 'bg-indigo-600 text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {isEn ? dur.labelEn : dur.labelVi}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Speech List */}
@@ -497,6 +624,7 @@ export default function SpeechOratoryStudioModal({
           const isDone = Boolean(completedMap[sp.id]);
           const mins = Math.max(1, Math.round((sp.audioDuration || 600) / 60));
           const segCount = sp.lineCount || sp.lines?.length || 0;
+          const watchedPct = progressBySpeech[sp.id]?.maxWatchedPct || 0;
           return (
             <button
               key={sp.id}
@@ -522,6 +650,14 @@ export default function SpeechOratoryStudioModal({
                   <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400 truncate">
                     {isEn ? sp.eventEn : sp.eventVi} • {mins}m • {segCount} {isEn ? 'lines' : 'câu'}
                   </div>
+                  {watchedPct > 0 && !isDone && (
+                    <div className="mt-1.5 flex items-center space-x-1.5">
+                      <div className="flex-1 h-1 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                        <div className="h-full bg-amber-500 rounded-full" style={{ width: `${watchedPct}%` }} />
+                      </div>
+                      <span className="text-[9px] font-black text-amber-600 dark:text-amber-400">{watchedPct}%</span>
+                    </div>
+                  )}
                 </div>
                 {isDone && (
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
@@ -718,21 +854,33 @@ export default function SpeechOratoryStudioModal({
                   <span>{isEn ? (isMobileVideoExpanded ? 'Mini Video' : 'Full Video') : (isMobileVideoExpanded ? 'Thu Video' : 'Video Lớn')}</span>
                 </button>
 
-                {/* Mark Practiced Button */}
+                {/* Mark Practiced Button (Anti-cheat gate: requires >= 25% progress or >= 45s practiced) */}
                 <button
                   type="button"
                   onClick={handleMarkPracticed}
-                  className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border cursor-pointer transition-all ${
+                  disabled={!canClaimComplete}
+                  title={
+                    !canClaimComplete
+                      ? isEn
+                        ? 'Practice at least 25% of this speech (or 45s) to claim +25G'
+                        : 'Luyện tối thiểu 25% bài nói (hoặc 45 giây) để mở nhận thưởng +25G'
+                      : undefined
+                  }
+                  className={`inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${
                     completedMap[currentSpeech?.id]
-                      ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
-                      : 'bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800'
+                      ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700 cursor-pointer'
+                      : canClaimComplete
+                      ? 'bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800 cursor-pointer'
+                      : 'bg-slate-100 dark:bg-slate-800/60 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-800 cursor-not-allowed'
                   }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>
                     {completedMap[currentSpeech?.id]
                       ? isEn ? 'Practiced' : 'Đã Luyện Xong'
-                      : isEn ? 'Mark Complete (+25G)' : 'Hoàn Thành (+25G)'}
+                      : canClaimComplete
+                      ? isEn ? 'Mark Complete (+25G)' : 'Hoàn Thành (+25G)'
+                      : isEn ? `Practice ${currentSpeechProgress.maxWatchedPct}%/25%` : `Đã luyện ${currentSpeechProgress.maxWatchedPct}%/25%`}
                   </span>
                 </button>
               </div>
@@ -967,8 +1115,14 @@ export default function SpeechOratoryStudioModal({
                   showLinking={showLinking}
                   showDeliveryCues={showDeliveryCues}
                   autoScroll={autoScroll}
+                  starredIndices={starredBySpeech[currentSpeech?.id] || {}}
+                  abLoopRange={abLoopRange}
                   onSeekToLine={handleSeekToLine}
                   onReplayLine={handleReplayLine}
+                  onToggleStarLine={handleToggleStarLine}
+                  onToggleAbPoint={handleToggleAbPoint}
+                  onClearAbLoop={handleClearAbLoop}
+                  onOpenVoiceCheck={handleOpenVoiceCheck}
                 />
               )}
             </div>
@@ -1017,6 +1171,18 @@ export default function SpeechOratoryStudioModal({
         onClose={() => setIsSuggestModalOpen(false)}
         currentUser={currentUser}
       />
+
+      {/* Voice & WPM Pace Check Panel */}
+      {voiceCheckLine && (
+        <SpeechVoiceCheckPanel
+          line={voiceCheckLine}
+          speaker={currentSpeech?.speaker || ''}
+          onClose={() => setVoiceCheckLine(null)}
+          onPlayOriginalLine={(idx) => {
+            handleSeekToLine(idx, true);
+          }}
+        />
+      )}
     </div>
   );
 }

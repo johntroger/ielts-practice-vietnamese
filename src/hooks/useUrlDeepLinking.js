@@ -764,10 +764,12 @@ export function useUrlDeepLinking({
     const search = new URLSearchParams(window.location.search);
     const category = search.get('category');
     const talk = search.get('talk');
-    return (category || talk)
+    const line = search.get('line');
+    return (category || talk || line)
       ? {
           category: category || undefined,
-          talk: talk || undefined
+          talk: talk || undefined,
+          line: line || undefined
         }
       : true;
   };

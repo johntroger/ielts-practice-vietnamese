@@ -41,7 +41,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "One is the extraordinary evidence of human creativity in all of the presentations that we've had and in all of the people here;..."
+        },
+        {
+          "phrase": "stigmatize",
+          "meaningEn": "to describe or regard someone as worthy of disgrace",
+          "meaningVi": "gắn mác kỳ thị",
+          "example": "We stigmatize mistakes. And we're now running national education systems where mistakes are the worst thing you can make."
+        },
+        {
+          "phrase": "innovation",
+          "meaningEn": "a new method, idea, or breakthrough product",
+          "meaningVi": "sự đổi mới sáng tạo",
+          "example": "And the third part of this is that we've all agreed, nonetheless, on the really extraordinary capacities that children have -- ..."
+        },
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "One is the extraordinary evidence of human creativity in all of the presentations that we've had and in all of the people here;..."
+        },
+        {
+          "phrase": "fundamental",
+          "meaningEn": "forming a necessary base or core; of central importance",
+          "meaningVi": "cốt lõi, căn bản",
+          "example": "We have to rethink the fundamental principles on which we're educating our children."
+        },
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "And he's right. What TED celebrates is the gift of the human imagination."
+        }
+      ],
       "lineCount": 232,
       "shardIndex": 0,
       "_isShardPlaceholder": true
@@ -80,13 +117,32 @@
           "labelVi": "Đào sâu & Ví dụ"
         },
         {
-          "lineIndex": 199,
+          "lineIndex": 198,
           "labelEn": "Closing Message",
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
-      "lineCount": 243,
+      "vocabHighlights": [
+        {
+          "phrase": "prejudice",
+          "meaningEn": "preconceived opinion not based on reason or experience",
+          "meaningVi": "thành kiến, định kiến",
+          "example": "I'm a social psychologist. I study prejudice, and I teach at a competitive business school, so it was inevitable that I would b..."
+        },
+        {
+          "phrase": "inevitable",
+          "meaningEn": "certain to happen; unavoidable",
+          "meaningVi": "không thể tránh khỏi, tất yếu",
+          "example": "I'm a social psychologist. I study prejudice, and I teach at a competitive business school, so it was inevitable that I would b..."
+        },
+        {
+          "phrase": "hypothesis",
+          "meaningEn": "a proposed explanation made on the basis of limited evidence",
+          "meaningVi": "giả thuyết khoa học",
+          "example": "They're blind to the hypothesis. They're blind to the conditions."
+        }
+      ],
+      "lineCount": 242,
       "shardIndex": 0,
       "_isShardPlaceholder": true
     },
@@ -129,7 +185,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "vulnerability",
+          "meaningEn": "the quality of being open to emotional exposure and authenticity",
+          "meaningVi": "sự dễ bị tổn thương / dám mở lòng chân thật",
+          "example": "The thing that underpinned this was excruciating vulnerability."
+        },
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "And I know that vulnerability is the core of shame and fear and our struggle for worthiness, but it appears that it's also the ..."
+        },
+        {
+          "phrase": "authenticity",
+          "meaningEn": "the quality of being genuine and true to oneself",
+          "meaningVi": "tính chân thực, sống thật với bản thân",
+          "example": "And the last was they had connection, and -- this was the hard part -- as a result of authenticity, they were willing to let go..."
+        },
+        {
+          "phrase": "compassion",
+          "meaningEn": "sympathetic concern for the sufferings of others",
+          "meaningVi": "lòng trắc ẩn, sự cảm thông sâu sắc",
+          "example": "They had the compassion to be kind to themselves first and then to others, because, as it turns out, we can't practice compassi..."
+        },
+        {
+          "phrase": "empathy",
+          "meaningEn": "the ability to understand and share the feelings of another",
+          "meaningVi": "sự thấu cảm",
+          "example": "The only people who don't experience shame have no capacity for human empathy or connection."
+        },
+        {
+          "phrase": "fundamental",
+          "meaningEn": "forming a necessary base or core; of central importance",
+          "meaningVi": "cốt lõi, căn bản",
+          "example": "They thought this was fundamental."
+        }
+      ],
       "lineCount": 213,
       "shardIndex": 0,
       "_isShardPlaceholder": true
@@ -173,7 +266,26 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "authenticity",
+          "meaningEn": "the quality of being genuine and true to oneself",
+          "meaningVi": "tính chân thực, sống thật với bản thân",
+          "example": "The A is authenticity, just being yourself."
+        },
+        {
+          "phrase": "integrity",
+          "meaningEn": "the quality of being honest and having strong moral principles",
+          "meaningVi": "sự chính trực, liêm chính",
+          "example": "The I is integrity, being your word, actually doing what you say, and being somebody people can trust."
+        },
+        {
+          "phrase": "purpose",
+          "meaningEn": "the reason for which something is done or exists",
+          "meaningVi": "mục đích sống, lý tưởng",
+          "example": "What would the world be like if we were speaking powerfully to people who were listening consciously in environments which were..."
+        }
+      ],
       "lineCount": 128,
       "shardIndex": 0,
       "_isShardPlaceholder": true
@@ -217,7 +329,32 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "procrastination",
+          "meaningEn": "the action of delaying or postponing important tasks",
+          "meaningVi": "sự trì hoãn công việc",
+          "example": "And a couple of years ago, I decided to write about procrastination."
+        },
+        {
+          "phrase": "gratification",
+          "meaningEn": "pleasure or satisfaction, especially when gained immediately",
+          "meaningVi": "sự thỏa mãn tức thì",
+          "example": "Both brains have a Rational Decision-Maker in them, but the procrastinator's brain also has an Instant Gratification Monkey."
+        },
+        {
+          "phrase": "hypothesis",
+          "meaningEn": "a proposed explanation made on the basis of limited evidence",
+          "meaningVi": "giả thuyết khoa học",
+          "example": "Now, I had a hypothesis that the brains of procrastinators were actually different than the brains of other people."
+        },
+        {
+          "phrase": "momentum",
+          "meaningEn": "the impetus and driving force gained by progress",
+          "meaningVi": "đà tiến triển, động lực",
+          "example": "to get momentum, get things going."
+        }
+      ],
       "lineCount": 144,
       "shardIndex": 0,
       "_isShardPlaceholder": true
@@ -261,7 +398,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "You've got an incentive designed to sharpen thinking and accelerate creativity, and it does just the opposite."
+        },
+        {
+          "phrase": "autonomy",
+          "meaningEn": "the right or condition of self-government and independence",
+          "meaningVi": "quyền tự chủ",
+          "example": "And to my mind, that new operating system for our businesses revolves around three elements: autonomy, mastery and purpose."
+        },
+        {
+          "phrase": "intrinsic",
+          "meaningEn": "belonging naturally; essential and internal",
+          "meaningVi": "nội tại, thuộc về bản chất bên trong",
+          "example": "I spent the last couple of years looking at the science of human motivation, particularly the dynamics of extrinsic motivators ..."
+        },
+        {
+          "phrase": "extrinsic",
+          "meaningEn": "coming from outside; external rewards or pressures",
+          "meaningVi": "từ bên ngoài (động lực ngoại sinh)",
+          "example": "I spent the last couple of years looking at the science of human motivation, particularly the dynamics of extrinsic motivators ..."
+        },
+        {
+          "phrase": "incentive",
+          "meaningEn": "a thing that motivates or encourages someone to act",
+          "meaningVi": "động lực, yếu tố khích lệ",
+          "example": "You've got an incentive designed to sharpen thinking and accelerate creativity, and it does just the opposite."
+        },
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to the mental process of perception and reasoning",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "Okay? But once the task called for even rudimentary cognitive skill, a larger reward led to poorer performance."
+        }
+      ],
       "lineCount": 202,
       "shardIndex": 0,
       "_isShardPlaceholder": true
@@ -305,7 +479,26 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "perseverance",
+          "meaningEn": "continued effort to achieve something despite difficulties",
+          "meaningVi": "sự kiên trì bền bỉ vượt qua thử thách",
+          "example": "It was grit. Grit is passion and perseverance for very long-term goals."
+        },
+        {
+          "phrase": "perspective",
+          "meaningEn": "a particular attitude toward or way of regarding something",
+          "meaningVi": "góc nhìn, quan điểm",
+          "example": "After several more years of teaching, I came to the conclusion that what we need in education is a much better understanding of..."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "related to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "After several more years of teaching, I came to the conclusion that what we need in education is a much better understanding of..."
+        }
+      ],
       "lineCount": 55,
       "shardIndex": 0,
       "_isShardPlaceholder": true
@@ -349,7 +542,26 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "But if I'm interested in your potential, or for happiness or productivity or energy or creativity, we're creating the cult of t..."
+        },
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to the mental process of perception and reasoning",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "We've pushed happiness over the cognitive horizon, as a society."
+        },
+        {
+          "phrase": "optimism",
+          "meaningEn": "hopefulness and confidence about the future",
+          "meaningVi": "sự lạc quan",
+          "example": "What we found is that only 25% of job successes are predicted by IQ, 75 percent of job successes are predicted by your optimism..."
+        }
+      ],
       "lineCount": 136,
       "shardIndex": 0,
       "_isShardPlaceholder": true
@@ -393,7 +605,20 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to the mental process of perception and reasoning",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "We are the life-force power of the universe, with manual dexterity and two cognitive minds."
+        },
+        {
+          "phrase": "perception",
+          "meaningEn": "the way in which something is regarded or interpreted",
+          "meaningVi": "nhận thức, cách nhìn nhận",
+          "example": "And it was as though my consciousness had shifted away from my normal perception of reality, where I'm the person on the machin..."
+        }
+      ],
       "lineCount": 163,
       "shardIndex": 0,
       "_isShardPlaceholder": true
@@ -437,7 +662,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "Because when it comes to creativity and to leadership, we need introverts doing what they do best."
+        },
+        {
+          "phrase": "autonomy",
+          "meaningEn": "the right or condition of self-government and independence",
+          "meaningVi": "quyền tự chủ",
+          "example": "But we need much more privacy and much more freedom and much more autonomy at work."
+        },
+        {
+          "phrase": "transformative",
+          "meaningEn": "causing a marked positive change in someone or something",
+          "meaningVi": "mang tính chuyển hóa sâu sắc",
+          "example": "Now in fact, some of our transformative leaders in history have been introverts."
+        },
+        {
+          "phrase": "profound",
+          "meaningEn": "very great, intense, or showing deep insight",
+          "meaningVi": "sâu sắc, thâm thúy",
+          "example": "If you look at most of the world's major religions, you will find seekers -- Moses, Jesus, Buddha, Muhammad -- seekers who are ..."
+        },
+        {
+          "phrase": "introvert",
+          "meaningEn": "a shy, reflective person who recharges in solitude",
+          "meaningVi": "người hướng nội",
+          "example": "And the vast majority of teachers reports believing that the ideal student is an extrovert as opposed to an introvert, even tho..."
+        },
+        {
+          "phrase": "extrovert",
+          "meaningEn": "an outgoing, socially expressive person",
+          "meaningVi": "người hướng ngoại",
+          "example": "that I should be trying to pass as more of an extrovert."
+        }
+      ],
       "lineCount": 173,
       "shardIndex": 1,
       "_isShardPlaceholder": true
@@ -481,7 +743,38 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "resilience",
+          "meaningEn": "the capacity to recover quickly from adversity",
+          "meaningVi": "khả năng phục hồi, sức bật trước nghịch cảnh",
+          "example": "I find this amazing, that your stress response has a built-in mechanism for stress resilience, and that mechanism is human conn..."
+        },
+        {
+          "phrase": "empathy",
+          "meaningEn": "the ability to understand and share the feelings of another",
+          "meaningVi": "sự thấu cảm",
+          "example": "It enhances your empathy."
+        },
+        {
+          "phrase": "profound",
+          "meaningEn": "very great, intense, or showing deep insight",
+          "meaningVi": "sâu sắc, thâm thúy",
+          "example": "And when you choose to view stress in this way, you're not just getting better at stress, you're actually making a pretty profo..."
+        },
+        {
+          "phrase": "inevitable",
+          "meaningEn": "certain to happen; unavoidable",
+          "meaningVi": "không thể tránh khỏi, tất yếu",
+          "example": "And so we see once again that the harmful effects of stress on your health are not inevitable."
+        },
+        {
+          "phrase": "connection",
+          "meaningEn": "a meaningful relationship or bond between people",
+          "meaningVi": "sự kết nối",
+          "example": "I find this amazing, that your stress response has a built-in mechanism for stress resilience, and that mechanism is human conn..."
+        }
+      ],
       "lineCount": 130,
       "shardIndex": 1,
       "_isShardPlaceholder": true
@@ -525,7 +818,32 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "But we don't even blink when we hear somebody say this, because we've heard that kind of stuff for so long and somehow we've co..."
+        },
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "An extraordinary statement to make about your life's work."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "related to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "And so, it seems to me, upon a lot of reflection, that the way that I have to work now, in order to continue writing, is that I..."
+        },
+        {
+          "phrase": "rejection",
+          "meaningEn": "the dismissing or refusing of a proposal or idea",
+          "meaningVi": "sự từ chối",
+          "example": "Aren't you afraid the humiliation of rejection will kill you?"
+        }
+      ],
       "lineCount": 184,
       "shardIndex": 1,
       "_isShardPlaceholder": true
@@ -569,7 +887,14 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "paradox",
+          "meaningEn": "a seemingly contradictory statement that reveals a deeper truth",
+          "meaningVi": "nghịch lý",
+          "example": "I try hard not to waste energy feeling badly for myself, because when I do, I get stuck in a paradox, where there’s no room for..."
+        }
+      ],
       "lineCount": 93,
       "shardIndex": 1,
       "_isShardPlaceholder": true
@@ -613,7 +938,14 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "connection",
+          "meaningEn": "a meaningful relationship or bond between people",
+          "meaningVi": "sự kết nối",
+          "example": "The kind of conversation where you walk away feeling engaged and inspired, or where you feel like you've made a real connection..."
+        }
+      ],
       "lineCount": 135,
       "shardIndex": 1,
       "_isShardPlaceholder": true
@@ -701,7 +1033,14 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "hypothesis",
+          "meaningEn": "a proposed explanation made on the basis of limited evidence",
+          "meaningVi": "giả thuyết khoa học",
+          "example": "They say that this will not this will not show the the reality we have to have statistical analytical methods but this is hypot..."
+        }
+      ],
       "lineCount": 75,
       "shardIndex": 1,
       "_isShardPlaceholder": true
@@ -745,7 +1084,26 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "procrastination",
+          "meaningEn": "the action of delaying or postponing important tasks",
+          "meaningVi": "sự trì hoãn công việc",
+          "example": "Procrastination gives you time to consider divergent ideas, to think in nonlinear ways, to make unexpected leaps."
+        },
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "Originals drive creativity and change in the world."
+        },
+        {
+          "phrase": "champion",
+          "meaningEn": "a person who vigorously supports or defends someone",
+          "meaningVi": "người truyền lửa, người bảo vệ hết mình",
+          "example": "Originals are nonconformists, people who not only have new ideas but take action to champion them."
+        }
+      ],
       "lineCount": 162,
       "shardIndex": 1,
       "_isShardPlaceholder": true
@@ -789,7 +1147,32 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "paradigm",
+          "meaningEn": "a typical example, model, or pattern of thinking",
+          "meaningVi": "hệ hình tư duy, mô hình chuẩn mực",
+          "example": "But the paradigm here is, we'll generate as many questions as you need, until you get that concept, until you get 10 in a row."
+        },
+        {
+          "phrase": "profound",
+          "meaningEn": "very great, intense, or showing deep insight",
+          "meaningVi": "sâu sắc, thâm thúy",
+          "example": "And once you get over the backhanded nature of that, there was actually something very profound there."
+        },
+        {
+          "phrase": "intimacy",
+          "meaningEn": "close familiarity, emotional closeness, or friendship",
+          "meaningVi": "sự gắn kết thân mật",
+          "example": "And that's what was happening with the interaction with my cousins before, and now they can just do it in the intimacy of their..."
+        },
+        {
+          "phrase": "mastery",
+          "meaningEn": "comprehensive knowledge or skill in a particular subject",
+          "meaningVi": "sự tinh thông, làm chủ",
+          "example": "Do it as long as necessary, until you have mastery."
+        }
+      ],
       "lineCount": 209,
       "shardIndex": 1,
       "_isShardPlaceholder": true
@@ -833,7 +1216,20 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "vulnerability",
+          "meaningEn": "the quality of being open to emotional exposure and authenticity",
+          "meaningVi": "sự dễ bị tổn thương / dám mở lòng chân thật",
+          "example": "Now, we, as extremely complex creatures, desperately need to know this story of how the universe creates complexity despite the..."
+        },
+        {
+          "phrase": "fundamental",
+          "meaningEn": "forming a necessary base or core; of central importance",
+          "meaningVi": "cốt lõi, căn bản",
+          "example": "In fact, this gut instinct is reflected in one of the most fundamental laws of physics, the second law of thermodynamics, or th..."
+        }
+      ],
       "lineCount": 174,
       "shardIndex": 2,
       "_isShardPlaceholder": true
@@ -877,7 +1273,20 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "rejection",
+          "meaningEn": "the dismissing or refusing of a proposal or idea",
+          "meaningVi": "sự từ chối",
+          "example": "One wanted to conquer the world -- make a difference -- another was afraid of rejection."
+        },
+        {
+          "phrase": "desensitize",
+          "meaningEn": "to make someone less sensitive to fear or criticism",
+          "meaningVi": "làm giảm sự nhạy cảm / chai lì trước nỗi sợ",
+          "example": "And basically the idea is for 30 days you go out and look for rejection, and every day get rejected at something, and then by t..."
+        }
+      ],
       "lineCount": 214,
       "shardIndex": 2,
       "_isShardPlaceholder": true
@@ -950,7 +1359,7 @@
           "labelVi": "Mở đầu"
         },
         {
-          "lineIndex": 48,
+          "lineIndex": 47,
           "labelEn": "Core Premise",
           "labelVi": "Luận điểm chính"
         },
@@ -960,13 +1369,50 @@
           "labelVi": "Đào sâu & Ví dụ"
         },
         {
-          "lineIndex": 157,
+          "lineIndex": 156,
           "labelEn": "Closing Message",
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
-      "lineCount": 192,
+      "vocabHighlights": [
+        {
+          "phrase": "autonomy",
+          "meaningEn": "the right or condition of self-government and independence",
+          "meaningVi": "quyền tự chủ",
+          "example": "Our need for connection, our need for separateness, or our need for security and adventure, or our need for togetherness and fo..."
+        },
+        {
+          "phrase": "fundamental",
+          "meaningEn": "forming a necessary base or core; of central importance",
+          "meaningVi": "cốt lõi, căn bản",
+          "example": "And at the heart of sustaining desire in a committed relationship, I think, is the reconciliation of two fundamental human needs."
+        },
+        {
+          "phrase": "curiosity",
+          "meaningEn": "a strong desire to know or learn something",
+          "meaningVi": "sự tò mò học hỏi",
+          "example": "Imagination, playfulness, novelty, curiosity, mystery."
+        },
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "Because I think, in some way -- and I'll come back to that -- but the crisis of desire is often a crisis of the imagination."
+        },
+        {
+          "phrase": "perception",
+          "meaningEn": "the way in which something is regarded or interpreted",
+          "meaningVi": "nhận thức, cách nhìn nhận",
+          "example": "And so, when I see my partner on his own or her own, doing something in which they are enveloped, I look at this person and I m..."
+        },
+        {
+          "phrase": "connection",
+          "meaningEn": "a meaningful relationship or bond between people",
+          "meaningVi": "sự kết nối",
+          "example": "This is the first time that we want sex over time about pleasure and connection that is rooted in desire."
+        }
+      ],
+      "lineCount": 191,
       "shardIndex": 2,
       "_isShardPlaceholder": true
     },
@@ -1009,7 +1455,32 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "integrity",
+          "meaningEn": "the quality of being honest and having strong moral principles",
+          "meaningVi": "sự chính trực, liêm chính",
+          "example": "Our manic tweeting and texting can blind us to the fact that the subtleties of human decency -- character integrity -- that's s..."
+        },
+        {
+          "phrase": "dignity",
+          "meaningEn": "the state or quality of being worthy of honor or respect",
+          "meaningVi": "phẩm giá, nhân phẩm",
+          "example": "Sometimes we're willing participants in deception for the sake of social dignity, maybe to keep a secret that should be kept se..."
+        },
+        {
+          "phrase": "curiosity",
+          "meaningEn": "a strong desire to know or learn something",
+          "meaningVi": "sự tò mò học hỏi",
+          "example": "Look, listen, probe, ask some hard questions, get out of that very comfortable mode of knowing, walk into curiosity mode, ask m..."
+        },
+        {
+          "phrase": "deception",
+          "meaningEn": "the action of deceiving someone",
+          "meaningVi": "sự lừa dối",
+          "example": "My husband's like, \"Honey, deception?"
+        }
+      ],
       "lineCount": 233,
       "shardIndex": 2,
       "_isShardPlaceholder": true
@@ -1053,7 +1524,32 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "autonomy",
+          "meaningEn": "the right or condition of self-government and independence",
+          "meaningVi": "quyền tự chủ",
+          "example": "And the result is -- we call it \"patient autonomy,\" which makes it sound like a good thing, but what it really is is a shifting..."
+        },
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "Impoverished imagination, a myopic view of the world -- that's the way I read it at first."
+        },
+        {
+          "phrase": "paralysis",
+          "meaningEn": "inability to act or decide due to overwhelming options or fear",
+          "meaningVi": "sự tê liệt (quyết định)",
+          "example": "One effect, paradoxically, is that it produces paralysis rather than liberation."
+        },
+        {
+          "phrase": "reinvent",
+          "meaningEn": "to change something so much that it appears entirely new",
+          "meaningVi": "tái tạo, làm mới hoàn toàn",
+          "example": "And we get to reinvent ourselves as often as we like."
+        }
+      ],
       "lineCount": 194,
       "shardIndex": 2,
       "_isShardPlaceholder": true
@@ -1097,7 +1593,20 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "And it has become a kind of a truism in the study of creativity that you can't be creating anything with less than 10 years of ..."
+        },
+        {
+          "phrase": "innovation",
+          "meaningEn": "a new method, idea, or breakthrough product",
+          "meaningVi": "sự đổi mới sáng tạo",
+          "example": "And the idea he had was to establish a place of work where engineers can feel the joy of technological innovation, be aware of ..."
+        }
+      ],
       "lineCount": 116,
       "shardIndex": 2,
       "_isShardPlaceholder": true
@@ -1141,7 +1650,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "autonomy",
+          "meaningEn": "the right or condition of self-government and independence",
+          "meaningVi": "quyền tự chủ",
+          "example": "At the heart of an affair, you will often find a longing and a yearning for an emotional connection, for novelty, for freedom, ..."
+        },
+        {
+          "phrase": "perspective",
+          "meaningEn": "a particular attitude toward or way of regarding something",
+          "meaningVi": "góc nhìn, quan điểm",
+          "example": "Now, I would no more recommend you have an affair than I would recommend you have cancer, and yet we know that people who have ..."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "related to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "And never has infidelity exacted such a psychological toll."
+        },
+        {
+          "phrase": "legacy",
+          "meaningEn": "something handed down or left behind by a predecessor",
+          "meaningVi": "di sản để lại",
+          "example": "Every affair will redefine a relationship, and every couple will determine what the legacy of the affair will be."
+        },
+        {
+          "phrase": "curiosity",
+          "meaningEn": "a strong desire to know or learn something",
+          "meaningVi": "sự tò mò học hỏi",
+          "example": "But even more important, is to curb the curiosity to mine for the sordid details -- Where were you? Where did you do it?"
+        },
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "As Marcel Proust said, it's our imagination that is responsible for love, not the other person."
+        }
+      ],
       "lineCount": 160,
       "shardIndex": 2,
       "_isShardPlaceholder": true
@@ -1185,7 +1731,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "empathy",
+          "meaningEn": "the ability to understand and share the feelings of another",
+          "meaningVi": "sự thấu cảm",
+          "example": "Amnesty mobilizes thousands of people who have never been tortured or imprisoned for their beliefs to act on behalf of those wh..."
+        },
+        {
+          "phrase": "adversity",
+          "meaningEn": "difficulties or misfortune",
+          "meaningVi": "nghịch cảnh, gian nan",
+          "example": "You will never truly know yourself or the strength of your relationships until both have been tested by adversity."
+        },
+        {
+          "phrase": "innovation",
+          "meaningEn": "a new method, idea, or breakthrough product",
+          "meaningVi": "sự đổi mới sáng tạo",
+          "example": "Imagination is not only the uniquely human capacity to envision that which is not and therefore the f of all invention and inno..."
+        },
+        {
+          "phrase": "transformative",
+          "meaningEn": "causing a marked positive change in someone or something",
+          "meaningVi": "mang tính chuyển hóa sâu sắc",
+          "example": "In its arguably most transformative and revelatory capacity, it is the power that enables us to empathize with humans whose exp..."
+        },
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "The first thing I would like to say is thank you. Not only has Harvard given me an extraordinary honor, but the weeks of fear a..."
+        },
+        {
+          "phrase": "inevitable",
+          "meaningEn": "certain to happen; unavoidable",
+          "meaningVi": "không thể tránh khỏi, tất yếu",
+          "example": "You might never fail on the scale I did but some failure in life is inevitable."
+        }
+      ],
       "lineCount": 116,
       "shardIndex": 2,
       "_isShardPlaceholder": true
@@ -1229,7 +1812,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "compassion",
+          "meaningEn": "sympathetic concern for the sufferings of others",
+          "meaningVi": "lòng trắc ẩn, sự cảm thông sâu sắc",
+          "example": "Please welcome to speak to us the funniest man on Earth, a performer of legendary comic genius, a children's book author of pro..."
+        },
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "Everywhere I go, I'm gonna get motional because when I tap into this it really is extraordinary to me. I did something that mad..."
+        },
+        {
+          "phrase": "profound",
+          "meaningEn": "very great, intense, or showing deep insight",
+          "meaningVi": "sâu sắc, thâm thúy",
+          "example": "Please welcome to speak to us the funniest man on Earth, a performer of legendary comic genius, a children's book author of pro..."
+        },
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "Once that button is functioning in your life there's no story that the mind can create that will be as compelling. Imagination ..."
+        },
+        {
+          "phrase": "perception",
+          "meaningEn": "the way in which something is regarded or interpreted",
+          "meaningVi": "nhận thức, cách nhìn nhận",
+          "example": "And that piece, that piece that were after lies somewhere beyond personality, beyond the perception of others, beyond invention..."
+        },
+        {
+          "phrase": "leadership",
+          "meaningEn": "the action of leading a group of people or an organization",
+          "meaningVi": "năng lực lãnh đạo",
+          "example": "On the other side of that door there's a world starving for new ideas, new leadership. I've been out there for thirty years."
+        }
+      ],
       "lineCount": 199,
       "shardIndex": 3,
       "_isShardPlaceholder": true
@@ -1273,7 +1893,20 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "conviction",
+          "meaningEn": "a firmly held belief or opinion",
+          "meaningVi": "niềm tin vững chắc, sự xác tín",
+          "example": "What happened, but I have never had more fun, been more challenged—and this is important—had more conviction about what I was d..."
+        },
+        {
+          "phrase": "profound",
+          "meaningEn": "very great, intense, or showing deep insight",
+          "meaningVi": "sâu sắc, thâm thúy",
+          "example": "Besides policy, another hallmark of great commencement speeches is deep, profound advice like \"reach for the stars.\" Well today..."
+        }
+      ],
       "lineCount": 83,
       "shardIndex": 3,
       "_isShardPlaceholder": true
@@ -1317,7 +1950,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "empathy",
+          "meaningEn": "the ability to understand and share the feelings of another",
+          "meaningVi": "sự thấu cảm",
+          "example": "an authentic way of being, honesty, and above all empathy."
+        },
+        {
+          "phrase": "fundamental",
+          "meaningEn": "forming a necessary base or core; of central importance",
+          "meaningVi": "cốt lõi, căn bản",
+          "example": "Thank you. I'm even prouder to share a fundamental truth that you might not have learned even as graduates of Harvard unless yo..."
+        },
+        {
+          "phrase": "liberty",
+          "meaningEn": "the state of being free within society",
+          "meaningVi": "sự tự do",
+          "example": "the words on the Statue of Liberty that have welcomed generations of huddled masses to our shores."
+        },
+        {
+          "phrase": "pessimism",
+          "meaningEn": "a tendency to see the worst aspect of things",
+          "meaningVi": "sự bi quan",
+          "example": "We all know that we are better than the cynicism and the pessimism that is regurgitated throughout Washington and the 24-hour c..."
+        },
+        {
+          "phrase": "cynicism",
+          "meaningEn": "an inclination to believe people are motivated purely by self-interest",
+          "meaningVi": "sự hoài nghi cay nghiệt",
+          "example": "We all know that we are better than the cynicism and the pessimism that is regurgitated throughout Washington and the 24-hour c..."
+        },
+        {
+          "phrase": "purpose",
+          "meaningEn": "the reason for which something is done or exists",
+          "meaningVi": "mục đích sống, lý tưởng",
+          "example": "It's a resume that doesn't just tell a story about what you want to accomplish but why, a story that's not just a collection of..."
+        }
+      ],
       "lineCount": 223,
       "shardIndex": 3,
       "_isShardPlaceholder": true
@@ -1361,7 +2031,14 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "champion",
+          "meaningEn": "a person who vigorously supports or defends someone",
+          "meaningVi": "người truyền lửa, người bảo vệ hết mình",
+          "example": "Feel pain that's when it's not counting because that's when it really counts that's what makes you a champion that's the way it..."
+        }
+      ],
       "lineCount": 17,
       "shardIndex": 3,
       "_isShardPlaceholder": true
@@ -1405,7 +2082,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "perseverance",
+          "meaningEn": "continued effort to achieve something despite difficulties",
+          "meaningVi": "sự kiên trì bền bỉ vượt qua thử thách",
+          "example": "But we send our kids out to learn much more important things, teamwork, sportsmanship, perseverance, etc."
+        },
+        {
+          "phrase": "phenomenon",
+          "meaningEn": "a remarkable fact, occurrence, or trend",
+          "meaningVi": "hiện tượng đáng chú ý",
+          "example": "And it became this campus phenomenon every year."
+        },
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to the mental process of perception and reasoning",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "It is the greatest thing of cognitive dissonance you will ever see is the fact that I am in really good shape."
+        },
+        {
+          "phrase": "humility",
+          "meaningEn": "a modest view of one’s own importance",
+          "meaningVi": "sự khiêm tốn",
+          "example": "There's a lot of humility, but also asking a person where he can't possibly say no. ."
+        },
+        {
+          "phrase": "legacy",
+          "meaningEn": "something handed down or left behind by a predecessor",
+          "meaningVi": "di sản để lại",
+          "example": "And that's been the real legacy."
+        },
+        {
+          "phrase": "cynicism",
+          "meaningEn": "an inclination to believe people are motivated purely by self-interest",
+          "meaningVi": "sự hoài nghi cay nghiệt",
+          "example": "And I said, how in this age of cynicism can I convince people?"
+        }
+      ],
       "lineCount": 919,
       "shardIndex": 3,
       "_isShardPlaceholder": true
@@ -1449,7 +2163,14 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "fulfillment",
+          "meaningEn": "the achievement of something desired or promised",
+          "meaningVi": "sự trọn vẹn, viên mãn",
+          "example": "We also have another problem, which is that women face harder choices between professional success and personal fulfillment."
+        }
+      ],
       "lineCount": 165,
       "shardIndex": 3,
       "_isShardPlaceholder": true
@@ -1493,7 +2214,14 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "liberty",
+          "meaningEn": "the state of being free within society",
+          "meaningVi": "sự tự do",
+          "example": "Liberty, egality, fraternity. Whoa! Welcome to the United Kingdom."
+        }
+      ],
       "lineCount": 326,
       "shardIndex": 3,
       "_isShardPlaceholder": true
@@ -1537,7 +2265,20 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "destiny",
+          "meaningEn": "the events that will necessarily happen to a particular person",
+          "meaningVi": "định mệnh, vận mệnh",
+          "example": "Mobilize our voices to challenge the money and influence that stood in our way and challenge ourselves to reach for something b..."
+        },
+        {
+          "phrase": "distraction",
+          "meaningEn": "a thing that prevents someone from giving full attention",
+          "meaningVi": "sự xao nhãng",
+          "example": "Political Darkness Democrats Independents and Republicans who are tired of the division and distraction that has clouded Washin..."
+        }
+      ],
       "lineCount": 35,
       "shardIndex": 3,
       "_isShardPlaceholder": true
@@ -1581,7 +2322,26 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "injustice",
+          "meaningEn": "lack of fairness or justice",
+          "meaningVi": "sự bất công",
+          "example": "Proclamation this momentous decree came as a great beacon light of hope to millions of Negro slaves who had been seared in the ..."
+        },
+        {
+          "phrase": "liberty",
+          "meaningEn": "the state of being free within society",
+          "meaningVi": "sự tự do",
+          "example": "We'll be able to sing with new meaning my country tis of thee sweet land of liberty of thee I sing land where my fathers died l..."
+        },
+        {
+          "phrase": "brotherhood",
+          "meaningEn": "the feeling of kinship and solidarity among people",
+          "meaningVi": "tình huynh đệ, sự đoàn kết",
+          "example": "To sit down together at the table of brotherhood I have a dream that one day even the state of Mississippi a state sweltering w..."
+        }
+      ],
       "lineCount": 16,
       "shardIndex": 3,
       "_isShardPlaceholder": true
@@ -1625,7 +2385,20 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "liberty",
+          "meaningEn": "the state of being free within society",
+          "meaningVi": "sự tự do",
+          "example": "And so long as men die, liberty will never perish."
+        },
+        {
+          "phrase": "brotherhood",
+          "meaningEn": "the feeling of kinship and solidarity among people",
+          "meaningVi": "tình huynh đệ, sự đoàn kết",
+          "example": "The very nature of these inventions cries out for the goodness in men - cries out for universal brotherhood - for the unity of ..."
+        }
+      ],
       "lineCount": 41,
       "shardIndex": 4,
       "_isShardPlaceholder": true
@@ -1669,7 +2442,26 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "legacy",
+          "meaningEn": "something handed down or left behind by a predecessor",
+          "meaningVi": "di sản để lại",
+          "example": "And when my mama died two years ago at 92, there were so many former students at her funeral, it brought tears to my eyes, not ..."
+        },
+        {
+          "phrase": "connection",
+          "meaningEn": "a meaningful relationship or bond between people",
+          "meaningVi": "sự kết nối",
+          "example": "We know why. But one of the things that we never discuss or we rarely discuss is the value and importance of human connection."
+        },
+        {
+          "phrase": "champion",
+          "meaningEn": "a person who vigorously supports or defends someone",
+          "meaningVi": "người truyền lửa, người bảo vệ hết mình",
+          "example": "How powerful would our world be if we had kids who were not afraid to take risks, who were not afraid to think, and who had a c..."
+        }
+      ],
       "lineCount": 91,
       "shardIndex": 4,
       "_isShardPlaceholder": true
@@ -1713,7 +2505,20 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "transformative",
+          "meaningEn": "causing a marked positive change in someone or something",
+          "meaningVi": "mang tính chuyển hóa sâu sắc",
+          "example": "And that was such an eye-opening, transformative moment for me to think that maybe the biggest impact I'd ever had on anyone's ..."
+        },
+        {
+          "phrase": "leadership",
+          "meaningEn": "the action of leading a group of people or an organization",
+          "meaningVi": "năng lực lãnh đạo",
+          "example": "And I've come to realize that we have made leadership into something bigger than us."
+        }
+      ],
       "lineCount": 64,
       "shardIndex": 4,
       "_isShardPlaceholder": true
@@ -1757,7 +2562,44 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "We love innovation. We love technology. We love creativity."
+        },
+        {
+          "phrase": "compassion",
+          "meaningEn": "sympathetic concern for the sufferings of others",
+          "meaningVi": "lòng trắc ẩn, sự cảm thông sâu sắc",
+          "example": "until we care about human rights and basic dignity; that all of our survival is tied to the survival of everyone; that our visi..."
+        },
+        {
+          "phrase": "inequality",
+          "meaningEn": "unfair difference in size, degree, or social opportunity",
+          "meaningVi": "sự bất bình đẳng",
+          "example": "Before I knew it, the courtroom was filled with people angry that we were talking about race, that we were talking about povert..."
+        },
+        {
+          "phrase": "innovation",
+          "meaningEn": "a new method, idea, or breakthrough product",
+          "meaningVi": "sự đổi mới sáng tạo",
+          "example": "We love innovation. We love technology. We love creativity."
+        },
+        {
+          "phrase": "conviction",
+          "meaningEn": "a firmly held belief or opinion",
+          "meaningVi": "niềm tin vững chắc, sự xác tín",
+          "example": "My state of Alabama, like a number of states, actually permanently disenfranchises you if you have a criminal conviction."
+        },
+        {
+          "phrase": "courageous",
+          "meaningEn": "not deterred by danger or pain; brave",
+          "meaningVi": "can đảm, dũng cảm",
+          "example": "And I actually believe that the TED community needs to be more courageous."
+        }
+      ],
       "lineCount": 288,
       "shardIndex": 4,
       "_isShardPlaceholder": true
@@ -1786,12 +2628,12 @@
           "labelVi": "Mở đầu"
         },
         {
-          "lineIndex": 21,
+          "lineIndex": 20,
           "labelEn": "Core Premise",
           "labelVi": "Luận điểm chính"
         },
         {
-          "lineIndex": 46,
+          "lineIndex": 45,
           "labelEn": "Deepening",
           "labelVi": "Đào sâu & Ví dụ"
         },
@@ -1801,8 +2643,15 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
-      "lineCount": 84,
+      "vocabHighlights": [
+        {
+          "phrase": "legacy",
+          "meaningEn": "something handed down or left behind by a predecessor",
+          "meaningVi": "di sản để lại",
+          "example": "The real way that I became a model is I won a genetic lottery, and I am the recipient of a legacy, and maybe you're wondering w..."
+        }
+      ],
+      "lineCount": 83,
       "shardIndex": 4,
       "_isShardPlaceholder": true
     },
@@ -1845,7 +2694,14 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "breakthrough",
+          "meaningEn": "a sudden, dramatic, and important discovery or development",
+          "meaningVi": "bước đột phá",
+          "example": "And finally, he had a breakthrough."
+        }
+      ],
       "lineCount": 196,
       "shardIndex": 4,
       "_isShardPlaceholder": true
@@ -1889,7 +2745,20 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "distraction",
+          "meaningEn": "a thing that prevents someone from giving full attention",
+          "meaningVi": "sự xao nhãng",
+          "example": "So if I could control how you spend your attention, if I could maybe steal your attention through a distraction."
+        },
+        {
+          "phrase": "misdirection",
+          "meaningEn": "the action of directing attention away from what is actually happening",
+          "meaningVi": "nghệ thuật đánh lạc hướng",
+          "example": "When we think of misdirection, we think of something as looking off to the side, when actually the things right in front of us ..."
+        }
+      ],
       "lineCount": 149,
       "shardIndex": 4,
       "_isShardPlaceholder": true
@@ -1933,7 +2802,38 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "incentive",
+          "meaningEn": "a thing that motivates or encourages someone to act",
+          "meaningVi": "động lực, yếu tố khích lệ",
+          "example": "It's a century since we made this really fateful decision to take addicts and punish them and make them suffer, because we beli..."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "related to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "So they do do residential rehab, they do psychological therapy, that does have some value."
+        },
+        {
+          "phrase": "addiction",
+          "meaningEn": "the fact or condition of being compulsively dependent on a substance or habit",
+          "meaningVi": "chứng nghiện",
+          "example": "And I was just a little kid, so I didn't really understand why, but as I got older, I realized we had drug addiction in my fami..."
+        },
+        {
+          "phrase": "connection",
+          "meaningEn": "a meaningful relationship or bond between people",
+          "meaningVi": "sự kết nối",
+          "example": "But I increasingly began to think that the connections we have or think we have, are like a kind of parody of human connection."
+        },
+        {
+          "phrase": "purpose",
+          "meaningEn": "the reason for which something is done or exists",
+          "meaningVi": "mục đích sống, lý tưởng",
+          "example": "And when I went and met the addicts in Portugal, what they said is, as they rediscovered purpose, they rediscovered bonds and r..."
+        }
+      ],
       "lineCount": 148,
       "shardIndex": 4,
       "_isShardPlaceholder": true
@@ -1977,7 +2877,38 @@
           "labelVi": "Thông điệp kết"
         }
       ],
-      "vocabHighlights": [],
+      "vocabHighlights": [
+        {
+          "phrase": "eloquent",
+          "meaningEn": "fluent or persuasive in speaking or writing",
+          "meaningVi": "hùng biện, lưu loát đầy thuyết phục",
+          "example": "I have another friend in Silicon Valley who is really one of the most eloquent spokesmen for the latest technologies, and in fa..."
+        },
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "And I sometimes think that so much of our life takes place inside our heads, in memory or imagination or interpretation or spec..."
+        },
+        {
+          "phrase": "stillness",
+          "meaningEn": "the absence of movement or noise; inner calm",
+          "meaningVi": "sự tĩnh lặng",
+          "example": "I'll always be a traveler -- my livelihood depends on it -- but one of the beauties of travel is that it allows you to bring st..."
+        },
+        {
+          "phrase": "distraction",
+          "meaningEn": "a thing that prevents someone from giving full attention",
+          "meaningVi": "sự xao nhãng",
+          "example": "And in an age of distraction, nothing is so luxurious as paying attention."
+        },
+        {
+          "phrase": "intimacy",
+          "meaningEn": "close familiarity, emotional closeness, or friendship",
+          "meaningVi": "sự gắn kết thân mật",
+          "example": "Something in us, I think, is crying out for the sense of intimacy and depth that we get from people like that."
+        }
+      ],
       "lineCount": 102,
       "shardIndex": 4,
       "_isShardPlaceholder": true
