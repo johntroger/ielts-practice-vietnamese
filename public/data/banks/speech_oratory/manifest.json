@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "totalExpansion": 45,
+  "totalExpansion": 95,
   "items": [
     {
       "id": "speech-ken-robinson-creativity",
@@ -701,7 +701,7 @@
         }
       ],
       "lineCount": 173,
-      "shardIndex": 1,
+      "shardIndex": 0,
       "_isShardPlaceholder": true
     },
     {
@@ -1231,7 +1231,7 @@
         }
       ],
       "lineCount": 174,
-      "shardIndex": 2,
+      "shardIndex": 1,
       "_isShardPlaceholder": true
     },
     {
@@ -1288,7 +1288,7 @@
         }
       ],
       "lineCount": 214,
-      "shardIndex": 2,
+      "shardIndex": 1,
       "_isShardPlaceholder": true
     },
     {
@@ -1851,7 +1851,7 @@
         }
       ],
       "lineCount": 199,
-      "shardIndex": 3,
+      "shardIndex": 2,
       "_isShardPlaceholder": true
     },
     {
@@ -1908,7 +1908,7 @@
         }
       ],
       "lineCount": 83,
-      "shardIndex": 3,
+      "shardIndex": 2,
       "_isShardPlaceholder": true
     },
     {
@@ -1989,7 +1989,7 @@
         }
       ],
       "lineCount": 223,
-      "shardIndex": 3,
+      "shardIndex": 2,
       "_isShardPlaceholder": true
     },
     {
@@ -2400,7 +2400,7 @@
         }
       ],
       "lineCount": 41,
-      "shardIndex": 4,
+      "shardIndex": 3,
       "_isShardPlaceholder": true
     },
     {
@@ -2463,7 +2463,7 @@
         }
       ],
       "lineCount": 91,
-      "shardIndex": 4,
+      "shardIndex": 3,
       "_isShardPlaceholder": true
     },
     {
@@ -2520,7 +2520,7 @@
         }
       ],
       "lineCount": 64,
-      "shardIndex": 4,
+      "shardIndex": 3,
       "_isShardPlaceholder": true
     },
     {
@@ -2601,7 +2601,7 @@
         }
       ],
       "lineCount": 288,
-      "shardIndex": 4,
+      "shardIndex": 3,
       "_isShardPlaceholder": true
     },
     {
@@ -2911,6 +2911,3682 @@
       ],
       "lineCount": 102,
       "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-hans-rosling-washing-machine",
+      "categoryId": "ted_talk",
+      "title": "The Magic Washing Machine",
+      "titleEn": "The Magic Washing Machine",
+      "titleVi": "Chiếc Máy Giặt Kỳ Diệu",
+      "speaker": "Hans Rosling",
+      "eventEn": "TEDWomen 2010",
+      "eventVi": "Diễn đàn TEDWomen 2010",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "intl",
+      "accentEn": "Nordic English • Energetic & Data-Driven",
+      "accentVi": "Anh-Bắc Âu • Sôi Nổi & Giàu Dữ Liệu",
+      "youtubeId": "BZoKfap4g4w",
+      "audioDuration": 555,
+      "pedagogicalFocusEn": "Practice Hans Rosling's natural phrasing, breath pauses (/), and pitch contours across the full 9-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Hans Rosling xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 26,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 58,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 87,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "democracy",
+          "meaningEn": "a system of government by the whole population",
+          "meaningVi": "nền dân chủ",
+          "example": "If you have democracy, people will vote for washing machines."
+        },
+        {
+          "phrase": "productivity",
+          "meaningEn": "the effectiveness of productive effort",
+          "meaningVi": "năng suất",
+          "example": "They don't want to spend such a large part of their life doing this hard work with so relatively low productivity."
+        }
+      ],
+      "lineCount": 107,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-chimamanda-feminists",
+      "categoryId": "civic",
+      "title": "We Should All Be Feminists",
+      "titleEn": "We Should All Be Feminists",
+      "titleVi": "Tất Cả Chúng Ta Đều Nên Là Người Ủng Hộ Bình Đẳng Giới",
+      "speaker": "Chimamanda Ngozi Adichie",
+      "eventEn": "TEDxEuston",
+      "eventVi": "Diễn đàn TEDxEuston",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "intl",
+      "accentEn": "Nigerian-British • Poised & Persuasive",
+      "accentVi": "Anh-Nigeria • Đĩnh Đạc & Thuyết Phục",
+      "youtubeId": "hg3umXU_qWc",
+      "audioDuration": 1816,
+      "pedagogicalFocusEn": "Practice Chimamanda Ngozi Adichie's natural phrasing, breath pauses (/), and pitch contours across the full 30-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Chimamanda Ngozi Adichie xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 71,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 157,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 235,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "vulnerability",
+          "meaningEn": "openness to emotional exposure and genuine connection",
+          "meaningVi": "sự sẵn sàng bộc lộ cảm xúc chân thật",
+          "example": "We teach boys to be afraid of weakness, of vulnerability."
+        },
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "I used to look up to my grandmother who was a brilliant, brilliant woman, and wonder how she would have been if she had the same opp..."
+        },
+        {
+          "phrase": "silence",
+          "meaningEn": "complete absence of sound or refusal to speak out",
+          "meaningVi": "sự im lặng",
+          "example": "They grow up to be women who silence themselves."
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "I was once talking to a black man about gender and he said to me, \"Why do you have to say 'my experience as a woman'?"
+        },
+        {
+          "phrase": "ambition",
+          "meaningEn": "a strong desire to do or achieve something",
+          "meaningVi": "hoài bão, tham vọng",
+          "example": "while I was full of ambition to do so."
+        },
+        {
+          "phrase": "failure",
+          "meaningEn": "lack of success; an essential teacher in growth",
+          "meaningVi": "thất bại",
+          "example": "A woman at a certain age who is unmarried, our society teaches her to see it as a deep, personal failure."
+        }
+      ],
+      "lineCount": 287,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-simon-sinek-feel-safe",
+      "categoryId": "keynote",
+      "title": "Why Good Leaders Make You Feel Safe",
+      "titleEn": "Why Good Leaders Make You Feel Safe",
+      "titleVi": "Tại Sao Nhà Lãnh Đạo Giỏi Khiến Bạn Cảm Thấy An Toàn",
+      "speaker": "Simon Sinek",
+      "eventEn": "TED2014",
+      "eventVi": "Diễn đàn TED2014",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Warm & Executive",
+      "accentVi": "Giọng Mỹ • Ấm Áp & Lãnh Đạo",
+      "youtubeId": "lmyZMtPVodo",
+      "audioDuration": 719,
+      "pedagogicalFocusEn": "Practice Simon Sinek's natural phrasing, breath pauses (/), and pitch contours across the full 12-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Simon Sinek xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 31,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 68,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 102,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "leadership",
+          "meaningEn": "the action of leading a group of people or an organization",
+          "meaningVi": "năng lực lãnh đạo",
+          "example": "The only variable are the conditions inside the organization, and that's where leadership matters, because it's the leader that sets..."
+        },
+        {
+          "phrase": "uncertainty",
+          "meaningEn": "the state of being uncertain or unpredictable",
+          "meaningVi": "sự bất định",
+          "example": "It could be the ups and downs in the economy, the uncertainty of the stock market."
+        },
+        {
+          "phrase": "discipline",
+          "meaningEn": "the practice of training oneself to obey rules or a code of behavior",
+          "meaningVi": "tính kỷ luật",
+          "example": "We want to give our child opportunities, education, discipline them when necessary, all so that they can grow up and achieve more th..."
+        },
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "The world is filled with danger, things that are trying to frustrate our lives or reduce our success, reduce our opportunity for suc..."
+        },
+        {
+          "phrase": "success",
+          "meaningEn": "the accomplishment of an aim or purpose",
+          "meaningVi": "thành công",
+          "example": "The world is filled with danger, things that are trying to frustrate our lives or reduce our success, reduce our opportunity for suc..."
+        },
+        {
+          "phrase": "technology",
+          "meaningEn": "the application of scientific knowledge for practical purposes",
+          "meaningVi": "công nghệ",
+          "example": "It could be a new technology that renders your business model obsolete overnight."
+        }
+      ],
+      "lineCount": 125,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-brene-brown-shame",
+      "categoryId": "ted_talk",
+      "title": "Listening to Shame",
+      "titleEn": "Listening to Shame",
+      "titleVi": "Lắng Nghe Nỗi Xấu Hổ",
+      "speaker": "Brené Brown",
+      "eventEn": "TED2012",
+      "eventVi": "Diễn đàn TED2012",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "Southern American • Candid & Story-Driven",
+      "accentVi": "Giọng Mỹ • Chân Thành & Kể Chuyện",
+      "youtubeId": "psN1DORYYV0",
+      "audioDuration": 1238,
+      "pedagogicalFocusEn": "Practice Brené Brown's natural phrasing, breath pauses (/), and pitch contours across the full 21-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Brené Brown xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 53,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 117,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 175,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "vulnerability",
+          "meaningEn": "openness to emotional exposure and genuine connection",
+          "meaningVi": "sự sẵn sàng bộc lộ cảm xúc chân thật",
+          "example": "I woke up the morning after I gave that talk with the worst vulnerability hangover of my life."
+        },
+        {
+          "phrase": "empathy",
+          "meaningEn": "the ability to understand and share the feelings of another",
+          "meaningVi": "sự thấu cảm",
+          "example": "We're pretty sure that the only people who don't experience shame are people who have no capacity for connection or empathy."
+        },
+        {
+          "phrase": "innovation",
+          "meaningEn": "a new method, idea, or breakthrough product",
+          "meaningVi": "sự đổi mới sáng tạo",
+          "example": "There's three big answers. This is mostly, to be honest with you, from the business sector: innovation, creativity and change."
+        },
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "There's three big answers. This is mostly, to be honest with you, from the business sector: innovation, creativity and change."
+        },
+        {
+          "phrase": "courage",
+          "meaningEn": "the ability to do something that frightens one",
+          "meaningVi": "lòng dũng cảm",
+          "example": "thought it was pure courage?"
+        },
+        {
+          "phrase": "depression",
+          "meaningEn": "a persistent feeling of sadness and loss of interest",
+          "meaningVi": "chứng trầm cảm",
+          "example": "Shame is highly, highly correlated with addiction, depression, violence, aggression, bullying, suicide, eating disorders."
+        }
+      ],
+      "lineCount": 214,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-dan-gilbert-happiness",
+      "categoryId": "ted_talk",
+      "title": "The Surprising Science of Happiness",
+      "titleEn": "The Surprising Science of Happiness",
+      "titleVi": "Khoa Học Bất Ngờ Về Hạnh Phúc",
+      "speaker": "Dan Gilbert",
+      "eventEn": "TED2004",
+      "eventVi": "Diễn đàn TED2004",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Witty & Academic",
+      "accentVi": "Giọng Mỹ • Hóm Hỉnh & Học Thuật",
+      "youtubeId": "4q1dgn_C0AU",
+      "audioDuration": 1280,
+      "pedagogicalFocusEn": "Practice Dan Gilbert's natural phrasing, breath pauses (/), and pitch contours across the full 21-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Dan Gilbert xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 33,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 73,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 109,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "paradigm",
+          "meaningEn": "a typical example or underlying framework of thought",
+          "meaningVi": "hệ hình, khuôn mẫu tư duy",
+          "example": "Not with a rhetoric, but by marinating you in a little bit of data let me first show you an experimental paradigm that is used to de..."
+        },
+        {
+          "phrase": "evidence",
+          "meaningEn": "available facts or information indicating truth or validity",
+          "meaningVi": "bằng chứng khoa học",
+          "example": "Happiness I suspect, though I'm gonna show you some experimental evidence you don't have to look very far for evidence."
+        },
+        {
+          "phrase": "prosperity",
+          "meaningEn": "the state of being prosperous and economically flourishing",
+          "meaningVi": "sự thịnh vượng",
+          "example": "That can convert poverty to riches adversity to prosperity I am more in vulnerable than Achilles fortune hath not one place to hit m..."
+        },
+        {
+          "phrase": "adversity",
+          "meaningEn": "difficulties or misfortune",
+          "meaningVi": "nghịch cảnh",
+          "example": "That can convert poverty to riches adversity to prosperity I am more in vulnerable than Achilles fortune hath not one place to hit m..."
+        },
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to mental processes of perception, memory, and judgment",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "Cognitive processes largely non conscious cognitive processes that help them change their views of the world so that they can feel b..."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "relating to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "In his head well it turns out it's precisely the same remarkable motion that all of us have human beings have something that we migh..."
+        }
+      ],
+      "lineCount": 134,
+      "shardIndex": 4,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-carol-dweck-growth-mindset",
+      "categoryId": "ted_talk",
+      "title": "The Power of Believing That You Can Improve",
+      "titleEn": "The Power of Believing That You Can Improve",
+      "titleVi": "Sức Mạnh Của Tư Duy Phát Triển",
+      "speaker": "Carol Dweck",
+      "eventEn": "TEDxNorrkoping",
+      "eventVi": "Diễn đàn TEDxNorrkoping",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Clear & Structured",
+      "accentVi": "Giọng Mỹ • Rõ Ràng & Mạch Lạc",
+      "youtubeId": "_X0mgOOSpLU",
+      "audioDuration": 625,
+      "pedagogicalFocusEn": "Practice Carol Dweck's natural phrasing, breath pauses (/), and pitch contours across the full 10-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Carol Dweck xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 18,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 40,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 60,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "perspective",
+          "meaningEn": "a particular attitude toward or way of regarding something",
+          "meaningVi": "góc nhìn, quan điểm",
+          "example": "From their more fixed mindset perspective, their intelligence had been up for judgment, and they failed."
+        },
+        {
+          "phrase": "intelligence",
+          "meaningEn": "the ability to acquire and apply knowledge and skills",
+          "meaningVi": "trí tuệ",
+          "example": "From their more fixed mindset perspective, their intelligence had been up for judgment, and they failed."
+        },
+        {
+          "phrase": "perseverance",
+          "meaningEn": "persistence in doing something despite difficulty",
+          "meaningVi": "sự kiên trì",
+          "example": "But praising the process that kids engage in, their effort, their strategies, their focus, their perseverance, their improvement."
+        },
+        {
+          "phrase": "generation",
+          "meaningEn": "all of the people born and living at about the same time",
+          "meaningVi": "thế hệ",
+          "example": "Maybe, because employers are coming to me and saying, \"We have already raised a generation of young workers who can't get through th..."
+        },
+        {
+          "phrase": "failure",
+          "meaningEn": "lack of success; an essential teacher in growth",
+          "meaningVi": "thất bại",
+          "example": "In another study, after a failure, they looked for someone who did worse than they did so they could feel really good about themselves."
+        }
+      ],
+      "lineCount": 74,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-guy-winch-emotional-first-aid",
+      "categoryId": "ted_talk",
+      "title": "Why We All Need to Practice Emotional First Aid",
+      "titleEn": "Why We All Need to Practice Emotional First Aid",
+      "titleVi": "Tại Sao Chúng Ta Cần Sơ Cứu Cảm Xúc",
+      "speaker": "Guy Winch",
+      "eventEn": "TEDxLinnaeusUniversity",
+      "eventVi": "Diễn đàn TEDx",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Empathetic & Practical",
+      "accentVi": "Giọng Mỹ • Đồng Cảm & Thực Tế",
+      "youtubeId": "F2hc2FLOdhI",
+      "audioDuration": 1048,
+      "pedagogicalFocusEn": "Practice Guy Winch's natural phrasing, breath pauses (/), and pitch contours across the full 17-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Guy Winch xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 43,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 96,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 143,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "resilience",
+          "meaningEn": "the capacity to recover quickly from difficulties",
+          "meaningVi": "khả năng phục hồi sau nghịch cảnh",
+          "example": "you will build emotional resilience, you will thrive."
+        },
+        {
+          "phrase": "compassion",
+          "meaningEn": "sympathetic pity and concern for the sufferings of others",
+          "meaningVi": "lòng trắc ẩn",
+          "example": "When you're in emotional pain, treat yourself with the same compassion you would expect from a truly good friend."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "relating to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "But what do we know about maintaining our psychological health?"
+        },
+        {
+          "phrase": "depression",
+          "meaningEn": "a persistent feeling of sadness and loss of interest",
+          "meaningVi": "chứng trầm cảm",
+          "example": "because by spending so much time focused on upsetting and negative thoughts, you are actually putting yourself at significant risk f..."
+        },
+        {
+          "phrase": "loneliness",
+          "meaningEn": "sadness because one has no friends or company",
+          "meaningVi": "nỗi cô đơn",
+          "example": "We sustain psychological injuries even more often than we do physical ones, injuries like failure or rejection or loneliness."
+        },
+        {
+          "phrase": "purpose",
+          "meaningEn": "the reason for which something is done or created",
+          "meaningVi": "mục đích sống",
+          "example": "We wouldn't make a physical injury worse on purpose."
+        }
+      ],
+      "lineCount": 175,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-graham-shaw-draw",
+      "categoryId": "ted_talk",
+      "title": "Why People Believe They Can't Draw",
+      "titleEn": "Why People Believe They Can't Draw",
+      "titleVi": "Tại Sao Mọi Người Tin Mình Không Thể Vẽ",
+      "speaker": "Graham Shaw",
+      "eventEn": "TEDxHull",
+      "eventVi": "Diễn đàn TEDxHull",
+      "bandTarget": "7.0 - 8.0",
+      "accentGroup": "uk",
+      "accentEn": "British English • Playful & Interactive",
+      "accentVi": "Anh-Anh • Vui Tươi & Tương Tác",
+      "youtubeId": "7TXEZ4tP06c",
+      "audioDuration": 903,
+      "pedagogicalFocusEn": "Practice Graham Shaw's natural phrasing, breath pauses (/), and pitch contours across the full 15-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Graham Shaw xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 43,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 95,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 142,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "metaphor",
+          "meaningEn": "a figure of speech describing an object or action symbolically",
+          "meaningVi": "phép ẩn dụ",
+          "example": "Couple of wavy lines, little boat could be a metaphor to represent we're all in this together."
+        },
+        {
+          "phrase": "memory",
+          "meaningEn": "the faculty by which the mind stores and remembers information",
+          "meaningVi": "ký ức, trí nhớ",
+          "example": "But I worked with them. I worked this week in a school where I was coaching them on using pictures for memory."
+        },
+        {
+          "phrase": "experiment",
+          "meaningEn": "a scientific procedure undertaken to make a discovery or test a hypothesis",
+          "meaningVi": "thí nghiệm",
+          "example": "You could do someone looking unhappy, a bit like that, or you could experiment with, perhaps, someone who is… just draw a straight l..."
+        }
+      ],
+      "lineCount": 174,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-chris-anderson-public-speaking",
+      "categoryId": "keynote",
+      "title": "TED's Secret to Great Public Speaking",
+      "titleEn": "TED's Secret to Great Public Speaking",
+      "titleVi": "Bí Quyết Diễn Thuyết Xuất Sắc Của TED",
+      "speaker": "Chris Anderson",
+      "eventEn": "TED2016",
+      "eventVi": "Diễn đàn TED2016",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Crisp & Editorial",
+      "accentVi": "Anh-Anh • Sắc Nét & Chuẩn Mực",
+      "youtubeId": "-FOCpMAww28",
+      "audioDuration": 477,
+      "pedagogicalFocusEn": "Practice Chris Anderson's natural phrasing, breath pauses (/), and pitch contours across the full 8-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Chris Anderson xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 20,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 44,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 65,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "Sir Ken Robinson -- creativity is key to our kids' future."
+        },
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "And it's this: Your number one task as a speaker is to transfer into your listeners' minds an extraordinary gift --"
+        },
+        {
+          "phrase": "perspective",
+          "meaningEn": "a particular attitude toward or way of regarding something",
+          "meaningVi": "góc nhìn, quan điểm",
+          "example": "But if you believe that the idea has the potential to brighten up someone else's day or change someone else's perspective for the be..."
+        },
+        {
+          "phrase": "curiosity",
+          "meaningEn": "a strong desire to know or learn something",
+          "meaningVi": "sự tò mò, ham học hỏi",
+          "example": "Curiosity. Stir your audience's curiosity. Use intriguing, provocative questions to identify why something doesn't make sense and ne..."
+        },
+        {
+          "phrase": "potential",
+          "meaningEn": "latent qualities or abilities that may be developed",
+          "meaningVi": "tiềm năng",
+          "example": "But if you believe that the idea has the potential to brighten up someone else's day or change someone else's perspective for the be..."
+        },
+        {
+          "phrase": "listening",
+          "meaningEn": "giving one's attention to a sound or speaker",
+          "meaningVi": "sự lắng nghe",
+          "example": "listening to many hundreds of amazing TED speakers, like these."
+        }
+      ],
+      "lineCount": 80,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-nancy-duarte-structure",
+      "categoryId": "keynote",
+      "title": "The Secret Structure of Great Talks",
+      "titleEn": "The Secret Structure of Great Talks",
+      "titleVi": "Cấu Trúc Bí Mật Của Những Bài Diễn Thuyết Vĩ Đại",
+      "speaker": "Nancy Duarte",
+      "eventEn": "TEDxEast",
+      "eventVi": "Diễn đàn TEDxEast",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Analytical & Rhythmic",
+      "accentVi": "Giọng Mỹ • Phân Tích & Giàu Nhịp Điệu",
+      "youtubeId": "1nYFpuc2Umk",
+      "audioDuration": 1092,
+      "pedagogicalFocusEn": "Practice Nancy Duarte's natural phrasing, breath pauses (/), and pitch contours across the full 18-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Nancy Duarte xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 62,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 138,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 205,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "phenomenon",
+          "meaningEn": "a remarkable fact or situation observed to exist",
+          "meaningVi": "hiện tượng",
+          "example": "It is a physics phenomenon. So by planting in there the way they're going to resist between what is and what can be, is actually goi..."
+        },
+        {
+          "phrase": "metaphor",
+          "meaningEn": "a figure of speech describing an object or action symbolically",
+          "meaningVi": "phép ẩn dụ",
+          "example": "So he used the metaphor people were very familiar with."
+        },
+        {
+          "phrase": "rhetoric",
+          "meaningEn": "the art of effective or persuasive speaking or writing",
+          "meaningVi": "nghệ thuật hùng biện",
+          "example": "We studied poetics and rhetoric, and a lot of presentations don't even have that in its most simple form."
+        },
+        {
+          "phrase": "generation",
+          "meaningEn": "all of the people born and living at about the same time",
+          "meaningVi": "thế hệ",
+          "example": "You know, for thousands of years, illiterate generations would pass on their values and their culture from generation to generation,..."
+        },
+        {
+          "phrase": "justice",
+          "meaningEn": "just behavior or treatment; fairness",
+          "meaningVi": "công lý",
+          "example": "a check that will give us upon demand the riches of freedom and the security of justice.\""
+        },
+        {
+          "phrase": "freedom",
+          "meaningEn": "the power or right to act, speak, or think as one wants",
+          "meaningVi": "tự do",
+          "example": "a check that will give us upon demand the riches of freedom and the security of justice.\""
+        }
+      ],
+      "lineCount": 251,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-matt-walker-sleep-superpower",
+      "categoryId": "ted_talk",
+      "title": "Sleep Is Your Superpower",
+      "titleEn": "Sleep Is Your Superpower",
+      "titleVi": "Giấc Ngủ Là Siêu Năng Lực Của Bạn",
+      "speaker": "Matt Walker",
+      "eventEn": "TED2019",
+      "eventVi": "Diễn đàn TED2019",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British English • Persuasive & Scientific",
+      "accentVi": "Anh-Anh • Thuyết Phục & Khoa Học",
+      "youtubeId": "5MuIMqhT8DM",
+      "audioDuration": 1158,
+      "pedagogicalFocusEn": "Practice Matt Walker's natural phrasing, breath pauses (/), and pitch contours across the full 19-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Matt Walker xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 38,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 84,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 125,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "hypothesis",
+          "meaningEn": "a proposed explanation made as a starting point for investigation",
+          "meaningVi": "giả thuyết",
+          "example": "Here in this study, we decided to test the hypothesis that pulling the all-nighter was a good idea."
+        },
+        {
+          "phrase": "evidence",
+          "meaningEn": "available facts or information indicating truth or validity",
+          "meaningVi": "bằng chứng khoa học",
+          "example": "And only last year, we finally published evidence that these two things, they're not simply co-occurring, they are significantly int..."
+        },
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to mental processes of perception, memory, and judgment",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "And it suggests that the disruption of deep sleep is an underappreciated factor that is contributing to cognitive decline or memory ..."
+        },
+        {
+          "phrase": "physiological",
+          "meaningEn": "relating to the way in which a living organism functions",
+          "meaningVi": "thuộc về sinh lý",
+          "example": "Well, we can ask a very different question: What is it about the physiological quality of your sleep when you do get it that restore..."
+        },
+        {
+          "phrase": "deprivation",
+          "meaningEn": "the damaging lack of material or biological benefits considered basic",
+          "meaningVi": "sự thiếu hụt nghiêm trọng",
+          "example": "So we took a group of individuals and we assigned them to one of two experimental groups: a sleep group and a sleep deprivation group."
+        },
+        {
+          "phrase": "narrative",
+          "meaningEn": "a spoken or written account of connected events; a story",
+          "meaningVi": "câu chuyện, mạch kể",
+          "example": "Sleep loss will leak down into every nook and cranny of your physiology, even tampering with the very DNA nucleic alphabet that spel..."
+        }
+      ],
+      "lineCount": 153,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-bill-gates-outbreak",
+      "categoryId": "keynote",
+      "title": "The Next Outbreak? We're Not Ready",
+      "titleEn": "The Next Outbreak? We're Not Ready",
+      "titleVi": "Đại Dịch Tiếp Theo? Chúng Ta Chưa Sẵn Sàng",
+      "speaker": "Bill Gates",
+      "eventEn": "TED2015",
+      "eventVi": "Diễn đàn TED2015",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Direct & Analytical",
+      "accentVi": "Giọng Mỹ • Trực Diện & Phân Tích",
+      "youtubeId": "6Af6b_wyiwI",
+      "audioDuration": 517,
+      "pedagogicalFocusEn": "Practice Bill Gates's natural phrasing, breath pauses (/), and pitch contours across the full 9-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Bill Gates xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 21,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 47,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 71,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "potential",
+          "meaningEn": "latent qualities or abilities that may be developed",
+          "meaningVi": "tiềm năng",
+          "example": "Now I don't have an exact budget for what this would cost, but I'm quite sure it's very modest compared to the potential harm."
+        },
+        {
+          "phrase": "failure",
+          "meaningEn": "lack of success; an essential teacher in growth",
+          "meaningVi": "thất bại",
+          "example": "And these things are really a global failure."
+        },
+        {
+          "phrase": "epidemic",
+          "meaningEn": "a widespread occurrence of an infectious disease or social phenomenon",
+          "meaningVi": "dịch bệnh",
+          "example": "But we've actually invested very little in a system to stop an epidemic."
+        },
+        {
+          "phrase": "technology",
+          "meaningEn": "the application of scientific knowledge for practical purposes",
+          "meaningVi": "công nghệ",
+          "example": "We have the benefits of all the science and technology that we talk about here."
+        }
+      ],
+      "lineCount": 87,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-elon-musk-future-boring",
+      "categoryId": "keynote",
+      "title": "The Future We're Building — and Boring",
+      "titleEn": "The Future We're Building — and Boring",
+      "titleVi": "Tương Lai Chúng Ta Đang Xây Dựng",
+      "speaker": "Elon Musk",
+      "eventEn": "TED2017",
+      "eventVi": "Diễn đàn TED2017",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "South African-American • Conversational & Technical",
+      "accentVi": "Giọng Mỹ • Tự Nhiên & Công Nghệ",
+      "youtubeId": "zIwLWfaAg-8",
+      "audioDuration": 2450,
+      "pedagogicalFocusEn": "Practice Elon Musk's natural phrasing, breath pauses (/), and pitch contours across the full 41-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Elon Musk xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 105,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 231,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 344,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "fundamental",
+          "meaningEn": "forming a necessary base or core; of central importance",
+          "meaningVi": "cốt lõi, căn bản",
+          "example": "The fundamental value of a company like Tesla is the degree to which it accelerates the advent of sustainable energy, faster than it..."
+        },
+        {
+          "phrase": "complexity",
+          "meaningEn": "the state or quality of being intricate or complicated",
+          "meaningVi": "sự phức tạp",
+          "example": "or no one else would be capable of dreaming at the level of complexity that you do."
+        },
+        {
+          "phrase": "civilization",
+          "meaningEn": "the stage of human social and cultural development",
+          "meaningVi": "nền văn minh",
+          "example": "Eventually you will run out, and the laws of economics will drive civilization towards sustainable energy, inevitably."
+        },
+        {
+          "phrase": "memory",
+          "meaningEn": "the faculty by which the mind stores and remembers information",
+          "meaningVi": "ký ức, trí nhớ",
+          "example": "and so you're going to create this really cool brain-machine interface to give us all infinite memory and telepathy and so forth."
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "I would still most likely never experience a crash, then that's probably OK."
+        },
+        {
+          "phrase": "ambition",
+          "meaningEn": "a strong desire to do or achieve something",
+          "meaningVi": "hoài bão, tham vọng",
+          "example": "CA: And what's the scale of ambition here?"
+        }
+      ],
+      "lineCount": 420,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-stephen-hawking-universe",
+      "categoryId": "ted_talk",
+      "title": "Questioning the Universe",
+      "titleEn": "Questioning the Universe",
+      "titleVi": "Đặt Câu Hỏi Về Vũ Trụ",
+      "speaker": "Stephen Hawking",
+      "eventEn": "TED2008",
+      "eventVi": "Diễn đàn TED2008",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "Synthesized Academic • Concise & Cosmic",
+      "accentVi": "Học Thuật • Súc Tích & Vũ Trụ Học",
+      "youtubeId": "xjBIsp8mS-c",
+      "audioDuration": 612,
+      "pedagogicalFocusEn": "Practice Stephen Hawking's natural phrasing, breath pauses (/), and pitch contours across the full 10-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Stephen Hawking xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 17,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 38,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 57,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "Professor, we really thank you for the extraordinary effort you made to share your questions with us today."
+        },
+        {
+          "phrase": "evidence",
+          "meaningEn": "available facts or information indicating truth or validity",
+          "meaningVi": "bằng chứng khoa học",
+          "example": "We have two pieces of observational evidence on the probability of life appearing."
+        },
+        {
+          "phrase": "intelligence",
+          "meaningEn": "the ability to acquire and apply knowledge and skills",
+          "meaningVi": "trí tuệ",
+          "example": "as a civilization of our level of intelligence or higher?"
+        },
+        {
+          "phrase": "evolution",
+          "meaningEn": "the gradual development of something over time",
+          "meaningVi": "sự tiến hóa",
+          "example": "First, there were the laws like Maxwell's equations and general relativity that determined the evolution of the universe, given its ..."
+        },
+        {
+          "phrase": "civilization",
+          "meaningEn": "the stage of human social and cultural development",
+          "meaningVi": "nền văn minh",
+          "example": "as a civilization of our level of intelligence or higher?"
+        },
+        {
+          "phrase": "universe",
+          "meaningEn": "all existing matter and space considered as a whole",
+          "meaningVi": "vũ trụ",
+          "example": "There is nothing bigger or older than the universe."
+        }
+      ],
+      "lineCount": 70,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-feifei-li-spatial-ai",
+      "categoryId": "keynote",
+      "title": "With Spatial Intelligence, AI Will Understand the Real World",
+      "titleEn": "With Spatial Intelligence, AI Will Understand the Real World",
+      "titleVi": "Với Trí Tuệ Không Gian, AI Sẽ Hiểu Thế Giới Thực",
+      "speaker": "Fei-Fei Li",
+      "eventEn": "TED2024",
+      "eventVi": "Diễn đàn TED2024",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Visionary & Academic",
+      "accentVi": "Giọng Mỹ • Tầm Nhìn & Học Thuật",
+      "youtubeId": "y8NtMZ7VGmU",
+      "audioDuration": 912,
+      "pedagogicalFocusEn": "Practice Fei-Fei Li's natural phrasing, breath pauses (/), and pitch contours across the full 15-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Fei-Fei Li xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 28,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 62,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 92,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "consciousness",
+          "meaningEn": "the state of being awake and aware of one's surroundings",
+          "meaningVi": "ý thức, nhận thức",
+          "example": "What nature did to us implicitly in our individual minds, spatial intelligence technology can hope to do for our collective consciou..."
+        },
+        {
+          "phrase": "curiosity",
+          "meaningEn": "a strong desire to know or learn something",
+          "meaningVi": "sự tò mò, ham học hỏi",
+          "example": "Curiosity urges us to create machines to see just as intelligently as we can, if not better."
+        },
+        {
+          "phrase": "intelligence",
+          "meaningEn": "the ability to acquire and apply knowledge and skills",
+          "meaningVi": "trí tuệ",
+          "example": "Understanding led to actions. And all these gave rise to intelligence."
+        },
+        {
+          "phrase": "algorithm",
+          "meaningEn": "a set of rules or processes followed in calculations or problem-solving",
+          "meaningVi": "thuật toán",
+          "example": "And there's more. Recall last time I showed you the first computer-vision algorithm that can describe a photo in human natural langu..."
+        },
+        {
+          "phrase": "prosperity",
+          "meaningEn": "the state of being prosperous and economically flourishing",
+          "meaningVi": "sự thịnh vượng",
+          "example": "to enhance and augment our productivity and humanity while respecting our individual dignity and lifting our collective prosperity."
+        },
+        {
+          "phrase": "breakthrough",
+          "meaningEn": "a sudden, dramatic, and important discovery or development",
+          "meaningVi": "bước đột phá",
+          "example": "We've come a long way. Back then, just putting labels on images was a big breakthrough."
+        }
+      ],
+      "lineCount": 113,
+      "shardIndex": 5,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-wendy-suzuki-exercise-brain",
+      "categoryId": "ted_talk",
+      "title": "The Brain-Changing Benefits of Exercise",
+      "titleEn": "The Brain-Changing Benefits of Exercise",
+      "titleVi": "Lợi Ích Thay Đổi Não Bộ Của Việc Tập Thể Dục",
+      "speaker": "Wendy Suzuki",
+      "eventEn": "TEDWomen 2017",
+      "eventVi": "Diễn đàn TEDWomen 2017",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Energetic & Engaging",
+      "accentVi": "Giọng Mỹ • Năng Lượng & Lôi Cuốn",
+      "youtubeId": "BHY0FxzoKZE",
+      "audioDuration": 783,
+      "pedagogicalFocusEn": "Practice Wendy Suzuki's natural phrasing, breath pauses (/), and pitch contours across the full 13-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Wendy Suzuki xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 31,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 68,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 101,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to mental processes of perception, memory, and judgment",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "Why is that important? Because the prefrontal cortex and the hippocampus are the two areas that are most susceptible to neurodegener..."
+        },
+        {
+          "phrase": "depression",
+          "meaningEn": "a persistent feeling of sadness and loss of interest",
+          "meaningVi": "chứng trầm cảm",
+          "example": "And what if I told you that same thing could actually last a long time and protect your brain from different conditions like depress..."
+        },
+        {
+          "phrase": "memory",
+          "meaningEn": "the faculty by which the mind stores and remembers information",
+          "meaningVi": "ký ức, trí nhớ",
+          "example": "can form a memory that has changed your brain, that lasts an entire lifetime?"
+        },
+        {
+          "phrase": "potential",
+          "meaningEn": "latent qualities or abilities that may be developed",
+          "meaningVi": "tiềm năng",
+          "example": "Because I encountered something that was so amazing, with the potential to change so many lives that I had to study it."
+        },
+        {
+          "phrase": "decision",
+          "meaningEn": "a conclusion or resolution reached after consideration",
+          "meaningVi": "quyết định",
+          "example": "The first is the prefrontal cortex, right behind your forehead, critical for things like decision-making, focus, attention and your ..."
+        },
+        {
+          "phrase": "attention",
+          "meaningEn": "notice taken of someone or something; mental focus",
+          "meaningVi": "sự chú ý",
+          "example": "The first is the prefrontal cortex, right behind your forehead, critical for things like decision-making, focus, attention and your ..."
+        }
+      ],
+      "lineCount": 124,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-josh-kaufman-20-hours",
+      "categoryId": "ted_talk",
+      "title": "The First 20 Hours — How to Learn Anything",
+      "titleEn": "The First 20 Hours — How to Learn Anything",
+      "titleVi": "20 Giờ Đầu Tiên — Cách Học Mọi Kỹ Năng",
+      "speaker": "Josh Kaufman",
+      "eventEn": "TEDxCSU",
+      "eventVi": "Diễn đàn TEDxCSU",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Practical & Upbeat",
+      "accentVi": "Giọng Mỹ • Thực Tiễn & Sôi Nổi",
+      "youtubeId": "5MgBikgcWnY",
+      "audioDuration": 1167,
+      "pedagogicalFocusEn": "Practice Josh Kaufman's natural phrasing, breath pauses (/), and pitch contours across the full 19-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Josh Kaufman xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 46,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 101,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 150,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "procrastination",
+          "meaningEn": "the action of delaying or postponing something",
+          "meaningVi": "sự trì hoãn",
+          "example": "No. That's procrastination. What you want to do is learn just enough that you can actually practice and self correct or self edit as..."
+        },
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to mental processes of perception, memory, and judgment",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "So, what the research actually says -- I spent a lot of time here at the CSU library in the cognitive psychology stacks 'cause I'm a..."
+        },
+        {
+          "phrase": "deprivation",
+          "meaningEn": "the damaging lack of material or biological benefits considered basic",
+          "meaningVi": "sự thiếu hụt nghiêm trọng",
+          "example": "And a couple of weeks into this amazing experience, when the sleep deprivation really kicked in, like around week eight,"
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "Now, becoming a parent is an amazing experience."
+        },
+        {
+          "phrase": "success",
+          "meaningEn": "the accomplishment of an aim or purpose",
+          "meaningVi": "thành công",
+          "example": "Here's what happened: an author by the name of Malcolm Gladwell wrote a book in 2007 called \"Outliers: The Story of Success\","
+        }
+      ],
+      "lineCount": 184,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-andy-puddicombe-mindful",
+      "categoryId": "ted_talk",
+      "title": "All It Takes Is 10 Mindful Minutes",
+      "titleEn": "All It Takes Is 10 Mindful Minutes",
+      "titleVi": "Chỉ Cần 10 Phút Chánh Niệm Mỗi Ngày",
+      "speaker": "Andy Puddicombe",
+      "eventEn": "TEDSalon London",
+      "eventVi": "Diễn đàn TEDSalon London",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "uk",
+      "accentEn": "British English • Calm & Measured",
+      "accentVi": "Anh-Anh • Điềm Tĩnh & Nhẹ Nhàng",
+      "youtubeId": "qzR62JJCMBQ",
+      "audioDuration": 564,
+      "pedagogicalFocusEn": "Practice Andy Puddicombe's natural phrasing, breath pauses (/), and pitch contours across the full 9-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Andy Puddicombe xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 25,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 55,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 82,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "And this is an extraordinary thing, right?"
+        },
+        {
+          "phrase": "perspective",
+          "meaningEn": "a particular attitude toward or way of regarding something",
+          "meaningVi": "góc nhìn, quan điểm",
+          "example": "Well, whatever it is, meditation offers the opportunity, the potential to step back and to get a different perspective, to see that ..."
+        },
+        {
+          "phrase": "mindfulness",
+          "meaningEn": "a mental state achieved by focusing awareness on the present moment",
+          "meaningVi": "chánh niệm",
+          "example": "That's the potential of meditation, of mindfulness."
+        },
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "Well, whatever it is, meditation offers the opportunity, the potential to step back and to get a different perspective, to see that ..."
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "The mind, our most valuable and precious resource, through which we experience every single moment of our life."
+        },
+        {
+          "phrase": "potential",
+          "meaningEn": "latent qualities or abilities that may be developed",
+          "meaningVi": "tiềm năng",
+          "example": "Well, whatever it is, meditation offers the opportunity, the potential to step back and to get a different perspective, to see that ..."
+        }
+      ],
+      "lineCount": 100,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-laura-vanderkam-free-time",
+      "categoryId": "ted_talk",
+      "title": "How to Gain Control of Your Free Time",
+      "titleEn": "How to Gain Control of Your Free Time",
+      "titleVi": "Cách Làm Chủ Quỹ Thời Gian Rảnh Của Bạn",
+      "speaker": "Laura Vanderkam",
+      "eventEn": "TEDWomen 2016",
+      "eventVi": "Diễn đàn TEDWomen 2016",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Crisp & Practical",
+      "accentVi": "Giọng Mỹ • Sắc Sảo & Thực Tế",
+      "youtubeId": "n3kNlFMXslo",
+      "audioDuration": 714,
+      "pedagogicalFocusEn": "Practice Laura Vanderkam's natural phrasing, breath pauses (/), and pitch contours across the full 12-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Laura Vanderkam xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 35,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 77,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 115,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "Friday afternoon is what an economist might call a \"low opportunity cost\" time."
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "It made the whole experience almost, almost, enjoyable."
+        },
+        {
+          "phrase": "purpose",
+          "meaningEn": "the reason for which something is done or created",
+          "meaningVi": "mục đích sống",
+          "example": "And this serves its purpose, but I find it's more effective to do this looking forward."
+        },
+        {
+          "phrase": "community",
+          "meaningEn": "a group of people living in the same place or sharing characteristics",
+          "meaningVi": "cộng đồng",
+          "example": "They had demanding jobs, sometimes their own businesses, kids to care for, maybe parents to care for, community commitments -- busy,..."
+        }
+      ],
+      "lineCount": 141,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-andrew-solomon-depression",
+      "categoryId": "ted_talk",
+      "title": "Depression, the Secret We Share",
+      "titleEn": "Depression, the Secret We Share",
+      "titleVi": "Trầm Cảm, Bí Mật Chúng Ta Cùng Chia Sẻ",
+      "speaker": "Andrew Solomon",
+      "eventEn": "TEDxMet",
+      "eventVi": "Diễn đàn TEDxMet",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Literary & Eloquent",
+      "accentVi": "Giọng Mỹ • Văn Chương & Hùng Biện",
+      "youtubeId": "dBYUn-FEscc",
+      "audioDuration": 1765,
+      "pedagogicalFocusEn": "Practice Andrew Solomon's natural phrasing, breath pauses (/), and pitch contours across the full 29-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Andrew Solomon xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 73,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 160,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 239,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "resilience",
+          "meaningEn": "the capacity to recover quickly from difficulties",
+          "meaningVi": "khả năng phục hồi sau nghịch cảnh",
+          "example": "What is the mechanism of resilience?"
+        },
+        {
+          "phrase": "vulnerability",
+          "meaningEn": "openness to emotional exposure and genuine connection",
+          "meaningVi": "sự sẵn sàng bộc lộ cảm xúc chân thật",
+          "example": "Depression is the result of a genetic vulnerability, which is presumably evenly distributed in the population, and triggering circum..."
+        },
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "A lot of the time, what they are expressing is not illness, but insight, and one comes to think what's really extraordinary"
+        },
+        {
+          "phrase": "perspective",
+          "meaningEn": "a particular attitude toward or way of regarding something",
+          "meaningVi": "góc nhìn, quan điểm",
+          "example": "And yet, when I went to look at alternative treatments, I also gained perspective on other treatments."
+        },
+        {
+          "phrase": "negotiation",
+          "meaningEn": "discussion aimed at reaching an agreement",
+          "meaningVi": "sự đàm phán",
+          "example": "So after a certain amount of negotiation, they agreed to it."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "relating to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "And I thought, \"But is it a chemical problem or a psychological problem?"
+        }
+      ],
+      "lineCount": 292,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-clint-smith-danger-of-silence",
+      "categoryId": "civic",
+      "title": "The Danger of Silence",
+      "titleEn": "The Danger of Silence",
+      "titleVi": "Sự Nguy Hiểm Của Im Lặng",
+      "speaker": "Clint Smith",
+      "eventEn": "TED2014",
+      "eventVi": "Diễn đàn TED2014",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Rhythmic & Passionate",
+      "accentVi": "Giọng Mỹ • Nhịp Điệu & Nhiệt Huyết",
+      "youtubeId": "NiKtZgImdlY",
+      "audioDuration": 263,
+      "pedagogicalFocusEn": "Practice Clint Smith's natural phrasing, breath pauses (/), and pitch contours across the full 4-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Clint Smith xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 11,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 24,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 36,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "discrimination",
+          "meaningEn": "unjust or prejudicial treatment of different categories of people",
+          "meaningVi": "sự phân biệt đối xử",
+          "example": "Every day, all around us, we see the consequences of silence manifest themselves in the form of discrimination, violence, genocide a..."
+        },
+        {
+          "phrase": "privilege",
+          "meaningEn": "a special right, advantage, or immunity granted to a particular group",
+          "meaningVi": "đặc quyền",
+          "example": "It is charring. It is chains. It is privilege. It is pain."
+        },
+        {
+          "phrase": "dignity",
+          "meaningEn": "the state or quality of being worthy of honor or respect",
+          "meaningVi": "phẩm giá",
+          "example": "It must be so hard teaching those poor, unintelligent kids,\" I bit my lip, because apparently we needed her money more than my stude..."
+        },
+        {
+          "phrase": "silence",
+          "meaningEn": "complete absence of sound or refusal to speak out",
+          "meaningVi": "sự im lặng",
+          "example": "we will remember not the words of our enemies but the silence of our friends.\""
+        },
+        {
+          "phrase": "attention",
+          "meaningEn": "notice taken of someone or something; mental focus",
+          "meaningVi": "sự chú ý",
+          "example": "We spend so much time listening to the things people are saying that we rarely pay attention to the things they don't."
+        },
+        {
+          "phrase": "listening",
+          "meaningEn": "giving one's attention to a sound or speaker",
+          "meaningVi": "sự lắng nghe",
+          "example": "We spend so much time listening to the things people are saying that we rarely pay attention to the things they don't."
+        }
+      ],
+      "lineCount": 45,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-mellody-hobson-color-brave",
+      "categoryId": "civic",
+      "title": "Color Blind or Color Brave?",
+      "titleEn": "Color Blind or Color Brave?",
+      "titleVi": "Mù Màu Hay Dũng Cảm Đối Diện Sự Đa Dạng?",
+      "speaker": "Mellody Hobson",
+      "eventEn": "TED2014",
+      "eventVi": "Diễn đàn TED2014",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Confident & Executive",
+      "accentVi": "Giọng Mỹ • Tự Tin & Bản Lĩnh",
+      "youtubeId": "oKtALHe3Y9Q",
+      "audioDuration": 855,
+      "pedagogicalFocusEn": "Practice Mellody Hobson's natural phrasing, breath pauses (/), and pitch contours across the full 14-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Mellody Hobson xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 34,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 74,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 111,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "courage",
+          "meaningEn": "the ability to do something that frightens one",
+          "meaningVi": "lòng dũng cảm",
+          "example": "with honesty and understanding and courage, not because it's the right thing to do, but because it's the smart thing to do, because ..."
+        },
+        {
+          "phrase": "discrimination",
+          "meaningEn": "unjust or prejudicial treatment of different categories of people",
+          "meaningVi": "sự phân biệt đối xử",
+          "example": "Now I know there are people out there who will say that the election of Barack Obama meant that it was the end of racial discrimination"
+        },
+        {
+          "phrase": "generation",
+          "meaningEn": "all of the people born and living at about the same time",
+          "meaningVi": "thế hệ",
+          "example": "because I believe it threatens to rob another generation of all the opportunities that all of us want for all of our children, no ma..."
+        },
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "if we truly believe in equal rights and equal opportunity in America, I think we have to have real conversations about this issue."
+        },
+        {
+          "phrase": "silence",
+          "meaningEn": "complete absence of sound or refusal to speak out",
+          "meaningVi": "sự im lặng",
+          "example": "There is shock, followed by a long silence."
+        },
+        {
+          "phrase": "passion",
+          "meaningEn": "strong and barely controllable emotion or enthusiasm",
+          "meaningVi": "đam mê",
+          "example": "And it's because of those words that I stand here right now full of passion, asking you to be brave for the kids"
+        }
+      ],
+      "lineCount": 136,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-susan-david-emotional-courage",
+      "categoryId": "ted_talk",
+      "title": "The Gift and Power of Emotional Courage",
+      "titleEn": "The Gift and Power of Emotional Courage",
+      "titleVi": "Món Quà Và Sức Mạnh Của Lòng Dũng Cảm Cảm Xúc",
+      "speaker": "Susan David",
+      "eventEn": "TEDWomen 2017",
+      "eventVi": "Diễn đàn TEDWomen 2017",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "intl",
+      "accentEn": "South African English • Poised & Thoughtful",
+      "accentVi": "Anh-Nam Phi • Đĩnh Đạc & Sâu Sắc",
+      "youtubeId": "NDQ1Mi5I4rg",
+      "audioDuration": 1009,
+      "pedagogicalFocusEn": "Practice Susan David's natural phrasing, breath pauses (/), and pitch contours across the full 17-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Susan David xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 41,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 91,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 136,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "resilience",
+          "meaningEn": "the capacity to recover quickly from difficulties",
+          "meaningVi": "khả năng phục hồi sau nghịch cảnh",
+          "example": "We need greater levels of emotional agility for true resilience and thriving."
+        },
+        {
+          "phrase": "innovation",
+          "meaningEn": "a new method, idea, or breakthrough product",
+          "meaningVi": "sự đổi mới sáng tạo",
+          "example": "When people are allowed to feel their emotional truth, engagement, creativity and innovation flourish in the organization."
+        },
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "When people are allowed to feel their emotional truth, engagement, creativity and innovation flourish in the organization."
+        },
+        {
+          "phrase": "courage",
+          "meaningEn": "the ability to do something that frightens one",
+          "meaningVi": "lòng dũng cảm",
+          "example": "Emotional agility is the ability to be with your emotions with curiosity, compassion, and especially the courage to take values-conn..."
+        },
+        {
+          "phrase": "compassion",
+          "meaningEn": "sympathetic pity and concern for the sufferings of others",
+          "meaningVi": "lòng trắc ẩn",
+          "example": "Emotional agility is the ability to be with your emotions with curiosity, compassion, and especially the courage to take values-conn..."
+        },
+        {
+          "phrase": "curiosity",
+          "meaningEn": "a strong desire to know or learn something",
+          "meaningVi": "sự tò mò, ham học hỏi",
+          "example": "Emotional agility is the ability to be with your emotions with curiosity, compassion, and especially the courage to take values-conn..."
+        }
+      ],
+      "lineCount": 167,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-will-stephen-sound-smart",
+      "categoryId": "ted_talk",
+      "title": "How to Sound Smart in Your TEDx Talk",
+      "titleEn": "How to Sound Smart in Your TEDx Talk",
+      "titleVi": "Cách Nói Nghe Có Vẻ Thông Minh Trên Sân Khấu",
+      "speaker": "Will Stephen",
+      "eventEn": "TEDxNewYork",
+      "eventVi": "Diễn đàn TEDxNewYork",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Satirical & Prosodic",
+      "accentVi": "Giọng Mỹ • Châm Biếm & Giàu Ngữ Điệu",
+      "youtubeId": "8S0FDjFBj8o",
+      "audioDuration": 356,
+      "pedagogicalFocusEn": "Practice Will Stephen's natural phrasing, breath pauses (/), and pitch contours across the full 6-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Will Stephen xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 18,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 40,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 60,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 74,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-tim-ferriss-define-fears",
+      "categoryId": "keynote",
+      "title": "Why You Should Define Your Fears Instead of Your Goals",
+      "titleEn": "Why You Should Define Your Fears Instead of Your Goals",
+      "titleVi": "Tại Sao Nên Định Nghĩa Nỗi Sợ Thay Vì Mục Tiêu",
+      "speaker": "Tim Ferriss",
+      "eventEn": "TED2017",
+      "eventVi": "Diễn đàn TED2017",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Deliberate & Stoic",
+      "accentVi": "Giọng Mỹ • Chậm Rãi & Khắc Kỷ",
+      "youtubeId": "5J6jAC6XxAI",
+      "audioDuration": 802,
+      "pedagogicalFocusEn": "Practice Tim Ferriss's natural phrasing, breath pauses (/), and pitch contours across the full 13-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Tim Ferriss xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 35,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 78,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 117,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "And I did find a quote that made a big difference in my life, which was, \"We suffer more often in imagination than in reality,\""
+        },
+        {
+          "phrase": "depression",
+          "meaningEn": "a persistent feeling of sadness and loss of interest",
+          "meaningVi": "chứng trầm cảm",
+          "example": "I have bipolar depression. It runs in my family."
+        },
+        {
+          "phrase": "simplicity",
+          "meaningEn": "the quality or condition of being easy to understand or do",
+          "meaningVi": "sự đơn giản",
+          "example": "I bought a book on simplicity to try to find answers."
+        },
+        {
+          "phrase": "happiness",
+          "meaningEn": "the state of feeling or showing pleasure and contentment",
+          "meaningVi": "hạnh phúc",
+          "example": "I would put him in the top 10, in terms of success and happiness."
+        },
+        {
+          "phrase": "success",
+          "meaningEn": "the accomplishment of an aim or purpose",
+          "meaningVi": "thành công",
+          "example": "So I thought rather than get up and give any type of recipe for success or highlight reel, I would share my recipe for avoiding self..."
+        },
+        {
+          "phrase": "decision",
+          "meaningEn": "a conclusion or resolution reached after consideration",
+          "meaningVi": "quyết định",
+          "example": "So you should ask yourself, if I avoid this action or decision and actions and decisions like it, what might my life look like in, s..."
+        }
+      ],
+      "lineCount": 143,
+      "shardIndex": 6,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-david-blaine-breath",
+      "categoryId": "ted_talk",
+      "title": "How I Held My Breath for 17 Minutes",
+      "titleEn": "How I Held My Breath for 17 Minutes",
+      "titleVi": "Cách Tôi Nín Thở Trong 17 Phút",
+      "speaker": "David Blaine",
+      "eventEn": "TEDMED 2009",
+      "eventVi": "Diễn đàn TEDMED 2009",
+      "bandTarget": "7.0 - 8.0",
+      "accentGroup": "us",
+      "accentEn": "New York American • Calm & Suspenseful",
+      "accentVi": "Giọng Mỹ • Điềm Tĩnh & Hồi Hộp",
+      "youtubeId": "XFnGhrC_3Gs",
+      "audioDuration": 1219,
+      "pedagogicalFocusEn": "Practice David Blaine's natural phrasing, breath pauses (/), and pitch contours across the full 20-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của David Blaine xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 55,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 121,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 180,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "deprivation",
+          "meaningEn": "the damaging lack of material or biological benefits considered basic",
+          "meaningVi": "sự thiếu hụt nghiêm trọng",
+          "example": "At 15 minutes I was suffering major O2 deprivation to the heart."
+        },
+        {
+          "phrase": "success",
+          "meaningEn": "the accomplishment of an aim or purpose",
+          "meaningVi": "thành công",
+          "example": "So, it was a pretty big success."
+        }
+      ],
+      "lineCount": 220,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-benjamin-zander-classical-music",
+      "categoryId": "ted_talk",
+      "title": "The Transformative Power of Classical Music",
+      "titleEn": "The Transformative Power of Classical Music",
+      "titleVi": "Sức Mạnh Biến Đổi Của Âm Nhạc Cổ Điển",
+      "speaker": "Benjamin Zander",
+      "eventEn": "TED2008",
+      "eventVi": "Diễn đàn TED2008",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Theatrical & Passionate",
+      "accentVi": "Anh-Anh • Kịch Tính & Đam Mê",
+      "youtubeId": "r9LCwI5iErE",
+      "audioDuration": 1243,
+      "pedagogicalFocusEn": "Practice Benjamin Zander's natural phrasing, breath pauses (/), and pitch contours across the full 21-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Benjamin Zander xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 56,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 124,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 185,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "They were sent down to find if there was any opportunity for selling shoes, and they wrote telegrams back to Manchester."
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "Now, I had an amazing experience."
+        },
+        {
+          "phrase": "success",
+          "meaningEn": "the accomplishment of an aim or purpose",
+          "meaningVi": "thành công",
+          "example": "And you know, I have a definition of success."
+        },
+        {
+          "phrase": "listening",
+          "meaningEn": "giving one's attention to a sound or speaker",
+          "meaningVi": "sự lắng nghe",
+          "example": "And one of them said, \"Because we were listening.\""
+        },
+        {
+          "phrase": "classical",
+          "meaningEn": "relating to traditional, enduring artistic or musical forms",
+          "meaningVi": "cổ điển",
+          "example": "Now, there's a similar situation in the classical music world, because there are some people who think that classical music is dying."
+        },
+        {
+          "phrase": "experiment",
+          "meaningEn": "a scientific procedure undertaken to make a discovery or test a hypothesis",
+          "meaningVi": "thí nghiệm",
+          "example": "I thought we should do an experiment tonight."
+        }
+      ],
+      "lineCount": 226,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-hans-rosling-population-box",
+      "categoryId": "ted_talk",
+      "title": "Global Population Growth, Box by Box",
+      "titleEn": "Global Population Growth, Box by Box",
+      "titleVi": "Tăng Trưởng Dân Số Toàn Cầu Qua Từng Chiếc Hộp",
+      "speaker": "Hans Rosling",
+      "eventEn": "TED@Cannes",
+      "eventVi": "Diễn đàn TED@Cannes",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "intl",
+      "accentEn": "Nordic English • Lively & Visual",
+      "accentVi": "Anh-Bắc Âu • Sinh Động & Trực Quan",
+      "youtubeId": "fTznEIZRkLg",
+      "audioDuration": 616,
+      "pedagogicalFocusEn": "Practice Hans Rosling's natural phrasing, breath pauses (/), and pitch contours across the full 10-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Hans Rosling xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 23,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 51,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 77,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "generation",
+          "meaningEn": "all of the people born and living at about the same time",
+          "meaningVi": "thế hệ",
+          "example": "there will be at least four who survive to the next generation."
+        },
+        {
+          "phrase": "technology",
+          "meaningEn": "the application of scientific knowledge for practical purposes",
+          "meaningVi": "công nghệ",
+          "example": "I'm going to talk now about how world population has changed from that year and into the future, but I will not use digital technology,"
+        }
+      ],
+      "lineCount": 94,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-richard-wilkinson-inequality",
+      "categoryId": "civic",
+      "title": "How Economic Inequality Harms Societies",
+      "titleEn": "How Economic Inequality Harms Societies",
+      "titleVi": "Bất Bình Đẳng Kinh Tế Gây Hại Cho Xã Hội Thế Nào",
+      "speaker": "Richard Wilkinson",
+      "eventEn": "TEDGlobal 2011",
+      "eventVi": "Diễn đàn TEDGlobal 2011",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Academic & Evidence-Based",
+      "accentVi": "Anh-Anh • Học Thuật & Giàu Dẫn Chứng",
+      "youtubeId": "cZ7LzE3u7Bw",
+      "audioDuration": 1015,
+      "pedagogicalFocusEn": "Practice Richard Wilkinson's natural phrasing, breath pauses (/), and pitch contours across the full 17-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Richard Wilkinson xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 38,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 84,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 126,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "inequality",
+          "meaningEn": "unfair differences in wealth, status, or opportunity",
+          "meaningVi": "sự bất bình đẳng",
+          "example": "I think the intuition that inequality is divisive and socially corrosive has been around since before the French Revolution."
+        },
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "But if we look within our societies, there are extraordinary social gradients in health running right across society."
+        },
+        {
+          "phrase": "evidence",
+          "meaningEn": "available facts or information indicating truth or validity",
+          "meaningVi": "bằng chứng khoa học",
+          "example": "What's changed is we now can look at the evidence, we can compare societies, more and less equal societies, and see what inequality ..."
+        },
+        {
+          "phrase": "intuition",
+          "meaningEn": "the ability to understand something instinctively",
+          "meaningVi": "trực giác",
+          "example": "I think the intuition that inequality is divisive and socially corrosive has been around since before the French Revolution."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "relating to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "Interestingly, some parallel work going on in social psychology: some people reviewed 208 different studies in which volunteers had ..."
+        },
+        {
+          "phrase": "revolution",
+          "meaningEn": "a forcible or dramatic transformation in social or technological order",
+          "meaningVi": "cuộc cách mạng",
+          "example": "I think the intuition that inequality is divisive and socially corrosive has been around since before the French Revolution."
+        }
+      ],
+      "lineCount": 154,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-emilie-wapnick-multipotentialite",
+      "categoryId": "ted_talk",
+      "title": "Why Some of Us Don't Have One True Calling",
+      "titleEn": "Why Some of Us Don't Have One True Calling",
+      "titleVi": "Tại Sao Một Số Người Không Chỉ Có Một Đam Mê Duy Nhất",
+      "speaker": "Emilie Wapnick",
+      "eventEn": "TEDxBend",
+      "eventVi": "Diễn đàn TEDxBend",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "North American • Warm & Relatable",
+      "accentVi": "Bắc Mỹ • Ấm Áp & Gần Gũi",
+      "youtubeId": "4sZdcB6bjI8",
+      "audioDuration": 746,
+      "pedagogicalFocusEn": "Practice Emilie Wapnick's natural phrasing, breath pauses (/), and pitch contours across the full 12-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Emilie Wapnick xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 28,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 63,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 94,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "innovation",
+          "meaningEn": "a new method, idea, or breakthrough product",
+          "meaningVi": "sự đổi mới sáng tạo",
+          "example": "Innovation happens at the intersections. That's where the new ideas come from."
+        },
+        {
+          "phrase": "curiosity",
+          "meaningEn": "a strong desire to know or learn something",
+          "meaningVi": "sự tò mò, ham học hỏi",
+          "example": "Follow your curiosity down those rabbit holes."
+        },
+        {
+          "phrase": "memory",
+          "meaningEn": "the faculty by which the mind stores and remembers information",
+          "meaningVi": "ký ức, trí nhớ",
+          "example": "As a child concert pianist, she honed an incredible ability to develop muscle memory."
+        },
+        {
+          "phrase": "purpose",
+          "meaningEn": "the reason for which something is done or created",
+          "meaningVi": "mục đích sống",
+          "example": "You might feel like you don't have a purpose."
+        },
+        {
+          "phrase": "potential",
+          "meaningEn": "latent qualities or abilities that may be developed",
+          "meaningVi": "tiềm năng",
+          "example": "It's a mouthful to say. It might help if you break it up into three parts: multi, potential, and ite."
+        },
+        {
+          "phrase": "success",
+          "meaningEn": "the accomplishment of an aim or purpose",
+          "meaningVi": "thành công",
+          "example": "I worried that I was afraid of commitment, or that I was scattered, or that I was self-sabotaging, afraid of my own success."
+        }
+      ],
+      "lineCount": 115,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-rory-sutherland-ad-man",
+      "categoryId": "keynote",
+      "title": "Life Lessons from an Ad Man",
+      "titleEn": "Life Lessons from an Ad Man",
+      "titleVi": "Bài Học Cuộc Sống Từ Một Chuyên Gia Quảng Cáo",
+      "speaker": "Rory Sutherland",
+      "eventEn": "TEDGlobal 2009",
+      "eventVi": "Diễn đàn TEDGlobal 2009",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Witty & Sharp",
+      "accentVi": "Anh-Anh • Hóm Hỉnh & Sắc Sảo",
+      "youtubeId": "audakxABYUc",
+      "audioDuration": 1151,
+      "pedagogicalFocusEn": "Practice Rory Sutherland's natural phrasing, breath pauses (/), and pitch contours across the full 19-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Rory Sutherland xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 47,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 103,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 154,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "fundamental",
+          "meaningEn": "forming a necessary base or core; of central importance",
+          "meaningVi": "cốt lõi, căn bản",
+          "example": "What Ataturk realized actually is two very fundamental things."
+        },
+        {
+          "phrase": "evidence",
+          "meaningEn": "available facts or information indicating truth or validity",
+          "meaningVi": "bằng chứng khoa học",
+          "example": "There is some evidence, by the way, that things like social networking help do that."
+        },
+        {
+          "phrase": "discrimination",
+          "meaningEn": "unjust or prejudicial treatment of different categories of people",
+          "meaningVi": "sự phân biệt đối xử",
+          "example": "Because actually it's not the dollar. It's actually the peso in Buenos Aires. Very clever Buenos Aires street vendors decided to pra..."
+        },
+        {
+          "phrase": "revolution",
+          "meaningEn": "a forcible or dramatic transformation in social or technological order",
+          "meaningVi": "cuộc cách mạng",
+          "example": "So I was discussing this. And I actually went to the Marginal Revolution blog by Tyler Cowen. I don't know if anybody knows it."
+        },
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "Now what is the hedonic opportunity cost on spending six billion pounds on those railway tracks?"
+        },
+        {
+          "phrase": "perception",
+          "meaningEn": "the way in which something is regarded, understood, or interpreted",
+          "meaningVi": "nhận thức, cảm nhận",
+          "example": "when actually most problems, once you reach a basic level of wealth in society, most problems are actually problems of perception."
+        }
+      ],
+      "lineCount": 188,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-nigel-marsh-work-life",
+      "categoryId": "ted_talk",
+      "title": "How to Make Work-Life Balance Work",
+      "titleEn": "How to Make Work-Life Balance Work",
+      "titleVi": "Cách Cân Bằng Công Việc Và Cuộc Sống Hiệu Quả",
+      "speaker": "Nigel Marsh",
+      "eventEn": "TEDxSydney",
+      "eventVi": "Diễn đàn TEDxSydney",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "intl",
+      "accentEn": "Australian-British • Candid & Humorous",
+      "accentVi": "Anh-Úc • Thẳng Thắn & Hài Hước",
+      "youtubeId": "jdpIKXLLYYM",
+      "audioDuration": 794,
+      "pedagogicalFocusEn": "Practice Nigel Marsh's natural phrasing, breath pauses (/), and pitch contours across the full 13-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Nigel Marsh xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 21,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 47,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 70,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "perspective",
+          "meaningEn": "a particular attitude toward or way of regarding something",
+          "meaningVi": "góc nhìn, quan điểm",
+          "example": "But an incident that happened a couple of years ago gave me a new perspective."
+        },
+        {
+          "phrase": "responsibility",
+          "meaningEn": "the state or fact of having a duty to deal with something",
+          "meaningVi": "trách nhiệm",
+          "example": "We should stop looking outside. It's up to us as individuals to take control and responsibility for the type of lives that we want t..."
+        },
+        {
+          "phrase": "success",
+          "meaningEn": "the accomplishment of an aim or purpose",
+          "meaningVi": "thành công",
+          "example": "Because if enough people do it, we can change society's definition of success away from the moronically simplistic notion"
+        }
+      ],
+      "lineCount": 86,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-daniel-kahneman-experience-memory",
+      "categoryId": "ted_talk",
+      "title": "The Riddle of Experience vs. Memory",
+      "titleEn": "The Riddle of Experience vs. Memory",
+      "titleVi": "Bí Ẩn Giữa Trải Nghiệm Và Ký Ức",
+      "speaker": "Daniel Kahneman",
+      "eventEn": "TED2010",
+      "eventVi": "Diễn đàn TED2010",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "intl",
+      "accentEn": "Israeli-American • Deliberate & Nobel-Level",
+      "accentVi": "Quốc Tế • Chậm Rãi & Học Thuật Đỉnh Cao",
+      "youtubeId": "XgRlrBl-7Yg",
+      "audioDuration": 1237,
+      "pedagogicalFocusEn": "Practice Daniel Kahneman's natural phrasing, breath pauses (/), and pitch contours across the full 21-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Daniel Kahneman xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 48,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 105,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 157,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to mental processes of perception, memory, and judgment",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "But in spite of all this flood of work, there are several cognitive traps that sort of make it almost impossible to think straight a..."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "relating to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "I mean, most of the moments of our life -- and I calculated, you know, the psychological present is said to be about three seconds l..."
+        },
+        {
+          "phrase": "uncertainty",
+          "meaningEn": "the state of being uncertain or unpredictable",
+          "meaningVi": "sự bất định",
+          "example": "Well, you would know something about his height, but there's a lot of uncertainty."
+        },
+        {
+          "phrase": "complexity",
+          "meaningEn": "the state or quality of being intricate or complicated",
+          "meaningVi": "sự phức tạp",
+          "example": "The first of these traps is a reluctance to admit complexity."
+        },
+        {
+          "phrase": "memory",
+          "meaningEn": "the faculty by which the mind stores and remembers information",
+          "meaningVi": "ký ức, trí nhớ",
+          "example": "The second trap is a confusion between experience and memory; basically, it's between being happy in your life, and being happy abou..."
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "The second trap is a confusion between experience and memory; basically, it's between being happy in your life, and being happy abou..."
+        }
+      ],
+      "lineCount": 192,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-alain-de-botton-success",
+      "categoryId": "ted_talk",
+      "title": "A Kinder, Gentler Philosophy of Success",
+      "titleEn": "A Kinder, Gentler Philosophy of Success",
+      "titleVi": "Một Triết Lý Dịu Dàng Hơn Về Thành Công",
+      "speaker": "Alain de Botton",
+      "eventEn": "TEDGlobal 2009",
+      "eventVi": "Diễn đàn TEDGlobal 2009",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Philosophical & Wry",
+      "accentVi": "Anh-Anh • Triết Lý & Dí Dỏm",
+      "youtubeId": "mqqft2x_Aa4",
+      "audioDuration": 158,
+      "pedagogicalFocusEn": "Practice Alain de Botton's natural phrasing, breath pauses (/), and pitch contours across the full 3-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Alain de Botton xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 5,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 12,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 18,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [],
+      "lineCount": 22,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-derek-sivers-keep-goals",
+      "categoryId": "ted_talk",
+      "title": "Keep Your Goals to Yourself",
+      "titleEn": "Keep Your Goals to Yourself",
+      "titleVi": "Hãy Giữ Mục Tiêu Cho Riêng Mình",
+      "speaker": "Derek Sivers",
+      "eventEn": "TEDGlobal 2010",
+      "eventVi": "Diễn đàn TEDGlobal 2010",
+      "bandTarget": "7.0 - 8.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Concise & Punchy",
+      "accentVi": "Giọng Mỹ • Súc Tích & Đắt Giá",
+      "youtubeId": "NHopJHSlVo4",
+      "audioDuration": 226,
+      "pedagogicalFocusEn": "Practice Derek Sivers's natural phrasing, breath pauses (/), and pitch contours across the full 4-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Derek Sivers xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 8,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 19,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 28,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "silence",
+          "meaningEn": "complete absence of sound or refusal to speak out",
+          "meaningVi": "sự im lặng",
+          "example": "(Silence) Exactly! Well done."
+        }
+      ],
+      "lineCount": 35,
+      "shardIndex": 7,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-scott-dinsmore-work-love",
+      "categoryId": "keynote",
+      "title": "How to Find Work You Love",
+      "titleEn": "How to Find Work You Love",
+      "titleVi": "Cách Tìm Ra Công Việc Bạn Thực Sự Yêu Thích",
+      "speaker": "Scott Dinsmore",
+      "eventEn": "TEDxGoldenGatePark",
+      "eventVi": "Diễn đàn TEDx",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Passionate & Motivating",
+      "accentVi": "Giọng Mỹ • Nhiệt Huyết & Truyền Lửa",
+      "youtubeId": "jpe-LKn-4gM",
+      "audioDuration": 1077,
+      "pedagogicalFocusEn": "Practice Scott Dinsmore's natural phrasing, breath pauses (/), and pitch contours across the full 18-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Scott Dinsmore xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 56,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 123,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 184,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "innovation",
+          "meaningEn": "a new method, idea, or breakthrough product",
+          "meaningVi": "sự đổi mới sáng tạo",
+          "example": "What would that look like? What would the innovation be like? How would you treat the people around you?"
+        },
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "because when ordinary people are doing the extraordinary, and we can be around that, it becomes normal."
+        },
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "And the thing is, people are waking up to this possibility, that really the only thing that limits possibility now is imagination."
+        },
+        {
+          "phrase": "responsibility",
+          "meaningEn": "the state or fact of having a duty to deal with something",
+          "meaningVi": "trách nhiệm",
+          "example": "Because I see it as our responsibility to show the world that what's seen as impossible can become that new normal."
+        },
+        {
+          "phrase": "purpose",
+          "meaningEn": "the reason for which something is done or created",
+          "meaningVi": "mục đích sống",
+          "example": "300 books altogether on purpose and career and all this, totally just self-immersion, really for the selfish reason of ..."
+        },
+        {
+          "phrase": "success",
+          "meaningEn": "the accomplishment of an aim or purpose",
+          "meaningVi": "thành công",
+          "example": "Do we care about the people, our family, health, or is it achievement, success, all this stuff?"
+        }
+      ],
+      "lineCount": 225,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-dan-ariely-decisions",
+      "categoryId": "ted_talk",
+      "title": "Are We in Control of Our Own Decisions?",
+      "titleEn": "Are We in Control of Our Own Decisions?",
+      "titleVi": "Chúng Ta Có Thực Sự Làm Chủ Quyết Định Của Mình?",
+      "speaker": "Dan Ariely",
+      "eventEn": "TED2008",
+      "eventVi": "Diễn đàn TED2008",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "intl",
+      "accentEn": "Israeli-American • Engaging & Analytical",
+      "accentVi": "Quốc Tế • Hấp Dẫn & Phân Tích",
+      "youtubeId": "9X68dm92HVI",
+      "audioDuration": 1046,
+      "pedagogicalFocusEn": "Practice Dan Ariely's natural phrasing, breath pauses (/), and pitch contours across the full 17-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Dan Ariely xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 55,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 121,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 180,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "perspective",
+          "meaningEn": "a particular attitude toward or way of regarding something",
+          "meaningVi": "góc nhìn, quan điểm",
+          "example": "The behavioral economics perspective is slightly less \"generous\" to people; in fact, in medical terms, that's our view."
+        },
+        {
+          "phrase": "intuition",
+          "meaningEn": "the ability to understand something instinctively",
+          "meaningVi": "trực giác",
+          "example": "Our intuition is really fooling us in a repeatable, predictable, consistent way."
+        },
+        {
+          "phrase": "irrational",
+          "meaningEn": "not logical or reasonable",
+          "meaningVi": "phi lý trí",
+          "example": "I'll tell you a little bit about irrational behavior."
+        },
+        {
+          "phrase": "cognitive",
+          "meaningEn": "relating to mental processes of perception, memory, and judgment",
+          "meaningVi": "thuộc về nhận thức",
+          "example": "And worse -- not having an easy way to see them, because in visual illusions, we can easily demonstrate the mistakes; in cognitive i..."
+        },
+        {
+          "phrase": "metaphor",
+          "meaningEn": "a figure of speech describing an object or action symbolically",
+          "meaningVi": "phép ẩn dụ",
+          "example": "I will tell you a little bit about irrational behavior, and I want to start by giving you some examples of visual illusion as a meta..."
+        },
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "then you'll get the opportunity to write something else."
+        }
+      ],
+      "lineCount": 220,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-elizabeth-loftus-memory",
+      "categoryId": "ted_talk",
+      "title": "How Reliable Is Your Memory?",
+      "titleEn": "How Reliable Is Your Memory?",
+      "titleVi": "Trí Nhớ Của Bạn Đáng Tin Cậy Đến Mức Nào?",
+      "speaker": "Elizabeth Loftus",
+      "eventEn": "TEDGlobal 2013",
+      "eventVi": "Diễn đàn TEDGlobal 2013",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Crisp & Forensic",
+      "accentVi": "Giọng Mỹ • Sắc Bén & Khoa Học",
+      "youtubeId": "PB2OegI6wvI",
+      "audioDuration": 1056,
+      "pedagogicalFocusEn": "Practice Elizabeth Loftus's natural phrasing, breath pauses (/), and pitch contours across the full 18-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Elizabeth Loftus xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 33,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 73,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 109,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "And so I asked, were some of the things going on in this psychotherapy -- like the imagination exercises or dream interpretation, or..."
+        },
+        {
+          "phrase": "evidence",
+          "meaningEn": "available facts or information indicating truth or validity",
+          "meaningVi": "bằng chứng khoa học",
+          "example": "But there were no physical scars or any kind of physical evidence that could have supported her story."
+        },
+        {
+          "phrase": "psychological",
+          "meaningEn": "relating to the mental and emotional state of a person",
+          "meaningVi": "thuộc về tâm lý",
+          "example": "He was 35 years old. So I was asked to work on Titus' case because I'm a psychological scientist."
+        },
+        {
+          "phrase": "depression",
+          "meaningEn": "a persistent feeling of sadness and loss of interest",
+          "meaningVi": "chứng trầm cảm",
+          "example": "Some patients were going into therapy with one problem -- maybe they had depression, an eating disorder -- and they were coming out ..."
+        },
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "some erroneous information, or if we see media coverage about some event we might have experienced, all of these provide the opportu..."
+        },
+        {
+          "phrase": "memory",
+          "meaningEn": "the faculty by which the mind stores and remembers information",
+          "meaningVi": "ký ức, trí nhớ",
+          "example": "I study memory. I've studied memory for decades."
+        }
+      ],
+      "lineCount": 134,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-russell-foster-why-sleep",
+      "categoryId": "ted_talk",
+      "title": "Why Do We Sleep?",
+      "titleEn": "Why Do We Sleep?",
+      "titleVi": "Tại Sao Chúng Ta Cần Ngủ?",
+      "speaker": "Russell Foster",
+      "eventEn": "TEDGlobal 2013",
+      "eventVi": "Diễn đàn TEDGlobal 2013",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Authoritative & Clear",
+      "accentVi": "Anh-Anh • Uy Tín & Mạch Lạc",
+      "youtubeId": "LWULB9Aoopc",
+      "audioDuration": 1307,
+      "pedagogicalFocusEn": "Practice Russell Foster's natural phrasing, breath pauses (/), and pitch contours across the full 22-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Russell Foster xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 56,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 124,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 185,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "Sleeping at night enhances our creativity."
+        },
+        {
+          "phrase": "extraordinary",
+          "meaningEn": "very unusual, remarkable, or exceptional",
+          "meaningVi": "phi thường, xuất chúng",
+          "example": "Essentially, you never get there. And what's extraordinary about much of our society these days is that we are desperately sleep-dep..."
+        },
+        {
+          "phrase": "consciousness",
+          "meaningEn": "the state of being awake and aware of one's surroundings",
+          "meaningVi": "ý thức, nhận thức",
+          "example": "and essentially provide us with our consciousness."
+        },
+        {
+          "phrase": "hypothesis",
+          "meaningEn": "a proposed explanation made as a starting point for investigation",
+          "meaningVi": "giả thuyết",
+          "example": "So there's good evidence for the whole restoration hypothesis."
+        },
+        {
+          "phrase": "evidence",
+          "meaningEn": "available facts or information indicating truth or validity",
+          "meaningVi": "bằng chứng khoa học",
+          "example": "So there's good evidence for the whole restoration hypothesis."
+        },
+        {
+          "phrase": "deprivation",
+          "meaningEn": "the damaging lack of material or biological benefits considered basic",
+          "meaningVi": "sự thiếu hụt nghiêm trọng",
+          "example": "So let's now look at sleep deprivation."
+        }
+      ],
+      "lineCount": 226,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-william-ury-no-to-yes",
+      "categoryId": "civic",
+      "title": "The Walk from \"No\" to \"Yes\"",
+      "titleEn": "The Walk from \"No\" to \"Yes\"",
+      "titleVi": "Hành Trình Từ \"Không\" Đến \"Đồng Ý\"",
+      "speaker": "William Ury",
+      "eventEn": "TEDxMidwest",
+      "eventVi": "Diễn đàn TEDxMidwest",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Diplomatic & Measured",
+      "accentVi": "Giọng Mỹ • Ngoại Giao & Đĩnh Đạc",
+      "youtubeId": "kfJKOC2RBTQ",
+      "audioDuration": 1490,
+      "pedagogicalFocusEn": "Practice William Ury's natural phrasing, breath pauses (/), and pitch contours across the full 25-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của William Ury xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 40,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 88,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 131,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "empathy",
+          "meaningEn": "the ability to understand and share the feelings of another",
+          "meaningVi": "sự thấu cảm",
+          "example": "the key to unlocking most difficult conflicts, is empathy."
+        },
+        {
+          "phrase": "innovation",
+          "meaningEn": "a new method, idea, or breakthrough product",
+          "meaningVi": "sự đổi mới sáng tạo",
+          "example": "There was a remarkable innovation in the Colombian peace process, which was to involve the victims in the negotiations themselves. T..."
+        },
+        {
+          "phrase": "perspective",
+          "meaningEn": "a particular attitude toward or way of regarding something",
+          "meaningVi": "góc nhìn, quan điểm",
+          "example": "A balcony overlooking that stage. It's a place of perspective. It's a place of calm. And if you're able to go to the balcony, even f..."
+        },
+        {
+          "phrase": "transformation",
+          "meaningEn": "a thorough or dramatic change in form or character",
+          "meaningVi": "sự chuyển hóa sâu sắc",
+          "example": "There is an amazing transformation from despair to hope."
+        },
+        {
+          "phrase": "intelligence",
+          "meaningEn": "the ability to acquire and apply knowledge and skills",
+          "meaningVi": "trí tuệ",
+          "example": ">> The world is in peril. There are a lot of geopolitical struggle, political polarization in different countries around the world, ..."
+        },
+        {
+          "phrase": "negotiation",
+          "meaningEn": "discussion aimed at reaching an agreement",
+          "meaningVi": "sự đàm phán",
+          "example": ">> >> After many decades in the field of mediation, negotiation, and peacebuilding, people often ask me, \"Are you an optimist still,..."
+        }
+      ],
+      "lineCount": 160,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-sal-khan-video-education",
+      "categoryId": "keynote",
+      "title": "Let's Use Video to Reinvent Education",
+      "titleEn": "Let's Use Video to Reinvent Education",
+      "titleVi": "Hãy Dùng Video Để Tái Định Hình Giáo Dục",
+      "speaker": "Sal Khan",
+      "eventEn": "TED2011",
+      "eventVi": "Diễn đàn TED2011",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Enthusiastic & Clear",
+      "accentVi": "Giọng Mỹ • Nhiệt Huyết & Rõ Ràng",
+      "youtubeId": "gM95HHI4gLk",
+      "audioDuration": 1227,
+      "pedagogicalFocusEn": "Practice Sal Khan's natural phrasing, breath pauses (/), and pitch contours across the full 20-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Sal Khan xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 57,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 127,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 189,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "education",
+          "meaningEn": "the process of receiving or giving systematic instruction",
+          "meaningVi": "giáo dục",
+          "example": "I want to be clear: we don't view this as a complete math education."
+        },
+        {
+          "phrase": "mastery",
+          "meaningEn": "comprehensive knowledge or skill in a particular subject or activity",
+          "meaningVi": "sự thành thạo sâu sắc",
+          "example": "Do it as long as necessary, until you have mastery."
+        },
+        {
+          "phrase": "foundation",
+          "meaningEn": "an underlying basis or principle",
+          "meaningVi": "nền tảng",
+          "example": "despite being smart, despite having good teachers, and it's usually because they have these Swiss cheese gaps that kept building thr..."
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "They took a fundamentally dehumanizing experience -- 30 kids with their fingers on their lips, not allowed to interact with each other."
+        },
+        {
+          "phrase": "technology",
+          "meaningEn": "the application of scientific knowledge for practical purposes",
+          "meaningVi": "công nghệ",
+          "example": "But the more interesting thing -- and this is the unintuitive thing when you talk about technology in the classroom --"
+        },
+        {
+          "phrase": "experiment",
+          "meaningEn": "a scientific procedure undertaken to make a discovery or test a hypothesis",
+          "meaningVi": "thí nghiệm",
+          "example": "We encourage you to experiment. We encourage you to fail."
+        }
+      ],
+      "lineCount": 231,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-sal-khan-mastery",
+      "categoryId": "keynote",
+      "title": "Let's Teach for Mastery — Not Test Scores",
+      "titleEn": "Let's Teach for Mastery — Not Test Scores",
+      "titleVi": "Hãy Dạy Để Thành Thạo — Không Phải Vì Điểm Số",
+      "speaker": "Sal Khan",
+      "eventEn": "TED2015",
+      "eventVi": "Diễn đàn TED2015",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "General American • Structured & Persuasive",
+      "accentVi": "Giọng Mỹ • Mạch Lạc & Thuyết Phục",
+      "youtubeId": "-MTRxRO5SRA",
+      "audioDuration": 650,
+      "pedagogicalFocusEn": "Practice Sal Khan's natural phrasing, breath pauses (/), and pitch contours across the full 11-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Sal Khan xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 33,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 72,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 108,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "education",
+          "meaningEn": "the process of receiving or giving systematic instruction",
+          "meaningVi": "giáo dục",
+          "example": "And if your reaction is the reaction you typically have in education, or that a lot of folks have, you might say, maybe we had a bad..."
+        },
+        {
+          "phrase": "mastery",
+          "meaningEn": "comprehensive knowledge or skill in a particular subject or activity",
+          "meaningVi": "sự thành thạo sâu sắc",
+          "example": "And it's the idea of mastery and the idea of mindset."
+        },
+        {
+          "phrase": "foundation",
+          "meaningEn": "an underlying basis or principle",
+          "meaningVi": "nền tảng",
+          "example": "So we bring in the contractor and say, \"We were told we have two weeks to build a foundation."
+        },
+        {
+          "phrase": "connection",
+          "meaningEn": "a relationship in which a person or thing is linked with another",
+          "meaningVi": "sự kết nối",
+          "example": "Now, a lot of skeptics might say, well, hey, this is all great, philosophically, this whole idea of mastery-based learning and its c..."
+        },
+        {
+          "phrase": "revolution",
+          "meaningEn": "a forcible or dramatic transformation in social or technological order",
+          "meaningVi": "cuộc cách mạng",
+          "example": "We're exiting what you could call the industrial age and we're going into this information revolution."
+        },
+        {
+          "phrase": "potential",
+          "meaningEn": "latent qualities or abilities that may be developed",
+          "meaningVi": "tiềm năng",
+          "example": "To appreciate what we're talking about and the tragedy of lost potential here, I'd like to give a little bit of a thought experiment."
+        }
+      ],
+      "lineCount": 132,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-yuval-harari-climate-cost",
+      "categoryId": "civic",
+      "title": "The Actual Cost of Preventing Climate Breakdown",
+      "titleEn": "The Actual Cost of Preventing Climate Breakdown",
+      "titleVi": "Chi Phí Thực Sự Để Ngăn Chặn Khủng Hoảng Khí Hậu",
+      "speaker": "Yuval Noah Harari",
+      "eventEn": "TED Countdown",
+      "eventVi": "Diễn đàn TED Countdown",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "intl",
+      "accentEn": "Israeli-Academic • Urgent & Analytical",
+      "accentVi": "Quốc Tế • Cấp Thiết & Phân Tích",
+      "youtubeId": "SiCvGQnweAg",
+      "audioDuration": 626,
+      "pedagogicalFocusEn": "Practice Yuval Noah Harari's natural phrasing, breath pauses (/), and pitch contours across the full 10-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Yuval Noah Harari xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 19,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 42,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 63,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "climate",
+          "meaningEn": "the weather conditions prevailing in an area over a long period",
+          "meaningVi": "khí hậu",
+          "example": "As the climate crisis worsens, too many people are swinging from denial straight to despair."
+        },
+        {
+          "phrase": "economy",
+          "meaningEn": "the state of a country or region in terms of production and wealth",
+          "meaningVi": "nền kinh tế",
+          "example": "This means that to save the environment, we don't need to completely derail the economy or to abandon the achievements of modern civ..."
+        },
+        {
+          "phrase": "ecological",
+          "meaningEn": "relating to the relation of living organisms to one another and their surroundings",
+          "meaningVi": "thuộc về sinh thái",
+          "example": "Humanity has enormous resources under its command, and by applying them wisely, we can still prevent ecological cataclysm."
+        },
+        {
+          "phrase": "environment",
+          "meaningEn": "the surroundings or conditions in which a person, animal, or plant lives",
+          "meaningVi": "môi trường",
+          "example": "This means that to save the environment, we don't need to completely derail the economy or to abandon the achievements of modern civ..."
+        },
+        {
+          "phrase": "experiment",
+          "meaningEn": "a scientific procedure undertaken to make a discovery or test a hypothesis",
+          "meaningVi": "thí nghiệm",
+          "example": "Let's try a thought experiment. Given the current price of cleared rainforest land in South America and the size of the Amazon rainf..."
+        }
+      ],
+      "lineCount": 78,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-shane-koyczan-to-this-day",
+      "categoryId": "civic",
+      "title": "To This Day ... for the Bullied and Beautiful",
+      "titleEn": "To This Day ... for the Bullied and Beautiful",
+      "titleVi": "Cho Đến Tận Hôm Nay — Dành Cho Những Người Từng Bị Bắt Nạt",
+      "speaker": "Shane Koyczan",
+      "eventEn": "TED2013",
+      "eventVi": "Diễn đàn TED2013",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "Canadian English • Poetic & Dramatic",
+      "accentVi": "Anh-Canada • Giàu Chất Thơ & Kịch Tính",
+      "youtubeId": "sa1iS1MqUy4",
+      "audioDuration": 724,
+      "pedagogicalFocusEn": "Practice Shane Koyczan's natural phrasing, breath pauses (/), and pitch contours across the full 12-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Shane Koyczan xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 31,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 69,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 104,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "addiction",
+          "meaningEn": "the fact or condition of being compulsively dependent on a substance or habit",
+          "meaningVi": "chứng nghiện",
+          "example": "he remains a conversation piece between people who can't understand sometimes being drug-free has less to do with addiction and more..."
+        }
+      ],
+      "lineCount": 127,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-ron-finley-guerrilla-gardener",
+      "categoryId": "civic",
+      "title": "A Guerrilla Gardener in South Central LA",
+      "titleEn": "A Guerrilla Gardener in South Central LA",
+      "titleVi": "Người Làm Vườn Du Kích Giữa Lòng Los Angeles",
+      "speaker": "Ron Finley",
+      "eventEn": "TED2013",
+      "eventVi": "Diễn đàn TED2013",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "us",
+      "accentEn": "Urban American • Bold & Charismatic",
+      "accentVi": "Giọng Mỹ • Mạnh Mẽ & Cuốn Hút",
+      "youtubeId": "EzZzZ_qpZ4w",
+      "audioDuration": 646,
+      "pedagogicalFocusEn": "Practice Ron Finley's natural phrasing, breath pauses (/), and pitch contours across the full 11-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Ron Finley xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 25,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 56,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 84,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "transformation",
+          "meaningEn": "a thorough or dramatic change in form or character",
+          "meaningVi": "sự chuyển hóa sâu sắc",
+          "example": "So what happened? I have witnessed my garden become a tool for the education, a tool for the transformation of my neighborhood."
+        },
+        {
+          "phrase": "education",
+          "meaningEn": "the process of receiving or giving systematic instruction",
+          "meaningVi": "giáo dục",
+          "example": "So what happened? I have witnessed my garden become a tool for the education, a tool for the transformation of my neighborhood."
+        },
+        {
+          "phrase": "community",
+          "meaningEn": "a group of people living in the same place or sharing characteristics",
+          "meaningVi": "cộng đồng",
+          "example": "To change the community, you have to change the composition of the soil."
+        },
+        {
+          "phrase": "sustainable",
+          "meaningEn": "able to be maintained at a certain rate or level without depleting resources",
+          "meaningVi": "bền vững",
+          "example": "So with gardening, I see an opportunity where we can train these kids to take over their communities, to have a sustainable life."
+        },
+        {
+          "phrase": "opportunity",
+          "meaningEn": "a set of circumstances that makes it possible to do something",
+          "meaningVi": "cơ hội",
+          "example": "So with gardening, I see an opportunity where we can train these kids to take over their communities, to have a sustainable life."
+        },
+        {
+          "phrase": "responsibility",
+          "meaningEn": "the state or fact of having a duty to deal with something",
+          "meaningVi": "trách nhiệm",
+          "example": "So I'm like, \"Cool. I can do whatever the hell I want, since it's my responsibility and I gotta maintain it.\""
+        }
+      ],
+      "lineCount": 103,
+      "shardIndex": 8,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-amy-tan-creativity",
+      "categoryId": "ted_talk",
+      "title": "Where Does Creativity Hide?",
+      "titleEn": "Where Does Creativity Hide?",
+      "titleVi": "Sự Sáng Tạo Ẩn Náủ Ở Đâu?",
+      "speaker": "Amy Tan",
+      "eventEn": "TED2008",
+      "eventVi": "Diễn đàn TED2008",
+      "bandTarget": "8.0 - 9.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Literary & Reflective",
+      "accentVi": "Giọng Mỹ • Văn Chương & Sâu Lắng",
+      "youtubeId": "8D0pwe4vaQo",
+      "audioDuration": 1459,
+      "pedagogicalFocusEn": "Practice Amy Tan's natural phrasing, breath pauses (/), and pitch contours across the full 24-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Amy Tan xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 56,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 123,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 183,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "justice",
+          "meaningEn": "just behavior or treatment; fairness",
+          "meaningVi": "công lý",
+          "example": "with other families. And I saw how this had a kind of justice, in its responsibility."
+        },
+        {
+          "phrase": "compassion",
+          "meaningEn": "sympathetic pity and concern for the sufferings of others",
+          "meaningVi": "lòng trắc ẩn",
+          "example": "to knowing what compassion is, to feeling that compassion."
+        },
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "that is, actually, something that creates a near-death experience, but near-death is good for creativity."
+        },
+        {
+          "phrase": "responsibility",
+          "meaningEn": "the state or fact of having a duty to deal with something",
+          "meaningVi": "trách nhiệm",
+          "example": "And how are we going to assign what the responsibility and the causes are, outside of a court of law?"
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "that is, actually, something that creates a near-death experience, but near-death is good for creativity."
+        }
+      ],
+      "lineCount": 224,
+      "shardIndex": 9,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-maz-jobrani-cultural-comedy",
+      "categoryId": "ted_talk",
+      "title": "A Saudi, an Indian and an Iranian Walk Into a Qatari Bar",
+      "titleEn": "A Saudi, an Indian and an Iranian Walk Into a Qatari Bar",
+      "titleVi": "Phá Bỏ Định Kiến Văn Hóa Bằng Sự Hài Hước",
+      "speaker": "Maz Jobrani",
+      "eventEn": "TEDxSummit",
+      "eventVi": "Diễn đàn TEDxSummit",
+      "bandTarget": "7.0 - 8.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Humorous & Expressive",
+      "accentVi": "Giọng Mỹ • Hài Hước & Biểu Cảm",
+      "youtubeId": "9kxL9Cf46VM",
+      "audioDuration": 432,
+      "pedagogicalFocusEn": "Practice Maz Jobrani's natural phrasing, breath pauses (/), and pitch contours across the full 7-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Maz Jobrani xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 23,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 51,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 76,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "revolution",
+          "meaningEn": "a forcible or dramatic transformation in social or technological order",
+          "meaningVi": "cuộc cách mạng",
+          "example": "It is going crazy with the Arab Spring and revolution and all this."
+        }
+      ],
+      "lineCount": 93,
+      "shardIndex": 9,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-james-veitch-spam",
+      "categoryId": "ted_talk",
+      "title": "This Is What Happens When You Reply to Spam Email",
+      "titleEn": "This Is What Happens When You Reply to Spam Email",
+      "titleVi": "Điều Gì Xảy Ra Khi Bạn Trả Lời Email Rác",
+      "speaker": "James Veitch",
+      "eventEn": "TEDGlobal Geneva",
+      "eventVi": "Diễn đàn TEDGlobal Geneva",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "uk",
+      "accentEn": "British English • Deadpan & Comedic",
+      "accentVi": "Anh-Anh • Hài Hước & Duyên Dáng",
+      "youtubeId": "_QdPW8JrYzQ",
+      "audioDuration": 588,
+      "pedagogicalFocusEn": "Practice James Veitch's natural phrasing, breath pauses (/), and pitch contours across the full 10-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của James Veitch xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 26,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 57,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 85,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "correspondence",
+          "meaningEn": "communication by exchanging letters or emails",
+          "meaningVi": "thư từ trao đổi",
+          "example": "I said, \"Solomon, I spent all night coming up with this code we need to use in all further correspondence: Lawyer: Gummy Bear."
+        },
+        {
+          "phrase": "ridiculous",
+          "meaningEn": "deserving or inviting derision or mockery; absurd",
+          "meaningVi": "nực cười, phi lý",
+          "example": "I had to take it to a ridiculous conclusion."
+        }
+      ],
+      "lineCount": 104,
+      "shardIndex": 9,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-nilofer-merchant-walk",
+      "categoryId": "keynote",
+      "title": "Got a Meeting? Take a Walk",
+      "titleEn": "Got a Meeting? Take a Walk",
+      "titleVi": "Có Cuộc Họp? Hãy Vừa Đi Bộ Vừa Trao Đổi",
+      "speaker": "Nilofer Merchant",
+      "eventEn": "TED2013",
+      "eventVi": "Diễn đàn TED2013",
+      "bandTarget": "7.0 - 8.0",
+      "accentGroup": "us",
+      "accentEn": "General American • Crisp & Actionable",
+      "accentVi": "Giọng Mỹ • Gọn Gàng & Thực Tiễn",
+      "youtubeId": "iE9HMudybyc",
+      "audioDuration": 209,
+      "pedagogicalFocusEn": "Practice Nilofer Merchant's natural phrasing, breath pauses (/), and pitch contours across the full 3-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Nilofer Merchant xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 7,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 15,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 23,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "sustainable",
+          "meaningEn": "able to be maintained at a certain rate or level without depleting resources",
+          "meaningVi": "bền vững",
+          "example": "Because it was when that happened with this walk-and-talk idea that things became doable and sustainable and viable."
+        },
+        {
+          "phrase": "generation",
+          "meaningEn": "all of the people born and living at about the same time",
+          "meaningVi": "thế hệ",
+          "example": "In that way, sitting has become the smoking of our generation."
+        },
+        {
+          "phrase": "technology",
+          "meaningEn": "the application of scientific knowledge for practical purposes",
+          "meaningVi": "công nghệ",
+          "example": "More than cars or the Internet or even that little mobile device we keep talking about, the technology you're using the most almost ..."
+        }
+      ],
+      "lineCount": 29,
+      "shardIndex": 9,
+      "_isShardPlaceholder": true
+    },
+    {
+      "id": "speech-gavin-pretor-pinney-clouds",
+      "categoryId": "ted_talk",
+      "title": "Cloudy with a Chance of Joy",
+      "titleEn": "Cloudy with a Chance of Joy",
+      "titleVi": "Những Đám Mây Và Niềm Vui Sống Chậm",
+      "speaker": "Gavin Pretor-Pinney",
+      "eventEn": "TEDGlobal 2013",
+      "eventVi": "Diễn đàn TEDGlobal 2013",
+      "bandTarget": "7.5 - 8.5",
+      "accentGroup": "uk",
+      "accentEn": "British RP • Whimsical & Gentle",
+      "accentVi": "Anh-Anh • Dí Dỏm & Nhẹ Nhàng",
+      "youtubeId": "TAPn-aCL2RQ",
+      "audioDuration": 1021,
+      "pedagogicalFocusEn": "Practice Gavin Pretor-Pinney's natural phrasing, breath pauses (/), and pitch contours across the full 17-minute address.",
+      "pedagogicalFocusVi": "Luyện nhịp ngắt hơi (/), lên xuống giọng và phong thái diễn thuyết tự nhiên của Gavin Pretor-Pinney xuyên suốt bài nói.",
+      "chapters": [
+        {
+          "lineIndex": 0,
+          "labelEn": "Opening",
+          "labelVi": "Mở đầu"
+        },
+        {
+          "lineIndex": 25,
+          "labelEn": "Core Premise",
+          "labelVi": "Luận điểm chính"
+        },
+        {
+          "lineIndex": 55,
+          "labelEn": "Deepening",
+          "labelVi": "Đào sâu & Ví dụ"
+        },
+        {
+          "lineIndex": 82,
+          "labelEn": "Closing Message",
+          "labelVi": "Thông điệp kết"
+        }
+      ],
+      "vocabHighlights": [
+        {
+          "phrase": "creativity",
+          "meaningEn": "the use of imagination to generate original ideas",
+          "meaningVi": "khả năng sáng tạo",
+          "example": "It's good for your ideas. It's good for your creativity."
+        },
+        {
+          "phrase": "connection",
+          "meaningEn": "a relationship in which a person or thing is linked with another",
+          "meaningVi": "sự kết nối",
+          "example": "And that connection, that visceral connection to our atmosphere feels to me like an antidote."
+        },
+        {
+          "phrase": "imagination",
+          "meaningEn": "the faculty of forming new ideas and mental images",
+          "meaningVi": "trí tưởng tượng",
+          "example": "but just being here, letting your imagination lift from the everyday concerns down here and just being in the present, it's good for..."
+        },
+        {
+          "phrase": "experience",
+          "meaningEn": "practical contact with and observation of facts or events",
+          "meaningVi": "trải nghiệm",
+          "example": "It's an antidote to the growing tendency we have to feel that we can really ever experience life by watching it on a computer screen..."
+        }
+      ],
+      "lineCount": 100,
+      "shardIndex": 9,
       "_isShardPlaceholder": true
     }
   ]
