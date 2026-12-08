@@ -22,7 +22,11 @@ import {
   VolumeX,
   Volume2,
   ChevronUp,
-  Loader2
+  Loader2,
+  Shuffle,
+  RotateCcw,
+  Star,
+  ArrowUpDown
 } from 'lucide-react';
 import {
   SPEECH_CATEGORIES,
@@ -94,6 +98,10 @@ export default function SpeechOratoryStudioModal({
   );
   const [selectedAccent, setSelectedAccent] = useState('all'); // 'all' | 'us' | 'uk' | 'intl'
   const [selectedDuration, setSelectedDuration] = useState('all'); // 'all' | 'short' | 'medium' | 'long'
+  const [selectedBand, setSelectedBand] = useState('all'); // 'all' | '7.0' | '7.5' | '8.0'
+  const [selectedStatus, setSelectedStatus] = useState('all'); // 'all' | 'unstarted' | 'in_progress' | 'completed' | 'starred'
+  const [sortBy, setSortBy] = useState('default'); // 'default' | 'short_first' | 'long_first' | 'title_az' | 'speaker_az' | 'in_progress_first'
+  const [isAdvancedFiltersOpen, setIsAdvancedFiltersOpen] = useState(false);
   const [expansionPlaceholders, setExpansionPlaceholders] = useState([]);
   const [hydratedExpansionById, setHydratedExpansionById] = useState({});
   const [isLoadingShard, setIsLoadingShard] = useState(false);
@@ -186,27 +194,121 @@ export default function SpeechOratoryStudioModal({
     return [...CURATED_SPEECH_BANK, ...expanded];
   }, [expansionPlaceholders, hydratedExpansionById]);
 
-  // Filter speeches
+  // Category counts across all speeches
+  const categoryCounts = useMemo(() => {
+    const counts = { all: allSpeeches.length };
+    for (const sp of allSpeeches) {
+      counts[sp.categoryId] = (counts[sp.categoryId] || 0) + 1;
+    }
+    return counts;
+  }, [allSpeeches]);
+
+  const activeAdvancedFilterCount = useMemo(() => {
+    let count = 0;
+    if (selectedAccent !== 'all') count++;
+    if (selectedDuration !== 'all') count++;
+    if (selectedBand !== 'all') count++;
+    if (selectedStatus !== 'all') count++;
+    return count;
+  }, [selectedAccent, selectedDuration, selectedBand, selectedStatus]);
+
+  const hasAnyFilter =
+    selectedCategory !== 'all' ||
+    activeAdvancedFilterCount > 0 ||
+    sortBy !== 'default' ||
+    Boolean(searchQuery.trim());
+
+  const handleResetFilters = useCallback(() => {
+    setSelectedCategory('all');
+    setSelectedAccent('all');
+    setSelectedDuration('all');
+    setSelectedBand('all');
+    setSelectedStatus('all');
+    setSortBy('default');
+    setSearchQuery('');
+  }, []);
+
+  // Filter & sort speeches
   const filteredSpeeches = useMemo(() => {
-    return allSpeeches.filter((sp) => {
-      const matchesCat = selectedCategory === 'all' || sp.categoryId === selectedCategory;
-      if (!matchesCat) return false;
-      const matchesAccent = selectedAccent === 'all' || sp.accentGroup === selectedAccent;
-      if (!matchesAccent) return false;
+    const q = searchQuery.trim().toLowerCase();
+    const list = allSpeeches.filter((sp) => {
+      if (selectedCategory !== 'all' && sp.categoryId !== selectedCategory) return false;
+      if (selectedAccent !== 'all' && sp.accentGroup !== selectedAccent) return false;
+
       const mins = Math.round((sp.audioDuration || 600) / 60);
       if (selectedDuration === 'short' && mins > 7) return false;
       if (selectedDuration === 'medium' && (mins <= 7 || mins > 15)) return false;
       if (selectedDuration === 'long' && mins <= 15) return false;
-      if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase();
+
+      if (selectedBand !== 'all') {
+        const minBand = parseFloat(sp.bandTarget || '7.5');
+        if (selectedBand === '7.0' && minBand >= 7.5) return false;
+        if (selectedBand === '7.5' && (minBand < 7.5 || minBand >= 8.0)) return false;
+        if (selectedBand === '8.0' && minBand < 8.0) return false;
+      }
+
+      if (selectedStatus !== 'all') {
+        const isDone = Boolean(completedMap[sp.id]);
+        const watchedPct = progressBySpeech[sp.id]?.maxWatchedPct || 0;
+        const starredCount = (starredBySpeech[sp.id] || []).length;
+        if (selectedStatus === 'completed' && !isDone) return false;
+        if (selectedStatus === 'in_progress' && (isDone || watchedPct <= 0)) return false;
+        if (selectedStatus === 'unstarted' && (isDone || watchedPct > 0)) return false;
+        if (selectedStatus === 'starred' && starredCount === 0) return false;
+      }
+
+      if (!q) return true;
+      const vocabHit = Array.isArray(sp.vocabHighlights) &&
+        sp.vocabHighlights.some((v) => (v.phrase || '').toLowerCase().includes(q));
       return (
-        sp.titleEn.toLowerCase().includes(q) ||
-        sp.titleVi.toLowerCase().includes(q) ||
-        sp.speaker.toLowerCase().includes(q) ||
-        sp.eventEn.toLowerCase().includes(q)
+        (sp.titleEn || '').toLowerCase().includes(q) ||
+        (sp.titleVi || '').toLowerCase().includes(q) ||
+        (sp.speaker || '').toLowerCase().includes(q) ||
+        (sp.eventEn || '').toLowerCase().includes(q) ||
+        (sp.eventVi || '').toLowerCase().includes(q) ||
+        (sp.accentEn || '').toLowerCase().includes(q) ||
+        (sp.accentVi || '').toLowerCase().includes(q) ||
+        (sp.bandTarget || '').toLowerCase().includes(q) ||
+        vocabHit
       );
     });
-  }, [allSpeeches, selectedCategory, selectedAccent, selectedDuration, searchQuery]);
+
+    if (sortBy === 'default') return list;
+    const sorted = [...list];
+    if (sortBy === 'short_first') {
+      sorted.sort((a, b) => (a.audioDuration || 0) - (b.audioDuration || 0));
+    } else if (sortBy === 'long_first') {
+      sorted.sort((a, b) => (b.audioDuration || 0) - (a.audioDuration || 0));
+    } else if (sortBy === 'title_az') {
+      sorted.sort((a, b) => (isEn ? a.titleEn : a.titleVi).localeCompare(isEn ? b.titleEn : b.titleVi));
+    } else if (sortBy === 'speaker_az') {
+      sorted.sort((a, b) => (a.speaker || '').localeCompare(b.speaker || ''));
+    } else if (sortBy === 'in_progress_first') {
+      sorted.sort((a, b) => {
+        const aDone = completedMap[a.id] ? 1 : 0;
+        const bDone = completedMap[b.id] ? 1 : 0;
+        const aPct = progressBySpeech[a.id]?.maxWatchedPct || 0;
+        const bPct = progressBySpeech[b.id]?.maxWatchedPct || 0;
+        const aScore = aDone ? -1 : aPct > 0 ? 100 + aPct : 0;
+        const bScore = bDone ? -1 : bPct > 0 ? 100 + bPct : 0;
+        return bScore - aScore;
+      });
+    }
+    return sorted;
+  }, [
+    allSpeeches,
+    selectedCategory,
+    selectedAccent,
+    selectedDuration,
+    selectedBand,
+    selectedStatus,
+    sortBy,
+    searchQuery,
+    completedMap,
+    progressBySpeech,
+    starredBySpeech,
+    isEn
+  ]);
 
   const currentSpeech = useMemo(() => {
     return (
@@ -523,9 +625,43 @@ export default function SpeechOratoryStudioModal({
     ? currentSpeech?.pedagogicalFocusEn
     : currentSpeech?.pedagogicalFocusVi || currentSpeech?.pedagogicalFocusEn;
 
+  const handlePickRandomSpeech = (isMobileSheet = false) => {
+    const pool = filteredSpeeches.length > 0 ? filteredSpeeches : allSpeeches;
+    if (pool.length === 0) return;
+    const candidates = pool.length > 1 ? pool.filter((s) => s.id !== currentSpeech?.id) : pool;
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    if (picked) {
+      handleSelectSpeech(picked.id);
+      if (isMobileSheet) setIsMobileLibraryOpen(false);
+    }
+  };
+
+  const activeFilterChips = [];
+  if (selectedAccent !== 'all') {
+    const accLabel = selectedAccent === 'us' ? (isEn ? 'US' : 'Giọng Mỹ') : selectedAccent === 'uk' ? (isEn ? 'UK' : 'Giọng Anh') : (isEn ? 'Intl' : 'Quốc tế');
+    activeFilterChips.push({ key: 'accent', label: accLabel, clear: () => setSelectedAccent('all') });
+  }
+  if (selectedDuration !== 'all') {
+    const durLabel = selectedDuration === 'short' ? (isEn ? '≤ 7m' : '≤ 7p') : selectedDuration === 'medium' ? (isEn ? '8–15m' : '8–15p') : (isEn ? '> 15m' : '> 15p');
+    activeFilterChips.push({ key: 'duration', label: durLabel, clear: () => setSelectedDuration('all') });
+  }
+  if (selectedBand !== 'all') {
+    const bandLabel = selectedBand === '7.0' ? 'Band 7.0–8.0' : selectedBand === '7.5' ? 'Band 7.5–8.5' : 'Band 8.0+';
+    activeFilterChips.push({ key: 'band', label: bandLabel, clear: () => setSelectedBand('all') });
+  }
+  if (selectedStatus !== 'all') {
+    const statusMap = {
+      unstarted: isEn ? 'Unstarted' : 'Chưa học',
+      in_progress: isEn ? 'In Progress' : 'Đang học',
+      completed: isEn ? 'Completed' : 'Đã xong',
+      starred: isEn ? 'Starred Quotes' : 'Có câu sao'
+    };
+    activeFilterChips.push({ key: 'status', label: statusMap[selectedStatus], clear: () => setSelectedStatus('all') });
+  }
+
   const renderLibraryList = (isMobileSheet = false) => (
     <div className="flex flex-col h-full min-h-0">
-      <div className="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2.5 shrink-0">
+      <div className="p-3 border-b border-slate-200 dark:border-slate-800 space-y-2 shrink-0">
         {/* Suggest YouTube Speech CTA */}
         <button
           type="button"
@@ -536,136 +672,343 @@ export default function SpeechOratoryStudioModal({
           <span>{isEn ? 'Suggest a YouTube Speech' : 'Đề Xuất Video YouTube'}</span>
         </button>
 
-        {/* Search */}
-        <div className="relative">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={isEn ? 'Search speaker or speech...' : 'Tìm diễn giả hoặc bài nói...'}
-            className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
-          />
-        </div>
-
-        {/* Category Pills */}
-        <div className="flex flex-wrap gap-1">
-          {SPEECH_CATEGORIES.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCategory(cat.id)}
-              className={`px-2 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer ${
-                selectedCategory === cat.id
-                  ? `bg-gradient-to-r ${cat.badgeColor} text-white shadow-2xs`
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {isEn ? cat.labelEn : cat.labelVi}
-            </button>
-          ))}
-        </div>
-
-        {/* Accent Filter + Total Count */}
-        <div className="flex items-center justify-between gap-1 pt-0.5">
-          <div className="flex items-center gap-1">
-            {[
-              { id: 'all', labelEn: 'All', labelVi: 'Mọi giọng' },
-              { id: 'us', labelEn: 'US', labelVi: 'Mỹ' },
-              { id: 'uk', labelEn: 'UK', labelVi: 'Anh' },
-              { id: 'intl', labelEn: 'Intl', labelVi: 'Quốc tế' }
-            ].map((acc) => (
+        {/* Smart Search + Clear + Random Pick */}
+        <div className="flex items-center gap-1.5">
+          <div className="relative flex-1 min-w-0">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={isEn ? 'Search speaker, topic, C1 vocab...' : 'Tìm diễn giả, chủ đề, từ vựng C1...'}
+              className="w-full pl-8 pr-7 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
+            />
+            {searchQuery && (
               <button
-                key={acc.id}
                 type="button"
-                onClick={() => setSelectedAccent(acc.id)}
-                className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
-                  selectedAccent === acc.id
-                    ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                title={isEn ? 'Clear search' : 'Xóa từ khóa'}
+              >
+                <X className="w-3 h-3" />
+              </button>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() => handlePickRandomSpeech(isMobileSheet)}
+            className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-amber-600 dark:hover:text-amber-400 hover:border-amber-400 transition-colors cursor-pointer shrink-0"
+            title={isEn ? 'Surprise me (Random speech)' : 'Chọn ngẫu nhiên 1 bài'}
+          >
+            <Shuffle className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Category Pills with Live Counts */}
+        <div className="flex flex-wrap gap-1">
+          {SPEECH_CATEGORIES.map((cat) => {
+            const count = categoryCounts[cat.id] || 0;
+            const active = selectedCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-2 py-1 rounded-lg text-[10px] font-black transition-all cursor-pointer flex items-center gap-1 ${
+                  active
+                    ? `bg-gradient-to-r ${cat.badgeColor} text-white shadow-2xs`
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                {isEn ? acc.labelEn : acc.labelVi}
+                <span>{isEn ? cat.labelEn : cat.labelVi}</span>
+                <span className={`text-[9px] font-extrabold ${active ? 'text-white/85' : 'text-slate-400 dark:text-slate-500'}`}>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Compact Filter Toggle + Sort + Count + Reset */}
+        <div className="flex items-center justify-between gap-1.5 pt-0.5">
+          <div className="flex items-center gap-1 min-w-0">
+            <button
+              type="button"
+              onClick={() => setIsAdvancedFiltersOpen((p) => !p)}
+              className={`px-2 py-1 rounded-lg text-[10px] font-black flex items-center gap-1 border transition-colors cursor-pointer ${
+                isAdvancedFiltersOpen || activeAdvancedFilterCount > 0
+                  ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300'
+                  : 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <SlidersHorizontal className="w-3 h-3" />
+              <span>{isEn ? 'Filters' : 'Bộ lọc'}</span>
+              {activeAdvancedFilterCount > 0 && (
+                <span className="px-1 rounded-full bg-amber-500 text-white text-[9px] leading-tight">
+                  {activeAdvancedFilterCount}
+                </span>
+              )}
+              {isAdvancedFiltersOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+            </button>
+
+            <div className="relative flex items-center">
+              <ArrowUpDown className="w-2.5 h-2.5 text-slate-400 absolute left-1.5 pointer-events-none" />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                aria-label={isEn ? 'Sort speeches' : 'Sắp xếp bài nói'}
+                className="pl-5 pr-1.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300 border border-transparent hover:border-slate-300 dark:hover:border-slate-700 focus:outline-none focus:border-amber-500 cursor-pointer max-w-[105px]"
+              >
+                <option value="default">{isEn ? 'Featured' : 'Mặc định'}</option>
+                <option value="short_first">{isEn ? 'Shortest' : 'Ngắn → Dài'}</option>
+                <option value="long_first">{isEn ? 'Longest' : 'Dài → Ngắn'}</option>
+                <option value="in_progress_first">{isEn ? 'In Progress' : 'Đang học trước'}</option>
+                <option value="title_az">{isEn ? 'Title A–Z' : 'Tên bài A–Z'}</option>
+                <option value="speaker_az">{isEn ? 'Speaker A–Z' : 'Diễn giả A–Z'}</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            {hasAnyFilter && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="text-[10px] font-black text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-0.5 cursor-pointer"
+                title={isEn ? 'Reset all filters' : 'Xóa toàn bộ bộ lọc'}
+              >
+                <RotateCcw className="w-2.5 h-2.5" />
+                <span>{isEn ? 'Reset' : 'Xóa'}</span>
+              </button>
+            )}
+            <span className="text-[10px] font-extrabold text-slate-400 tabular-nums">
+              {filteredSpeeches.length}/{allSpeeches.length}
+            </span>
+          </div>
+        </div>
+
+        {/* Dismissible Active Filter Chips (when drawer is collapsed) */}
+        {!isAdvancedFiltersOpen && activeFilterChips.length > 0 && (
+          <div className="flex flex-wrap gap-1 pt-0.5">
+            {activeFilterChips.map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                onClick={chip.clear}
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-100/80 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[9px] font-extrabold hover:bg-amber-200 dark:hover:bg-amber-900/60 cursor-pointer"
+              >
+                <span>{chip.label}</span>
+                <X className="w-2.5 h-2.5" />
               </button>
             ))}
           </div>
-          <span className="text-[10px] font-extrabold text-slate-400">
-            {filteredSpeeches.length}/{allSpeeches.length}
-          </span>
-        </div>
-        {/* Duration Filter */}
-        <div className="flex items-center gap-1">
-          {[
-            { id: 'all', labelEn: 'Any length', labelVi: 'Mọi độ dài' },
-            { id: 'short', labelEn: '≤ 7m', labelVi: '≤ 7p' },
-            { id: 'medium', labelEn: '8–15m', labelVi: '8–15p' },
-            { id: 'long', labelEn: '> 15m', labelVi: '> 15p' }
-          ].map((dur) => (
-            <button
-              key={dur.id}
-              type="button"
-              onClick={() => setSelectedDuration(dur.id)}
-              className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
-                selectedDuration === dur.id
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {isEn ? dur.labelEn : dur.labelVi}
-            </button>
-          ))}
-        </div>
+        )}
+
+        {/* Expandable Advanced Filters Panel */}
+        {isAdvancedFiltersOpen && (
+          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 space-y-2 animate-in fade-in duration-150">
+            {/* Accent */}
+            <div>
+              <div className="text-[9px] font-black uppercase tracking-wider text-slate-400 mb-1">
+                {isEn ? 'Accent' : 'Giọng đọc'}
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {[
+                  { id: 'all', labelEn: 'All', labelVi: 'Tất cả' },
+                  { id: 'us', labelEn: 'US', labelVi: 'Anh-Mỹ' },
+                  { id: 'uk', labelEn: 'UK', labelVi: 'Anh-Anh' },
+                  { id: 'intl', labelEn: 'Intl', labelVi: 'Quốc tế' }
+                ].map((acc) => (
+                  <button
+                    key={acc.id}
+                    type="button"
+                    onClick={() => setSelectedAccent(acc.id)}
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
+                      selectedAccent === acc.id
+                        ? 'bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950'
+                        : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {isEn ? acc.labelEn : acc.labelVi}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Duration */}
+            <div>
+              <div className="text-[9px] font-black uppercase tracking-wider text-slate-400 mb-1">
+                {isEn ? 'Duration' : 'Độ dài'}
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {[
+                  { id: 'all', labelEn: 'Any', labelVi: 'Mọi độ dài' },
+                  { id: 'short', labelEn: '≤ 7m', labelVi: '≤ 7 phút' },
+                  { id: 'medium', labelEn: '8–15m', labelVi: '8–15 phút' },
+                  { id: 'long', labelEn: '> 15m', labelVi: '> 15 phút' }
+                ].map((dur) => (
+                  <button
+                    key={dur.id}
+                    type="button"
+                    onClick={() => setSelectedDuration(dur.id)}
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
+                      selectedDuration === dur.id
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {isEn ? dur.labelEn : dur.labelVi}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* IELTS Band Target */}
+            <div>
+              <div className="text-[9px] font-black uppercase tracking-wider text-slate-400 mb-1">
+                {isEn ? 'Target Band' : 'Mục tiêu Band'}
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {[
+                  { id: 'all', labelEn: 'All', labelVi: 'Tất cả' },
+                  { id: '7.0', labelEn: '7.0–8.0', labelVi: '7.0–8.0' },
+                  { id: '7.5', labelEn: '7.5–8.5', labelVi: '7.5–8.5' },
+                  { id: '8.0', labelEn: '8.0+', labelVi: '8.0+' }
+                ].map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setSelectedBand(b.id)}
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
+                      selectedBand === b.id
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {isEn ? b.labelEn : b.labelVi}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Practice Progress Status */}
+            <div>
+              <div className="text-[9px] font-black uppercase tracking-wider text-slate-400 mb-1">
+                {isEn ? 'Practice Status' : 'Trạng thái luyện'}
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {[
+                  { id: 'all', labelEn: 'All', labelVi: 'Tất cả' },
+                  { id: 'unstarted', labelEn: 'New', labelVi: 'Chưa học' },
+                  { id: 'in_progress', labelEn: 'In Progress', labelVi: 'Đang học' },
+                  { id: 'completed', labelEn: 'Done', labelVi: 'Đã xong' },
+                  { id: 'starred', labelEn: 'Starred', labelVi: 'Có câu sao' }
+                ].map((st) => (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => setSelectedStatus(st.id)}
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold cursor-pointer transition-colors ${
+                      selectedStatus === st.id
+                        ? 'bg-amber-600 text-white'
+                        : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {isEn ? st.labelEn : st.labelVi}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Speech List */}
       <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5">
-        {filteredSpeeches.map((sp) => {
-          const isSelected = sp.id === currentSpeech?.id;
-          const isDone = Boolean(completedMap[sp.id]);
-          const mins = Math.max(1, Math.round((sp.audioDuration || 600) / 60));
-          const segCount = sp.lineCount || sp.lines?.length || 0;
-          const watchedPct = progressBySpeech[sp.id]?.maxWatchedPct || 0;
-          return (
+        {filteredSpeeches.length === 0 ? (
+          <div className="py-10 px-4 text-center space-y-2.5">
+            <div className="text-xs font-extrabold text-slate-700 dark:text-slate-300">
+              {isEn ? 'No matching speeches found' : 'Không tìm thấy bài diễn thuyết phù hợp'}
+            </div>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              {isEn
+                ? 'Try clearing one of your active filters or searching another keyword.'
+                : 'Hãy thử bỏ bớt điều kiện lọc hoặc tìm theo từ khóa khác.'}
+            </p>
             <button
-              key={sp.id}
               type="button"
-              onClick={() => {
-                handleSelectSpeech(sp.id);
-                if (isMobileSheet) setIsMobileLibraryOpen(false);
-              }}
-              className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
-                isSelected
-                  ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-400 dark:border-amber-500 shadow-2xs'
-                  : 'bg-white dark:bg-slate-900/70 border-slate-200/70 dark:border-slate-800 hover:border-amber-300 dark:hover:border-slate-700'
-              }`}
+              onClick={handleResetFilters}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black cursor-pointer transition-colors"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-2">
-                    {isEn ? sp.titleEn : sp.titleVi}
-                  </div>
-                  <div className="mt-1 text-[11px] font-bold text-amber-700 dark:text-amber-400 truncate">
-                    {sp.speaker}
-                  </div>
-                  <div className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                    {isEn ? sp.eventEn : sp.eventVi} • {mins}m • {segCount} {isEn ? 'lines' : 'câu'}
-                  </div>
-                  {watchedPct > 0 && !isDone && (
-                    <div className="mt-1.5 flex items-center space-x-1.5">
-                      <div className="flex-1 h-1 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                        <div className="h-full bg-amber-500 rounded-full" style={{ width: `${watchedPct}%` }} />
-                      </div>
-                      <span className="text-[9px] font-black text-amber-600 dark:text-amber-400">{watchedPct}%</span>
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>{isEn ? 'Reset All Filters' : 'Xóa toàn bộ bộ lọc'}</span>
+            </button>
+          </div>
+        ) : (
+          filteredSpeeches.map((sp) => {
+            const isSelected = sp.id === currentSpeech?.id;
+            const isDone = Boolean(completedMap[sp.id]);
+            const mins = Math.max(1, Math.round((sp.audioDuration || 600) / 60));
+            const segCount = sp.lineCount || sp.lines?.length || 0;
+            const watchedPct = progressBySpeech[sp.id]?.maxWatchedPct || 0;
+            const starredCount = (starredBySpeech[sp.id] || []).length;
+            return (
+              <button
+                key={sp.id}
+                type="button"
+                onClick={() => {
+                  handleSelectSpeech(sp.id);
+                  if (isMobileSheet) setIsMobileLibraryOpen(false);
+                }}
+                className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-amber-50/90 dark:bg-amber-950/40 border-amber-400 dark:border-amber-500 shadow-2xs'
+                    : 'bg-white dark:bg-slate-900/70 border-slate-200/70 dark:border-slate-800 hover:border-amber-300 dark:hover:border-slate-700'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-2">
+                      {isEn ? sp.titleEn : sp.titleVi}
                     </div>
+                    <div className="mt-1 flex items-center justify-between gap-1.5">
+                      <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 truncate">
+                        {sp.speaker}
+                      </span>
+                      {sp.bandTarget && (
+                        <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                          {sp.bandTarget}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                      <span className="truncate">
+                        {isEn ? sp.eventEn : sp.eventVi} • {mins}m • {segCount} {isEn ? 'lines' : 'câu'}
+                      </span>
+                      {starredCount > 0 && (
+                        <span className="inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400 font-bold shrink-0">
+                          <Star className="w-2.5 h-2.5 fill-current" />
+                          {starredCount}
+                        </span>
+                      )}
+                    </div>
+                    {watchedPct > 0 && !isDone && (
+                      <div className="mt-1.5 flex items-center space-x-1.5">
+                        <div className="flex-1 h-1 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                          <div className="h-full bg-amber-500 rounded-full" style={{ width: `${watchedPct}%` }} />
+                        </div>
+                        <span className="text-[9px] font-black text-amber-600 dark:text-amber-400">{watchedPct}%</span>
+                      </div>
+                    )}
+                  </div>
+                  {isDone && (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                   )}
                 </div>
-                {isDone && (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                )}
-              </div>
-            </button>
-          );
-        })}
+              </button>
+            );
+          })
+        )}
       </div>
     </div>
   );
