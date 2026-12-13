@@ -14,7 +14,9 @@ import {
   SlidersHorizontal,
   RotateCcw,
   GraduationCap,
-  CheckCircle2
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { BOOK_CATALOG, loadBookWithTimings } from '../data/books/bookCatalog';
 import BookAudioPlayerDock from './bookReview/BookAudioPlayerDock';
@@ -25,6 +27,7 @@ import { speakText, stopSpeech } from '../utils/speechAudio';
 import { useTranslation } from '../i18n';
 
 const PROGRESS_STORAGE_KEY = 'ielts_book_review_progress_v1';
+const BOOKS_PER_PAGE = 9;
 
 export default function BookReviewStudioModal({
   isOpen,
@@ -47,6 +50,8 @@ export default function BookReviewStudioModal({
   const [selectedLevel, setSelectedLevel] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const libraryMainRef = useRef(null);
 
   // Persistent progress per book slug
   const [progressMap, setProgressMap] = useState(() => safeGet(PROGRESS_STORAGE_KEY, {}));
@@ -421,6 +426,23 @@ export default function BookReviewStudioModal({
     });
   }, [searchQuery, selectedCategory, selectedLevel, selectedStatus, progressMap, isEn]);
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedCategory, selectedLevel, selectedStatus]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredBooks.length / BOOKS_PER_PAGE));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const paginatedBooks = useMemo(() => {
+    const start = (safeCurrentPage - 1) * BOOKS_PER_PAGE;
+    return filteredBooks.slice(start, start + BOOKS_PER_PAGE);
+  }, [filteredBooks, safeCurrentPage]);
+
+  const handlePageChange = useCallback((nextPage) => {
+    const clamped = Math.max(1, Math.min(totalPages, nextPage));
+    setCurrentPage(clamped);
+    libraryMainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [totalPages]);
+
   const renderFilterSidebarContent = (onCloseMobile = null) => (
     <div className="flex flex-col h-full">
       <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
@@ -779,7 +801,7 @@ export default function BookReviewStudioModal({
             )}
 
             {/* Right Main Content */}
-            <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
+            <main ref={libraryMainRef} className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
               <div className="w-full space-y-6">
                 {/* Mobile Filter Trigger Bar */}
                 <div className="flex lg:hidden items-center gap-2">
@@ -832,9 +854,11 @@ export default function BookReviewStudioModal({
                 {/* Result Summary Row */}
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                    {isEn
-                      ? `Showing ${filteredBooks.length} of ${BOOK_CATALOG.length} books`
-                      : `Đang hiển thị ${filteredBooks.length} / ${BOOK_CATALOG.length} cuốn sách`}
+                    {filteredBooks.length === 0
+                      ? (isEn ? '0 books found' : 'Không có sách nào')
+                      : isEn
+                      ? `Showing ${(safeCurrentPage - 1) * BOOKS_PER_PAGE + 1}–${Math.min(safeCurrentPage * BOOKS_PER_PAGE, filteredBooks.length)} of ${filteredBooks.length} books`
+                      : `Hiển thị ${(safeCurrentPage - 1) * BOOKS_PER_PAGE + 1}–${Math.min(safeCurrentPage * BOOKS_PER_PAGE, filteredBooks.length)} / ${filteredBooks.length} cuốn sách`}
                   </p>
                   {activeFilterCount > 0 && (
                     <button
@@ -864,8 +888,9 @@ export default function BookReviewStudioModal({
                     </button>
                   </div>
                 ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
-                {filteredBooks.map((book) => {
+                <>
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                {paginatedBooks.map((book) => {
                   const prog = progressMap[book.slug] || {};
                   const listenPct =
                     prog.duration > 0
@@ -946,6 +971,54 @@ export default function BookReviewStudioModal({
                   );
                 })}
                 </div>
+
+                {/* Pagination Bar */}
+                {totalPages > 1 && (
+                  <div className="pt-2 pb-4 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200 dark:border-slate-800">
+                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      {isEn
+                        ? `Page ${safeCurrentPage} of ${totalPages} (${BOOKS_PER_PAGE} per page)`
+                        : `Trang ${safeCurrentPage} / ${totalPages} (${BOOKS_PER_PAGE} sách/trang)`}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={safeCurrentPage <= 1}
+                        onClick={() => handlePageChange(safeCurrentPage - 1)}
+                        className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <ChevronLeft className="w-3.5 h-3.5" />
+                        <span>{isEn ? 'Prev' : 'Trước'}</span>
+                      </button>
+
+                      {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                        <button
+                          key={pageNum}
+                          type="button"
+                          onClick={() => handlePageChange(pageNum)}
+                          className={`w-8 h-8 rounded-xl text-xs font-black transition-colors cursor-pointer ${
+                            pageNum === safeCurrentPage
+                              ? 'bg-indigo-600 text-white shadow-sm'
+                              : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          {pageNum}
+                        </button>
+                      ))}
+
+                      <button
+                        type="button"
+                        disabled={safeCurrentPage >= totalPages}
+                        onClick={() => handlePageChange(safeCurrentPage + 1)}
+                        className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer transition-colors"
+                      >
+                        <span>{isEn ? 'Next' : 'Sau'}</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+                </>
                 )}
               </div>
             </main>
