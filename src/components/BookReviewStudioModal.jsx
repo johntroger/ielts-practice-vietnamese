@@ -10,7 +10,11 @@ import {
   Search,
   Award,
   Volume2,
-  BookmarkCheck
+  BookmarkCheck,
+  SlidersHorizontal,
+  RotateCcw,
+  GraduationCap,
+  CheckCircle2
 } from 'lucide-react';
 import { BOOK_CATALOG, loadBookWithTimings } from '../data/books/bookCatalog';
 import BookAudioPlayerDock from './bookReview/BookAudioPlayerDock';
@@ -40,6 +44,9 @@ export default function BookReviewStudioModal({
   const [activeTab, setActiveTab] = useState('read'); // 'read' | 'quiz'
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedLevel, setSelectedLevel] = useState('all');
+  const [selectedStatus, setSelectedStatus] = useState('all');
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   // Persistent progress per book slug
   const [progressMap, setProgressMap] = useState(() => safeGet(PROGRESS_STORAGE_KEY, {}));
@@ -350,25 +357,268 @@ export default function BookReviewStudioModal({
     return Array.from(map.entries());
   }, [isEn]);
 
+  const categoryCounts = useMemo(() => {
+    const counts = { all: BOOK_CATALOG.length };
+    BOOK_CATALOG.forEach((b) => {
+      counts[b.category] = (counts[b.category] || 0) + 1;
+    });
+    return counts;
+  }, []);
+
+  const cefrLevels = useMemo(() => {
+    const set = new Set();
+    BOOK_CATALOG.forEach((b) => {
+      if (b.cefrLevel) set.add(b.cefrLevel);
+    });
+    return Array.from(set);
+  }, []);
+
+  const libraryStats = useMemo(() => {
+    let listened = 0;
+    let quizzed = 0;
+    BOOK_CATALOG.forEach((b) => {
+      const p = progressMap[b.slug];
+      if (p?.lastTime > 10 || p?.listenedCompleted) listened += 1;
+      if (typeof p?.mcqScore === 'number') quizzed += 1;
+    });
+    return { listened, quizzed, total: BOOK_CATALOG.length };
+  }, [progressMap]);
+
+  const activeFilterCount =
+    (searchQuery.trim() ? 1 : 0) +
+    (selectedCategory !== 'all' ? 1 : 0) +
+    (selectedLevel !== 'all' ? 1 : 0) +
+    (selectedStatus !== 'all' ? 1 : 0);
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('all');
+    setSelectedLevel('all');
+    setSelectedStatus('all');
+  };
+
   const filteredBooks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return BOOK_CATALOG.filter((b) => {
       if (selectedCategory !== 'all' && b.category !== selectedCategory) return false;
+      if (selectedLevel !== 'all' && b.cefrLevel !== selectedLevel) return false;
+      if (selectedStatus !== 'all') {
+        const p = progressMap[b.slug] || {};
+        const hasQuiz = typeof p.mcqScore === 'number';
+        const inProg = !hasQuiz && (p.lastTime > 5 || p.listenedCompleted);
+        if (selectedStatus === 'completed' && !hasQuiz) return false;
+        if (selectedStatus === 'in_progress' && !inProg) return false;
+        if (selectedStatus === 'not_started' && (hasQuiz || inProg)) return false;
+      }
       if (!q) return true;
       return (
         b.title.toLowerCase().includes(q) ||
         b.author.toLowerCase().includes(q) ||
         b.category.toLowerCase().includes(q) ||
+        (!isEn && b.categoryVi.toLowerCase().includes(q)) ||
         b.taglineEn.toLowerCase().includes(q)
       );
     });
-  }, [searchQuery, selectedCategory]);
+  }, [searchQuery, selectedCategory, selectedLevel, selectedStatus, progressMap, isEn]);
+
+  const renderFilterSidebarContent = () => (
+    <div className="flex flex-col h-full">
+      <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <SlidersHorizontal className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          <span className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
+            {isEn ? 'Filters' : 'Bộ Lọc'}
+          </span>
+          {activeFilterCount > 0 && (
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+              {activeFilterCount}
+            </span>
+          )}
+        </div>
+        {activeFilterCount > 0 && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
+          >
+            <RotateCcw className="w-3 h-3" />
+            <span>{isEn ? 'Reset' : 'Đặt lại'}</span>
+          </button>
+        )}
+      </div>
+
+      <div className="flex-1 overflow-y-auto p-4 space-y-6">
+        {/* Search */}
+        <div className="space-y-2">
+          <label className="text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            {isEn ? 'Search' : 'Tìm kiếm'}
+          </label>
+          <div className="relative">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={isEn ? 'Title, author, topic...' : 'Tên sách, tác giả...'}
+              className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-colors"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label={isEn ? 'Clear search' : 'Xóa tìm kiếm'}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Categories */}
+        <div className="space-y-1.5">
+          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+            {isEn ? 'Categories' : 'Chủ đề sách'}
+          </div>
+          <button
+            type="button"
+            onClick={() => { setSelectedCategory('all'); setIsMobileFilterOpen(false); }}
+            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+              selectedCategory === 'all'
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            <span className="truncate">{isEn ? 'All Books' : 'Tất cả sách'}</span>
+            <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-black ${
+              selectedCategory === 'all'
+                ? 'bg-white/20 text-white'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+            }`}>
+              {categoryCounts.all}
+            </span>
+          </button>
+          {categories.map(([catKey, catLabel]) => {
+            const active = selectedCategory === catKey;
+            return (
+              <button
+                key={catKey}
+                type="button"
+                onClick={() => { setSelectedCategory(catKey); setIsMobileFilterOpen(false); }}
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer text-left ${
+                  active
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                <span className="truncate">{catLabel}</span>
+                <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-black shrink-0 ${
+                  active
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                }`}>
+                  {categoryCounts[catKey] || 0}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* CEFR Level */}
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            <GraduationCap className="w-3.5 h-3.5" />
+            <span>{isEn ? 'CEFR Level' : 'Trình độ CEFR'}</span>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSelectedLevel('all')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                selectedLevel === 'all'
+                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+              }`}
+            >
+              {isEn ? 'All' : 'Tất cả'}
+            </button>
+            {cefrLevels.map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                onClick={() => setSelectedLevel(lvl)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                  selectedLevel === lvl
+                    ? 'bg-indigo-600 text-white border-indigo-600'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+                }`}
+              >
+                {lvl}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Progress Status */}
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>{isEn ? 'Reading Status' : 'Trạng thái học'}</span>
+          </div>
+          {[
+            { id: 'all', label: isEn ? 'All Statuses' : 'Mọi trạng thái' },
+            { id: 'in_progress', label: isEn ? 'In Progress' : 'Đang nghe / đọc' },
+            { id: 'completed', label: isEn ? 'Quiz Completed' : 'Đã làm kiểm tra' },
+            { id: 'not_started', label: isEn ? 'Not Started' : 'Chưa bắt đầu' }
+          ].map((st) => (
+            <button
+              key={st.id}
+              type="button"
+              onClick={() => { setSelectedStatus(st.id); setIsMobileFilterOpen(false); }}
+              className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                selectedStatus === st.id
+                  ? 'bg-slate-900 dark:bg-indigo-600 text-white'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              {st.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Sidebar Bottom Stats */}
+      <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60">
+        <div className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+          {isEn ? 'Your Library Progress' : 'Tiến độ thư viện'}
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 text-center">
+            <div className="text-base font-black text-indigo-600 dark:text-indigo-400">
+              {libraryStats.listened}/{libraryStats.total}
+            </div>
+            <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+              {isEn ? 'Started' : 'Đã nghe'}
+            </div>
+          </div>
+          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 text-center">
+            <div className="text-base font-black text-emerald-600 dark:text-emerald-400">
+              {libraryStats.quizzed}/{libraryStats.total}
+            </div>
+            <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+              {isEn ? 'Quizzed' : 'Đã test'}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-0 sm:p-3 md:p-5 animate-in fade-in duration-150">
-      <div className="relative w-full h-full sm:max-w-6xl sm:h-[94vh] sm:rounded-3xl bg-white dark:bg-slate-950 shadow-2xl border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-[100] w-screen h-[100dvh] bg-white dark:bg-slate-950 flex flex-col overflow-hidden animate-in fade-in duration-150">
+      <div className="relative w-full h-full bg-white dark:bg-slate-950 flex flex-col overflow-hidden">
         {/* Toast feedback */}
         {toastMsg && (
           <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[120] px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-xl flex items-center gap-1.5 animate-in fade-in slide-in-from-top-2">
@@ -493,75 +743,122 @@ export default function BookReviewStudioModal({
           </button>
         </header>
 
-        {/* BODY: LIBRARY VIEW OR ACTIVE BOOK VIEW */}
+        {/* BODY: LIBRARY VIEW (FULL-SCREEN + LEFT SIDEBAR) OR ACTIVE BOOK VIEW */}
         {!selectedSlug ? (
-          <div className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-950 px-4 sm:px-6 lg:px-8 py-6">
-            <div className="max-w-5xl mx-auto space-y-6">
-              {/* Hero Banner */}
-              <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-violet-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
-                <div className="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
-                <div className="relative z-10 max-w-2xl space-y-2.5">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] font-black uppercase tracking-wider">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>{isEn ? 'Immersion Reading · IELTS C1–C2' : 'Đọc & Nghe Sách Chuyên Sâu · IELTS C1–C2'}</span>
-                  </div>
-                  <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-                    {isEn
-                      ? 'Master Iconic Books in 12 Minutes — With Live AI Narration'
-                      : 'Nắm Trọn Tinh Hoa Sách Kinh Điển Trong 12 Phút Với Giọng Đọc AI Cảm Xúc'}
-                  </h1>
-                  <p className="text-sm text-slate-300 leading-relaxed">
-                    {isEn
-                      ? 'Listen to expressive neural narration while every spoken word lights up in real time, then lock in your understanding with IELTS-style multiple-choice and AI-graded critical reflection questions.'
-                      : 'Nghe giọng đọc Neural giàu ngữ điệu với chữ chạy khớp từng từ theo thời gian thực, sau đó củng cố kiến thức qua câu hỏi trắc nghiệm chuẩn IELTS và tự luận chấm bởi Gemini AI.'}
-                  </p>
-                </div>
-              </div>
+          <div className="flex-1 flex min-h-0 overflow-hidden bg-slate-50 dark:bg-slate-950 relative">
+            {/* Desktop Left Sidebar */}
+            <aside className="hidden lg:flex flex-col w-72 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+              {renderFilterSidebarContent()}
+            </aside>
 
-              {/* Search & Category Filter */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <div className="relative flex-1 max-w-md">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={isEn ? 'Search books, authors, or topics...' : 'Tìm theo tên sách, tác giả hoặc chủ đề...'}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 outline-none"
-                  />
-                </div>
-
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+            {/* Mobile Filter Drawer */}
+            {isMobileFilterOpen && (
+              <div className="fixed inset-0 z-[110] lg:hidden flex">
+                <div
+                  className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+                  onClick={() => setIsMobileFilterOpen(false)}
+                />
+                <aside className="relative w-80 max-w-[85vw] h-full bg-white dark:bg-slate-900 shadow-2xl border-r border-slate-200 dark:border-slate-800 flex flex-col z-10 animate-in slide-in-from-left duration-200">
                   <button
                     type="button"
-                    onClick={() => setSelectedCategory('all')}
-                    className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
-                      selectedCategory === 'all'
-                        ? 'bg-indigo-600 text-white border-indigo-600'
-                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800'
-                    }`}
+                    onClick={() => setIsMobileFilterOpen(false)}
+                    aria-label={isEn ? 'Close filters' : 'Đóng bộ lọc'}
+                    className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer"
                   >
-                    {isEn ? 'All Books' : 'Tất cả'} ({BOOK_CATALOG.length})
+                    <X className="w-4 h-4" />
                   </button>
-                  {categories.map(([catKey, catLabel]) => (
-                    <button
-                      key={catKey}
-                      type="button"
-                      onClick={() => setSelectedCategory(catKey)}
-                      className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
-                        selectedCategory === catKey
-                          ? 'bg-indigo-600 text-white border-indigo-600'
-                          : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800'
-                      }`}
-                    >
-                      {catLabel}
-                    </button>
-                  ))}
-                </div>
+                  {renderFilterSidebarContent()}
+                </aside>
               </div>
+            )}
 
-              {/* Book Shelf Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {/* Right Main Content */}
+            <main className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6">
+              <div className="w-full space-y-6">
+                {/* Mobile Filter Trigger Bar */}
+                <div className="flex lg:hidden items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileFilterOpen(true)}
+                    className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 shadow-xs cursor-pointer"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600" />
+                    <span>{isEn ? 'Filters' : 'Bộ lọc'}</span>
+                    {activeFilterCount > 0 && (
+                      <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-600 text-white">
+                        {activeFilterCount}
+                      </span>
+                    )}
+                  </button>
+                  <div className="relative flex-1">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder={isEn ? 'Search books...' : 'Tìm sách...'}
+                      className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-indigo-500 outline-none"
+                    />
+                  </div>
+                </div>
+
+                {/* Hero Banner */}
+                <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-violet-950 text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                  <div className="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none" />
+                  <div className="relative z-10 max-w-3xl space-y-2.5">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] font-black uppercase tracking-wider">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      <span>{isEn ? 'Immersion Reading · IELTS C1–C2' : 'Đọc & Nghe Sách Chuyên Sâu · IELTS C1–C2'}</span>
+                    </div>
+                    <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+                      {isEn
+                        ? 'Master Iconic Books in 12 Minutes — With Live AI Narration'
+                        : 'Nắm Trọn Tinh Hoa Sách Kinh Điển Trong 12 Phút Với Giọng Đọc AI Cảm Xúc'}
+                    </h1>
+                    <p className="text-sm text-slate-300 leading-relaxed">
+                      {isEn
+                        ? 'Listen to expressive neural narration while every spoken word lights up in real time, then lock in your understanding with IELTS-style multiple-choice and AI-graded critical reflection questions.'
+                        : 'Nghe giọng đọc Neural giàu ngữ điệu với chữ chạy khớp từng từ theo thời gian thực, sau đó củng cố kiến thức qua câu hỏi trắc nghiệm chuẩn IELTS và tự luận chấm bởi Gemini AI.'}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Result Summary Row */}
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                    {isEn
+                      ? `Showing ${filteredBooks.length} of ${BOOK_CATALOG.length} books`
+                      : `Đang hiển thị ${filteredBooks.length} / ${BOOK_CATALOG.length} cuốn sách`}
+                  </p>
+                  {activeFilterCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={resetFilters}
+                      className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      <span>{isEn ? 'Clear filters' : 'Xóa bộ lọc'}</span>
+                    </button>
+                  )}
+                </div>
+
+                {/* Book Shelf Grid */}
+                {filteredBooks.length === 0 ? (
+                  <div className="rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-12 text-center space-y-3">
+                    <BookOpen className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
+                    <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                      {isEn ? 'No books match your current filters.' : 'Không tìm thấy cuốn sách phù hợp với bộ lọc hiện tại.'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={resetFilters}
+                      className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                    >
+                      {isEn ? 'Reset Filters' : 'Đặt lại bộ lọc'}
+                    </button>
+                  </div>
+                ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
                 {filteredBooks.map((book) => {
                   const prog = progressMap[book.slug] || {};
                   const listenPct =
@@ -642,8 +939,10 @@ export default function BookReviewStudioModal({
                     </div>
                   );
                 })}
+                </div>
+                )}
               </div>
-            </div>
+            </main>
           </div>
         ) : isLoadingBook || !activeBook ? (
           <div className="flex-1 flex flex-col items-center justify-center gap-3 text-slate-500">
