@@ -48,6 +48,9 @@ export default defineConfig({
           }
           // Dynamic Data Chunking for Cambridge Bank & Learning Assets
           if (id.includes('src/data/') || id.includes('src\\data\\')) {
+            if (id.includes('src/data/books/') || id.includes('src\\data\\books\\')) {
+              return undefined;
+            }
             if (id.includes('cambridgeWritingTasks') || id.includes('processAndMapTasks')) {
               return 'data-cambridge-writing';
             }
