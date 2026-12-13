@@ -39,6 +39,7 @@ const PronunciationStudioModal = React.lazy(() => import('../PronunciationStudio
 const ConversationStudioModal = React.lazy(() => import('../ConversationStudioModal'));
 const MusicListeningStudioModal = React.lazy(() => import('../MusicListeningStudioModal'));
 const SpeechOratoryStudioModal = React.lazy(() => import('../SpeechOratoryStudioModal'));
+const DictationStudioModal = React.lazy(() => import('../DictationStudioModal'));
 
 // 3. System & Profile Cluster
 const SettingsModal = React.lazy(() => import('../SettingsModal'));
@@ -321,6 +322,22 @@ export default function AppModalHost({
             onOpenShadowing={() => {
               closeModal('speechOratory');
               openModal('conversation', { tab: 'shadowing' });
+            }}
+          />
+        </WorkspaceErrorBoundary>
+      )}
+
+      {/* 2.1.f IELTS Dictation Studio (/dictation) */}
+      {Boolean(modals.dictation) && (
+        <WorkspaceErrorBoundary skillName="IELTS Dictation Studio">
+          <DictationStudioModal
+            isOpen={Boolean(modals.dictation)}
+            initialOptions={typeof modals.dictation === 'object' && modals.dictation !== null ? modals.dictation : null}
+            onClose={() => closeModal('dictation')}
+            currentUser={currentUser}
+            onSaveToNotebook={(v) => {
+              if (!addVocabUnique(vocabList, v, setVocabList)) return;
+              if (onSaveUserVocab) onSaveUserVocab(v);
             }}
           />
         </WorkspaceErrorBoundary>

@@ -39,7 +39,8 @@ import {
   Globe,
   Home,
   MessageSquare,
-  Music
+  Music,
+  PenLine
 } from 'lucide-react';
 import { openModal } from '../core/modalStore';
 import { useAppStore } from '../core/appStore';
@@ -95,6 +96,7 @@ export default function Navbar({
   const doOpenConversation = onOpenConversation || (() => openModal('conversation'));
   const doOpenMusicListening = onOpenMusicListening || (() => openModal('musicListening'));
   const doOpenSpeechOratory = () => openModal('speechOratory');
+  const doOpenDictation = () => openModal('dictation');
   const doOpenDrills = onOpenDrills || (() => openModal('drills'));
   const doOpenWeeklyReport = onOpenWeeklyReport || (() => openModal('weeklyReport'));
   const doOpenMockTest = onOpenMockTest || (() => openModal('mockTest'));
@@ -446,16 +448,16 @@ export default function Navbar({
               )}
             </div>
 
-            {/* Direct Quick Access: Luyện Phản Xạ (Micro-Drills) - Shown on tablet & desktop (>= 768px), accessible in mobile drawer */}
+            {/* Direct Quick Access: Dictation Studio (/dictation) — Replaces Micro-Drills on main bar */}
             <button
               type="button"
-              onClick={doOpenDrills}
-              className="hidden md:flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-2.5 2xl:px-3 py-1.5 rounded-xl border border-amber-200 bg-amber-50/90 hover:bg-amber-100 text-amber-800 hover:text-amber-950 text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer shrink-0"
-              title={isEn ? "Targeted Reflex Studio (/micro-drills) - Deliberate sentence, dictation & scanning practice" : "Phòng Luyện Phản Xạ (/micro-drills) - Luyện câu đơn, ghép ý, dictation & scanning"}
-              aria-label={isEn ? "Open Targeted Reflex Studio (/micro-drills)" : "Mở Phòng Luyện Phản Xạ (/micro-drills)"}
+              onClick={doOpenDictation}
+              className="hidden md:flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-2.5 2xl:px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 hover:text-indigo-950 text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer shrink-0"
+              title={isEn ? "IELTS Dictation Studio (/dictation) - Transcribe IELTS R2 audio, TED talks, music & dialogues" : "Phòng Chép Chính Tả (/dictation) - Nghe chép IELTS Audio gốc, TED Talks, Nhạc & Hội thoại"}
+              aria-label={isEn ? "Open IELTS Dictation Studio (/dictation)" : "Mở Phòng Chép Chính Tả (/dictation)"}
             >
-              <Puzzle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span className="font-extrabold">{isEn ? 'Micro-Drills' : 'Luyện Phản Xạ'}</span>
+              <PenLine className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+              <span className="font-extrabold">{isEn ? 'Dictation' : 'Chép Chính Tả'}</span>
             </button>
           </div>
 
@@ -720,6 +722,21 @@ export default function Navbar({
                         </div>
                       </button>
                     )}
+                    <button
+                      onClick={() => { doOpenDictation(); setIsPracticeMenuOpen(false); }}
+                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-indigo-50/70 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                    >
+                      <div className="p-1.5 rounded-lg bg-indigo-100 text-indigo-700 shrink-0">
+                        <PenLine className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold truncate whitespace-nowrap">{isEn ? 'IELTS Dictation Studio' : 'Chép Chính Tả (Dictation)'}</span>
+                          <span className="text-[10px] text-indigo-700 font-extrabold bg-indigo-50 border border-indigo-200 px-1.5 py-0.2 rounded-full shrink-0">/dictation</span>
+                        </div>
+                        <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'IELTS R2 audio, Part 1 spelling, TED talks & music' : 'Audio IELTS gốc, phản xạ số/tên, TED Talks & nhạc'}</div>
+                      </div>
+                    </button>
                     <button
                       onClick={() => { doOpenDrills(); setIsPracticeMenuOpen(false); }}
                       className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
@@ -1338,6 +1355,18 @@ export default function Navbar({
                       <span className="truncate whitespace-nowrap">{isEn ? 'Atlas English Arena (180s)' : 'Đấu Trường Anh Ngữ Atlas (180s)'}</span>
                     </div>
                     <span className="text-[10px] text-purple-700 font-bold bg-purple-200 px-1.5 py-0.5 rounded shrink-0">{isEn ? 'eSPORTS' : 'ĐẤU TRƯỜNG'}</span>
+                  </button>
+
+                  {/* IELTS Dictation Studio (/dictation) */}
+                  <button
+                    onClick={() => { doOpenDictation(); setIsMobileDrawerOpen(false); }}
+                    className="w-full flex items-center justify-between p-2.5 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 text-left text-xs font-bold text-indigo-900 border border-indigo-200 min-h-[44px] cursor-pointer"
+                  >
+                    <div className="flex items-center space-x-2.5 min-w-0">
+                      <PenLine className="w-4 h-4 text-indigo-600 shrink-0" />
+                      <span className="truncate whitespace-nowrap">{isEn ? 'IELTS Dictation Studio' : 'Phòng Chép Chính Tả (Dictation)'}</span>
+                    </div>
+                    <span className="text-[10px] text-indigo-700 font-extrabold bg-white border border-indigo-200 px-1.5 py-0.5 rounded-full shrink-0">/dictation</span>
                   </button>
 
                   {/* Micro-Drills */}

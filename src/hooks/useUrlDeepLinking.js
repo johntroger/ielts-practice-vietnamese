@@ -837,4 +837,77 @@ export function useUrlDeepLinking({
       }
     }
   }, [modals.speechOratory]);
+
+  // 10. IELTS Dictation Studio (/dictation, /chep-chinh-ta)
+  const extractDictationParams = () => {
+    const search = new URLSearchParams(window.location.search);
+    const channel = search.get('channel') || null;
+    const id = search.get('id') || null;
+    if (!channel && !id) return true;
+    return { channel, id };
+  };
+
+  useRouteListener(
+    () => {
+      const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+      const hash = window.location.hash.toLowerCase();
+      const search = new URLSearchParams(window.location.search);
+      const isPathMatch =
+        pathname === '/dictation' || pathname.endsWith('/dictation') || pathname.startsWith('/dictation/') ||
+        pathname === '/chep-chinh-ta' || pathname.endsWith('/chep-chinh-ta');
+      const isHashMatch =
+        hash === '#dictation' || hash.startsWith('#dictation?') || hash === '#chep-chinh-ta';
+      const modal = search.get('modal');
+      const isSearchMatch =
+        modal === 'dictation' ||
+        search.get('mode') === 'dictation' ||
+        search.get('view') === 'dictation' ||
+        search.get('page') === 'dictation';
+      return isPathMatch || isHashMatch || isSearchMatch;
+    },
+    () => {
+      openModal('dictation', extractDictationParams());
+      trackModalView('dictation', '/dictation', 'IELTS Dictation Studio | IELTS Studio');
+    },
+    () => closeModal('dictation'),
+    [openModal, closeModal]
+  );
+
+  const dictationMountedRef = useRef(false);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!dictationMountedRef.current) {
+      dictationMountedRef.current = true;
+      return;
+    }
+    const isDictationOpen = Boolean(modals.dictation);
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const hash = window.location.hash.toLowerCase();
+    const isCurrentlyOnDictationUrl =
+      pathname === '/dictation' || pathname.endsWith('/dictation') || pathname.startsWith('/dictation/') ||
+      pathname === '/chep-chinh-ta' || pathname.endsWith('/chep-chinh-ta') ||
+      hash === '#dictation' || hash.startsWith('#dictation?') || hash === '#chep-chinh-ta';
+
+    if (isDictationOpen && !isCurrentlyOnDictationUrl) {
+      const dictationTitle = 'IELTS Dictation Studio | IELTS Studio';
+      setDocumentTitle(dictationTitle);
+      try {
+        window.history.pushState({ modal: 'dictation' }, '', '/dictation');
+      } catch (e) {
+        window.location.hash = 'dictation';
+      }
+      trackModalView('dictation', '/dictation', dictationTitle);
+    } else if (!isDictationOpen && isCurrentlyOnDictationUrl) {
+      restoreSkillTitle();
+      try {
+        if (hash.startsWith('#dictation') || hash === '#chep-chinh-ta') {
+          window.history.pushState(null, '', window.location.pathname + window.location.search);
+        } else {
+          window.history.pushState(null, '', '/');
+        }
+      } catch (e) {
+        window.history.replaceState(null, '', '/');
+      }
+    }
+  }, [modals.dictation]);
 }
