@@ -40,6 +40,7 @@ const ConversationStudioModal = React.lazy(() => import('../ConversationStudioMo
 const MusicListeningStudioModal = React.lazy(() => import('../MusicListeningStudioModal'));
 const SpeechOratoryStudioModal = React.lazy(() => import('../SpeechOratoryStudioModal'));
 const DictationStudioModal = React.lazy(() => import('../DictationStudioModal'));
+const BookReviewStudioModal = React.lazy(() => import('../BookReviewStudioModal'));
 
 // 3. System & Profile Cluster
 const SettingsModal = React.lazy(() => import('../SettingsModal'));
@@ -336,6 +337,24 @@ export default function AppModalHost({
             onClose={() => closeModal('dictation')}
             currentUser={currentUser}
             onSaveToNotebook={(v) => {
+              if (!addVocabUnique(vocabList, v, setVocabList)) return;
+              if (onSaveUserVocab) onSaveUserVocab(v);
+            }}
+          />
+        </WorkspaceErrorBoundary>
+      )}
+
+      {/* 2.1.g Book Review & Expressive Audiobook Studio (/book-review) */}
+      {Boolean(modals.bookReview) && (
+        <WorkspaceErrorBoundary skillName="Book Review Studio">
+          <BookReviewStudioModal
+            isOpen={Boolean(modals.bookReview)}
+            initialParams={typeof modals.bookReview === 'object' && modals.bookReview !== null ? modals.bookReview : null}
+            onClose={() => closeModal('bookReview')}
+            apiKey={apiKey}
+            model={model}
+            vocabList={vocabList}
+            onSaveVocabItem={(v) => {
               if (!addVocabUnique(vocabList, v, setVocabList)) return;
               if (onSaveUserVocab) onSaveUserVocab(v);
             }}

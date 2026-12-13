@@ -42,7 +42,9 @@ let state = {
   pronunciation: false,
   conversation: false,
   musicListening: false,
-  speechOratory: false
+  speechOratory: false,
+  dictation: false,
+  bookReview: false
 };
 
 const listeners = new Set();

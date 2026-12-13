@@ -910,4 +910,77 @@ export function useUrlDeepLinking({
       }
     }
   }, [modals.dictation]);
+
+  // 11. Book Review & Expressive Audiobook Studio (/book-review, /tools/book-review, /tom-tat-sach)
+  const extractBookReviewParams = () => {
+    const search = new URLSearchParams(window.location.search);
+    const book = search.get('book') || null;
+    return book ? { book } : true;
+  };
+
+  useRouteListener(
+    () => {
+      const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+      const hash = window.location.hash.toLowerCase();
+      const search = new URLSearchParams(window.location.search);
+      const isPathMatch =
+        pathname === '/book-review' || pathname.endsWith('/book-review') || pathname.startsWith('/book-review/') ||
+        pathname === '/tools/book-review' || pathname.endsWith('/tools/book-review') ||
+        pathname === '/tom-tat-sach' || pathname.endsWith('/tom-tat-sach');
+      const isHashMatch =
+        hash === '#book-review' || hash.startsWith('#book-review?') || hash === '#tom-tat-sach';
+      const modal = search.get('modal');
+      const isSearchMatch =
+        modal === 'bookReview' ||
+        search.get('mode') === 'book-review' ||
+        search.get('view') === 'book-review' ||
+        search.get('page') === 'book-review';
+      return isPathMatch || isHashMatch || isSearchMatch;
+    },
+    () => {
+      openModal('bookReview', extractBookReviewParams());
+      trackModalView('bookReview', '/book-review', 'Book Review Studio | IELTS Studio');
+    },
+    () => closeModal('bookReview'),
+    [openModal, closeModal]
+  );
+
+  const bookReviewMountedRef = useRef(false);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!bookReviewMountedRef.current) {
+      bookReviewMountedRef.current = true;
+      return;
+    }
+    const isBookOpen = Boolean(modals.bookReview);
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const hash = window.location.hash.toLowerCase();
+    const isCurrentlyOnBookUrl =
+      pathname === '/book-review' || pathname.endsWith('/book-review') || pathname.startsWith('/book-review/') ||
+      pathname === '/tools/book-review' || pathname.endsWith('/tools/book-review') ||
+      pathname === '/tom-tat-sach' || pathname.endsWith('/tom-tat-sach') ||
+      hash === '#book-review' || hash.startsWith('#book-review?') || hash === '#tom-tat-sach';
+
+    if (isBookOpen && !isCurrentlyOnBookUrl) {
+      const bookTitle = 'Book Review Studio | IELTS Studio';
+      setDocumentTitle(bookTitle);
+      try {
+        window.history.pushState({ modal: 'bookReview' }, '', '/book-review');
+      } catch (e) {
+        window.location.hash = 'book-review';
+      }
+      trackModalView('bookReview', '/book-review', bookTitle);
+    } else if (!isBookOpen && isCurrentlyOnBookUrl) {
+      restoreSkillTitle();
+      try {
+        if (hash.startsWith('#book-review') || hash === '#tom-tat-sach') {
+          window.history.pushState(null, '', window.location.pathname + window.location.search);
+        } else {
+          window.history.pushState(null, '', '/');
+        }
+      } catch (e) {
+        window.history.replaceState(null, '', '/');
+      }
+    }
+  }, [modals.bookReview]);
 }

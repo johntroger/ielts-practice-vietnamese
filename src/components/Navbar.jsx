@@ -97,6 +97,7 @@ export default function Navbar({
   const doOpenMusicListening = onOpenMusicListening || (() => openModal('musicListening'));
   const doOpenSpeechOratory = () => openModal('speechOratory');
   const doOpenDictation = () => openModal('dictation');
+  const doOpenBookReview = () => openModal('bookReview');
   const doOpenDrills = onOpenDrills || (() => openModal('drills'));
   const doOpenWeeklyReport = onOpenWeeklyReport || (() => openModal('weeklyReport'));
   const doOpenMockTest = onOpenMockTest || (() => openModal('mockTest'));
@@ -923,6 +924,23 @@ export default function Navbar({
                       </div>
                     </button>
                     <button
+                      onClick={() => { doOpenBookReview(); setIsToolsMenuOpen(false); }}
+                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-violet-50/70 text-left text-xs font-semibold text-slate-700 hover:text-violet-900 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center space-x-2.5">
+                        <div className="p-1.5 rounded-lg bg-violet-100 text-violet-700">
+                          <BookOpen className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div className="font-bold flex items-center space-x-1.5">
+                            <span>{isEn ? 'Book Review Studio' : 'Tóm Tắt Sách & Giọng Đọc AI'}</span>
+                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-violet-100 text-violet-700">NEW</span>
+                          </div>
+                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? '12-min iconic books, synced AI audio, MCQ & essay (/book-review)' : 'Sách kinh điển, chữ chạy theo giọng AI, trắc nghiệm & tự luận (/book-review)'}</div>
+                        </div>
+                      </div>
+                    </button>
+                    <button
                       onClick={() => { doOpenCDIDisplay(); setIsToolsMenuOpen(false); }}
                       className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-blue-50 text-left text-xs font-semibold text-blue-900 transition-colors cursor-pointer border-t border-slate-100 mt-1 pt-1.5"
                     >
@@ -1549,6 +1567,18 @@ export default function Navbar({
                       <span className="truncate whitespace-nowrap">{isEn ? 'Speech & Oratory Teleprompter' : 'Luyện Diễn Thuyết YouTube'}</span>
                     </div>
                     <span className="text-[10px] text-amber-700 font-extrabold bg-white border border-amber-200 px-1.5 py-0.5 rounded-full shrink-0">/speech</span>
+                  </button>
+
+                  {/* Book Review Studio (/book-review) */}
+                  <button
+                    onClick={() => { doOpenBookReview(); setIsMobileDrawerOpen(false); }}
+                    className="w-full flex items-center justify-between p-2.5 rounded-xl bg-violet-50/70 hover:bg-violet-100 text-left text-xs font-bold text-violet-900 border border-violet-200/70 min-h-[44px] cursor-pointer"
+                  >
+                    <div className="flex items-center space-x-2.5 min-w-0">
+                      <BookOpen className="w-4 h-4 text-violet-600 shrink-0" />
+                      <span className="truncate whitespace-nowrap">{isEn ? 'Book Review Studio' : 'Tóm Tắt Sách & Giọng Đọc AI'}</span>
+                    </div>
+                    <span className="text-[10px] text-violet-700 font-extrabold bg-white border border-violet-200 px-1.5 py-0.5 rounded-full shrink-0">/book-review</span>
                   </button>
 
                   {/* Import Prompts & Samples */}
