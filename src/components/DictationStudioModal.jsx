@@ -276,7 +276,9 @@ export default function DictationStudioModal({
   useEffect(() => {
     if (!isOpen) return;
     if (activeEngine === 'audio' && effectiveAudioUrl) {
-      htmlAudio.loadSource(effectiveAudioUrl, effectiveFallbackUrl);
+      if (htmlAudio.currentActiveSrc !== effectiveAudioUrl) {
+        htmlAudio.loadAudio(effectiveAudioUrl);
+      }
     } else {
       htmlAudio.pause();
     }
