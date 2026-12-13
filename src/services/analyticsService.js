@@ -98,6 +98,8 @@ export function trackModalView(modalName, customPath, customTitle) {
     musicListening: 'Music & Lyrics Dictation Studio | IELTS Studio',
     speechOratory: 'Speech & Oratory Teleprompter Studio | IELTS Studio',
     dictation: 'IELTS Dictation Studio | IELTS Studio',
+    bookReview: 'Book Review Studio | IELTS Studio',
+    movieReview: 'Movie Review Studio | IELTS Studio',
     diagnostic: 'Diagnostic Placement Test & 30-Day Plan | IELTS Studio',
     adaptiveSprint: 'Adaptive 30-Minute Sprint Coach | IELTS Studio',
     atlasArena: 'Atlas English Arena (High-Speed eSports Reflex Battle) | IELTS Studio',

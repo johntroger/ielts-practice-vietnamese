@@ -76,6 +76,31 @@ export const FEATURE_CATEGORIES = [
 export const FEATURE_REGISTRY = [
   // --- NHÓM 1: CÁC TÍNH NĂNG MỚI NHẤT (PHASE 2026 RELEASES) ---
   {
+    id: 'feat-movie-review-studio',
+    version: 'v3.9',
+    status: 'new',
+    badge: 'Mới Ra Mắt',
+    category: 'practice_tools',
+    targetSkills: ['reading', 'listening', 'writing', 'speaking'],
+    title: 'Thư Viện Review Phim Đạt Giải Quốc Tế (/movie-review)',
+    shortDesc: 'Chuyên mục phân tích chuyên sâu 12 kiệt tác điện ảnh đoạt giải Oscar, Cành Cọ Vàng Cannes, Sư Tử Vàng Venice, Gấu Vàng Berlin & BAFTA theo chuẩn tiếng Anh học thuật C1–C2, kèm giọng đọc liên tục, từ vựng điện ảnh, trắc nghiệm dẫn chứng và tự luận chấm bởi Gemini AI.',
+    icon: 'Film',
+    shortcut: null,
+    updatedAt: '2026-12-13',
+    highlights: [
+      'Tuyển Chọn Phim Đạt Giải Quốc Tế (/movie-review): Lọc theo giải thưởng (Oscar, Cannes, Venice, Berlinale, BAFTA, Golden Globes), thể loại, trình độ CEFR C1–C2 và trạng thái học.',
+      'Phân Tích Học Thuật 6 Phần & Góc Nhìn IELTS: Mỗi bộ phim gồm bảng vinh danh giải thưởng, 5 điểm cốt lõi, 6 phần bình luận chuyên sâu, thuật ngữ C1–C2 lưu 1 chạm vào Sổ Tay Từ Vựng và thẻ chủ đề IELTS Writing/Speaking.',
+      'Giọng Đọc Tiếng Anh Liên Tục & Chế Độ Đọc Tập Trung: Tự động đọc nối tiếp từng đoạn, chỉnh tốc độ 0.75x–1.5x, nền Sáng/Giấy/Tối, Focus Mode và bật/tắt bản dịch tiếng Việt.',
+      'Trắc Nghiệm Dẫn Chứng & Tự Luận AI: 6 câu hỏi trắc nghiệm (chủ đề, thủ pháp điện ảnh, suy luận, bẫy ngộ nhận) nhảy thẳng tới đoạn dẫn chứng + 2 đề tự luận chấm bởi Gemini AI.'
+    ],
+    usageGuide: 'Mở menu "Review" trên thanh Navbar và chọn "Review Phim Đạt Giải Quốc Tế (/movie-review)" hoặc truy cập trực tiếp đường dẫn /movie-review.',
+    quickAction: {
+      type: 'open_modal',
+      target: 'movieReview',
+      label: 'Mở Thư Viện Review Phim'
+    }
+  },
+  {
     id: 'feat-speech-oratory-studio',
     version: 'v3.8',
     status: 'new',

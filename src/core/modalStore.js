@@ -44,7 +44,8 @@ let state = {
   musicListening: false,
   speechOratory: false,
   dictation: false,
-  bookReview: false
+  bookReview: false,
+  movieReview: false
 };
 
 const listeners = new Set();

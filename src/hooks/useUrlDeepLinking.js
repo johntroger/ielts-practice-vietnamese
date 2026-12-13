@@ -983,4 +983,77 @@ export function useUrlDeepLinking({
       }
     }
   }, [modals.bookReview]);
+
+  // 12. Movie Review & Award-Winning Cinema Studio (/movie-review, /tools/movie-review, /review-phim)
+  const extractMovieReviewParams = () => {
+    const search = new URLSearchParams(window.location.search);
+    const movie = search.get('movie') || null;
+    return movie ? { movie } : true;
+  };
+
+  useRouteListener(
+    () => {
+      const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+      const hash = window.location.hash.toLowerCase();
+      const search = new URLSearchParams(window.location.search);
+      const isPathMatch =
+        pathname === '/movie-review' || pathname.endsWith('/movie-review') || pathname.startsWith('/movie-review/') ||
+        pathname === '/tools/movie-review' || pathname.endsWith('/tools/movie-review') ||
+        pathname === '/review-phim' || pathname.endsWith('/review-phim');
+      const isHashMatch =
+        hash === '#movie-review' || hash.startsWith('#movie-review?') || hash === '#review-phim';
+      const modal = search.get('modal');
+      const isSearchMatch =
+        modal === 'movieReview' ||
+        search.get('mode') === 'movie-review' ||
+        search.get('view') === 'movie-review' ||
+        search.get('page') === 'movie-review';
+      return isPathMatch || isHashMatch || isSearchMatch;
+    },
+    () => {
+      openModal('movieReview', extractMovieReviewParams());
+      trackModalView('movieReview', '/movie-review', 'Movie Review Studio | IELTS Studio');
+    },
+    () => closeModal('movieReview'),
+    [openModal, closeModal]
+  );
+
+  const movieReviewMountedRef = useRef(false);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!movieReviewMountedRef.current) {
+      movieReviewMountedRef.current = true;
+      return;
+    }
+    const isMovieOpen = Boolean(modals.movieReview);
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const hash = window.location.hash.toLowerCase();
+    const isCurrentlyOnMovieUrl =
+      pathname === '/movie-review' || pathname.endsWith('/movie-review') || pathname.startsWith('/movie-review/') ||
+      pathname === '/tools/movie-review' || pathname.endsWith('/tools/movie-review') ||
+      pathname === '/review-phim' || pathname.endsWith('/review-phim') ||
+      hash === '#movie-review' || hash.startsWith('#movie-review?') || hash === '#review-phim';
+
+    if (isMovieOpen && !isCurrentlyOnMovieUrl) {
+      const movieTitle = 'Movie Review Studio | IELTS Studio';
+      setDocumentTitle(movieTitle);
+      try {
+        window.history.pushState({ modal: 'movieReview' }, '', '/movie-review');
+      } catch (e) {
+        window.location.hash = 'movie-review';
+      }
+      trackModalView('movieReview', '/movie-review', movieTitle);
+    } else if (!isMovieOpen && isCurrentlyOnMovieUrl) {
+      restoreSkillTitle();
+      try {
+        if (hash.startsWith('#movie-review') || hash === '#review-phim') {
+          window.history.pushState(null, '', window.location.pathname + window.location.search);
+        } else {
+          window.history.pushState(null, '', '/');
+        }
+      } catch (e) {
+        window.history.replaceState(null, '', '/');
+      }
+    }
+  }, [modals.movieReview]);
 }

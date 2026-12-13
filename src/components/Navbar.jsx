@@ -40,7 +40,8 @@ import {
   Home,
   MessageSquare,
   Music,
-  PenLine
+  PenLine,
+  Film
 } from 'lucide-react';
 import { openModal } from '../core/modalStore';
 import { useAppStore } from '../core/appStore';
@@ -98,6 +99,7 @@ export default function Navbar({
   const doOpenSpeechOratory = () => openModal('speechOratory');
   const doOpenDictation = () => openModal('dictation');
   const doOpenBookReview = () => openModal('bookReview');
+  const doOpenMovieReview = () => openModal('movieReview');
   const doOpenDrills = onOpenDrills || (() => openModal('drills'));
   const doOpenWeeklyReport = onOpenWeeklyReport || (() => openModal('weeklyReport'));
   const doOpenMockTest = onOpenMockTest || (() => openModal('mockTest'));
@@ -472,7 +474,7 @@ export default function Navbar({
                     ? 'border-violet-300 bg-violet-100 text-violet-950'
                     : 'border-violet-200 bg-violet-50/90 hover:bg-violet-100 text-violet-800 hover:text-violet-950'
                 }`}
-                title={isEn ? "Review Studios (/book-review & more)" : "Chuyên mục Review (/book-review & các mục review khác)"}
+                title={isEn ? "Review Studios (/book-review, /movie-review)" : "Chuyên mục Review (/book-review, /movie-review)"}
                 aria-label={isEn ? "Open Review menu" : "Mở menu Review"}
                 aria-expanded={isReviewMenuOpen}
               >
@@ -482,7 +484,7 @@ export default function Navbar({
               </button>
 
               {isReviewMenuOpen && (
-                <div className="absolute left-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-1">
+                <div className="absolute left-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-1.5">
                   <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                     {isEn ? 'Review Studios' : 'Chuyên Mục Review'}
                   </div>
@@ -493,10 +495,28 @@ export default function Navbar({
                       path: '/book-review',
                       title: isEn ? 'Book Review Studio' : 'Review & Tóm Tắt Sách',
                       desc: isEn ? '12-min iconic books, synced AI audio, MCQ & essay' : 'Sách kinh điển, chữ chạy theo giọng AI, trắc nghiệm & tự luận',
-                      badge: 'NEW',
                       icon: BookOpen,
+                      cardClass: 'bg-violet-50/70 hover:bg-violet-100/90 text-violet-950 border-violet-200/70',
+                      iconWrapClass: 'bg-gradient-to-tr from-violet-600 to-indigo-600',
+                      pathClass: 'text-violet-700 border-violet-200',
+                      descClass: 'text-violet-700/80',
                       onClick: () => {
                         doOpenBookReview();
+                        setIsReviewMenuOpen(false);
+                      }
+                    },
+                    {
+                      id: 'movie-review',
+                      path: '/movie-review',
+                      title: isEn ? 'Movie Review Studio' : 'Review Phim Đạt Giải Quốc Tế',
+                      desc: isEn ? 'Oscar, Cannes, Venice & Berlinale films, C1–C2 quiz' : 'Phim đạt giải Oscar, Cannes, Venice & Berlin, trắc nghiệm & tự luận',
+                      icon: Film,
+                      cardClass: 'bg-rose-50/70 hover:bg-rose-100/90 text-rose-950 border-rose-200/70',
+                      iconWrapClass: 'bg-gradient-to-tr from-rose-600 to-amber-500',
+                      pathClass: 'text-rose-700 border-rose-200',
+                      descClass: 'text-rose-700/80',
+                      onClick: () => {
+                        doOpenMovieReview();
                         setIsReviewMenuOpen(false);
                       }
                     }
@@ -507,19 +527,19 @@ export default function Navbar({
                         key={item.id}
                         type="button"
                         onClick={item.onClick}
-                        className="w-full flex items-center space-x-2.5 p-2.5 rounded-xl bg-violet-50/70 hover:bg-violet-100/90 text-left text-xs font-bold text-violet-950 transition-colors cursor-pointer border border-violet-200/70"
+                        className={`w-full flex items-center space-x-2.5 p-2.5 rounded-xl text-left text-xs font-bold transition-colors cursor-pointer border ${item.cardClass}`}
                       >
-                        <div className="p-1.5 rounded-lg bg-gradient-to-tr from-violet-600 to-indigo-600 text-white shadow-2xs shrink-0">
+                        <div className={`p-1.5 rounded-lg text-white shadow-2xs shrink-0 ${item.iconWrapClass}`}>
                           <ItemIcon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-extrabold truncate">{item.title}</span>
-                            <span className="text-[9px] font-black text-violet-700 bg-white border border-violet-200 px-1.5 py-0.2 rounded-full shrink-0">
+                            <span className={`text-[9px] font-black bg-white border px-1.5 py-0.2 rounded-full shrink-0 ${item.pathClass}`}>
                               {item.path}
                             </span>
                           </div>
-                          <div className="text-[10px] text-violet-700/80 font-normal truncate mt-0.5">
+                          <div className={`text-[10px] font-normal truncate mt-0.5 ${item.descClass}`}>
                             {item.desc}
                           </div>
                         </div>
@@ -1010,6 +1030,23 @@ export default function Navbar({
                             <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-violet-100 text-violet-700">NEW</span>
                           </div>
                           <div className="text-[10px] text-slate-400 font-normal">{isEn ? '12-min iconic books, synced AI audio, MCQ & essay (/book-review)' : 'Sách kinh điển, chữ chạy theo giọng AI, trắc nghiệm & tự luận (/book-review)'}</div>
+                        </div>
+                      </div>
+                    </button>
+                    <button
+                      onClick={() => { doOpenMovieReview(); setIsToolsMenuOpen(false); }}
+                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-rose-50/70 text-left text-xs font-semibold text-slate-700 hover:text-rose-900 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center space-x-2.5">
+                        <div className="p-1.5 rounded-lg bg-rose-100 text-rose-700">
+                          <Film className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div className="font-bold flex items-center space-x-1.5">
+                            <span>{isEn ? 'Movie Review Studio' : 'Review Phim Đạt Giải Quốc Tế'}</span>
+                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-rose-100 text-rose-700">NEW</span>
+                          </div>
+                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Oscar, Cannes, Venice & Berlinale films, C1–C2 quiz (/movie-review)' : 'Phim đạt giải Oscar, Cannes, Venice & Berlin, trắc nghiệm & tự luận (/movie-review)'}</div>
                         </div>
                       </div>
                     </button>
@@ -1652,6 +1689,18 @@ export default function Navbar({
                       <span className="truncate whitespace-nowrap">{isEn ? 'Book Review Studio' : 'Tóm Tắt Sách & Giọng Đọc AI'}</span>
                     </div>
                     <span className="text-[10px] text-violet-700 font-extrabold bg-white border border-violet-200 px-1.5 py-0.5 rounded-full shrink-0">/book-review</span>
+                  </button>
+
+                  {/* Movie Review Studio (/movie-review) */}
+                  <button
+                    onClick={() => { doOpenMovieReview(); setIsMobileDrawerOpen(false); }}
+                    className="w-full flex items-center justify-between p-2.5 rounded-xl bg-rose-50/70 hover:bg-rose-100 text-left text-xs font-bold text-rose-900 border border-rose-200/70 min-h-[44px] cursor-pointer"
+                  >
+                    <div className="flex items-center space-x-2.5 min-w-0">
+                      <Film className="w-4 h-4 text-rose-600 shrink-0" />
+                      <span className="truncate whitespace-nowrap">{isEn ? 'Movie Review Studio' : 'Review Phim Đạt Giải Quốc Tế'}</span>
+                    </div>
+                    <span className="text-[10px] text-rose-700 font-extrabold bg-white border border-rose-200 px-1.5 py-0.5 rounded-full shrink-0">/movie-review</span>
                   </button>
 
                   {/* Import Prompts & Samples */}

@@ -44,6 +44,19 @@ export const BADGE_LOCALIZATION_EN = {
 };
 
 export const FEATURE_LOCALIZATION_EN = {
+  'feat-movie-review-studio': {
+    title: 'Award-Winning Movie Review Studio (/movie-review)',
+    shortDesc: 'Academic C1–C2 film criticism library showcasing 12 internationally acclaimed masterpieces honored at the Oscars, Cannes, Venice, Berlinale, BAFTA & Golden Globes — complete with continuous audio narration, cinema glossary, evidence-linked MCQs, and AI-graded critical essays.',
+    badge: 'New Release',
+    highlights: [
+      'International Award-Winning Cinema (/movie-review): Filter by major awards (Oscars, Cannes, Venice, Berlinale, BAFTA, Golden Globes), genre, CEFR level, and study progress.',
+      '6-Part Critical Analysis & IELTS Angles: Every film includes an honors showcase, 5 core takeaways, 6 structured review sections, 1-click C1–C2 Vocab Vault terms, and IELTS Writing/Speaking topic tags.',
+      'Continuous Audio Narration & Reader UX: Auto-advancing English narration (0.75x–1.5x), Focus Mode, Light/Sepia/Dark themes, and adjustable typography.',
+      'Evidence-Linked Quiz & AI Essay Grading: 6 IELTS-style MCQs with jump-to-evidence links plus 2 critical reflection prompts graded by Gemini AI with instant offline rubric fallback.'
+    ],
+    usageGuide: 'Open the "Review" dropdown on the Navbar and select "Movie Review Studio (/movie-review)" or navigate directly to /movie-review.',
+    quickActionLabel: 'Open Movie Review Studio'
+  },
   'feat-speech-oratory-studio': {
     title: 'Speech & Oratory Teleprompter Studio (/speech)',
     shortDesc: 'Free fullscreen YouTube public-speaking studio featuring 100 iconic speeches (TED Talks, Commencement Speeches, Keynotes, Civic Oratory) with an auto-rolling full-transcript teleprompter, breath pauses (/), dramatic pauses (//), pitch contours (↗ ↘), and linking cues.',

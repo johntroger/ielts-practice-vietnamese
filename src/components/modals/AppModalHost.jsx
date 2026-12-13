@@ -41,6 +41,7 @@ const MusicListeningStudioModal = React.lazy(() => import('../MusicListeningStud
 const SpeechOratoryStudioModal = React.lazy(() => import('../SpeechOratoryStudioModal'));
 const DictationStudioModal = React.lazy(() => import('../DictationStudioModal'));
 const BookReviewStudioModal = React.lazy(() => import('../BookReviewStudioModal'));
+const MovieReviewStudioModal = React.lazy(() => import('../MovieReviewStudioModal'));
 
 // 3. System & Profile Cluster
 const SettingsModal = React.lazy(() => import('../SettingsModal'));
@@ -351,6 +352,24 @@ export default function AppModalHost({
             isOpen={Boolean(modals.bookReview)}
             initialParams={typeof modals.bookReview === 'object' && modals.bookReview !== null ? modals.bookReview : null}
             onClose={() => closeModal('bookReview')}
+            apiKey={apiKey}
+            model={model}
+            vocabList={vocabList}
+            onSaveVocabItem={(v) => {
+              if (!addVocabUnique(vocabList, v, setVocabList)) return;
+              if (onSaveUserVocab) onSaveUserVocab(v);
+            }}
+          />
+        </WorkspaceErrorBoundary>
+      )}
+
+      {/* 2.1.h Movie Review & Award-Winning Cinema Studio (/movie-review) */}
+      {Boolean(modals.movieReview) && (
+        <WorkspaceErrorBoundary skillName="Movie Review Studio">
+          <MovieReviewStudioModal
+            isOpen={Boolean(modals.movieReview)}
+            initialParams={typeof modals.movieReview === 'object' && modals.movieReview !== null ? modals.movieReview : null}
+            onClose={() => closeModal('movieReview')}
             apiKey={apiKey}
             model={model}
             vocabList={vocabList}
