@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Play,
   Pause,
@@ -12,7 +12,8 @@ import {
   Sun,
   Moon,
   BookOpen,
-  Languages
+  Languages,
+  SlidersHorizontal
 } from 'lucide-react';
 
 const SPEED_OPTIONS = [0.75, 0.9, 1.0, 1.15, 1.25, 1.5];
@@ -52,6 +53,7 @@ export default function BookAudioPlayerDock({
   onChangeFontSize,
   onToggleViTranslation
 }) {
+  const [showMobilePrefs, setShowMobilePrefs] = useState(false);
   const progressPct = duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
 
   const dockBg =
@@ -77,10 +79,78 @@ export default function BookAudioPlayerDock({
 
   return (
     <div className={`sticky bottom-0 z-30 border-t backdrop-blur-md transition-colors ${dockBg}`}>
+      {/* Mobile Reader Preferences Popover */}
+      {showMobilePrefs && (
+        <div className={`sm:hidden px-3 py-2 border-b flex items-center justify-between gap-1.5 ${dockBg}`}>
+          <button
+            type="button"
+            onClick={onToggleAutoScroll}
+            className={`flex-1 py-1.5 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer ${
+              autoScroll ? 'bg-indigo-600 text-white border-indigo-600' : pillBtn
+            }`}
+          >
+            <Crosshair className="w-3.5 h-3.5" />
+            <span>{isEn ? 'Sync' : 'Cuộn'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleFocusMode}
+            className={`flex-1 py-1.5 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer ${
+              focusMode ? 'bg-amber-500 text-white border-amber-500' : pillBtn
+            }`}
+          >
+            <Eye className="w-3.5 h-3.5" />
+            <span>{isEn ? 'Focus' : 'Tập trung'}</span>
+          </button>
+
+          {!isEn && (
+            <button
+              type="button"
+              onClick={onToggleViTranslation}
+              className={`flex-1 py-1.5 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer ${
+                showViTranslation ? 'bg-emerald-600 text-white border-emerald-600' : pillBtn
+              }`}
+            >
+              <Languages className="w-3.5 h-3.5" />
+              <span>Dịch VI</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
+              const order = ['sm', 'md', 'lg'];
+              onChangeFontSize(order[(order.indexOf(fontSize) + 1) % order.length]);
+            }}
+            className={`py-1.5 px-2.5 rounded-xl border text-[11px] font-extrabold cursor-pointer ${pillBtn}`}
+          >
+            {fontSize === 'sm' ? 'A-' : fontSize === 'lg' ? 'A+' : 'A'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const order = ['light', 'sepia', 'dark'];
+              onChangeTheme(order[(order.indexOf(readerTheme) + 1) % order.length]);
+            }}
+            className={`p-1.5 rounded-xl border cursor-pointer ${pillBtn}`}
+          >
+            {readerTheme === 'dark' ? (
+              <Moon className="w-3.5 h-3.5" />
+            ) : readerTheme === 'sepia' ? (
+              <BookOpen className="w-3.5 h-3.5" />
+            ) : (
+              <Sun className="w-3.5 h-3.5" />
+            )}
+          </button>
+        </div>
+      )}
+
       {/* Interactive Scrubber Bar */}
-      <div className="px-4 pt-2.5 pb-1">
-        <div className="max-w-5xl mx-auto flex items-center gap-3">
-          <span className={`text-[11px] font-mono font-semibold tabular-nums w-10 text-right ${subtleText}`}>
+      <div className="px-3 sm:px-4 pt-2 sm:pt-2.5 pb-1">
+        <div className="max-w-5xl mx-auto flex items-center gap-2 sm:gap-3">
+          <span className={`text-[10px] sm:text-[11px] font-mono font-semibold tabular-nums w-9 sm:w-10 text-right ${subtleText}`}>
             {formatTime(currentTime)}
           </span>
           <div className="relative flex-1 group">
@@ -98,15 +168,15 @@ export default function BookAudioPlayerDock({
               }}
             />
           </div>
-          <span className={`text-[11px] font-mono font-semibold tabular-nums w-10 ${subtleText}`}>
+          <span className={`text-[10px] sm:text-[11px] font-mono font-semibold tabular-nums w-9 sm:w-10 ${subtleText}`}>
             {formatTime(duration)}
           </span>
         </div>
       </div>
 
       {/* Main Controls Row */}
-      <div className="px-4 pb-3 pt-1">
-        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div className="px-3 sm:px-4 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pb-3 pt-1">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2.5">
           {/* Left: Now Playing Meta */}
           <div className="hidden md:flex items-center gap-2.5 min-w-0 max-w-[260px]">
             <div className="w-8 h-8 rounded-lg bg-indigo-600/15 text-indigo-600 flex items-center justify-center shrink-0">
@@ -125,12 +195,12 @@ export default function BookAudioPlayerDock({
           </div>
 
           {/* Center: Transport Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 mx-auto md:mx-0">
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={onPrevParagraph}
               title={isEn ? 'Previous paragraph' : 'Đoạn trước'}
-              className={`p-2 rounded-xl border transition-colors cursor-pointer ${pillBtn}`}
+              className={`p-1.5 sm:p-2 rounded-xl border transition-colors cursor-pointer ${pillBtn}`}
             >
               <SkipBack className="w-3.5 h-3.5" />
             </button>
@@ -139,9 +209,9 @@ export default function BookAudioPlayerDock({
               type="button"
               onClick={() => onSkipSeconds(-10)}
               title={isEn ? 'Back 10s' : 'Lùi 10 giây'}
-              className={`px-2 py-1.5 rounded-xl border text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer ${pillBtn}`}
+              className={`px-1.5 sm:px-2 py-1.5 rounded-xl border text-[10px] sm:text-[11px] font-bold flex items-center gap-0.5 sm:gap-1 transition-colors cursor-pointer ${pillBtn}`}
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
               <span>10s</span>
             </button>
 
@@ -150,14 +220,14 @@ export default function BookAudioPlayerDock({
               onClick={onTogglePlay}
               disabled={isAudioLoading}
               aria-label={isPlaying ? (isEn ? 'Pause' : 'Tạm dừng') : (isEn ? 'Play' : 'Phát giọng đọc')}
-              className="w-11 h-11 rounded-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white shadow-lg shadow-indigo-600/30 flex items-center justify-center transition-all cursor-pointer disabled:opacity-60"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white shadow-lg shadow-indigo-600/30 flex items-center justify-center transition-all cursor-pointer disabled:opacity-60"
             >
               {isAudioLoading ? (
                 <div className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
               ) : isPlaying ? (
-                <Pause className="w-5 h-5 fill-current" />
+                <Pause className="w-4 sm:w-5 h-4 sm:h-5 fill-current" />
               ) : (
-                <Play className="w-5 h-5 fill-current ml-0.5" />
+                <Play className="w-4 sm:w-5 h-4 sm:h-5 fill-current ml-0.5" />
               )}
             </button>
 
@@ -165,24 +235,24 @@ export default function BookAudioPlayerDock({
               type="button"
               onClick={() => onSkipSeconds(10)}
               title={isEn ? 'Forward 10s' : 'Tua 10 giây'}
-              className={`px-2 py-1.5 rounded-xl border text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer ${pillBtn}`}
+              className={`px-1.5 sm:px-2 py-1.5 rounded-xl border text-[10px] sm:text-[11px] font-bold flex items-center gap-0.5 sm:gap-1 transition-colors cursor-pointer ${pillBtn}`}
             >
               <span>10s</span>
-              <RotateCw className="w-3.5 h-3.5" />
+              <RotateCw className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
             </button>
 
             <button
               type="button"
               onClick={onNextParagraph}
               title={isEn ? 'Next paragraph' : 'Đoạn tiếp theo'}
-              className={`p-2 rounded-xl border transition-colors cursor-pointer ${pillBtn}`}
+              className={`p-1.5 sm:p-2 rounded-xl border transition-colors cursor-pointer ${pillBtn}`}
             >
               <SkipForward className="w-3.5 h-3.5" />
             </button>
           </div>
 
           {/* Right: Speed & Reading Preferences */}
-          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+          <div className="flex items-center gap-1 sm:gap-1.5 justify-end">
             {/* Speed Selector */}
             <button
               type="button"
@@ -192,10 +262,25 @@ export default function BookAudioPlayerDock({
                 onChangeRate(next);
               }}
               title={isEn ? 'Playback speed' : 'Tốc độ đọc'}
-              className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-extrabold tabular-nums transition-colors cursor-pointer ${pillBtn}`}
+              className={`px-2 sm:px-2.5 py-1.5 rounded-xl border text-[10px] sm:text-[11px] font-extrabold tabular-nums transition-colors cursor-pointer ${pillBtn}`}
             >
               {playbackRate.toFixed(playbackRate === 1 ? 1 : 2).replace(/0$/, '')}x
             </button>
+
+            {/* Mobile Preferences Toggle */}
+            <button
+              type="button"
+              onClick={() => setShowMobilePrefs((v) => !v)}
+              aria-label={isEn ? 'Reader display settings' : 'Tùy chỉnh hiển thị đọc'}
+              className={`sm:hidden p-1.5 rounded-xl border transition-colors cursor-pointer ${
+                showMobilePrefs ? 'bg-indigo-600 text-white border-indigo-600' : pillBtn
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+            </button>
+
+            {/* Desktop inline preferences */}
+            <div className="hidden sm:flex items-center gap-1.5">
 
             {/* Auto-scroll toggle */}
             <button
@@ -275,6 +360,7 @@ export default function BookAudioPlayerDock({
                 <Sun className="w-3.5 h-3.5" />
               )}
             </button>
+            </div>
           </div>
         </div>
       </div>

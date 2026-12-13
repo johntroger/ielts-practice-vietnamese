@@ -75,6 +75,7 @@ function SyncedParagraphText({
           return (
             <span
               key={i}
+              data-active-word={isCurrent ? 'true' : undefined}
               className={`rounded px-0.5 transition-colors duration-100 ${
                 isCurrent
                   ? 'bg-amber-300/90 text-slate-950 font-semibold shadow-sm'
@@ -104,6 +105,7 @@ function SyncedParagraphText({
         return (
           <span
             key={i}
+            data-active-word={isCurrentWord ? 'true' : undefined}
             onClick={(e) => {
               e.stopPropagation();
               onWordClick?.(tok.start);
@@ -183,15 +185,44 @@ export default function BookSyncedReader({
     if (!el) return;
     const cRect = container.getBoundingClientRect();
     const eRect = el.getBoundingClientRect();
-    const targetTop = Math.max(0, eRect.top - cRect.top + container.scrollTop - container.clientHeight * 0.28);
+    const eyeRatio = container.clientWidth < 640 ? 0.22 : 0.26;
+    const targetTop = Math.max(0, eRect.top - cRect.top + container.scrollTop - container.clientHeight * eyeRatio);
     container.scrollTo({ top: targetTop, behavior });
   }, []);
 
-  // Auto-scroll on active paragraph change
+  // Keep the active paragraph in view when switching paragraphs
   useEffect(() => {
     if (!autoScroll || userScrolledAway || !activeParagraphId) return;
     scrollToParagraph(activeParagraphId, 'smooth');
   }, [activeParagraphId, autoScroll, userScrolledAway, scrollToParagraph]);
+
+  // Word-level eye-zone tracking: keeps the currently spoken word centered in the
+  // comfortable upper-middle reading zone (~34% from top), crucial on narrow mobile screens
+  // where a single paragraph can span 10-15 lines.
+  const lastWordScrollAtRef = useRef(0);
+  useEffect(() => {
+    if (!isPlaying || !autoScroll || userScrolledAway || !activeParagraphId) return;
+    const now = performance.now();
+    if (now - lastWordScrollAtRef.current < 320) return;
+
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const wordEl = container.querySelector('[data-active-word="true"]');
+    if (!wordEl) return;
+
+    const cRect = container.getBoundingClientRect();
+    const wRect = wordEl.getBoundingClientRect();
+    const relY = wRect.top - cRect.top;
+    const viewH = container.clientHeight;
+
+    // Comfortable eye band: between 16% and 52% of visible reader height
+    if (relY > viewH * 0.52 || relY < viewH * 0.14) {
+      lastWordScrollAtRef.current = now;
+      const targetEyeY = viewH * 0.34;
+      const targetTop = Math.max(0, container.scrollTop + (relY - targetEyeY));
+      container.scrollTo({ top: targetTop, behavior: 'smooth' });
+    }
+  }, [currentTime, isPlaying, autoScroll, userScrolledAway, activeParagraphId]);
 
   // Jump to evidence paragraph when user clicks "Jump to Evidence" from Quiz
   useEffect(() => {
@@ -235,7 +266,7 @@ export default function BookSyncedReader({
       onTouchMove={() => {
         if (autoScroll && !userScrolledAway) setUserScrolledAway(true);
       }}
-      className={`relative flex-1 overflow-y-auto px-4 sm:px-6 lg:px-10 py-6 transition-colors ${themeClasses}`}
+      className={`relative flex-1 overflow-y-auto px-3.5 sm:px-6 lg:px-10 py-4 sm:py-6 transition-colors ${themeClasses}`}
     >
       {/* Floating "Resume Auto-Sync" Pill */}
       {userScrolledAway && isPlaying && activeParagraphId && (
@@ -243,18 +274,27 @@ export default function BookSyncedReader({
           type="button"
           onClick={() => {
             setUserScrolledAway(false);
-            scrollToParagraph(activeParagraphId, 'smooth');
+            const container = scrollContainerRef.current;
+            const wordEl = container?.querySelector('[data-active-word="true"]');
+            if (container && wordEl) {
+              const cRect = container.getBoundingClientRect();
+              const wRect = wordEl.getBoundingClientRect();
+              const targetTop = Math.max(0, container.scrollTop + (wRect.top - cRect.top - container.clientHeight * 0.34));
+              container.scrollTo({ top: targetTop, behavior: 'smooth' });
+            } else {
+              scrollToParagraph(activeParagraphId, 'smooth');
+            }
           }}
-          className="fixed bottom-28 right-6 z-40 px-3.5 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xl flex items-center gap-1.5 cursor-pointer animate-bounce"
+          className="fixed bottom-28 sm:bottom-24 right-4 sm:right-6 z-40 px-3.5 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xl flex items-center gap-1.5 cursor-pointer animate-bounce"
         >
           <Crosshair className="w-3.5 h-3.5" />
           <span>{isEn ? 'Jump to live audio' : 'Quay lại đoạn đang đọc'}</span>
         </button>
       )}
 
-      <div className="max-w-3xl mx-auto space-y-8 pb-10">
+      <div className="max-w-3xl mx-auto space-y-6 sm:space-y-8 pb-20 sm:pb-12">
         {/* Book Editorial Header */}
-        <div className={`rounded-3xl p-6 sm:p-8 bg-gradient-to-br ${book.coverGradient} text-white shadow-xl relative overflow-hidden`}>
+        <div className={`rounded-2xl sm:rounded-3xl p-5 sm:p-8 bg-gradient-to-br ${book.coverGradient} text-white shadow-xl relative overflow-hidden`}>
           <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
           <div className="relative z-10 space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-white/90">
