@@ -18,7 +18,8 @@ export const NOMADLAND_MOVIE = {
   cefrLevel: 'C1–C2',
   estimatedMinutes: 9,
   voice: 'en-GB-SoniaNeural',
-  voiceLabel: 'Sonia (Expressive Documentary UK)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-nomadland.mp3',
   coverGradient: 'from-sky-600 via-slate-700 to-amber-900',
   accentColor: 'sky',
   primaryAwardBadge: '3 Oscars · Best Picture & Venice Golden Lion',

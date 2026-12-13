@@ -18,7 +18,8 @@ export const CINEMA_PARADISO_MOVIE = {
   cefrLevel: 'C1',
   estimatedMinutes: 10,
   voice: 'en-US-AndrewNeural',
-  voiceLabel: 'Andrew (Warm Storytelling US)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-cinema-paradiso.mp3',
   coverGradient: 'from-amber-500 via-rose-600 to-purple-900',
   accentColor: 'amber',
   primaryAwardBadge: 'Oscar Best Foreign Film & Cannes Grand Prix',

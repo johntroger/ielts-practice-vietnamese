@@ -18,7 +18,8 @@ export const THE_GODFATHER_MOVIE = {
   cefrLevel: 'C1–C2',
   estimatedMinutes: 11,
   voice: 'en-US-BrianNeural',
-  voiceLabel: 'Brian (Articulate Documentary US)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-the-godfather.mp3',
   coverGradient: 'from-stone-700 via-zinc-800 to-black',
   accentColor: 'amber',
   primaryAwardBadge: '3 Oscars · Best Picture & 5 Golden Globes',

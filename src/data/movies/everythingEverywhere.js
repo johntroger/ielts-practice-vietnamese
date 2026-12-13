@@ -18,7 +18,8 @@ export const EVERYTHING_EVERYWHERE_MOVIE = {
   cefrLevel: 'C1',
   estimatedMinutes: 10,
   voice: 'en-US-EmmaNeural',
-  voiceLabel: 'Emma (Warm Conversational US)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-everything-everywhere.mp3',
   coverGradient: 'from-fuchsia-600 via-purple-700 to-indigo-950',
   accentColor: 'violet',
   primaryAwardBadge: '7 Oscars · Best Picture & Best Actress',

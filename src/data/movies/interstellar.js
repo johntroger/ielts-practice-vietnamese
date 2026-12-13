@@ -18,7 +18,8 @@ export const INTERSTELLAR_MOVIE = {
   cefrLevel: 'C1–C2',
   estimatedMinutes: 10,
   voice: 'en-US-BrianNeural',
-  voiceLabel: 'Brian (Articulate Documentary US)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-interstellar.mp3',
   coverGradient: 'from-indigo-800 via-blue-950 to-black',
   accentColor: 'indigo',
   primaryAwardBadge: 'Oscar & BAFTA Best Visual Effects',

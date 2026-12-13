@@ -18,7 +18,8 @@ export const ANATOMY_OF_A_FALL_MOVIE = {
   cefrLevel: 'C2',
   estimatedMinutes: 10,
   voice: 'en-GB-RyanNeural',
-  voiceLabel: 'Ryan (Thoughtful Academic UK)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-anatomy-of-a-fall.mp3',
   coverGradient: 'from-slate-700 via-blue-900 to-slate-950',
   accentColor: 'indigo',
   primaryAwardBadge: 'Cannes Palme d’Or & Oscar Best Screenplay',

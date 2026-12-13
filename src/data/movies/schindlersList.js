@@ -18,7 +18,8 @@ export const SCHINDLERS_LIST_MOVIE = {
   cefrLevel: 'C1–C2',
   estimatedMinutes: 11,
   voice: 'en-GB-SoniaNeural',
-  voiceLabel: 'Sonia (Expressive Documentary UK)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-schindlers-list.mp3',
   coverGradient: 'from-slate-700 via-neutral-800 to-red-950',
   accentColor: 'rose',
   primaryAwardBadge: '7 Oscars · Best Picture & 7 BAFTAs',

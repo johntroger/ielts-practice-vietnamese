@@ -18,7 +18,8 @@ export const OPPENHEIMER_MOVIE = {
   cefrLevel: 'C2',
   estimatedMinutes: 11,
   voice: 'en-GB-RyanNeural',
-  voiceLabel: 'Ryan (Thoughtful Academic UK)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-oppenheimer.mp3',
   coverGradient: 'from-amber-600 via-orange-700 to-stone-950',
   accentColor: 'amber',
   primaryAwardBadge: '7 Oscars · Best Picture & 7 BAFTAs',

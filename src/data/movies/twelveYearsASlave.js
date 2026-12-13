@@ -18,7 +18,8 @@ export const TWELVE_YEARS_A_SLAVE_MOVIE = {
   cefrLevel: 'C2',
   estimatedMinutes: 10,
   voice: 'en-GB-RyanNeural',
-  voiceLabel: 'Ryan (Thoughtful Academic UK)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-12-years-a-slave.mp3',
   coverGradient: 'from-amber-800 via-stone-800 to-slate-950',
   accentColor: 'amber',
   primaryAwardBadge: '3 Oscars · Best Picture & BAFTA Best Film',

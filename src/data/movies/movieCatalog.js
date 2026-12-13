@@ -367,13 +367,34 @@ const MOVIE_LOADERS = {
   'interstellar': () => import('./interstellar.js').then((m) => m.INTERSTELLAR_MOVIE)
 };
 
+const TIMING_LOADERS = {
+  'parasite': () => import('./timings/parasite.json').then((m) => m.default || m),
+  'oppenheimer': () => import('./timings/oppenheimer.json').then((m) => m.default || m),
+  'spirited-away': () => import('./timings/spirited-away.json').then((m) => m.default || m),
+  'the-godfather': () => import('./timings/the-godfather.json').then((m) => m.default || m),
+  'schindlers-list': () => import('./timings/schindlers-list.json').then((m) => m.default || m),
+  'everything-everywhere': () => import('./timings/everything-everywhere.json').then((m) => m.default || m),
+  'cinema-paradiso': () => import('./timings/cinema-paradiso.json').then((m) => m.default || m),
+  '12-years-a-slave': () => import('./timings/12-years-a-slave.json').then((m) => m.default || m),
+  'nomadland': () => import('./timings/nomadland.json').then((m) => m.default || m),
+  'anatomy-of-a-fall': () => import('./timings/anatomy-of-a-fall.json').then((m) => m.default || m),
+  'life-is-beautiful': () => import('./timings/life-is-beautiful.json').then((m) => m.default || m),
+  'interstellar': () => import('./timings/interstellar.json').then((m) => m.default || m)
+};
+
 export async function loadMovieWithTimings(slug) {
   const movieLoader = MOVIE_LOADERS[slug];
   if (!movieLoader) return null;
 
-  const movie = await movieLoader();
+  const [movie, timings] = await Promise.all([
+    movieLoader(),
+    TIMING_LOADERS[slug]
+      ? TIMING_LOADERS[slug]().catch(() => null)
+      : Promise.resolve(null)
+  ]);
+
   return {
     ...movie,
-    timings: movie.timings || null
+    timings: timings || null
   };
 }

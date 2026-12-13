@@ -155,14 +155,18 @@ export default function MovieReviewStudioModal({
         setActiveMovie(loaded);
         if (loaded?.timings?.duration) {
           setDuration(loaded.timings.duration);
+          const savedPos = progressMap[selectedSlug]?.lastTime || 0;
+          if (savedPos > 3 && savedPos < loaded.timings.duration - 10) {
+            setCurrentTime(savedPos);
+          }
         } else if (loaded?.chapters) {
           const totalParas = loaded.chapters.reduce((acc, ch) => acc + (ch.paragraphs?.length || 0), 0);
           setDuration(totalParas * 30);
-        }
-        const savedParaIdx = progressMap[selectedSlug]?.lastParagraphIdx;
-        if (typeof savedParaIdx === 'number' && savedParaIdx > 0) {
-          setSpeechParagraphIdx(savedParaIdx);
-          setCurrentTime(savedParaIdx * 30);
+          const savedParaIdx = progressMap[selectedSlug]?.lastParagraphIdx;
+          if (typeof savedParaIdx === 'number' && savedParaIdx > 0) {
+            setSpeechParagraphIdx(savedParaIdx);
+            setCurrentTime(savedParaIdx * 30);
+          }
         }
       })
       .finally(() => {
@@ -247,7 +251,7 @@ export default function MovieReviewStudioModal({
 
     speakText(para.en, {
       rate: rateOverride ?? playbackRate,
-      accent: activeMovie.voice?.includes('en-GB') ? 'en-GB' : 'en-US',
+      lang: activeMovie.voice?.includes('en-GB') ? 'en-GB' : 'en-US',
       onEnd: () => {
         if (speechSessionRef.current !== session) return;
         if (idx + 1 < flatParagraphs.length) {
@@ -267,28 +271,48 @@ export default function MovieReviewStudioModal({
     });
   }, [activeMovie, flatParagraphs, playbackRate, selectedSlug, updateMovieProgress]);
 
-  const activeParagraphId = useMemo(() => {
-    if (useR2Audio && activeMovie?.timings?.segments) {
-      const segs = activeMovie.timings.segments;
-      for (const s of segs) {
-        if (s.type === 'paragraph' && currentTime >= s.start - 0.1 && currentTime <= s.end + 0.5) {
-          return s.paragraphId;
-        }
+  const paragraphSegments = useMemo(() => {
+    if (!activeMovie?.timings?.segments) return [];
+    return activeMovie.timings.segments.filter((s) => s.type === 'paragraph');
+  }, [activeMovie]);
+
+  const activeSegment = useMemo(() => {
+    if (!useR2Audio || !activeMovie?.timings?.segments) return null;
+    const segs = activeMovie.timings.segments;
+    for (let i = 0; i < segs.length; i++) {
+      const s = segs[i];
+      if (currentTime >= s.start - 0.1 && currentTime <= s.end + 0.5) {
+        return s;
       }
+    }
+    let lastStarted = null;
+    for (const s of segs) {
+      if (currentTime >= s.start) lastStarted = s;
+    }
+    return lastStarted;
+  }, [useR2Audio, activeMovie, currentTime]);
+
+  const activeParagraphId = useMemo(() => {
+    if (useR2Audio) {
+      return activeSegment?.type === 'paragraph' ? activeSegment.paragraphId : null;
     }
     if (speechParagraphIdx >= 0 && speechParagraphIdx < flatParagraphs.length) {
       return flatParagraphs[speechParagraphIdx].id;
     }
     return null;
-  }, [useR2Audio, activeMovie, currentTime, speechParagraphIdx, flatParagraphs]);
+  }, [useR2Audio, activeSegment, speechParagraphIdx, flatParagraphs]);
 
   const activeChapterTitle = useMemo(() => {
     if (!activeMovie) return '';
-    if (speechParagraphIdx >= 0 && speechParagraphIdx < flatParagraphs.length) {
+    if (useR2Audio && activeSegment?.chapterId) {
+      const ch = activeMovie.chapters.find((c) => c.id === activeSegment.chapterId);
+      if (ch) return ch.title;
+    }
+    if (!useR2Audio && speechParagraphIdx >= 0 && speechParagraphIdx < flatParagraphs.length) {
       return flatParagraphs[speechParagraphIdx].chapterTitle;
     }
     return activeMovie.title;
-  }, [activeMovie, speechParagraphIdx, flatParagraphs]);
+  }, [activeMovie, useR2Audio, activeSegment, speechParagraphIdx, flatParagraphs]);
 
   const savedWordsSet = useMemo(() => {
     const s = new Set();
@@ -316,6 +340,9 @@ export default function MovieReviewStudioModal({
     const el = audioRef.current;
     if (!el) return;
     if (el.paused) {
+      if (currentTime > 0 && Math.abs(el.currentTime - currentTime) > 1.5) {
+        el.currentTime = currentTime;
+      }
       el.playbackRate = playbackRate;
       el.play()
         .then(() => setIsPlaying(true))
@@ -324,7 +351,7 @@ export default function MovieReviewStudioModal({
       el.pause();
       setIsPlaying(false);
     }
-  }, [activeMovie, useR2Audio, isPlaying, speechParagraphIdx, flatParagraphs.length, speakFromIndex, playbackRate]);
+  }, [activeMovie, useR2Audio, isPlaying, speechParagraphIdx, flatParagraphs.length, speakFromIndex, playbackRate, currentTime]);
 
   const handleSeek = useCallback((targetSec, autoPlay = false) => {
     const safeSec = Math.max(0, Math.min(targetSec, duration || 9999));
@@ -363,16 +390,28 @@ export default function MovieReviewStudioModal({
   }, [useR2Audio, speechParagraphIdx, flatParagraphs.length, speakFromIndex, currentTime, handleSeek]);
 
   const handlePrevParagraph = useCallback(() => {
+    if (useR2Audio && paragraphSegments.length) {
+      const idx = paragraphSegments.findIndex((s) => s.paragraphId === activeParagraphId);
+      const prevIdx = idx > 0 ? idx - 1 : 0;
+      handleSeek(paragraphSegments[prevIdx].start, true);
+      return;
+    }
     if (!flatParagraphs.length) return;
     const curr = speechParagraphIdx > 0 ? speechParagraphIdx - 1 : 0;
     speakFromIndex(curr);
-  }, [flatParagraphs.length, speechParagraphIdx, speakFromIndex]);
+  }, [useR2Audio, paragraphSegments, activeParagraphId, handleSeek, flatParagraphs.length, speechParagraphIdx, speakFromIndex]);
 
   const handleNextParagraph = useCallback(() => {
+    if (useR2Audio && paragraphSegments.length) {
+      const idx = paragraphSegments.findIndex((s) => s.paragraphId === activeParagraphId);
+      const nextIdx = idx >= 0 && idx < paragraphSegments.length - 1 ? idx + 1 : 0;
+      handleSeek(paragraphSegments[nextIdx].start, true);
+      return;
+    }
     if (!flatParagraphs.length) return;
     const next = speechParagraphIdx >= 0 && speechParagraphIdx < flatParagraphs.length - 1 ? speechParagraphIdx + 1 : 0;
     speakFromIndex(next);
-  }, [flatParagraphs.length, speechParagraphIdx, speakFromIndex]);
+  }, [useR2Audio, paragraphSegments, activeParagraphId, handleSeek, flatParagraphs.length, speechParagraphIdx, speakFromIndex]);
 
   const handlePlayParagraph = useCallback((paragraphId) => {
     const idx = flatParagraphs.findIndex((p) => p.id === paragraphId);
@@ -1191,7 +1230,7 @@ export default function MovieReviewStudioModal({
                 <BookAudioPlayerDock
                   isPlaying={isPlaying}
                   isAudioLoading={isAudioLoading}
-                  audioError={false}
+                  audioError={audioError}
                   currentTime={currentTime}
                   duration={duration}
                   playbackRate={playbackRate}

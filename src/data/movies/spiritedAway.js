@@ -18,7 +18,8 @@ export const SPIRITED_AWAY_MOVIE = {
   cefrLevel: 'C1',
   estimatedMinutes: 10,
   voice: 'en-US-EmmaNeural',
-  voiceLabel: 'Emma (Warm Conversational US)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-spirited-away.mp3',
   coverGradient: 'from-rose-600 via-red-700 to-indigo-950',
   accentColor: 'rose',
   primaryAwardBadge: 'Oscar Best Animated & Golden Bear',

@@ -18,7 +18,8 @@ export const LIFE_IS_BEAUTIFUL_MOVIE = {
   cefrLevel: 'C1',
   estimatedMinutes: 10,
   voice: 'en-US-AndrewNeural',
-  voiceLabel: 'Andrew (Warm Storytelling US)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-life-is-beautiful.mp3',
   coverGradient: 'from-yellow-600 via-amber-700 to-rose-900',
   accentColor: 'amber',
   primaryAwardBadge: '3 Oscars & Cannes Grand Prix',

@@ -56,7 +56,43 @@ function SyncedParagraphText({
 
   const hasSynthetic = useMemo(() => tokens.some((t) => t.synthetic), [tokens]);
   if (hasSynthetic) {
-    return <span>{text}</span>;
+    const rawWords = text.split(/(\s+)/);
+    const wordCount = Math.max(1, rawWords.filter((s) => s.trim()).length);
+    const pStart = wordsTimings[0][0];
+    const pEnd = wordsTimings[wordsTimings.length - 1][1];
+    const pProgress = isActive && pEnd > pStart
+      ? Math.max(0, Math.min(1, (currentTime - pStart) / (pEnd - pStart)))
+      : -1;
+    const activeApproxIdx = pProgress >= 0 ? Math.floor(pProgress * wordCount) : -1;
+
+    let wCounter = 0;
+    return (
+      <span>
+        {rawWords.map((chunk, i) => {
+          if (!chunk.trim()) return <React.Fragment key={i}>{chunk}</React.Fragment>;
+          const myIdx = wCounter++;
+          const isCurrent = isActive && myIdx === activeApproxIdx;
+          const isSpoken = isActive && myIdx < activeApproxIdx;
+          return (
+            <span
+              key={i}
+              data-active-word={isCurrent ? 'true' : undefined}
+              className={`rounded px-0.5 transition-colors duration-100 ${
+                isCurrent
+                  ? 'bg-amber-300/90 text-slate-950 font-semibold shadow-sm'
+                  : isSpoken
+                  ? readerTheme === 'dark'
+                    ? 'text-amber-200'
+                    : 'text-slate-900'
+                  : ''
+              }`}
+            >
+              {chunk}
+            </span>
+          );
+        })}
+      </span>
+    );
   }
 
   return (
@@ -158,6 +194,30 @@ export default function MovieSyncedReader({
     if (!autoScroll || userScrolledAway || !activeParagraphId) return;
     scrollToParagraph(activeParagraphId, 'smooth');
   }, [activeParagraphId, autoScroll, userScrolledAway, scrollToParagraph]);
+
+  const lastWordScrollAtRef = useRef(0);
+  useEffect(() => {
+    if (!isPlaying || !autoScroll || userScrolledAway || !activeParagraphId) return;
+    const now = performance.now();
+    if (now - lastWordScrollAtRef.current < 320) return;
+
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const wordEl = container.querySelector('[data-active-word="true"]');
+    if (!wordEl) return;
+
+    const cRect = container.getBoundingClientRect();
+    const wRect = wordEl.getBoundingClientRect();
+    const relY = wRect.top - cRect.top;
+    const viewH = container.clientHeight;
+
+    if (relY > viewH * 0.52 || relY < viewH * 0.14) {
+      lastWordScrollAtRef.current = now;
+      const targetEyeY = viewH * 0.34;
+      const targetTop = Math.max(0, container.scrollTop + (relY - targetEyeY));
+      container.scrollTo({ top: targetTop, behavior: 'smooth' });
+    }
+  }, [currentTime, isPlaying, autoScroll, userScrolledAway, activeParagraphId]);
 
   useEffect(() => {
     if (highlightedEvidenceId) {

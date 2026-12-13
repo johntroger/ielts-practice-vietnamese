@@ -18,7 +18,8 @@ export const PARASITE_MOVIE = {
   cefrLevel: 'C1–C2',
   estimatedMinutes: 10,
   voice: 'en-US-AndrewNeural',
-  voiceLabel: 'Andrew (Warm Storytelling US)',
+  
+  audioUrl: 'https://pub-b33ad70ef4c7465ea266bab37e4568fe.r2.dev/movie-review-parasite.mp3',
   coverGradient: 'from-emerald-700 via-teal-800 to-slate-950',
   accentColor: 'emerald',
   primaryAwardBadge: '4 Oscars · Best Picture & Palme d’Or',
