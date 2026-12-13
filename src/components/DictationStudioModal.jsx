@@ -102,7 +102,7 @@ export default function DictationStudioModal({
   const [levelFilter, setLevelFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(() => (typeof window !== 'undefined' ? window.innerWidth >= 1024 : true));
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(true);
 
   // Selected lesson & segment state
   const [selectedLessonId, setSelectedLessonId] = useState(() => {
@@ -611,12 +611,16 @@ export default function DictationStudioModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[120] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-0 sm:p-3 lg:p-5">
+    <div
+      className={`fixed inset-0 z-[120] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center ${
+        isFullscreen ? 'p-0' : 'p-0 sm:p-3 lg:p-5'
+      }`}
+    >
       <div
-        className={`relative bg-slate-50 dark:bg-slate-950 flex flex-col overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 transition-all ${
+        className={`relative bg-slate-50 dark:bg-slate-950 flex flex-col overflow-hidden transition-all ${
           isFullscreen
-            ? 'w-full h-full rounded-none'
-            : 'w-full h-full sm:max-w-[1440px] sm:max-h-[92vh] sm:rounded-3xl'
+            ? 'w-screen h-screen rounded-none border-0 shadow-none'
+            : 'w-full h-full sm:max-w-[1440px] sm:max-h-[92vh] sm:rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl'
         }`}
       >
         {/* TOP HEADER BAR */}
@@ -874,7 +878,7 @@ export default function DictationStudioModal({
                 </span>
               </div>
             ) : activeLesson ? (
-              <div className="max-w-4xl mx-auto space-y-4">
+              <div className="max-w-5xl mx-auto space-y-4">
                 {/* Lesson Info Header Card */}
                 <div className="rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 text-white p-4 sm:p-5 shadow-sm">
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold mb-1.5">
