@@ -129,6 +129,7 @@ export default function Navbar({
   const SHOW_AI_GENERATOR_BUTTONS = false;
 
   const [isSkillMenuOpen, setIsSkillMenuOpen] = useState(false);
+  const [isReviewMenuOpen, setIsReviewMenuOpen] = useState(false);
   const [isShadowingMenuOpen, setIsShadowingMenuOpen] = useState(false);
   const [isPracticeMenuOpen, setIsPracticeMenuOpen] = useState(false);
   const [isToolsMenuOpen, setIsToolsMenuOpen] = useState(false);
@@ -147,6 +148,7 @@ export default function Navbar({
   }, []);
 
   const desktopSkillRef = useRef(null);
+  const reviewMenuRef = useRef(null);
   const desktopMenuRef = useRef(null);
   const mobileSkillRef = useRef(null);
 
@@ -155,6 +157,9 @@ export default function Navbar({
     const handleOutsideClick = (e) => {
       if (desktopSkillRef.current && !desktopSkillRef.current.contains(e.target)) {
         setIsSkillMenuOpen(false);
+      }
+      if (reviewMenuRef.current && !reviewMenuRef.current.contains(e.target)) {
+        setIsReviewMenuOpen(false);
       }
       if (desktopMenuRef.current && !desktopMenuRef.current.contains(e.target)) {
         setIsShadowingMenuOpen(false);
@@ -170,6 +175,7 @@ export default function Navbar({
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         setIsSkillMenuOpen(false);
+        setIsReviewMenuOpen(false);
         setIsShadowingMenuOpen(false);
         setIsPracticeMenuOpen(false);
         setIsToolsMenuOpen(false);
@@ -449,17 +455,84 @@ export default function Navbar({
               )}
             </div>
 
-            {/* Direct Quick Access: Dictation Studio (/dictation) — Replaces Micro-Drills on main bar */}
-            <button
-              type="button"
-              onClick={doOpenDictation}
-              className="hidden md:flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-2.5 2xl:px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 hover:text-indigo-950 text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer shrink-0"
-              title={isEn ? "IELTS Dictation Studio (/dictation) - Transcribe IELTS R2 audio, TED talks, music & dialogues" : "Phòng Chép Chính Tả (/dictation) - Nghe chép IELTS Audio gốc, TED Talks, Nhạc & Hội thoại"}
-              aria-label={isEn ? "Open IELTS Dictation Studio (/dictation)" : "Mở Phòng Chép Chính Tả (/dictation)"}
-            >
-              <PenLine className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-              <span className="font-extrabold">{isEn ? 'Dictation' : 'Chép Chính Tả'}</span>
-            </button>
+            {/* Review Hub Dropdown (/book-review & upcoming review hubs) — Replaces Dictation on main bar */}
+            <div className="relative hidden md:block shrink-0" ref={reviewMenuRef}>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsReviewMenuOpen(prev => !prev);
+                  setIsSkillMenuOpen(false);
+                  setIsShadowingMenuOpen(false);
+                  setIsPracticeMenuOpen(false);
+                  setIsToolsMenuOpen(false);
+                  setIsProgressMenuOpen(false);
+                }}
+                className={`flex items-center space-x-1 sm:space-x-1.5 px-2 sm:px-2.5 2xl:px-3 py-1.5 rounded-xl border text-xs font-bold transition-all shadow-2xs active:scale-95 cursor-pointer ${
+                  isReviewMenuOpen
+                    ? 'border-violet-300 bg-violet-100 text-violet-950'
+                    : 'border-violet-200 bg-violet-50/90 hover:bg-violet-100 text-violet-800 hover:text-violet-950'
+                }`}
+                title={isEn ? "Review Studios (/book-review & more)" : "Chuyên mục Review (/book-review & các mục review khác)"}
+                aria-label={isEn ? "Open Review menu" : "Mở menu Review"}
+                aria-expanded={isReviewMenuOpen}
+              >
+                <BookOpen className="w-3.5 h-3.5 text-violet-600 shrink-0" />
+                <span className="font-extrabold">Review</span>
+                <ChevronDown className={`w-3 h-3 text-violet-500 transition-transform duration-200 ${isReviewMenuOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {isReviewMenuOpen && (
+                <div className="absolute left-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-1">
+                  <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    {isEn ? 'Review Studios' : 'Chuyên Mục Review'}
+                  </div>
+
+                  {[
+                    {
+                      id: 'book-review',
+                      path: '/book-review',
+                      title: isEn ? 'Book Review Studio' : 'Review & Tóm Tắt Sách',
+                      desc: isEn ? '12-min iconic books, synced AI audio, MCQ & essay' : 'Sách kinh điển, chữ chạy theo giọng AI, trắc nghiệm & tự luận',
+                      badge: 'NEW',
+                      icon: BookOpen,
+                      onClick: () => {
+                        doOpenBookReview();
+                        setIsReviewMenuOpen(false);
+                      }
+                    }
+                  ].map((item) => {
+                    const ItemIcon = item.icon;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={item.onClick}
+                        className="w-full flex items-center space-x-2.5 p-2.5 rounded-xl bg-violet-50/70 hover:bg-violet-100/90 text-left text-xs font-bold text-violet-950 transition-colors cursor-pointer border border-violet-200/70"
+                      >
+                        <div className="p-1.5 rounded-lg bg-gradient-to-tr from-violet-600 to-indigo-600 text-white shadow-2xs shrink-0">
+                          <ItemIcon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-extrabold truncate">{item.title}</span>
+                            <span className="text-[9px] font-black text-violet-700 bg-white border border-violet-200 px-1.5 py-0.2 rounded-full shrink-0">
+                              {item.path}
+                            </span>
+                          </div>
+                          <div className="text-[10px] text-violet-700/80 font-normal truncate mt-0.5">
+                            {item.desc}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+
+                  <div className="px-2.5 py-1.5 text-[10px] text-slate-400 border-t border-slate-100 mt-1 flex items-center justify-between">
+                    <span>{isEn ? 'More review sections coming soon...' : 'Các mục review khác sẽ sớm bổ sung...'}</span>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* 2. RIGHT ZONE: Actions & Mobile Hamburger */}
