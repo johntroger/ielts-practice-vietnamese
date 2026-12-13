@@ -18,10 +18,15 @@ import {
   Plus,
   ZoomIn,
   ZoomOut,
-  Maximize2
+  Maximize2,
+  Play,
+  Square,
+  SkipBack,
+  SkipForward
 } from 'lucide-react';
 import ImageViewerModal from '../ImageViewerModal';
 import { lookupReadingWord } from '../../services/geminiService';
+import { speakText, stopSpeech } from '../../utils/speechAudio';
 import { useTranslation } from '../../i18n';
 
 function formatDifficulty(difficulty, isEn) {
@@ -78,6 +83,14 @@ export default function PassagePane({
   const [noteDraft, setNoteDraft] = useState('');
   const [previewImage, setPreviewImage] = useState(null); // { url, title }
   const [passageImageZoom, setPassageImageZoom] = useState(1);
+
+  // Audio Read-Aloud State (Listening Practice for Reading Passages)
+  const [isAudioBarOpen, setIsAudioBarOpen] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speakingParaIdx, setSpeakingParaIdx] = useState(null);
+  const [audioAccent, setAudioAccent] = useState('en-GB'); // 'en-GB' | 'en-US' | 'en-AU'
+  const [audioRate, setAudioRate] = useState(0.95); // 0.75 | 0.9 | 0.95 | 1.15
+  const readSessionRef = useRef(0);
 
   // Persist highlights
   useEffect(() => {
@@ -145,6 +158,125 @@ export default function PassagePane({
   // Double-Click / Selection Dictionary Tooltip State
   const [tooltip, setTooltip] = useState(null); // { word, context, x, y, loading, data, error, saved }
   const paneRef = useRef(null);
+
+  // Stop speech cleanly when passage changes or component unmounts
+  const handleStopReading = () => {
+    readSessionRef.current += 1;
+    stopSpeech();
+    setIsSpeaking(false);
+    setSpeakingParaIdx(null);
+  };
+
+  useEffect(() => {
+    handleStopReading();
+    return () => {
+      readSessionRef.current += 1;
+      stopSpeech();
+    };
+  }, [passage?.id]);
+
+  const speakParagraphFromIndex = (startIdx, { accent = audioAccent, rate = audioRate, autoAdvance = true } = {}) => {
+    if (!resolvedParagraphs || resolvedParagraphs.length === 0) return;
+    const clampedIdx = Math.max(0, Math.min(startIdx, resolvedParagraphs.length - 1));
+    const sessionId = ++readSessionRef.current;
+
+    setIsAudioBarOpen(true);
+    setIsSpeaking(true);
+    setSpeakingParaIdx(clampedIdx);
+
+    const playIndex = (idx) => {
+      if (readSessionRef.current !== sessionId) return;
+      const targetPara = resolvedParagraphs[idx];
+      if (!targetPara) {
+        setIsSpeaking(false);
+        setSpeakingParaIdx(null);
+        return;
+      }
+
+      setSpeakingParaIdx(idx);
+      const el = document.getElementById(`passage-para-${targetPara.id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      const textToRead = idx === 0 && passage?.title
+        ? `${passage.title}. ${targetPara.text}`
+        : targetPara.text;
+
+      speakText(textToRead, {
+        lang: accent,
+        rate,
+        onStart: () => {
+          if (readSessionRef.current === sessionId) {
+            setIsSpeaking(true);
+          }
+        },
+        onEnd: () => {
+          if (readSessionRef.current !== sessionId) return;
+          if (autoAdvance && idx + 1 < resolvedParagraphs.length) {
+            setTimeout(() => playIndex(idx + 1), 220);
+          } else {
+            setIsSpeaking(false);
+            setSpeakingParaIdx(null);
+          }
+        },
+        onError: () => {
+          if (readSessionRef.current === sessionId) {
+            setIsSpeaking(false);
+            setSpeakingParaIdx(null);
+          }
+        }
+      });
+    };
+
+    playIndex(clampedIdx);
+  };
+
+  const handleToggleToolbarAudio = () => {
+    if (isSpeaking) {
+      handleStopReading();
+    } else {
+      speakParagraphFromIndex(speakingParaIdx !== null ? speakingParaIdx : 0);
+    }
+  };
+
+  const handleChangeAccent = (newAccent) => {
+    setAudioAccent(newAccent);
+    if (isSpeaking && speakingParaIdx !== null) {
+      speakParagraphFromIndex(speakingParaIdx, { accent: newAccent, rate: audioRate });
+    }
+  };
+
+  const handleChangeRate = (newRate) => {
+    setAudioRate(newRate);
+    if (isSpeaking && speakingParaIdx !== null) {
+      speakParagraphFromIndex(speakingParaIdx, { accent: audioAccent, rate: newRate });
+    }
+  };
+
+  const handleSpeakSelection = (selectedText) => {
+    if (!selectedText) return;
+    readSessionRef.current += 1;
+    const sessionId = readSessionRef.current;
+    setIsAudioBarOpen(true);
+    setIsSpeaking(true);
+    setSpeakingParaIdx(null);
+    speakText(selectedText, {
+      lang: audioAccent,
+      rate: audioRate,
+      onEnd: () => {
+        if (readSessionRef.current === sessionId) {
+          setIsSpeaking(false);
+        }
+      },
+      onError: () => {
+        if (readSessionRef.current === sessionId) {
+          setIsSpeaking(false);
+        }
+      }
+    });
+    setSelectionPopup(null);
+  };
 
   const handleParagraphMouseUp = (e, paraId) => {
     const selection = window.getSelection();
@@ -482,8 +614,36 @@ export default function PassagePane({
           </div>
         </div>
 
-        {/* Font Size, Scratchpad & Meta */}
+        {/* Font Size, Read Aloud, Scratchpad & Meta */}
         <div className="flex items-center space-x-2">
+          {/* Read Aloud / Listening Practice Trigger */}
+          <button
+            type="button"
+            onClick={handleToggleToolbarAudio}
+            className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+              isSpeaking
+                ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                : isAudioBarOpen
+                ? 'bg-blue-50 text-blue-700 border-blue-300'
+                : 'bg-white hover:bg-blue-50 text-slate-700 hover:text-blue-700 border-slate-200'
+            }`}
+            title={
+              isSpeaking
+                ? (isEn ? 'Stop reading aloud' : 'Dừng đọc bài')
+                : (isEn ? 'Listen to passage (Standard IELTS Voice)' : 'Nghe giọng đọc chuẩn bài Reading (Luyện thêm Listening)')
+            }
+            aria-label={isSpeaking ? (isEn ? 'Stop audio' : 'Dừng đọc') : (isEn ? 'Listen to passage' : 'Nghe bài đọc')}
+          >
+            {isSpeaking ? (
+              <Square className="w-3.5 h-3.5 fill-current animate-pulse" />
+            ) : (
+              <Volume2 className="w-3.5 h-3.5 text-blue-600" />
+            )}
+            <span className="hidden sm:inline">
+              {isSpeaking ? (isEn ? 'Stop' : 'Dừng') : (isEn ? 'Listen' : 'Nghe')}
+            </span>
+          </button>
+
           {/* CDI Scratchpad & Notes Button */}
           <button
             type="button"
@@ -542,6 +702,112 @@ export default function PassagePane({
           </div>
         </div>
       </div>
+
+      {/* Audio Read-Aloud Control Bar (Shown when Listen mode is active) */}
+      {isAudioBarOpen && (
+        <div className="px-3 sm:px-4 py-2 bg-blue-50/90 border-b border-blue-200/80 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs animate-in fade-in slide-in-from-top-1 duration-150">
+          <div className="flex items-center space-x-1.5">
+            <button
+              type="button"
+              onClick={() => speakParagraphFromIndex(Math.max(0, (speakingParaIdx ?? 0) - 1))}
+              disabled={resolvedParagraphs.length === 0 || (speakingParaIdx !== null && speakingParaIdx <= 0)}
+              className="p-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 disabled:opacity-40 transition-colors cursor-pointer"
+              title={isEn ? 'Previous paragraph' : 'Đoạn trước'}
+            >
+              <SkipBack className="w-3.5 h-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleToggleToolbarAudio}
+              className={`flex items-center space-x-1 px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer shadow-2xs ${
+                isSpeaking
+                  ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                  : 'bg-blue-600 hover:bg-blue-700 text-white'
+              }`}
+            >
+              {isSpeaking ? <Square className="w-3 h-3 fill-current" /> : <Play className="w-3 h-3 fill-current" />}
+              <span>{isSpeaking ? (isEn ? 'Stop' : 'Dừng') : (isEn ? 'Play' : 'Đọc')}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => speakParagraphFromIndex(Math.min(resolvedParagraphs.length - 1, (speakingParaIdx ?? 0) + 1))}
+              disabled={resolvedParagraphs.length === 0 || (speakingParaIdx !== null && speakingParaIdx >= resolvedParagraphs.length - 1)}
+              className="p-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-100 disabled:opacity-40 transition-colors cursor-pointer"
+              title={isEn ? 'Next paragraph' : 'Đoạn tiếp theo'}
+            >
+              <SkipForward className="w-3.5 h-3.5" />
+            </button>
+
+            <span className="ml-1 text-[11px] font-bold text-blue-900 truncate">
+              {isSpeaking && speakingParaIdx !== null && resolvedParagraphs[speakingParaIdx]
+                ? (isEn
+                    ? `Reading Para ${resolvedParagraphs[speakingParaIdx].id} (${speakingParaIdx + 1}/${resolvedParagraphs.length})`
+                    : `Đang đọc Đoạn ${resolvedParagraphs[speakingParaIdx].id} (${speakingParaIdx + 1}/${resolvedParagraphs.length})`)
+                : isSpeaking
+                ? (isEn ? 'Reading selection...' : 'Đang đọc đoạn bôi đen...')
+                : (isEn ? 'Ready to listen' : 'Sẵn sàng luyện nghe')}
+            </span>
+          </div>
+
+          <div className="flex items-center flex-wrap gap-1.5">
+            {/* Accent Selector */}
+            <div className="flex items-center bg-white rounded-lg border border-blue-200 p-0.5">
+              {[
+                { code: 'en-GB', label: 'UK' },
+                { code: 'en-US', label: 'US' },
+                { code: 'en-AU', label: 'AU' }
+              ].map((acc) => (
+                <button
+                  key={acc.code}
+                  type="button"
+                  onClick={() => handleChangeAccent(acc.code)}
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold transition-all cursor-pointer ${
+                    audioAccent === acc.code
+                      ? 'bg-blue-600 text-white shadow-2xs'
+                      : 'text-slate-600 hover:bg-blue-50'
+                  }`}
+                  title={isEn ? `Voice accent: ${acc.label}` : `Giọng đọc chuẩn ${acc.label}`}
+                >
+                  {acc.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Speed Selector */}
+            <div className="flex items-center bg-white rounded-lg border border-blue-200 p-0.5">
+              {[0.75, 0.95, 1.15].map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => handleChangeRate(r)}
+                  className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
+                    audioRate === r
+                      ? 'bg-indigo-600 text-white shadow-2xs'
+                      : 'text-slate-600 hover:bg-indigo-50'
+                  }`}
+                  title={isEn ? `Speed ${r}x` : `Tốc độ ${r}x`}
+                >
+                  {r === 0.95 ? '1.0x' : `${r}x`}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                handleStopReading();
+                setIsAudioBarOpen(false);
+              }}
+              className="p-1 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-blue-100 transition-colors cursor-pointer"
+              title={isEn ? 'Close audio bar' : 'Đóng thanh nghe'}
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Passage Content Body */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-8 pt-4 pb-28 sm:pb-32 space-y-6">
@@ -624,30 +890,65 @@ export default function PassagePane({
 
         {/* Paragraphs */}
         <div className={`space-y-6 ${ts.paraText}`}>
-          {resolvedParagraphs.map(para => {
+          {resolvedParagraphs.map((para, idx) => {
             const isTargetEvidence = activeEvidencePara === para.id;
+            const isCurrentlyReading = isSpeaking && speakingParaIdx === idx;
             return (
               <div
                 key={para.id}
                 id={`passage-para-${para.id}`}
                 onMouseUp={(e) => handleParagraphMouseUp(e, para.id)}
                 onDoubleClick={(e) => handleDoubleClick(e, para.text)}
-                className={`relative pl-7 sm:pl-9 transition-all rounded-xl p-3 ${
-                  isTargetEvidence 
+                className={`relative pl-8 sm:pl-10 transition-all rounded-xl p-3 ${
+                  isCurrentlyReading
+                    ? 'ring-2 ring-blue-400/80 bg-blue-50/50 shadow-xs'
+                    : isTargetEvidence 
                     ? ts.paraEvidence 
                     : ts.paraHover
                 }`}
               >
-                {/* Paragraph Label Badge (A, B, C...) */}
-                <div 
-                  className={`absolute left-1 top-3.5 w-6 h-6 rounded-lg flex items-center justify-center font-black text-xs transition-colors select-none ${
-                    isTargetEvidence
-                      ? 'bg-amber-500 text-white shadow-sm'
-                      : ts.paraBadgeDefault
-                  }`}
-                  title={isEn ? `Paragraph ${para.id}` : `Đoạn ${para.id}`}
-                >
-                  {para.id}
+                {/* Paragraph Label Badge (A, B, C...) + Per-Paragraph Audio Button */}
+                <div className="absolute left-1 top-3 flex flex-col items-center space-y-1.5 select-none">
+                  <div 
+                    className={`w-6 h-6 rounded-lg flex items-center justify-center font-black text-xs transition-colors ${
+                      isCurrentlyReading
+                        ? 'bg-blue-600 text-white shadow-sm'
+                        : isTargetEvidence
+                        ? 'bg-amber-500 text-white shadow-sm'
+                        : ts.paraBadgeDefault
+                    }`}
+                    title={isEn ? `Paragraph ${para.id}` : `Đoạn ${para.id}`}
+                  >
+                    {para.id}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (isCurrentlyReading) {
+                        handleStopReading();
+                      } else {
+                        speakParagraphFromIndex(idx);
+                      }
+                    }}
+                    className={`w-6 h-6 rounded-lg flex items-center justify-center border transition-all cursor-pointer ${
+                      isCurrentlyReading
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-xs animate-pulse'
+                        : 'bg-white/90 text-slate-500 hover:text-blue-600 hover:bg-blue-50 border-slate-200/90 hover:border-blue-300'
+                    }`}
+                    title={
+                      isCurrentlyReading
+                        ? (isEn ? `Stop reading Paragraph ${para.id}` : `Dừng đọc Đoạn ${para.id}`)
+                        : (isEn ? `Listen to Paragraph ${para.id}` : `Nghe đọc Đoạn ${para.id}`)
+                    }
+                    aria-label={isEn ? `Listen to Paragraph ${para.id}` : `Nghe đọc Đoạn ${para.id}`}
+                  >
+                    {isCurrentlyReading ? (
+                      <Square className="w-2.5 h-2.5 fill-current" />
+                    ) : (
+                      <Volume2 className="w-3 h-3" />
+                    )}
+                  </button>
                 </div>
 
                 {/* Paragraph Content */}
@@ -776,6 +1077,14 @@ export default function PassagePane({
             title={isEn ? "Highlight cyan" : "Tô dạ quang xanh"}
           >
             <span>🔵 {isEn ? 'Cyan' : 'Xanh'}</span>
+          </button>
+          <button
+            onClick={() => handleSpeakSelection(selectionPopup.text)}
+            className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold flex items-center space-x-1 transition-colors cursor-pointer"
+            title={isEn ? "Listen to selected text" : "Nghe giọng đọc chuẩn đoạn bôi đen"}
+          >
+            <Volume2 className="w-3.5 h-3.5" />
+            <span>{isEn ? 'Listen' : 'Nghe'}</span>
           </button>
           <button
             onClick={() => handleOpenNoteModal(selectionPopup.paraId, selectionPopup.text)}
