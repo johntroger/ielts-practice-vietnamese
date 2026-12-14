@@ -558,7 +558,7 @@ export default function MovieSyncedReader({
             <div className="flex items-center gap-2">
               <Film className="w-4 h-4 text-rose-600" />
               <h3 className="text-sm font-black">
-                {isEn ? 'Key Cinema & Academic Vocabulary (C1–C2)' : 'Từ Vựng Điện Ảnh & Học Thuật Nổi Bật (C1–C2)'}
+                {isEn ? `Key Cinema & Study Vocabulary (${movie.cefrLevel})` : `Từ Vựng Điện Ảnh & Học Thuật (${movie.cefrLevel})`}
               </h3>
             </div>
             <span className="text-[11px] font-semibold opacity-60">

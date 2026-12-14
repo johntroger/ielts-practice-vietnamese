@@ -45,7 +45,7 @@ Dưới đây là các tính năng học thuật mới nhất được nâng c�
 
 ### ✦ [Thư Viện Review Phim Đạt Giải Quốc Tế (/movie-review)](practice-tools.md#feat-movie-review-studio)
 - **Phiên bản**: `v3.9` | **Kỹ năng**: **Reading** • **Listening** • **Writing** • **Speaking**
-- **Tóm tắt**: Chuyên mục phân tích chuyên sâu 12 kiệt tác điện ảnh đoạt giải Oscar, Cành Cọ Vàng Cannes, Sư Tử Vàng Venice, Gấu Vàng Berlin & BAFTA theo chuẩn tiếng Anh học thuật C1–C2, kèm giọng đọc liên tục, từ vựng điện ảnh, trắc nghiệm dẫn chứng và tự luận chấm bởi Gemini AI.
+- **Tóm tắt**: Chuyên mục phân tích chuyên sâu 20 kiệt tác điện ảnh đoạt giải Oscar, Cành Cọ Vàng Cannes, Sư Tử Vàng Venice, Gấu Vàng Berlin & BAFTA phân cấp đầy đủ từ A1, A2, B1, B2 đến C1–C2, kèm giọng đọc Neural khớp từng từ, từ vựng lưu 1 chạm, trắc nghiệm dẫn chứng và tự luận chấm bởi Gemini AI.
 - **Cách dùng nhanh**: Mở menu "Review" trên thanh Navbar và chọn "Review Phim Đạt Giải Quốc Tế (/movie-review)" hoặc truy cập trực tiếp đường dẫn /movie-review.
 
 ### ✦ [Phòng Luyện Diễn Thuyết & Teleprompter YouTube (/speech)](practice-tools.md#feat-speech-oratory-studio)

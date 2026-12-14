@@ -473,11 +473,19 @@ export default function MovieReviewStudioModal({
   }, []);
 
   const cefrLevels = useMemo(() => {
+    const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C1–C2', 'C2'];
     const set = new Set();
     MOVIE_CATALOG.forEach((m) => {
       if (m.cefrLevel) set.add(m.cefrLevel);
     });
-    return Array.from(set);
+    return Array.from(set).sort((a, b) => {
+      const ia = order.indexOf(a);
+      const ib = order.indexOf(b);
+      if (ia === -1 && ib === -1) return a.localeCompare(b);
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
   }, []);
 
   const libraryStats = useMemo(() => {
@@ -873,8 +881,8 @@ export default function MovieReviewStudioModal({
                 {activeMovie
                   ? `${activeMovie.director} · ${isEn ? activeMovie.primaryAwardBadge : activeMovie.primaryAwardBadgeVi}`
                   : (isEn
-                      ? 'Oscar, Cannes, Venice & Berlinale Masterpieces · Academic Cinema Criticism · IELTS C1–C2'
-                      : 'Tuyệt tác đoạt giải Oscar, Cannes, Venice & Berlin · Phân tích điện ảnh học thuật · Trắc nghiệm & Tự luận AI')}
+                      ? 'Oscar, Cannes, Venice & Berlinale Masterpieces · Synced Neural Audio · CEFR A1–C2'
+                      : 'Tuyệt tác đoạt giải Oscar, Cannes, Venice & Berlin · Giọng đọc Neural · Trình độ A1–C2')}
               </p>
             </div>
           </div>
@@ -979,17 +987,17 @@ export default function MovieReviewStudioModal({
                   <div className="relative z-10 max-w-3xl space-y-2 sm:space-y-2.5">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-300 text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
                       <Trophy className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
-                      <span>{isEn ? 'Award-Winning World Cinema · IELTS C1–C2' : 'Tuyển Chọn Điện Ảnh Đạt Giải Quốc Tế · IELTS C1–C2'}</span>
+                      <span>{isEn ? 'Award-Winning World Cinema · CEFR A1–C2' : 'Tuyển Chọn Điện Ảnh Đạt Giải Quốc Tế · Trình Độ A1–C2'}</span>
                     </div>
                     <h1 className="text-lg sm:text-3xl font-black tracking-tight leading-snug">
                       {isEn
-                        ? 'Explore Oscar, Cannes, Venice & Berlinale Masterpieces in 10 Minutes'
-                        : 'Khám Phá Tuyệt Tác Đạt Giải Oscar, Cannes, Venice & Berlin Trong 10 Phút'}
+                        ? 'Explore Oscar, Cannes, Venice & Berlinale Masterpieces From A1 to C2'
+                        : 'Khám Phá Tuyệt Tác Đạt Giải Oscar, Cannes, Venice & Berlin Từ A1 Đến C2'}
                     </h1>
                     <p className="text-sm text-slate-300 leading-relaxed">
                       {isEn
-                        ? 'Dive into C1–C2 critical film essays with built-in audio narration, decode visual storytelling and societal themes, and sharpen your IELTS Writing & Speaking arguments with AI feedback.'
-                        : 'Đọc và nghe phân tích điện ảnh chuẩn tiếng Anh học thuật C1–C2, giải mã ngôn ngữ hình ảnh và thông điệp xã hội, sau đó rèn luyện tư duy IELTS qua trắc nghiệm & tự luận chấm bởi Gemini AI.'}
+                        ? 'Dive into leveled film reviews (A1–C2) with expressive Neural audio narration and word-by-word sync, decode visual storytelling, and sharpen your English writing with AI feedback.'
+                        : 'Đọc và nghe phân tích điện ảnh phân cấp từ A1 đến C2 với giọng đọc Neural truyền cảm khớp từng từ, giải mã ngôn ngữ hình ảnh và luyện viết tiếng Anh cùng Gemini AI.'}
                     </p>
                   </div>
                 </div>

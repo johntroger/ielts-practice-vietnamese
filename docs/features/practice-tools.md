@@ -14,7 +14,7 @@
 > **Phiên bản**: `v3.9` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Reading** • **Listening** • **Writing** • **Speaking** | **Phím tắt**: _Không có_
 
 ### 📝 Mô Tả Tính Năng
-Chuyên mục phân tích chuyên sâu 12 kiệt tác điện ảnh đoạt giải Oscar, Cành Cọ Vàng Cannes, Sư Tử Vàng Venice, Gấu Vàng Berlin & BAFTA theo chuẩn tiếng Anh học thuật C1–C2, kèm giọng đọc liên tục, từ vựng điện ảnh, trắc nghiệm dẫn chứng và tự luận chấm bởi Gemini AI.
+Chuyên mục phân tích chuyên sâu 20 kiệt tác điện ảnh đoạt giải Oscar, Cành Cọ Vàng Cannes, Sư Tử Vàng Venice, Gấu Vàng Berlin & BAFTA phân cấp đầy đủ từ A1, A2, B1, B2 đến C1–C2, kèm giọng đọc Neural khớp từng từ, từ vựng lưu 1 chạm, trắc nghiệm dẫn chứng và tự luận chấm bởi Gemini AI.
 
 ### 💎 Điểm Nổi Bật & Giá Trị Học Thuật
 - Tuyển Chọn Phim Đạt Giải Quốc Tế (/movie-review): Lọc theo giải thưởng (Oscar, Cannes, Venice, Berlinale, BAFTA, Golden Globes), thể loại, trình độ CEFR C1–C2 và trạng thái học.

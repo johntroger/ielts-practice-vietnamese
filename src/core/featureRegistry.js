@@ -83,7 +83,7 @@ export const FEATURE_REGISTRY = [
     category: 'practice_tools',
     targetSkills: ['reading', 'listening', 'writing', 'speaking'],
     title: 'Thư Viện Review Phim Đạt Giải Quốc Tế (/movie-review)',
-    shortDesc: 'Chuyên mục phân tích chuyên sâu 12 kiệt tác điện ảnh đoạt giải Oscar, Cành Cọ Vàng Cannes, Sư Tử Vàng Venice, Gấu Vàng Berlin & BAFTA theo chuẩn tiếng Anh học thuật C1–C2, kèm giọng đọc liên tục, từ vựng điện ảnh, trắc nghiệm dẫn chứng và tự luận chấm bởi Gemini AI.',
+    shortDesc: 'Chuyên mục phân tích chuyên sâu 20 kiệt tác điện ảnh đoạt giải Oscar, Cành Cọ Vàng Cannes, Sư Tử Vàng Venice, Gấu Vàng Berlin & BAFTA phân cấp đầy đủ từ A1, A2, B1, B2 đến C1–C2, kèm giọng đọc Neural khớp từng từ, từ vựng lưu 1 chạm, trắc nghiệm dẫn chứng và tự luận chấm bởi Gemini AI.',
     icon: 'Film',
     shortcut: null,
     updatedAt: '2026-12-13',
