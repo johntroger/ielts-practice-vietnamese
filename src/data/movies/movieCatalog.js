@@ -13,6 +13,63 @@ export const AWARD_FILTER_OPTIONS = [
   { id: 'Golden Globe', labelEn: 'Golden Globes', labelVi: 'Quả Cầu Vàng (Golden Globes)' }
 ];
 
+export const THEME_FILTER_OPTIONS = [
+  {
+    id: 'all',
+    labelEn: 'All Themes',
+    labelVi: 'Mọi chủ đề',
+    slugs: null
+  },
+  {
+    id: 'family',
+    labelEn: 'Family & Friendship',
+    labelVi: 'Gia đình & Tình bạn',
+    slugs: ['parasite', 'the-godfather', 'everything-everywhere', 'life-is-beautiful', 'finding-nemo', 'toy-story', 'coco', 'the-lion-king', 'inside-out', 'forrest-gump', 'interstellar']
+  },
+  {
+    id: 'society',
+    labelEn: 'Society & Inequality',
+    labelVi: 'Xã hội & Bất bình đẳng',
+    slugs: ['parasite', '12-years-a-slave', 'nomadland', 'slumdog-millionaire', 'anatomy-of-a-fall', 'schindlers-list']
+  },
+  {
+    id: 'psychology',
+    labelEn: 'Psychology & Growing Up',
+    labelVi: 'Tâm lý & Trưởng thành',
+    slugs: ['spirited-away', 'everything-everywhere', 'cinema-paradiso', 'inside-out', 'toy-story', 'the-lion-king', 'nomadland']
+  },
+  {
+    id: 'ethics',
+    labelEn: 'Ethics, Law & Power',
+    labelVi: 'Đạo đức, Pháp luật & Quyền lực',
+    slugs: ['oppenheimer', 'the-godfather', 'schindlers-list', '12-years-a-slave', 'anatomy-of-a-fall', 'forrest-gump']
+  },
+  {
+    id: 'environment',
+    labelEn: 'Environment & Nature',
+    labelVi: 'Môi trường & Thiên nhiên',
+    slugs: ['spirited-away', 'wall-e', 'finding-nemo', 'interstellar', 'the-lion-king']
+  },
+  {
+    id: 'science',
+    labelEn: 'Science, Space & Tech',
+    labelVi: 'Khoa học, Vũ trụ & Công nghệ',
+    slugs: ['oppenheimer', 'interstellar', 'wall-e', 'everything-everywhere']
+  },
+  {
+    id: 'history',
+    labelEn: 'History & Human Rights',
+    labelVi: 'Lịch sử & Nhân quyền',
+    slugs: ['oppenheimer', 'schindlers-list', '12-years-a-slave', 'life-is-beautiful', 'forrest-gump']
+  },
+  {
+    id: 'arts',
+    labelEn: 'Arts, Music & Dreams',
+    labelVi: 'Nghệ thuật, Âm nhạc & Ước mơ',
+    slugs: ['cinema-paradiso', 'coco', 'slumdog-millionaire', 'spirited-away']
+  }
+];
+
 export const MOVIE_CATALOG = [
   {
     id: 'parasite',
