@@ -15,7 +15,7 @@ export const SCHINDLERS_LIST_MOVIE = {
   imdbRating: '9.0',
   category: 'Historical Biography & Drama',
   categoryVi: 'Tiểu sử Lịch sử & Chính kịch',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C1',
   estimatedMinutes: 11,
   voice: 'en-GB-SoniaNeural',
   

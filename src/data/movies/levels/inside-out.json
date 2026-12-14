@@ -1,0 +1,486 @@
+{
+  "slug": "inside-out",
+  "baseLevel": "B1",
+  "levels": {
+    "A1": {
+      "taglineEn": "Five feelings live inside a young girl's mind. They learn why sadness is important too.",
+      "keyTakeaways": [
+        "Inside Out won an Oscar, a BAFTA, and a Golden Globe.",
+        "Five feelings guide Riley: Joy, Sadness, Fear, Anger, and Disgust.",
+        "Riley moves to a new city and misses her old home.",
+        "Sadness helps people cry, ask for help, and feel better.",
+        "Growing up means having both happy and sad feelings."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Five Feelings Inside the Mind",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Inside Out is a famous Pixar film about an eleven-year-old girl named Riley. Inside her mind, five feelings work together. Their names are Joy, Sadness, Fear, Anger, and Disgust."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Joy wants Riley to feel happy all the time. When Riley smiles, bright yellow memories appear. Joy tells Sadness to stay back and touch nothing."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Moving to a New City",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Riley's family moves from Minnesota to San Francisco. The new house is empty, and Riley misses her friends. Everything feels strange and hard."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "At her new school, Sadness touches a memory, and Riley cries. Joy tries to fix it fast. Suddenly, both Joy and Sadness fall far away from the control room."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Trying to Hide Sadness",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Riley tries to smile because her parents look tired. Without Joy or Sadness, she stops feeling anything at all. She feels lonely and lost."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Anger makes a bad plan for Riley. He tells her to take a bus back to Minnesota alone. Riley does not tell her parents how sad she feels."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Bing Bong and Gentle Kindness",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Far inside her mind, Joy and Sadness meet Bing Bong. He was Riley's old imaginary friend. When he loses his toy wagon, he sits down and cries."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Joy tries funny jokes, but Bing Bong stays sad. Then Sadness sits quietly beside him and listens. Bing Bong cries, feels better, and stands up again."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Coming Home and Crying",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Joy learns a big lesson about a happy memory. After Riley lost a hockey game, she cried. Her parents and friends came to hug and help her."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Joy lets Sadness lead when they return to the control room. Riley gets off the bus and goes home. She cries with her parents, and they hug her warmly."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. A1 English Ideas",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "At the end of the film, Riley's feelings work together. Memories can be both happy and sad at the same time. Sadness helps us tell people we need love."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For A1 learners, Inside Out teaches easy words for feelings. You can practice talking about happy days, sad moments, and moving to a new school."
+            }
+          ]
+        }
+      ]
+    },
+    "A2": {
+      "taglineEn": "Inside a young girl's mind, five lively emotions learn that sadness is just as helpful and important as happiness.",
+      "keyTakeaways": [
+        "Inside Out won an Oscar, a BAFTA, and a Golden Globe by showing human feelings in a fun, colorful way.",
+        "Five emotions—Joy, Sadness, Fear, Anger, and Disgust—run the control room in eleven-year-old Riley's mind.",
+        "When Riley moves from Minnesota to San Francisco, Joy tries too hard to force happy feelings.",
+        "Joy learns that Sadness helps people ask for comfort and heal after losing something important.",
+        "Growing up means accepting mixed feelings instead of pretending to smile every day."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. The Five Emotions in Headquarters",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Inside Out won the Oscar, BAFTA, and Golden Globe for Best Animated Feature. The movie takes us inside the mind of an eleven-year-old girl named Riley. In a bright room called Headquarters, five colorful characters guide her feelings: Joy, Sadness, Fear, Anger, and Disgust."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "For eleven years, Joy is the boss of Riley's mind. Whenever Riley plays hockey or laughs with her family, a bright yellow memory rolls into place. Joy tries to keep blue Sadness inside a small circle because she thinks sadness only brings trouble."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Moving to a New Home",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Everything changes when Riley's dad gets a new job and the family moves from Minnesota to San Francisco. The new house feels empty, the moving truck arrives late, and Riley misses her old friends. Life in the new city feels lonely and stressful."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "On Riley's first day at her new school, Sadness touches a memory, and Riley starts crying in front of everyone. While trying to stop her, both Joy and Sadness get pulled out of Headquarters. They get lost in Long-Term Memory, leaving Fear, Anger, and Disgust to run things."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Why Fake Smiles Do Not Work",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Because her parents are busy and worried, Riley tries to act cheerful all the time. However, without Joy or Sadness, she soon stops feeling anything at all. Her personality islands—like Friendship and Hockey—start breaking down."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Eventually, Anger gives Riley a bad idea to fix her unhappiness. Riley takes her mother's credit card and gets on a bus back to Minnesota by herself. She is too afraid to tell her parents how lonely she really feels."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. How Sadness Helps Bing Bong",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Meanwhile, Joy and Sadness meet Bing Bong, Riley's childhood imaginary friend, inside Long-Term Memory. When workers throw Bing Bong's toy rocket into the trash pit, he feels heartbroken. Joy tries silly faces and funny games, but nothing makes him smile."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Then Sadness sits quietly next to Bing Bong and says she understands his pain. Bing Bong cries for a moment, lets out his grief, and feels ready to walk again. Joy is amazed to see that kindness and listening heal better than fake cheer."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Honest Tears Bring Everyone Together",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "After Bing Bong helps Joy escape the trash pit, Joy discovers a huge secret about a happy yellow memory. After Riley lost an important hockey game, she sat under a tree and cried. Because she showed her sadness, her parents and teammates came to hug and comfort her."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "When they get back to Headquarters, Joy steps aside and lets Sadness take control. Riley gets off the bus, walks home, and finally cries in her parents' arms. Her parents hug her closely and admit they miss Minnesota too, creating a warm new memory."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. A2 English Ideas: Feelings & Growing Up",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "At the end of the movie, Riley's emotions share a bigger control board and make mixed memories with both joy and sadness. Inside Out shows that crying is not weak; it tells people around us that we need care and support."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For A2 English learners, this film is wonderful for practicing words about feelings, family, and moving to a new town. It helps you explain why talking about worries makes us feel healthier."
+            }
+          ]
+        }
+      ]
+    },
+    "B2": {
+      "taglineEn": "Set inside an eleven-year-old's mind, Pixar's inventive allegory reveals why suppressing sadness undermines emotional resilience and genuine connection.",
+      "keyTakeaways": [
+        "Honored with an Oscar, a BAFTA, and a Golden Globe, Inside Out translates developmental psychology into vivid, accessible visual storytelling.",
+        "Inside Headquarters, Joy's well-intentioned dominance marginalizes Sadness, reflecting society's discomfort with negative emotions.",
+        "Relocating from Minnesota to San Francisco triggers an identity crisis that toxic positivity cannot resolve.",
+        "Through Bing Bong's grief, the film demonstrates that empathetic listening—not forced cheerfulness—enables emotional recovery.",
+        "Maturation involves embracing bittersweet, multifaceted memories rather than chasing uninterrupted happiness."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Toxic Positivity in Headquarters",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Winner of the Academy Award, BAFTA, and Golden Globe for Best Animated Feature, Pixar's Inside Out invites audiences into the cognitive headquarters of eleven-year-old Riley. Five personified emotions—Joy, Sadness, Fear, Anger, and Disgust—collaborate at a control console to shape her daily responses and preserve core memories."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Throughout Riley's idyllic childhood, Joy exercises near-total authority, filling storage banks with golden spheres that power her 'Islands of Personality.' Convinced that unhappiness serves no constructive purpose, Joy literally confines blue Sadness to a chalk circle. This dynamic mirrors a familiar cultural assumption: that psychological health requires eliminating negative feelings altogether."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Disruption, Displacement, and Loss of Equilibrium",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Riley's emotional stability unravels when her father's career relocation uproots the family from snowy Minnesota to crowded San Francisco. Displaced from her close friendships, beloved hockey team, and familiar surroundings, she confronts pervasive loneliness and disappointment. Every detail—from delayed furniture to an unfamiliar classroom—intensifies her sense of loss."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "When Sadness instinctively tinges a core memory blue during Riley's stressful school introduction, Joy panics and triggers an accidental ejection from Headquarters. Stranded inside the labyrinth of Long-Term Memory, the two leave Fear, Anger, and Disgust to manage a worsening crisis without empathy or optimism."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Emotional Suppression and Numbness",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Sensing her parents' own anxiety about the move, Riley conceals her distress behind a fragile facade of cheerfulness. Paradoxically, denying both vulnerability and authentic joy leaves her emotionally numb rather than resilient. One by one, the core pillars of her identity—Friendship, Hockey, and Honesty—fracture and plunge into oblivion."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "In the absence of balanced guidance, Anger proposes an impulsive solution: fleeing alone by bus to Minnesota to recover lost security. Because Riley has no constructive outlet for her homesickness, suppressed grief escalates into risky isolation."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Empathy as the Catalyst for Healing",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Lost within Long-Term Memory, Joy and Sadness encounter Bing Bong, Riley's half-forgotten imaginary companion from early childhood. When Bing Bong's cherished rocket wagon is discarded into the Memory Dump, he collapses in genuine grief. Joy deploys energetic distractions and humor, yet forced optimism only alienates him further."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Sadness succeeds precisely where Joy fails: she sits beside him silently, acknowledges his loss, and validates his sorrow. After weeping openly, Bing Bong regains the composure needed to move forward. Watching this quiet transformation, Joy confronts the limits of relentless cheerfulness for the first time."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Vulnerability as a Bridge to Support",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Following Bing Bong's selfless sacrifice, Joy re-examines a treasured golden memory of Riley celebrated after a painful hockey defeat. Rewinding the scene, Joy realizes the moment actually began in tears of disappointment—and that Riley's vulnerability prompted her parents and teammates to gather around in comfort."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Returning to Headquarters, Joy relinquishes control and invites Sadness to guide Riley home. Exiting the bus, Riley finally breaks down in her parents' embrace, confessing her homesickness. Rather than scolding her, her parents share their own grief over leaving Minnesota, forging a richer, dual-toned memory."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. B2 IELTS Angles: Mental Well-Being & Adaptation",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "In the concluding sequence, Riley's upgraded console accommodates collaborative emotions, generating complex memories colored simultaneously by joy and sorrow. Inside Out delivers a vital psychological truth: sadness is not dysfunction, but an indispensable social signal inviting empathy and communal care."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For B2 IELTS essays and discussions, the film offers compelling evidence regarding youth mental health, the pressures of urban relocation, and the benefits of emotional literacy."
+            }
+          ]
+        }
+      ]
+    },
+    "C1": {
+      "taglineEn": "Visualizing cognitive architecture with rare psychological rigor, Inside Out dismantles the tyranny of forced positivity to affirm sadness as a vital social bond.",
+      "keyTakeaways": [
+        "Recipient of an Oscar, a BAFTA, and a Golden Globe, Inside Out translates contemporary affective science into an extraordinarily lucid visual metaphor.",
+        "Joy's initial marginalization of Sadness dramatizes the pitfalls of compulsive optimism during developmental transition.",
+        "Riley's relocation precipitates not mere homesickness, but the systematic collapse of an identity built solely around uncomplicated cheer.",
+        "Through Bing Bong's mourning and Riley's hockey memory, the film reveals vulnerability as the primary mechanism eliciting communal empathy.",
+        "Adolescent maturity emerges when emotional states integrate into nuanced, bittersweet syntheses rather than competing for dominance."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. The Ideology of Uninterrupted Happiness",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Honored with the Academy Award, BAFTA, and Golden Globe for Best Animated Feature, Pete Docter's Inside Out renders internal cognitive life with striking conceptual clarity. Within the control room of eleven-year-old Riley's mind, five primary affects—Joy, Sadness, Fear, Anger, and Disgust—negotiate perception, memory encoding, and behavioral impulse. Far from trivializing psychology, the spatial metaphor captures how early childhood favors stability."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Yet Joy's stewardship quickly reveals an unspoken authoritarianism: golden core memories are prized as proof of perfection, whereas Sadness is literally quarantined inside a chalk perimeter. By treating sorrow as an aberration to be suppressed, Joy unwittingly embodies modern culture's suspicion of discomfort. Childhood harmony is preserved only at the expense of emotional complexity."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Environmental Rupture and Affective Dysregulation",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "That fragile equilibrium fractures when a paternal job transfer transplants Riley from Minnesota's familiar community into San Francisco's disorienting density. Stripped of her hockey teammates, social belonging, and spatial anchor, Riley experiences acute dislocation. Because her internal leadership lacks a vocabulary for legitimate mourning, routine disappointments trigger disproportionate distress."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "When Sadness alters a formative memory during a painful classroom debut, Joy's desperate containment effort expels both from Headquarters into the labyrinthine archives of Long-Term Memory. Left solely to Fear, Anger, and Disgust, Riley's psyche loses both hopeful resilience and the capacity for restorative grief."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Performative Cheerfulness and Psychic Numbness",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Crucially, Riley's outward compliance intensifies her inward deterioration: sensing parental stress, she forces smiles that sever feeling from expression. Deprived of authentic affect, her cognitive landscape turns gray as core Personality Islands crumble into the Memory Dump. The film astutely demonstrates that emotional numbness—not crying—represents the true crisis of suppressed grief."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Under Anger's unchecked dominance, repressed alienation crystallizes into reckless flight aboard an eastbound bus. Unspoken sadness, denied constructive expression, mutates into estrangement from the very family Riley seeks to protect."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Phenomenology of Empathy",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Inside Long-Term Memory, Riley's discarded imaginary friend Bing Bong serves as an allegory for the painful necessity of outgrowing childhood. When his beloved wagon vanishes into oblivion, Joy responds with frantic amusement, attempting to override sorrow through distraction. Her failure exposes a crucial insight: performative cheerfulness often invalidates real suffering."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Conversely, Sadness practices quiet attunement—acknowledging the irreducibility of loss without rushing to mend it. By granting Bing Bong permission to weep, she restores his capacity to endure and move forward. Joy witnesses, for the first time, how compassionate presence unlocks resilience."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Retroactive Meaning and Shared Catharsis",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Following Bing Bong's poignant self-erasure, Joy re-evaluates a golden memory of post-game celebration, uncovering its hidden origin in Riley's public tears after a decisive loss. Only because Riley expressed vulnerability did teammates and parents converge around her in solidarity. Joy realizes that happiness and sorrow are not mutually exclusive rivals, but sequential partners in human bonding."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Yielding the console to Sadness upon returning, Joy enables Riley to abandon flight and confess her grief to her parents. Their reciprocal admission of loss converts isolated shame into shared comfort, minting Riley's first dual-hued memory."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. C1 Critical Perspectives: Affective Literacy & Development",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "The expanded final console signals the onset of adolescent complexity, wherein blended emotions generate bittersweet depth rather than pure euphoria. Inside Out persuasively reframes sorrow as an evolutionary communication system essential for social cohesion and psychological health."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "At the C1 register, the film furnishes nuanced terminology and conceptual clarity for analyzing mental well-being, adolescent transition, and the perils of emotional suppression."
+            }
+          ]
+        }
+      ]
+    },
+    "C2": {
+      "taglineEn": "An astonishingly lucid allegory of affective integration, Inside Out critiques compulsory euphoria by proving that grief is the indispensable architect of empathy.",
+      "keyTakeaways": [
+        "Crowned with an Oscar, a BAFTA, and a Golden Globe, Inside Out renders complex neuropsychological dynamics through an incandescent symbolic architecture.",
+        "Joy's initial hegemony within Headquarters indicts contemporary culture's pathologizing of sorrow and insistence on uninterrupted cheer.",
+        "Riley's geographical uprooting triggers an ontological unmooring in which repressed vulnerability induces psychic anesthesia rather than strength.",
+        "Through Bing Bong's lament and the re-examined hockey sphere, mourning emerges as an interpersonal signal mobilizing communal solidarity.",
+        "Psychological maturation consists in tolerating ambivalence—forging bittersweet memories where loss and affection coexist."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. The Hegemony of Euphoria and Quarantined Sorrow",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Garnering the Academy Award, BAFTA, and Golden Globe for Best Animated Feature, Pete Docter's Inside Out transforms abstract cognitive theory into tactile mythopoesis. Inside eleven-year-old Riley's Headquarters, five archetypal affects negotiate the fragile continuity between sensory immediacy and autobiographical memory. What renders the conceit disarmingly profound is its refusal to reduce consciousness to solitary reason."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Throughout early childhood, Joy presides with benevolent tyranny, curating an exclusively luminous archive of golden memories while literally circumscribing Sadness within chalk boundaries. Her well-meaning censorship reflects a pervasive cultural malaise: the conflation of mental health with perpetual euphoria. Yet an emotional economy incapable of metabolizing loss remains inherently brittle."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Uprooting and the Fracturing of Selfhood",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "When paternal employment uproots the household from Minnesota's snowy familiarity to San Francisco's austere urban grid, Riley's unexamined equilibrium collapses. Bereft of athletic camaraderie and spatial continuity, she confronts not a passing inconvenience, but the sudden obsolescence of her childhood self. Without an approved channel for lamentation, ordinary friction rapidly metastasizes into existential alienation."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Sadness's inadvertent touch upon a core memory during classroom humiliation triggers Joy's panicked resistance, expelling both into the sprawling labyrinth of Long-Term Memory. Abandoned to Fear, Anger, and Disgust, Riley's consciousness forfeits both constructive hope and redemptive sorrow."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Performative Compliance and Affective Anesthesia",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Most perceptive is the film's depiction of emotional numbing as the direct consequence of performative stoicism. Observing her parents' strain, Riley adopts a brittle mask of reassurance, severing inner reality from social speech. Deprived of authentic resonance, her foundational Personality Islands disintegrate into the abyss, demonstrating that indifference—not tears—is the true antithesis of vitality."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Into this vacuum steps Anger's crude literalism, propelling Riley onto a solitary bus bound for an irrecoverable past. Repressed mourning, denied witness, hardens into desperate flight."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. The Ethics of Witnessing in Long-Term Memory",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Riley's abandoned imaginary companion, Bing Bong, embodies the poignant ephemerality of early wonder suspended at adolescence's threshold. When his improvised rocket plunges into irredeemable oblivion, Joy's frantic comedy rings hollow against authentic bereavement. Her well-intentioned optimism exposes the subtle cruelty of demanding cheer from the grieving."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Sadness, by contrast, offers pure, unhurried witness—sitting beside despair without attempting to rebrand it. By legitimizing Bing Bong's tears, she enables catharsis to run its course and restore volition. Empathy here emerges not as problem-solving, but as shared presence within pain."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Palimpsestic Memory and Redemptive Confession",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Having survived Bing Bong's self-effacing sacrifice, Joy re-examines an ostensibly golden memory of team triumph, uncovering its hidden genesis in solitary defeat. Only Riley's unguarded weeping beneath a tree had summoned parental warmth and communal embrace. Joy discovers that sorrow is not joy's enemy, but its quiet prerequisite—the signal that mobilizes human solidarity."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Ceding the console to Sadness upon her return, Joy enables Riley to dismount the bus and collapse honestly into her parents' arms. Mutual confession converts private shame into reciprocal solace, inscribing the girl's first marbled sphere of bittersweet maturity."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. C2 Synthesis: Ambivalence as Emotional Wisdom",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "The enlarged console of the finale replaces monochromatic simplicity with polyphonic collaboration, signaling Riley's entry into moral and emotional adulthood. Inside Out posits that psychological wholeness lies not in banishing grief, but in honoring its communicative dignity."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For C2 inquiry, the film offers an incisive framework for interrogating toxic positivity, the phenomenology of empathy, and the developmental necessity of bittersweet remembrance."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

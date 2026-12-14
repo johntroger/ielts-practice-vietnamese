@@ -1,0 +1,486 @@
+{
+  "slug": "toy-story",
+  "baseLevel": "A2",
+  "levels": {
+    "A1": {
+      "taglineEn": "A cowboy toy and a space toy learn to be best friends.",
+      "keyTakeaways": [
+        "Toy Story came out in 1995 and was the first full computer movie.",
+        "Woody feels sad and angry when Andy gets a new toy named Buzz.",
+        "Woody and Buzz get lost outside and must work together to go home.",
+        "Buzz learns he is a toy, and Woody helps him feel happy again.",
+        "The famous song \"You've Got a Friend in Me\" is about true friendship."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Toys Come Alive",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Toy Story is a famous Pixar movie from 1995. It was the first full movie made on computers. It won a special Oscar award."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "In Andy's room, the toys move and talk when people leave. Woody is a nice cowboy doll. He is Andy's favorite toy."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. A New Toy Arrives",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "On Andy's birthday, he gets a cool new toy. His name is Buzz Lightyear, a space toy with bright lights. All the other toys like Buzz a lot."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Buzz thinks he is a real space hero, not a toy. Woody feels jealous and worried. He wants to be Andy's favorite toy again."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Lost Far from Home",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Woody tries to hide Buzz behind a desk. His plan goes wrong, and Buzz falls out the window. Soon, both toys get lost at a gas station."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Then a mean boy named Sid picks them up. Sid likes to break toys in his dark room. His broken toys look scary, but they are actually very kind."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Becoming Real Friends",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "In Sid's house, Buzz sees a TV ad for Buzz Lightyear toys. He sees \"Made in Taiwan\" on his arm and feels very sad. He tries to fly, falls down, and breaks his arm."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Woody talks kindly to Buzz and makes him smile again. He says being loved by Andy is wonderful. Together with Sid's toys, they scare Sid and escape."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Catching the Moving Truck",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Andy's family drives away in a car and a big truck. Woody and Buzz use a toy car and a firework to fly up. Buzz opens his wings and lands safely in Andy's car."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Andy finds both Woody and Buzz sitting together. He is very happy to have both toys back. Woody learns that one kid can have many good friends."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Easy Words About Friendship",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Toy Story teaches a simple lesson about new friends. When someone new joins your class, do not feel angry. Be friendly, and you might find a best friend."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "This movie is great for A1 English students. You can learn simple words for toys, rooms, and feelings. You can also practice telling stories in the past."
+            }
+          ]
+        }
+      ]
+    },
+    "B1": {
+      "taglineEn": "A jealous cowboy doll and an idealistic space ranger grow from bitter rivals into loyal friends in the landmark 1995 film that launched 3D animation.",
+      "keyTakeaways": [
+        "Released in 1995, Toy Story made cinema history as the world's first feature-length computer-animated film and earned a Special Achievement Oscar.",
+        "Woody's jealousy toward Buzz Lightyear reflects a common human fear of being replaced when something newer arrives.",
+        "Becoming stranded outside Andy's room forces the rivals to cooperate in order to survive Sid's house and return home.",
+        "Buzz discovers that being genuinely loved by a child gives his life far greater meaning than fantasy heroism.",
+        "Randy Newman's iconic song \"You've Got a Friend in Me\" captures the enduring warmth at the heart of the story."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. A Breakthrough in Animation History",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "When Pixar released Toy Story in 1995, it permanently transformed the film industry. As the first feature-length movie created entirely through computer animation, it earned a Special Achievement Academy Award and three Oscar nominations. Even decades later, audiences admire the film not just for its groundbreaking 3D visuals, but for its warm, humorous story about friendship."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "The movie builds on a charming childhood fantasy: what do toys do once humans leave the bedroom? Inside Andy's room, every toy springs to life whenever the door closes. Their respected leader is Woody, a loyal pull-string cowboy doll who has remained Andy's favorite companion for years."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Rivalry After Andy's Birthday",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Woody's comfortable world turns upside down on Andy's birthday. Andy unwraps Buzz Lightyear, a flashy space ranger equipped with glowing buttons, pop-out wings, and a laser light. Soon, Andy replaces his cowboy posters with space decorations, and the other toys gather admiringly around the impressive newcomer."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Adding to the comedy, Buzz has no idea he is a toy—he genuinely believes he is a real space hero stranded on an alien mission. Meanwhile, Woody grows anxious and jealous as he watches his special place disappear. Instead of welcoming Buzz, Woody treats him as an annoying rival."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Stranded Outside and Trapped Next Door",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Before a family dinner at Pizza Planet, Woody attempts to hide Buzz behind a desk so Andy will bring him instead. Unfortunately, the trick backfires, knocking Buzz out the bedroom window and landing both rivals stranded at a roadside gas station. Without cooperation, neither toy has any chance of returning home."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Their situation grows even worse when they fall into the hands of Sid, Andy's cruel neighbor who enjoys dismantling and blowing up toys. Inside Sid's gloomy bedroom, Woody and Buzz encounter bizarre figures built from mismatched toy parts. Although they appear frightening at first, Woody discovers that these damaged toys are actually gentle and eager to help."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Honest Words and \"Falling with Style\"",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "While trapped in Sid's house, Buzz catches a television commercial advertising Buzz Lightyear action figures in stores. Glancing at the \"Made in Taiwan\" stamp inside his arm, he finally accepts that he is only plastic. Heartbroken, he attempts to fly down the stairwell, crashes hard, and loses hope altogether."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Seeing Buzz deeply discouraged, Woody drops his pride and speaks honestly from the heart. He reminds Buzz that being Andy's cherished toy is far more meaningful than pretending to be a space hero, because a child truly loves him. Reunited in purpose, they team up with Sid's mutant toys to frighten Sid and escape just as Andy's family prepares to move."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Chasing the Moving Van Together",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "In the thrilling finale, Woody and Buzz race down the street after Andy's moving truck. Using a remote-controlled car and a firework strapped to Buzz's back, they launch high into the sky. Buzz spreads his plastic wings and glides gracefully straight into the open box inside Andy's car—a feat Woody cheerfully calls \"falling with style.\""
+            },
+            {
+              "id": "ch5-p2",
+              "en": "When Andy spots both Woody and Buzz resting side by side in the backseat, his relieved smile says everything. Woody no longer fears being replaced in Andy's affection. He realizes that true friendship is never a zero-sum contest—there is always room for more than one loyal companion."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Practical Lessons and IELTS Ideas",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Beneath its playful humor, Toy Story delivers a relatable message about jealousy, adaptation, and change. Whenever someone new arrives in a school, sports team, or workplace, feeling insecure is completely natural. However, choosing cooperation over rivalry often creates lasting friendships."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For B1 IELTS learners, the movie provides clear narrative material for Speaking Part 2 topics about childhood memories, teamwork, or overcoming conflict. It also supports Writing Task 2 discussions on how people adapt to unfamiliar environments and build supportive relationships through empathy and honesty."
+            }
+          ]
+        }
+      ]
+    },
+    "B2": {
+      "taglineEn": "A pioneering 1995 animated landmark in which insecurity and rivalry evolve into loyalty, self-acceptance, and enduring friendship.",
+      "keyTakeaways": [
+        "John Lasseter's Toy Story revolutionized cinema as the first fully computer-animated feature, earning a Special Achievement Oscar and National Film Registry preservation.",
+        "Woody's resentment toward Buzz Lightyear dramatizes the universal anxiety of losing status when innovation or newcomers arrive.",
+        "Forced exile outside Andy's bedroom obliges both rivals to replace competition with interdependence.",
+        "Buzz's existential crisis—sparked by discovering \"Made in Taiwan\"—resolves when he recognizes love and purpose in ordinary companionship.",
+        "Randy Newman's \"You've Got a Friend in Me\" anchors the narrative's emotional core, celebrating loyalty over pride."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Pioneering a New Era of Cinema",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "When Pixar released Toy Story in 1995 under director John Lasseter, the studio did far more than demonstrate technical innovation. As the world's first feature-length film rendered entirely in 3D computer animation, it earned a Special Achievement Academy Award and eventual preservation in the U.S. National Film Registry. Crucially, its enduring legacy rests not on pixels alone, but on sharp character writing and emotional sincerity."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "The screenplay taps effortlessly into universal childhood wonder by asking what toys do when human eyes turn away. Inside Andy's bedroom, a vibrant toy community springs into motion, led by Woody, a pull-string cowboy doll. Long established as Andy's undisputed favorite, Woody enjoys comfort and authority—until sudden change tests his character."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Status Anxiety on Andy's Birthday",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "That disruption arrives inside a shiny birthday box containing Buzz Lightyear, a sleek space ranger boasting flashing lights, spring-loaded wings, and futuristic appeal. Within hours, Andy swaps his cowboy bedspread for starscapes, and the bedroom toys rally enthusiastically around the newcomer. Woody suddenly confronts the quiet dread of obsolescence."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Complicating matters further, Buzz remains wholly unaware of his status as merchandise, sincerely believing himself an intergalactic hero on an urgent mission. Rather than patiently welcoming the deluded newcomer, Woody succumbs to jealousy and views Buzz as a threat. Their clash contrasts old-fashioned humility with shiny modern confidence."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Exile, Misjudgment, and Sid's Dark Workshop",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Determined to guarantee his spot on a family trip to Pizza Planet, Woody plots to trap Buzz behind a desk, only to knock him accidentally out the window. Branded a traitor by the other toys, Woody soon finds himself stranded alongside Buzz at a roadside gas station. Stripped of Andy's room, status rivalries become meaningless beside the urgent need to get back."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Their predicament worsens when they fall into the clutches of Sid, Andy's destructive neighbor who mutilates toys for amusement. Inside Sid's shadowy room, the pair encounter grotesque, mismatched creations assembled from broken parts. Yet in a subtle lesson against judging appearances, those scarred toys prove remarkably compassionate allies."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Disillusionment and Authentic Value",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Toy Story reaches surprising emotional depth when Buzz watches a television commercial promoting mass-produced Buzz Lightyear toys. Inspecting the \"Made in Taiwan\" imprint on his plastic arm, he endures a shattering identity crisis. Attempting one last desperate leap off the stair rail, he crashes to the floor, stripped of purpose and pride."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "At Buzz's lowest moment, Woody abandons rivalry and offers rare honesty. He confesses that even he envied Buzz's brilliance, reminding him that being genuinely loved by a child carries greater dignity than cosmic fantasy. Restored by truth, the duo rallies Sid's mistreated toys to orchestrate a daring escape just in time for Andy's moving day."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. \"Falling with Style\" and Shared Loyalty",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "The climactic pursuit of Andy's moving van transforms past failure into triumph. Using a remote-controlled car and an ignited firework, Woody and Buzz soar high above suburban traffic. Unfolding his plastic wings, Buzz glides cleanly into the family car—prompting Woody's affectionate quip, \"This isn't flying. This is falling with style!\""
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Discovering both toys resting peacefully side by side in the car, Andy beams with relief. Woody, meanwhile, has outgrown his fear of scarcity. He understands that affection is not a zero-sum resource and that welcoming a rival can forge an unbreakable bond."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Thematic Relevance for B2 IELTS Preparation",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Despite its family-friendly polish, Toy Story offers perceptive insights into jealousy, identity, and adapting to technological or social change. Woody's arc mirrors anyone facing competition from newer talent, while Buzz illustrates how self-worth depends on meaningful relationships rather than grand illusions. Both grow stronger through humility and mutual respect."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For B2 IELTS candidates, the film supplies memorable examples for Speaking Part 2 prompts about memorable films, childhood keepsakes, or resolved conflicts. In Writing Task 2, its themes enrich arguments on workplace cooperation, welcoming newcomers, and balancing healthy ambition with empathy."
+            }
+          ]
+        }
+      ]
+    },
+    "C1": {
+      "taglineEn": "The 1995 computer-animated milestone that elevated toy-box comedy into a perceptive study of obsolescence, identity, and earned solidarity.",
+      "keyTakeaways": [
+        "John Lasseter's Toy Story inaugurated feature-length 3D animation, winning a Special Achievement Oscar and earning National Film Registry preservation.",
+        "Woody's hostility toward Buzz Lightyear dramatizes status anxiety—how fear of obsolescence can corrupt benevolent leadership into pettiness.",
+        "Exile outside Andy's bedroom dismantles hierarchical rivalry, compelling two contrasting archetypes to forge practical interdependence.",
+        "Buzz's disillusionment upon reading \"Made in Taiwan\" stages a surprisingly poignant existential crisis resolved through relational purpose.",
+        "Randy Newman's \"You've Got a Friend in Me\" crystallizes the screenplay's thesis that authentic worth lies in mutual loyalty rather than illusion."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Technological Milestone, Humanist Storytelling",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Released in 1995 under director John Lasseter, Pixar's Toy Story represents a watershed moment in modern cinema. As the world's first feature-length film produced entirely via computer animation, it garnered a Special Achievement Academy Award, three Oscar nominations, and eventual induction into the U.S. National Film Registry. Yet its enduring stature derives less from pioneering CGI surfaces than from razor-sharp comedic timing and emotional authenticity."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Rooted in a timeless juvenile premise—that toys lead secret civic lives once humans depart—the film constructs a miniature society inside Andy's bedroom. Presiding over this community is Woody, a pull-string cowboy doll whose authority rests upon his status as Andy's undisputed favorite. That benign equilibrium, however, proves fragile the instant novelty enters the room."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Status Anxiety and the Arrival of Modernity",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Andy's birthday introduces Buzz Lightyear, a high-tech space ranger complete with retractable wings, strobe illumination, and synthesized sound effects. Almost overnight, cowboy iconography yields to futuristic space motifs across Andy's walls, while the bedroom community gravitates toward Buzz's charismatic sheen. Threatened by sudden obsolescence, Woody experiences acute status anxiety."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "The comedy sharpens because Buzz remains utterly oblivious to his own commercial nature, earnestly inhabiting the persona of an intergalactic defender. Instead of gently orienting his deluded guest, Woody allows insecurity to fester into petty sabotage. Their friction deftly juxtaposes nostalgic craftsmanship against sleek consumer spectacle."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Exile and the Ethics of Appearance in Sid's Room",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Attempting to sideline Buzz prior to a Pizza Planet outing, Woody inadvertently sends his rival plunging out the window—triggering mutiny among the bedroom toys and stranding both adversaries at a highway gas station. Divorced from Andy's hierarchy, neither cowboy nor astronaut commands authority. Survival outside domestic order demands immediate cooperation."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Captivity deepens when Sid, the neighborhood sadist who dismembers and recombines playthings, carries them into his grim workshop. Amid shadowy shelves, Woody and Buzz confront grotesque hybrid figures initially resembling horror-film monstrosities. Yet the screenplay subverts visual prejudice: Sid's scarred \"mutants\" reveal extraordinary solidarity and quiet compassion."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Existential Disillusionment & Relational Meaning",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Toy Story achieves remarkable poignancy during Buzz's encounter with a television commercial hawking identical boxed replicas. Confronting the \"Made in Taiwan\" imprint stamped beneath his wrist panel, Buzz suffers a miniature existential collapse. His desperate attempt to prove he can fly ends in a shattered arm on the foyer floor, stripping away his grandiose delusion."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "In that bleak nadir, Woody discards envy and offers disarming candor. Admitting his own inadequacy, he persuades Buzz that being genuinely cherished by one child confers far deeper significance than fictional cosmic heroism. Reinvigorated by honest fellowship, the pair mobilizes Sid's assembled toys to stage a coordinated revolt on moving morning."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. \"Falling with Style\" and Shared Reconciliation",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "The kinetic chase after Andy's departing moving van transforms Buzz's earlier humiliation into shared triumph. Launching skyward via a remote-controlled car and an ignited bottle rocket, the two shed their mechanical burdens mid-air. Buzz deploys his plastic wings and glides unerringly into Andy's car, earning Woody's admiring reframing: \"This isn't flying. This is falling with style!\""
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Seeing both cherished figures side by side in the backseat, Andy smiles with uncomplicated joy. Woody has decisively overcome scarcity thinking, recognizing that a child's affection expands rather than diminishes when shared with a worthy companion."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Cultural Resonance & C1 IELTS Perspectives",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Beyond inaugurating Pixar's creative dominance, Toy Story endures because its emotional architecture speaks cleanly to adult anxieties as well as childhood wonder. Woody's struggle with displacement mirrors workplace rivalry and generational transition, while Buzz embodies the humility required to find meaning after grand illusions fade."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For C1 IELTS candidates, the film furnishes incisive, accessible illustrations for Writing Task 2 essays examining technological disruption, workplace collaboration, and psychological adaptation to change. Referencing Woody and Buzz allows speakers and writers to articulate how insecurity undermines community while empathy and shared purpose convert rivals into allies."
+            }
+          ]
+        }
+      ]
+    },
+    "C2": {
+      "taglineEn": "A watershed 1995 triumph of computer animation that disguises a searching meditation on obsolescence, disillusionment, and earned solidarity inside a toy-box comedy.",
+      "keyTakeaways": [
+        "John Lasseter's Toy Story inaugurated feature-length CGI filmmaking, earning a Special Achievement Oscar and National Film Registry canonization.",
+        "Woody's hostility toward Buzz Lightyear anatomizes status anxiety—illuminating how fear of replacement corrodes benevolent leadership into sabotage.",
+        "Exile beyond Andy's bedroom collapses hierarchical rivalry, forcing opposing archetypes to forge pragmatic interdependence.",
+        "Buzz's confrontation with \"Made in Taiwan\" stages a poignant existential awakening resolved not by grandeur, but by relational devotion.",
+        "Randy Newman's \"You've Got a Friend in Me\" distills the film's humanist thesis: authentic value resides in reciprocal loyalty rather than illusion."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Aesthetic Watershed and Domestic Cosmology",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Unveiled in 1995 under John Lasseter's direction, Pixar's Toy Story marks an epochal inflection point in cinematic form. As the first feature-length motion picture fabricated wholly through computer-generated imagery, it secured a Special Achievement Academy Award, three Oscar nominations, and subsequent preservation in the U.S. National Film Registry. Yet its durability rests far less upon digital novelty than upon taut dramaturgy and disarming emotional candor."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Animating the universal childhood conjecture that playthings inhabit an autonomous society once unobserved, the narrative establishes an orderly microcosm inside Andy's bedroom. Presiding benevolently over this hierarchy is Woody, a pull-string cowboy whose moral authority derives from Andy's singular affection. That tranquil stewardship proves brittle, however, the moment technological novelty breaches the threshold."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Status Anxiety and the Spectacle of the New",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Andy's birthday heralds the arrival of Buzz Lightyear, a sleek space ranger outfitted with retractable wings, luminous decals, and space-age bravado. Overnight, frontier iconography cedes bedroom real estate to celestial bedsheets, while the ensemble flocks toward Buzz's shiny charisma. Confronted with sudden irrelevance, Woody succumbs to acute status panic."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Dramatic irony intensifies because Buzz remains wholly estranged from his commodity status, inhabiting his fictional ranger ethos with solemn sincerity. Rather than guiding his deluded guest toward self-knowledge, Woody lets wounded pride curdle into petty subversion. Their antagonism slyly stages a clash between analog humility and high-gloss consumer seduction."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Wilderness Exile and Prejudicial Misreading",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Woody's clumsy scheme to sideline Buzz before a Pizza Planet excursion misfires catastrophically, pitching his rival through the window and stranding both adversaries at an anonymous highway station. Severed from Andy's domestic hierarchy, cowboy prestige and galactic rank alike evaporate into irrelevance. Survival in an indifferent outside world compels reluctant partnership."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Their ordeal deepens inside the macabre workshop of Sid, the neighborhood boy who dismembers and hybridizes playthings for sport. Within shadowed corners, Woody and Buzz recoil from stitched-together relics evoking Gothic monstrosities. Yet the screenplay deftly overturns superficial prejudice: Sid's scarred outcasts exhibit far greater solidarity and gentleness than Andy's panicked conformists."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Disillusionment and the Dignity of Being Loved",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Toy Story attains startling philosophical weight when Buzz stumbles upon a television commercial hawking identical mass-produced replicas. Discovering \"Made in Taiwan\" stamped inside his forearm triggers an existential unraveling. Attempting one defiant leap down the stairwell to refute his mortality as plastic, he crashes onto the linoleum—stripped of delusion and purpose alike."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "In that desolate reckoning, Woody sheds defensive vanity and speaks with unadorned truth. Confessing his own inadequacy, he persuades Buzz that being authentically cherished by a growing child imparts deeper significance than imaginary cosmic heroism. Reconstituted by candor, the duo orchestrates Sid's mutant chorus into a triumphant liberation just ahead of the moving van."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. \"Falling with Style\" and Redemptive Reconciliation",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "The kinetic pursuit of Andy's departing convoy redeems Buzz's earlier humiliation through joyful collaboration. Propelled skyward by a remote-controlled racer and an ignited rocket, both toys cast off mechanical constraint mid-flight. Unfurling his plastic wings to glide cleanly into the family car, Buzz prompts Woody's affectionate redefinition: \"This isn't flying. This is falling with style!\""
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Discovering his two favorites side by side in the backseat, Andy beams with effortless relief. Woody has transcended scarcity-driven jealousy, embracing the truth that love multiplies rather than divides when shared with an equal companion."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Enduring Stature and C2 IELTS Analytical Leverage",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Beyond inaugurating Pixar's golden era, Toy Story endures because its miniature allegory resonates powerfully with adult vulnerability. Woody's dread of displacement mirrors generational turnover and professional obsolescence, whereas Buzz's trajectory illuminates how self-acceptance flourishes when grandiose illusion yields to genuine connection."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For C2 IELTS discourse, the film yields incisive analogies for Writing Task 2 critiques of rapid technological displacement, organizational culture, and interpersonal trust. By tracing how competitive insecurity fractures community while candor and interdependence restore collective agency, candidates can ground abstract sociological claims in vivid, universally legible narrative."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

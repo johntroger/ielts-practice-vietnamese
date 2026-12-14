@@ -1,0 +1,486 @@
+{
+  "slug": "coco",
+  "baseLevel": "A2",
+  "levels": {
+    "A1": {
+      "taglineEn": "A young boy loves music. He visits a bright spirit world and learns about his family.",
+      "keyTakeaways": [
+        "Coco won two Oscars and other big film prizes.",
+        "Miguel loves the guitar, but his family says no to music.",
+        "People in the spirit world live when their families remember them.",
+        "The song 'Remember Me' is a father's love song for his girl.",
+        "Family love and personal dreams can live together."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. A Boy Who Loves Music",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Coco is a warm film about a boy named Miguel. He lives in a small town in Mexico. His family makes shoes, and they forbid all music at home."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Long ago, Miguel's great-great-grandfather left home to play music. He never came back. Today, Miguel still plays the guitar in secret and wants to sing."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. The Day of the Dead",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "The story happens on a special Mexican holiday. Families put photos and candles on a table for dead relatives. Orange flowers show the spirits the way home."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Miguel fights with his grandma and runs away. He takes an old guitar and enters the Land of the Dead. He needs a family blessing to go back home."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Meeting Héctor and Learning the Truth",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "In the spirit city, Miguel meets a kind skeleton named Héctor. Héctor is fading away because nobody remembers him. They look for a famous singer named Ernesto."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Soon, Miguel learns a big secret. Ernesto stole Héctor's songs and stopped him from going home. Héctor is Miguel's real great-great-grandfather."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. The Real Meaning of the Song",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Miguel knew 'Remember Me' as a loud TV song. Now he learns Héctor wrote it for his little girl Coco. It was a soft bedtime song full of love."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Mama Imelda hears the truth and forgives Héctor. She gives Miguel her blessing to go home. She sees that love is stronger than old anger."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Singing for Mama Coco",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Miguel runs back home before morning. Old Mama Coco cannot speak well and forgets many things. Miguel sits by her chair and sings 'Remember Me.'"
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Mama Coco smiles and starts to sing with him. She opens a drawer and finds Héctor's old photo. Miguel saves Héctor and brings peace to his family."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Family Love and A1 English Ideas",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "One year later, music returns to the house. Miguel plays the guitar for his baby sister while the family smiles. The film shows that family and dreams both matter."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For A1 learners, Coco gives easy words about family, music, and holidays. You can talk about your hobbies and how you remember old relatives."
+            }
+          ]
+        }
+      ]
+    },
+    "B1": {
+      "taglineEn": "Driven by a passion for music, a young Mexican boy crosses into the spirit world and uncovers the truth about his family's past.",
+      "keyTakeaways": [
+        "Coco earned two Academy Awards, a BAFTA, and a Golden Globe while honoring Mexican cultural traditions.",
+        "Although his family has banned music for generations, Miguel secretly teaches himself to play guitar.",
+        "In the Land of the Dead, ancestors continue to exist only as long as living relatives remember them.",
+        "The hit song 'Remember Me' turns out to be a gentle lullaby written by a devoted father for his young daughter.",
+        "The film demonstrates that following personal ambitions does not require abandoning family roots."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. A Secret Passion in a Music-Free Home",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Winner of two Academy Awards, Coco tells the moving story of Miguel, a twelve-year-old boy raised in a traditional Mexican town. His family takes great pride in their shoemaking business, which has supported them for decades. However, an absolute rule governs their home: music is strictly forbidden."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Generations earlier, Miguel's great-great-grandfather left his wife and young daughter Coco to pursue fame as a musician and never returned. Consequently, the family blamed music for breaking their home apart. Nevertheless, Miguel hides in the attic to practice guitar and dreams of performing."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Across the Marigold Bridge",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "The story unfolds during Día de los Muertos, a Mexican celebration honoring relatives who have passed away. Families arrange photographs, candles, and favorite meals on an altar so departed loved ones can visit. Bright marigold petals form a glowing path guiding spirits back to their homes."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Following a heated argument with his grandmother, Miguel runs away and takes a famous guitar from a local memorial. Suddenly, he crosses into the magical Land of the Dead, a vibrant city filled with music and skeletal citizens. To return to the living world before dawn, he must receive a blessing from an ancestor."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Uncovering Héctor's Hidden Story",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "During his journey, Miguel meets Héctor, a clever yet lonely skeleton who is gradually fading because nobody alive displays his photograph. Héctor agrees to help Miguel reach Ernesto de la Cruz, a celebrated singer whom Miguel mistakenly believes to be his great-great-grandfather. Together, they enter a talent contest to gain entry to Ernesto's mansion."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Before long, Miguel uncovers a painful betrayal that reshapes everything he thought he knew. Ernesto did not write his famous songs; instead, he stole Héctor's melodies and prevented him from returning to little Coco. Héctor is Miguel's true ancestor, a loving father who died while trying to come home."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. The True Heart of 'Remember Me'",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Previously, Miguel knew 'Remember Me' only as a flashy, upbeat performance designed for huge crowds. When he learns the truth, he realizes Héctor composed it as a quiet, tender lullaby before leaving on tour. Although the melody stays identical, its meaning shifts completely from selfish fame to parental love."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Upon hearing what actually happened, Miguel's great-great-grandmother Imelda lets go of decades of resentment and forgives Héctor. She offers Miguel her blessing without demanding that he abandon his guitar. She finally understands that forgiveness and music can heal rather than divide her family."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Awakening Mama Coco's Memory",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Racing back to the living world moments before sunrise, Miguel rushes to his elderly great-grandmother, Mama Coco. Because of her advanced age, she rarely speaks and struggles to recognize anyone, while Héctor begins to vanish in the spirit world. Desperate to help, Miguel picks up his guitar and softly plays 'Remember Me.'"
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Gradually, recognition returns to Mama Coco's eyes, and she joins Miguel in singing her father's melody. She opens a bedside drawer to reveal Héctor's torn photograph and treasured letters she kept for years. By restoring his memory to the family altar, Miguel saves Héctor and unites generations."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Tradition, Dreams & B1 IELTS Themes",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "A year later, joyful music echoes through the family workshop once again as Miguel plays for his little sister. Beside the altar, Héctor's restored photograph stands proudly alongside his loved ones. Ultimately, Coco proves that respecting cultural heritage and pursuing individual talents can support one another."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For B1 IELTS learners, Coco provides strong examples for topics such as family conflict, cultural festivals, and career choices. You can practice discussing how young people balance personal ambitions with parental expectations in modern society."
+            }
+          ]
+        }
+      ]
+    },
+    "B2": {
+      "taglineEn": "Through a fantastical journey into the Land of the Dead, a young Mexican musician reconciles personal ambition with generational memory.",
+      "keyTakeaways": [
+        "Garnering two Academy Awards, a BAFTA, and a Golden Globe, Coco pairs vibrant animation with respectful cultural storytelling.",
+        "Miguel's passion for guitar collides with an inherited family trauma that led his relatives to prohibit music for generations.",
+        "The film portrays collective memory as the vital thread sustaining ancestors' identities across generations.",
+        "Reinterpreting 'Remember Me' exposes the stark contrast between commercial exploitation and intimate paternal devotion.",
+        "True fulfillment emerges when individual self-expression harmonizes with empathy and respect for one's roots."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Generational Trauma vs. Artistic Identity",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Awarded two Oscars for Best Animated Feature and Best Original Song, Coco explores the tension between inherited duty and personal calling through twelve-year-old Miguel. Raised in a close-knit Mexican shoemaking family, he is expected to carry on a proud craft. Yet beneath that warmth lies an uncompromising household ban on music."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "This prohibition stems from a painful family wound: Miguel's great-great-grandfather departed to pursue stardom and never returned to his wife and young daughter, Coco. Over generations, grief hardened into an absolute rule equating music with abandonment. Nevertheless, Miguel retreats to a hidden attic shrine, secretly teaching himself guitar and longing for creative freedom."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Rituals of Remembrance and the Spirit Realm",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "The narrative unfolds during Día de los Muertos, a Mexican tradition that transforms mourning into communal celebration. Families construct vibrant altars adorned with candles, cherished foods, and photographs so departed relatives remain present in household life. Paths of marigold petals symbolically bridge the divide between the living and the dead."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "After a bitter confrontation over his secret instrument, Miguel impulsively takes a legendary guitar from a mausoleum and crosses into the Land of the Dead. This dazzling metropolis mirrors human society, complete with bureaucracy, class divides, and artistic celebration. To return before sunrise, Miguel must secure a conditional blessing from an ancestor."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Deconstructing Fame and Uncovering Betrayal",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Searching for his presumed ancestor—the celebrated star Ernesto de la Cruz—Miguel teams up with Héctor, a witty yet vulnerable spirit nearing total oblivion because no living relative remembers him. Their partnership highlights a central rule of this world: fame among strangers cannot replace genuine remembrance by family. As they navigate contests and barriers, Héctor's quiet decency stands out."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "The turning point arrives when Miguel uncovers Ernesto's carefully concealed crime. Far from being a heroic pioneer, Ernesto poisoned Héctor, stole his compositions, and robbed him of the chance to reunite with his daughter. In reality, Héctor was Miguel's true ancestor—a devoted father silenced before he could come home."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Artistic Integrity in 'Remember Me'",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "One of the film's sharpest insights lies in how 'Remember Me' transforms across contexts. Previously, Miguel knew it solely as Ernesto's theatrical stadium anthem celebrating ego and spectacle. Upon discovering its origin as Héctor's quiet bedtime lullaby for Coco, the exact same notes reveal how commercialization can distort intimate art."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Confronted with this truth, Imelda relinquishes decades of bitterness and reconciles with Héctor. Crucially, she grants Miguel an unconditional blessing, recognizing that his musical gift does not threaten family loyalty. Letting go of rigid fear allows love to repair what misunderstanding had fractured."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Memory as Salvation Before Dawn",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Returning to the living world moments before dawn, Miguel faces a race against time as Héctor begins to dissolve. Mama Coco, now frail and silent with advanced dementia, holds the final living link to her father's existence. Setting aside hesitation, Miguel plays 'Remember Me' gently beside her chair."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "The familiar lullaby pierces through decades of fading memory, prompting Mama Coco to sing softly and recall her father's affection. She retrieves Héctor's hidden letters and torn portrait, restoring his place on the family ofrenda. Through art and empathy, Miguel preserves his ancestor's legacy and heals generational grief."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. B2 IELTS Angles: Heritage, Identity & Success",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "A year later, the courtyard resonates with music as Miguel performs for his baby sister beneath Héctor's restored portrait. Rather than forcing a false choice between personal ambition and cultural duty, Coco demonstrates that authentic success honors the sacrifices of preceding generations. Remembrance becomes an active bond linking past, present, and future."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For B2 IELTS candidates, Coco provides nuanced material for essays on preserving intangible cultural heritage, resolving intergenerational conflict, and distinguishing genuine achievement from superficial celebrity."
+            }
+          ]
+        }
+      ]
+    },
+    "C1": {
+      "taglineEn": "Bridging vibrant folklore and psychological realism, Coco examines how collective remembrance rescues personal identity from erasure and historical distortion.",
+      "keyTakeaways": [
+        "Acclaimed with two Oscars, a BAFTA, and a Golden Globe, Coco weaves Mexican mortuary traditions into an emotionally resonant study of memory.",
+        "The household prohibition on music illustrates how unexamined generational trauma can harden into rigid cultural orthodoxy.",
+        "The Land of the Dead dramatizes remembrance as an existential lifeline, contrasting intimate familial devotion with hollow public celebrity.",
+        "Recontextualizing 'Remember Me' exposes the tension between authentic artistic expression and exploitative commercial spectacle.",
+        "True reconciliation emerges when self-actualization is grounded in empathy, historical truth, and ancestral continuity."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Inherited Trauma and Suppressed Vocation",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Recipient of two Academy Awards, Coco frames a deceptively simple coming-of-age premise around the conflict between familial obligation and artistic vocation. Raised within a proud Mexican shoemaking lineage, twelve-year-old Miguel confronts an ironclad domestic taboo against music. What appears at first as stubborn conservatism gradually reveals itself as a protective scar born of abandonment."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Generations earlier, the departure of Miguel's great-great-grandfather left his wife Imelda to reconstruct both livelihood and dignity alone. In response, the family codified music itself as betrayal, conflating creative pursuit with emotional desertion. Yet Miguel's clandestine attic practice signals an irrepressible need for self-expression that tradition alone cannot contain."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Liminal Space and the Architecture of Remembrance",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Set against Día de los Muertos, the film refuses to treat death as mere morbid finality, instead depicting ritual remembrance as an ongoing dialogue across generations. By placing photographs and cherished offerings upon the ofrenda, living descendants actively sustain their predecessors' social presence. Luminous marigold petals literalize this bridge between earthly affection and spiritual survival."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Following an explosive confrontation with his grandmother, Miguel's impulsive appropriation of a museum guitar propels him across that threshold into the Land of the Dead. Rather than an abstract afterlife, this vertical metropolis reproduces earthly hierarchies, spectacles, and anxieties. Securing an ancestral blessing before dawn becomes Miguel's urgent mechanism for resolving both physical exile and emotional alienation."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Fraudulent Fame vs. Forgotten Authenticity",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "As Miguel pursues the flamboyant idol Ernesto de la Cruz, his alliance with Héctor introduces a poignant meditation on legacy. Marginalized within the afterlife and approaching 'final death' because no living relative recalls him, Héctor embodies the fragility of unrecorded lives. Meanwhile, Ernesto's gilded monumentality exemplifies how curated celebrity frequently eclipses quiet integrity."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "The revelation of Ernesto's treachery shatters Miguel's naive hero worship: Ernesto murdered Héctor, appropriated his catalog, and fabricated a persona built on stolen sentiment. Recognizing Héctor as his genuine ancestor forces Miguel to revise his understanding of both history and aspiration. Devotion, not applause, emerges as the true measure of artistic worth."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Semiotic Inversion in 'Remember Me'",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Structurally, the film pivots on its bold recontextualization of 'Remember Me' from brassy commercial anthem to fragile paternal lullaby. Stripped of orchestral spectacle and performed tenderly for a child, the identical lyric acquires profound emotional urgency—an intimate plea against separation. This tonal inversion underscores how mass media can commodify deeply personal expressions until their original sincerity is obscured."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Confronting the truth of Héctor's aborted homecoming enables Imelda to dismantle decades of righteous bitterness. By offering Miguel an unconditional blessing, she separates the medium of music from the wound of deceit. Forgiveness thus functions not as passive forgetting, but as a conscious realignment of family memory around truth."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Music as Mnemonic Rescue",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Returning at daybreak, Miguel confronts the quiet tragedy of cognitive decline: Mama Coco's fading memory threatens to erase Héctor permanently. Reasoning and urgency fail where verbal persuasion cannot penetrate silence. Turning to the guitar, Miguel invokes melody as a sensory key capable of bypassing decades of isolation."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "When Mama Coco softly joins the chorus, music performs an act of cultural and familial restoration. Retrieving Héctor's torn photograph and preserved letters reintegrates an unjustly erased patriarch into the household narrative. In preserving her father's memory, Coco simultaneously reconciles three generations of grief."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. C1 Critical Perspectives: Memory, Ethics & Continuity",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "By its epilogue, the Rivera courtyard integrates shoemaking craft with musical joy, refusing the binary between duty and desire. Coco ultimately argues that individual flourishing attains lasting resonance only when anchored in honest solidarity with those who came before. Memory is portrayed not as nostalgic stasis, but as an ethical commitment."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "At the C1 level, the film enriches analytical arguments concerning intangible cultural heritage, the ethics of artistic authorship, and the psychological interplay between intergenerational trauma and reconciliation."
+            }
+          ]
+        }
+      ]
+    },
+    "C2": {
+      "taglineEn": "A luminous allegory of mnemonic survival, Coco interrogates how inherited grief, commercial mythmaking, and filial devotion contest the custody of family history.",
+      "keyTakeaways": [
+        "Honored with two Oscars, a BAFTA, and a Golden Globe, Coco elevates animated cinema into a nuanced meditation on mortality and cultural continuity.",
+        "The Rivera family's prohibition on music exemplifies how unexamined bereavement ossifies into intergenerational dogma.",
+        "Through the ontology of the Land of the Dead, remembrance operates as an ethical imperative rather than passive nostalgia.",
+        "The dual life of 'Remember Me' exposes the gulf between market-driven spectacle and the irreducible intimacy of lyric authorship.",
+        "Authentic selfhood is forged neither by repudiating lineage nor by submitting blindly to it, but by redeeming its silenced truths."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. The Orthodoxy of Wound and Clandestine Calling",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Lauded with dual Academy Awards, Coco constructs an intricate moral drama beneath the accessible surface of a twelve-year-old's musical longing. Within the Rivera household, artisan shoemaking represents not merely economic survival, but a fiercely policed covenant against betrayal. Miguel's clandestine devotion to the guitar collides with an ancestral decree whose emotional logic remains obscured by silence."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "That decree originated when Imelda's husband vanished in pursuit of musical renown, leaving bereavement to calcify into institutional taboo. Across successive generations, sorrow became indistinguishable from moral certainty, branding an entire art form as inherently destructive. Miguel's secret sanctuary in the attic thus signifies an irreconcilable rift between inherited trauma and emergent identity."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Ontologies of the Ofrenda and Spectral Citizenship",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Grounded in the cosmology of Día de los Muertos, the narrative reframes mortality through reciprocal obligation between the living and the dead. Far from severing relational ties, death inaugurates a fragile dependency in which ancestors endure solely within the custody of communal recollection. Petals of cempasúchil trace an illuminated conduit where ritual memory defies biological erasure."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Miguel's transgression—appropriating a mythic instrument after his grandmother shatters his own—propels him across that ontological border into a spectral metropolis. Yet this exuberant realm replicates earthly stratification: forgotten souls inhabit makeshift margins while gilded idols command perpetual adulation. Bound by sunrise to obtain an ancestral blessing, Miguel enters a negotiation over the very terms of belonging."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Mythic Usurpation and the Fragility of the Unsung",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "In contrasting Ernesto de la Cruz's monumental celebrity with Héctor's imminent dissolution, the screenplay mounts a searching critique of cultural mythmaking. Ernesto's immortality rests upon the anonymous devotion of millions who celebrate an illusion, whereas Héctor hovers on the brink of 'final death'—total ontological erasure—for want of a single living witness. Their juxtaposition distinguishes ephemeral spectacle from enduring kinship."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "The unearthing of Ernesto's homicide and intellectual theft precipitates a profound epistemic reckoning for Miguel. Stripped of his borrowed glamour, the idol stands exposed as a parasite who monetized another man's longing while condemning him to obscurity. Recognizing Héctor as his true progenitor realigns Miguel's ambition from narcissistic glory toward restorative justice."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Lyrical Palimpsest: Reclaiming 'Remember Me'",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Few animated sequences achieve the formal economy with which Coco reclaims 'Remember Me' from bombastic parody into aching intimacy. Divorced from brassy choreography and restored to its genesis as a father's lullaby for his infant daughter, the song undergoes a total semiotic inversion. What mass culture flattened into bravado reveals itself as a tender talisman against inevitable absence."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Witnessing that truth dissolves Imelda's entrenched rancor, enabling an act of grace that transcends mere reconciliation. Her unconditional blessing liberates Miguel from the coercive choice between filial piety and creative fidelity. Truth, once spoken, transforms rigid prohibition into generous stewardship."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Acoustic Grace Against Oblivion",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "At dawn's edge, the metaphysical stakes contract into the quiet room of an elderly woman slipping beyond language. Mama Coco's dementia dramatizes the vulnerability of oral history when its final custodian nears silence. Where urgent pleading collapses against cognitive distance, Miguel's acoustic rendering of the lullaby reaches an older, pre-verbal register of attachment."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Her tentative voice joining the refrain accomplishes both spiritual rescue and archival restitution. By producing Héctor's severed portrait and carefully folded correspondence, Coco restores a maligned father to his rightful lineage. Art here ceases to be escapism, functioning instead as an instrument of historical repair."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. C2 Synthesis: Cultural Stewardship & Moral Imagination",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "The closing celebration beneath Héctor's restored likeness achieves a rare synthesis of continuity and renewal. Coco posits that true inheritance is neither passive obedience nor iconoclastic rebellion, but an ongoing stewardship that honors ancestral truth without imprisoning future generations. Memory, purified of bitterness, becomes the soil in which new voices flourish."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For C2 discourse, the film furnishes compelling philosophical resonance across debates on intangible heritage, the ethics of authorship, and the redemptive power of collective remembrance."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

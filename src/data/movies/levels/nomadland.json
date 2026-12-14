@@ -1,0 +1,486 @@
+{
+  "slug": "nomadland",
+  "baseLevel": "C1",
+  "levels": {
+    "A1": {
+      "taglineEn": "A quiet story about a woman who lives in a van and finds a new kind of home on the road.",
+      "keyTakeaways": [
+        "Chloe Zhao became the first woman of color to win the Oscar for Best Director.",
+        "Real van travelers act beside Frances McDormand in this true-feeling story.",
+        "Fern says she has no fixed house, yet she still has a real sense of home.",
+        "Soft natural light shows big open skies and hard seasonal work.",
+        "Travelers say 'See you down the road' instead of saying a sad goodbye."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. When a Town Closes Down",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "In 2011, a big factory closed in a small town in Nevada. Everyone lost their jobs, and the town soon became empty. A widow named Fern packs her small things into a white van and drives west."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Nomadland won three big Oscars and the top prize in Venice. It tells the story of older workers who cannot pay high house prices. On the road, they meet each other and build a kind group."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. No House, Still a Home",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "In a store, a young girl hears that Fern has no home. Fern smiles and gently fixes the girl's mistake. She says she has no house, not no home."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Fern is strong and chooses her own path. Friends invite her to sleep in warm, quiet houses. Inside four walls, she feels trapped, so she goes back to her van."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Real Travelers on Screen",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "This movie mixes real life with story writing. Most people Fern meets on the road really live in vans. They share their true life stories on camera."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "An older woman named Swankie talks about seeing pretty birds in Alaska. She speaks calmly even though she is very sick. Frances McDormand listens with real care and respect."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Pretty Skies and Hard Work",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "The movie team used natural light at sunrise and sunset. We see wide deserts, tall rocks, and long blue roads. Fern looks very small yet free under the huge sky."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Life on the road is not just a holiday. Fern works hard in big warehouses, cleans parks, and fixes broken tires in the rain. The film shows both hard work and quiet beauty."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. 'See You Down the Road'",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "A kind leader named Bob Wells talks to Fern near a campfire. He shares the sad memory of losing his young son. He explains that road friends never say final goodbyes."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Later, Fern visits her empty old house one last time. She sells her old boxes and walks toward the open desert. She feels ready for peace and a new start."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Why This Film Helps IELTS Learners",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Many people watched Nomadland during quiet pandemic lockdowns. It made viewers think about work, safety, and family. People everywhere connected with Fern's search for peace."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "Students can use this movie for English writing and speaking tests. It gives clear examples about high housing costs, older workers, and helping others. It teaches us what 'home' truly means."
+            }
+          ]
+        }
+      ]
+    },
+    "A2": {
+      "taglineEn": "Mixing real-life road travelers with poetic pictures, this Oscar-winning film asks what 'home' really means in modern America.",
+      "keyTakeaways": [
+        "Chloe Zhao became the first woman of color to win the Oscar for Best Director, uniting top awards from Venice, BAFTA, and Hollywood.",
+        "By casting real van-dwellers alongside Frances McDormand, the film blends documentary truth with gentle storytelling.",
+        "Fern explains that she is 'houseless' rather than 'homeless,' showing pride and independence despite money troubles.",
+        "Sunset and sunrise filming sets hard seasonal work against the huge, timeless beauty of the American West.",
+        "The road farewell 'See you down the road' turns sadness and change into a warm promise of connection."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. When a Whole Town Disappears",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Nomadland begins with a simple true fact: in 2011, a large factory in Empire, Nevada closed down, and six months later the town lost its postal code. Out of that real economic loss comes Fern, played by Frances McDormand, who won her third Best Actress Oscar. She is a widow in her sixties who packs her few keepsakes into a white van named Vanguard and drives across western America."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Winning the Venice Golden Lion, four BAFTAs, and three Oscars, the movie looks closely at older workers who rarely appear in big films. Because regular houses became too expensive, many older people began living in vans. Together on the open road, they form a caring community."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. 'Houseless, Not Homeless'",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Early in the story, Fern meets a former student's daughter inside a supermarket. The girl whispers kindly that she heard Fern is homeless, yet Fern gently corrects her. She explains that she is not homeless—she is simply 'houseless,' and those two words do not mean the same thing."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Instead of showing Fern as helpless, director Chloe Zhao respects her strong independence. Both her sister and a kind friend named Dave invite her to stay in comfortable suburban houses. However, Fern feels restless indoors because losing her husband changed how she feels about fixed walls and possessions."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Real Travelers on the Screen",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Adapted from Jessica Bruder's real-life book, Nomadland feels deeply honest because of how it was cast. Besides Frances McDormand and David Strathairn, almost everyone Fern meets is a real van traveler playing themselves. People like Linda May, Swankie, and organizer Bob Wells bring genuine wisdom to the screen."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "In one unforgettable scene, seventy-five-year-old Swankie calmly remembers paddling a kayak under flying swallows in Alaska before her illness worsens. The camera simply listens without rushing or adding fake drama. McDormand matches these real people with natural warmth and zero showy acting."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Natural Light and Seasonal Work",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "The camera crew filmed mainly during the brief soft light right before sunrise and right after sunset. Against South Dakota's rocky hills, California's coast, and Nebraska's flat highways, Fern's small van looks both tiny and free. The vast American landscape gives the movie a peaceful, poetic mood."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "At the same time, the story never hides how hard life on the road can be. Fern earns money by packing boxes in huge warehouses, cleaning park restrooms, and fixing flat tires in freezing rain. Chloe Zhao neither makes poverty look like a fun holiday nor turns workers into sad numbers."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. 'See You Down the Road'",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "In the movie's most touching scene, Fern sits beside Bob Wells as he speaks about losing his young son. He explains why road travelers never use final goodbyes with each other. Instead, they say, 'I'll see you down the road,' trusting that friends live on through memory and future meetings."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Comforted by that gentle idea, Fern finally returns to her empty house in Empire one last time. She lets go of her stored furniture and walks out the back door toward the wide desert. She is no longer running away from sorrow; she is choosing her own open future."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Global Impact and Useful IELTS Topics",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Released during worldwide pandemic lockdowns, Nomadland spoke powerfully to audiences everywhere. Millions of viewers were already asking big questions about jobs, safety, and what truly makes a home. Its quiet honesty touched people across many cultures."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For IELTS students, Nomadland provides great examples for writing and speaking tasks. You can mention it when discussing expensive housing, older workers, short-term jobs, and simple living versus buying too many things. It also shows how communities support each other during tough economic changes."
+            }
+          ]
+        }
+      ]
+    },
+    "B1": {
+      "taglineEn": "Blending real-life van travelers with poetic realism, Chloe Zhao's award-winning drama rethinks what 'home' means after economic loss.",
+      "keyTakeaways": [
+        "Chloe Zhao became the first woman of color to win Best Director at the Oscars, adding to victories at Venice and BAFTA.",
+        "Casting real modern nomads alongside Frances McDormand blurs the boundary between documentary truth and fictional film.",
+        "Fern's distinction between being 'houseless' and 'homeless' emphasizes personal dignity and self-respect after losing her town.",
+        "Natural golden-hour cinematography contrasts insecure seasonal jobs with the vast, timeless landscapes of the American West.",
+        "The travelers' greeting—'See you down the road'—turns grief and constant change into a comforting philosophy of connection."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. When a Zip Code Vanishes",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Nomadland opens with a stark real-life caption: in 2011, the US Gypsum factory in Empire, Nevada shut down after eighty-eight years, and within six months the town's postal code was canceled. Out of this real economic collapse steps Fern, played by Frances McDormand in her third Best Actress Oscar role. Now a widow in her sixties, Fern packs her remaining keepsakes into a white cargo van and sets off across western America."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Winning the Venice Golden Lion, four BAFTAs, and three Academy Awards, the movie spotlights a group rarely shown in mainstream cinema. Older workers priced out of traditional housing must adapt to life on wheels. Along open highways, however, they build a supportive community of fellow travelers."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. 'Houseless, Not Homeless': Redefining Belonging",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Early in the story, Fern runs into a former student's daughter in a supermarket aisle, and the girl whispers that her mother heard Fern is homeless. Fern corrects her gently yet firmly: 'I'm not homeless. I'm just houseless.' That single sentence establishes the film's quiet respect for personal choice."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Rather than treating Fern as a helpless victim of poverty, Chloe Zhao honors her strong independence. Even when invited by her sister or her kind friend Dave to settle into comfortable suburban homes, Fern feels uneasy indoors. Grief and loss have permanently changed her relationship with fixed walls and material possessions."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Real Nomads on Screen",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Adapted from Jessica Bruder's investigative book, Nomadland achieves remarkable emotional honesty through its casting method. Aside from Frances McDormand and David Strathairn, nearly everyone Fern encounters—including Linda May, Swankie, and organizer Bob Wells—is a real van-dweller playing a version of themselves."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "When seventy-five-year-old Swankie calmly describes kayaking beneath flying swallows in Alaska before her terminal illness takes her, the camera simply listens. McDormand blends into these unscripted moments without theatrical vanity. As a result, real human resilience shines through naturally."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Natural Light and the Realities of Seasonal Labor",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Cinematographer Joshua James Richards shot mostly during 'magic hour,' the brief natural light just before sunrise and after sunset. Framed against South Dakota's Badlands, California's rugged coast, and Nebraska's endless highways, Fern's small figure appears both humble and remarkably free."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Yet this visual beauty stands in clear contrast to the harsh demands of short-term work. Fern survives by scanning packages in huge warehouses, scrubbing campground restrooms, and fixing blown tires in freezing rain. Zhao refuses either to romanticize poverty or to reduce workers to empty economic statistics."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. 'See You Down the Road': Making Peace with Loss",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "In the movie's most moving scene, Fern sits beside Bob Wells as he shares the pain of losing his young son and explains why nomads never say final goodbyes. 'I just say, \"I'll see you down the road.\" And I do,' Bob tells her softly. Refusing permanent farewells transforms sorrow and change into quiet continuity."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Guided by that perspective, Fern finally visits the empty shell of her former house in Empire, steps out the back door toward the vast desert horizon, and gives up her storage unit. She is no longer running away from grief. Instead, she is choosing her own path forward."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Cultural Resonance and IELTS Discussion Angles",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Released during widespread pandemic isolation, Nomadland struck a deep chord with viewers around the globe. At a moment when millions were rethinking work, financial security, and family connection, Fern's quiet journey felt unexpectedly personal and timely."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For IELTS Writing and Speaking candidates, Nomadland offers compelling examples for essays on housing affordability, aging populations, temporary gig work, and minimalism versus materialism. Discussing how mutual support helps people endure economic change adds depth to any argument."
+            }
+          ]
+        }
+      ]
+    },
+    "B2": {
+      "taglineEn": "Uniting real-life modern nomads with poetic realism, Chloe Zhao's Oscar and Venice Golden Lion winner reimagines what 'home' means in post-recession America.",
+      "keyTakeaways": [
+        "Chloe Zhao became the first woman of color to win Best Director at the Oscars, adding to major victories at Venice and BAFTA.",
+        "Casting real van-dwellers alongside Frances McDormand dissolves the traditional boundary between documentary truth and lyrical fiction.",
+        "Fern's distinction—'I'm not homeless, I'm just houseless'—frames economic displacement through dignity and personal agency.",
+        "Natural magic-hour cinematography sets insecure seasonal labor against the sweeping majesty of the American West.",
+        "The nomadic farewell 'See you down the road' turns grief and impermanence into a gentle philosophy of enduring connection."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. When a Zip Code Disappears",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Nomadland opens with a stark factual caption: in 2011, the US Gypsum plant in Empire, Nevada closed after eighty-eight years, and within six months the town's zip code was discontinued. From this real economic collapse emerges Fern—portrayed by Frances McDormand in her third Oscar-winning role—a widow in her sixties who packs her surviving keepsakes into a white cargo van and sets out across the American West."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Capturing the Venice Golden Lion, four BAFTAs, and three Academy Awards (including Best Picture and Best Director for Chloe Zhao), the film focuses on an overlooked demographic. Older workers priced out of conventional housing adapt by forging an unexpected, compassionate community along the open road."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. 'Houseless, Not Homeless': Redefining Belonging",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Early in the narrative, Fern crosses paths with a former student's daughter in a supermarket aisle who whispers sympathetically that Fern is homeless. Fern corrects her gently yet firmly: 'I'm not homeless. I'm just houseless. Not the same thing, right?' That brief exchange establishes the emotional philosophy guiding the entire movie."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Rather than portraying Fern as a passive victim of economic disruption, Zhao respects her fierce self-reliance. Even when invited by her sister or her gentle companion Dave to settle into comfortable suburban houses, Fern feels stifled indoors. Bereavement has fundamentally reshaped her relationship with walls, possessions, and rootedness."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Docufiction: Real Nomads on Screen",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Adapted from Jessica Bruder's investigative book, Nomadland achieves extraordinary authenticity through Chloe Zhao's docufiction technique. Aside from McDormand and David Strathairn, almost every individual Fern meets—including Linda May, Swankie, and organizer Bob Wells—is an actual van-dweller playing a version of themselves."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "When seventy-five-year-old Swankie calmly recalls kayaking beneath nesting swallows in Alaska before her terminal illness takes her, the camera simply listens without intrusion. McDormand matches these unguarded performances with complete humility, allowing genuine resilience to shine through."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Natural Light and the Poetry of the West",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Cinematographer Joshua James Richards filmed mainly during 'magic hour'—the fleeting minutes just before sunrise and after sunset—relying almost exclusively on natural light. Against South Dakota's Badlands, California's rocky coastline, and Nebraska's boundless highways, Fern's tiny silhouette feels simultaneously humble and liberated."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "This visual lyricism coexists in quiet tension with the realities of seasonal gig work: scanning parcels in massive fulfillment warehouses, scrubbing campsite restrooms, and repairing blown tires in freezing rain. Zhao refuses either to glamorize poverty or to flatten her characters into mere economic statistics."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. 'See You Down the Road': A Philosophy of Grief",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "In the movie's most affecting scene, Fern sits beside Bob Wells as he speaks openly about losing his young son and explains why nomads never say final goodbyes. 'I just say, \"I'll see you down the road.\" And I do,' Bob reflects softly. Rejecting permanent farewells reframes impermanence as ongoing human connection."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Guided by that quiet grace, Fern eventually returns to the empty shell of her old home in Empire, walks out the back door toward the open desert horizon, and relinquishes her storage unit. She is no longer fleeing sorrow; instead, she is deliberately choosing her own horizon."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Cultural Resonance and IELTS Discussion Angles",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Released during the height of global pandemic isolation, Nomadland resonated deeply with audiences worldwide who were reconsidering work, stability, and the genuine meaning of home."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For IELTS Writing and Speaking candidates, Nomadland supplies rich contemporary material for essays on housing affordability, aging workforces, the gig economy, minimalism versus materialism, and how communities sustain one another through economic transitions."
+            }
+          ]
+        }
+      ]
+    },
+    "C2": {
+      "taglineEn": "Interweaving real-life modern nomads with luminous social realism, Chloe Zhao's Venice Golden Lion and Oscar triumph reimagines belonging amid post-industrial displacement.",
+      "keyTakeaways": [
+        "Chloe Zhao became the first woman of color to capture the Best Director Oscar, uniting the Venice Golden Lion, BAFTA, and Academy Award.",
+        "By embedding Frances McDormand among actual van-dwellers, the film dissolves conventional boundaries between documentary witness and poetic narrative.",
+        "Fern's incisive distinction—'I'm not homeless, I'm just houseless'—reclaims agency and self-determination from the stigma of economic marginalization.",
+        "Magic-hour cinematography sets the precarity of seasonal gig labor against the indifferent, timeless grandeur of the American West.",
+        "The nomadic benediction 'See you down the road' transmutes private bereavement and impermanence into a quiet ethics of continuity."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. When a Zip Code Vanishes from the Map",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Nomadland opens with an austere factual epitaph: in 2011, the US Gypsum plant in Empire, Nevada ceased operations after eighty-eight years, and within six months the town's postal code was abolished. From that literal erasure of a company town emerges Fern—embodied by Frances McDormand in her third Academy Award-winning performance—a widow in her sixties who loads her remaining keepsakes into a white cargo van christened Vanguard and drives into the American West."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Sweeping the Venice Golden Lion, four BAFTAs, and three Oscars, Chloe Zhao's feature illuminates a demographic seldom granted cinematic interiority: aging laborers priced out of stationary housing who improvise solidarity and dignity along America's highways."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. 'Houseless, Not Homeless': Reclaiming Agency",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Early in her journey, Fern encounters a former student's daughter in a supermarket aisle who murmurs sympathetically that her mother calls Fern homeless. Fern corrects the assumption with gentle firmness: 'I'm not homeless. I'm just houseless. Not the same thing, right?' That lexical precision anchors the film's moral refusal of pity."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Far from casting Fern as a passive casualty of late-capitalist decline, Zhao honors her stubborn autonomy. Even when offered domestic sanctuary by her sister or by her tenderhearted friend Dave, Fern experiences suburban interiors as claustrophobic—having discovered that bereavement has permanently severed her attachment to fixed walls and accumulated property."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Docufiction: Lived Testimony on Screen",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Adapted from Jessica Bruder's investigative non-fiction, Nomadland attains rare emotional veracity through Zhao's disciplined docufiction method. Save for McDormand and David Strathairn, virtually every figure Fern encounters—including Linda May, Swankie, and community elder Bob Wells—is an actual van-dweller enacting their lived reality."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "When seventy-five-year-old Swankie serenely recalls kayaking beneath nesting swallows in Alaska before terminal illness overtakes her, the camera observes without melodramatic intrusion. McDormand meets this unguarded candor with complete self-effacement, allowing lived resilience to speak unadorned."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Magic Hour Light and the Precarity of Gig Labor",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Cinematographer Joshua James Richards photographed predominantly during magic hour—the fleeting twilight intervals framing dawn and dusk—relying almost wholly on ambient natural light. Against South Dakota's Badlands, California's jagged littoral, and Nebraska's infinite horizons, Fern's solitary silhouette appears simultaneously diminutive and sovereign."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Yet this lyrical spaciousness remains inextricably bound to the grinding precarity of seasonal labor: scanning parcels inside cavernous fulfillment warehouses, sanitizing campground washrooms, and changing ruptured tires in sleet. Zhao neither aestheticizes poverty nor diminishes her subjects into abstract socioeconomic victims."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. 'See You Down the Road': An Ethics of Impermanence",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "In the film's quiet emotional zenith, Fern sits beside Bob Wells as he recounts the death of his young son and articulates why nomads eschew final farewells. 'I just say, \"I'll see you down the road.\" And I do,' Bob murmurs softly, reframing transience as enduring continuity in memory and fellowship."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Sustained by that hard-won equanimity, Fern returns to the hollowed-out shell of her former house in Empire, steps through the rear doorway toward the limitless desert horizon, and relinquishes her stored belongings. She is no longer fleeing bereavement; she is consciously embracing an unmapped future."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. Cultural Resonance and High-Level IELTS Frameworks",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "Arriving amid pandemic-era solitude, Nomadland struck a profound chord among global audiences newly estranged from conventional notions of employment, permanence, and domestic security."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For advanced IELTS Writing and Speaking candidates, Zhao's work yields incisive evidence across debates concerning housing affordability, demographic aging, precarious gig-economy labor, anti-materialism, and how mutual aid sustains human dignity during structural economic upheaval."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

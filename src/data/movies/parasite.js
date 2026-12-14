@@ -15,7 +15,7 @@ export const PARASITE_MOVIE = {
   imdbRating: '8.5',
   category: 'Social Satire & Thriller',
   categoryVi: 'Châm biếm Xã hội & Giật gân',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C1',
   estimatedMinutes: 10,
   voice: 'en-US-AndrewNeural',
   

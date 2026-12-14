@@ -79,6 +79,8 @@ export default function MovieReviewStudioModal({
   const [showViTranslation, setShowViTranslation] = useState(false);
   const [highlightedEvidenceId, setHighlightedEvidenceId] = useState(null);
   const [speechParagraphIdx, setSpeechParagraphIdx] = useState(-1);
+  const [selectedReadingLevel, setSelectedReadingLevel] = useState(null);
+  const [compareLevel, setCompareLevel] = useState(null);
   const [toastMsg, setToastMsg] = useState('');
 
   // Persist progress helper
@@ -98,11 +100,34 @@ export default function MovieReviewStudioModal({
     });
   }, []);
 
+  const activeLevel = selectedReadingLevel || activeMovie?.cefrLevel || 'B1';
+  const isBaseLevel = !activeMovie || activeLevel === activeMovie.cefrLevel;
+
+  const activeChapters = useMemo(() => {
+    if (!activeMovie?.chapters) return [];
+    if (isBaseLevel || !activeMovie?.levels?.[activeLevel]?.chapters) {
+      return activeMovie.chapters;
+    }
+    const adaptedChs = activeMovie.levels[activeLevel].chapters;
+    return activeMovie.chapters.map((baseCh) => {
+      const adCh = adaptedChs.find((c) => c.id === baseCh.id);
+      if (!adCh) return baseCh;
+      return {
+        ...baseCh,
+        title: adCh.title || baseCh.title,
+        paragraphs: baseCh.paragraphs.map((baseP) => {
+          const adP = adCh.paragraphs?.find((p) => p.id === baseP.id);
+          return adP ? { ...baseP, en: adP.en } : baseP;
+        })
+      };
+    });
+  }, [activeMovie, isBaseLevel, activeLevel]);
+
   // Flatten paragraphs for continuous Web Speech narration
   const flatParagraphs = useMemo(() => {
-    if (!activeMovie?.chapters) return [];
+    if (!activeChapters.length) return [];
     const list = [];
-    for (const ch of activeMovie.chapters) {
+    for (const ch of activeChapters) {
       for (const p of ch.paragraphs || []) {
         list.push({
           id: p.id,
@@ -113,9 +138,9 @@ export default function MovieReviewStudioModal({
       }
     }
     return list;
-  }, [activeMovie]);
+  }, [activeChapters]);
 
-  const useR2Audio = Boolean(activeMovie?.audioUrl && !audioError);
+  const useR2Audio = Boolean(isBaseLevel && activeMovie?.audioUrl && !audioError);
 
   // Handle initial deep-link params (e.g. /movie-review?movie=parasite)
   useEffect(() => {
@@ -141,6 +166,8 @@ export default function MovieReviewStudioModal({
     setDuration(0);
     setHighlightedEvidenceId(null);
     setSpeechParagraphIdx(-1);
+    setSelectedReadingLevel(null);
+    setCompareLevel(null);
 
     if (!selectedSlug) {
       setActiveMovie(null);
@@ -420,6 +447,19 @@ export default function MovieReviewStudioModal({
     }
   }, [flatParagraphs, speakFromIndex]);
 
+  const handleSelectLevel = useCallback((nextLevel) => {
+    speechSessionRef.current += 1;
+    stopSpeech();
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    setIsPlaying(false);
+    setSpeechParagraphIdx(-1);
+    setSelectedReadingLevel(nextLevel);
+    if (compareLevel === nextLevel) {
+      setCompareLevel(null);
+    }
+  }, [compareLevel]);
   const handleChangeRate = useCallback((nextRate) => {
     setPlaybackRate(nextRate);
     if (!useR2Audio && isPlaying && speechParagraphIdx >= 0) {
@@ -473,7 +513,7 @@ export default function MovieReviewStudioModal({
   }, []);
 
   const cefrLevels = useMemo(() => {
-    const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C1–C2', 'C2'];
+    const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
     const set = new Set();
     MOVIE_CATALOG.forEach((m) => {
       if (m.cefrLevel) set.add(m.cefrLevel);
@@ -1217,7 +1257,11 @@ export default function MovieReviewStudioModal({
               <>
                 <MovieSyncedReader
                   movie={activeMovie}
-                  timings={activeMovie.timings}
+                  timings={isBaseLevel ? activeMovie.timings : null}
+                  activeLevel={activeLevel}
+                  compareLevel={compareLevel}
+                  onSelectLevel={handleSelectLevel}
+                  onChangeCompareLevel={setCompareLevel}
                   currentTime={currentTime}
                   isPlaying={isPlaying}
                   activeParagraphId={activeParagraphId}

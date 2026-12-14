@@ -13,8 +13,12 @@ import {
   Globe,
   Clock,
   Star,
-  Tag
+  Tag,
+  Columns2,
+  GraduationCap
 } from 'lucide-react';
+
+const ALL_CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 /**
  * Renders a paragraph with live word-by-word highlight when R2 timings are available,
@@ -134,6 +138,10 @@ function SyncedParagraphText({
 export default function MovieSyncedReader({
   movie,
   timings,
+  activeLevel,
+  compareLevel,
+  onSelectLevel,
+  onChangeCompareLevel,
   currentTime,
   isPlaying,
   activeParagraphId,
@@ -153,6 +161,67 @@ export default function MovieSyncedReader({
   const scrollContainerRef = useRef(null);
   const [userScrolledAway, setUserScrolledAway] = useState(false);
   const [expandedViMap, setExpandedViMap] = useState({});
+
+  const currentLevel = activeLevel || movie.cefrLevel;
+  const isBaseLevel = currentLevel === movie.cefrLevel;
+
+  const getLevelPayload = useCallback((lvl) => {
+    if (!lvl || lvl === movie.cefrLevel) {
+      return {
+        taglineEn: movie.taglineEn,
+        keyTakeaways: movie.keyTakeaways,
+        chapters: movie.chapters
+      };
+    }
+    const adapted = movie.levels?.[lvl];
+    if (!adapted) {
+      return {
+        taglineEn: movie.taglineEn,
+        keyTakeaways: movie.keyTakeaways,
+        chapters: movie.chapters
+      };
+    }
+    return {
+      taglineEn: adapted.taglineEn || movie.taglineEn,
+      keyTakeaways: Array.isArray(adapted.keyTakeaways)
+        ? adapted.keyTakeaways.map((txt, idx) =>
+            typeof txt === 'string'
+              ? { en: txt, vi: movie.keyTakeaways[idx]?.vi || '' }
+              : txt
+          )
+        : movie.keyTakeaways,
+      chapters: movie.chapters.map((baseCh) => {
+        const adCh = adapted.chapters?.find((c) => c.id === baseCh.id);
+        if (!adCh) return baseCh;
+        return {
+          ...baseCh,
+          title: adCh.title || baseCh.title,
+          paragraphs: baseCh.paragraphs.map((baseP) => {
+            const adP = adCh.paragraphs?.find((p) => p.id === baseP.id);
+            return adP ? { ...baseP, en: adP.en } : baseP;
+          })
+        };
+      })
+    };
+  }, [movie]);
+
+  const activeContent = useMemo(() => getLevelPayload(currentLevel), [getLevelPayload, currentLevel]);
+  const compareContent = useMemo(() => (compareLevel ? getLevelPayload(compareLevel) : null), [getLevelPayload, compareLevel]);
+
+  const compareParaMap = useMemo(() => {
+    if (!compareContent?.chapters) return {};
+    const map = {};
+    for (const ch of compareContent.chapters) {
+      for (const p of ch.paragraphs || []) {
+        map[p.id] = p.en;
+      }
+    }
+    return map;
+  }, [compareContent]);
+
+  const availableLevels = useMemo(() => {
+    return ALL_CEFR_LEVELS.filter((lvl) => lvl === movie.cefrLevel || Boolean(movie.levels?.[lvl]));
+  }, [movie]);
 
   const segmentByParagraphId = useMemo(() => {
     const map = {};
@@ -289,7 +358,7 @@ export default function MovieSyncedReader({
                 <span>{isEn ? movie.primaryAwardBadge : movie.primaryAwardBadgeVi}</span>
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">
-                CEFR {movie.cefrLevel}
+                CEFR {currentLevel}
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm">
                 <Star className="w-3 h-3 text-amber-300 fill-amber-300" />
@@ -321,7 +390,7 @@ export default function MovieSyncedReader({
             </div>
 
             <p className="text-sm text-white/85 italic border-l-2 border-amber-300/70 pl-3 pt-0.5">
-              {isEn ? movie.taglineEn : movie.taglineVi}
+              {isEn || !isBaseLevel ? activeContent.taglineEn : movie.taglineVi}
             </p>
 
             {/* IELTS Themes */}
@@ -343,6 +412,89 @@ export default function MovieSyncedReader({
             )}
           </div>
         </div>
+
+        {/* CEFR Level Switcher & Side-by-Side Compare Bar */}
+        {availableLevels.length > 1 && (
+          <div className={`rounded-2xl border p-3.5 sm:p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${cardClasses}`}>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider opacity-70 mr-1">
+                <GraduationCap className="w-3.5 h-3.5 text-rose-500" />
+                <span>{isEn ? 'Reading Level:' : 'Chọn cấp độ:'}</span>
+              </span>
+              {availableLevels.map((lvl) => {
+                const isSelected = currentLevel === lvl;
+                const isNative = lvl === movie.cefrLevel;
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => onSelectLevel?.(lvl)}
+                    title={
+                      isNative
+                        ? (isEn ? `${lvl} (Original Neural Audio + Word Sync)` : `${lvl} (Bản gốc có giọng Neural + chạy chữ)`)
+                        : (isEn ? `Switch text to CEFR ${lvl}` : `Đọc bản cấp độ ${lvl}`)
+                    }
+                    className={`px-2.5 py-1 rounded-lg text-xs font-extrabold border transition-all flex items-center gap-1 cursor-pointer ${
+                      isSelected
+                        ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+                        : 'border-current/15 hover:border-rose-400 opacity-85 hover:opacity-100'
+                    }`}
+                  >
+                    <span>{lvl}</span>
+                    {isNative && (
+                      <Volume2 className={`w-3 h-3 ${isSelected ? 'text-amber-200' : 'text-rose-500'}`} />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  if (compareLevel) {
+                    onChangeCompareLevel?.(null);
+                  } else {
+                    const fallback = currentLevel !== movie.cefrLevel
+                      ? movie.cefrLevel
+                      : (availableLevels.find((l) => l !== currentLevel) || 'A2');
+                    onChangeCompareLevel?.(fallback);
+                  }
+                }}
+                className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  compareLevel
+                    ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                    : 'border-current/15 hover:border-amber-400'
+                }`}
+              >
+                <Columns2 className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Compare' : 'So sánh'}</span>
+              </button>
+
+              {compareLevel && (
+                <select
+                  value={compareLevel}
+                  onChange={(e) => onChangeCompareLevel?.(e.target.value)}
+                  aria-label={isEn ? 'Compare with level' : 'So sánh với cấp độ'}
+                  className={`px-2.5 py-1.5 rounded-xl border text-xs font-extrabold outline-none cursor-pointer ${
+                    readerTheme === 'dark'
+                      ? 'bg-slate-800 border-slate-700 text-white'
+                      : 'bg-white border-slate-300 text-slate-800'
+                  }`}
+                >
+                  {availableLevels
+                    .filter((l) => l !== currentLevel)
+                    .map((lvl) => (
+                      <option key={lvl} value={lvl}>
+                        vs. {lvl}
+                      </option>
+                    ))}
+                </select>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* International Awards & Honors Showcase */}
         {Array.isArray(movie.awards) && movie.awards.length > 0 && (
@@ -383,7 +535,7 @@ export default function MovieSyncedReader({
             </h2>
           </div>
           <ul className="space-y-2.5">
-            {movie.keyTakeaways.map((tk, idx) => (
+            {activeContent.keyTakeaways.map((tk, idx) => (
               <li key={idx} className="flex items-start gap-2.5 text-sm">
                 <span className="w-5 h-5 rounded-full bg-rose-600/15 text-rose-600 dark:text-rose-400 text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">
                   {idx + 1}
@@ -401,7 +553,7 @@ export default function MovieSyncedReader({
 
         {/* Quick Section Jump Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-          {movie.chapters.map((ch, idx) => (
+          {activeContent.chapters.map((ch, idx) => (
             <button
               key={ch.id}
               type="button"
@@ -429,7 +581,7 @@ export default function MovieSyncedReader({
 
         {/* Chapters & Synced Paragraphs */}
         <div className="space-y-10">
-          {movie.chapters.map((chapter) => (
+          {activeContent.chapters.map((chapter) => (
             <section key={chapter.id} className="space-y-4">
               <div className="flex items-center justify-between gap-3 border-b border-current/10 pb-2.5">
                 <div>
@@ -518,16 +670,44 @@ export default function MovieSyncedReader({
                         )}
                       </div>
 
-                      <p className={`font-serif tracking-[0.005em] ${fontClass}`}>
-                        <SyncedParagraphText
-                          text={p.en}
-                          wordsTimings={seg?.words}
-                          isActive={isActive}
-                          currentTime={currentTime}
-                          readerTheme={readerTheme}
-                          onWordClick={(t) => onSeekToTime?.(t, true)}
-                        />
-                      </p>
+                      {compareLevel && compareParaMap[p.id] ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-1.5">
+                            <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-rose-600/15 text-rose-600 dark:text-rose-400">
+                              {currentLevel}
+                            </span>
+                            <p className={`font-serif tracking-[0.005em] ${fontClass}`}>
+                              <SyncedParagraphText
+                                text={p.en}
+                                wordsTimings={seg?.words}
+                                isActive={isActive}
+                                currentTime={currentTime}
+                                readerTheme={readerTheme}
+                                onWordClick={(t) => onSeekToTime?.(t, true)}
+                              />
+                            </p>
+                          </div>
+                          <div className="space-y-1.5 md:border-l md:border-current/15 md:pl-4 pt-3 md:pt-0 border-t md:border-t-0 border-current/15">
+                            <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-amber-500/20 text-amber-700 dark:text-amber-300">
+                              {compareLevel}
+                            </span>
+                            <p className={`font-serif tracking-[0.005em] opacity-90 ${fontClass}`}>
+                              {compareParaMap[p.id]}
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className={`font-serif tracking-[0.005em] ${fontClass}`}>
+                          <SyncedParagraphText
+                            text={p.en}
+                            wordsTimings={seg?.words}
+                            isActive={isActive}
+                            currentTime={currentTime}
+                            readerTheme={readerTheme}
+                            onWordClick={(t) => onSeekToTime?.(t, true)}
+                          />
+                        </p>
+                      )}
 
                       {p.highlightQuote && (
                         <div className="mt-4 pl-4 border-l-4 border-amber-500 py-1.5 flex items-start gap-2 italic text-sm font-semibold opacity-90">

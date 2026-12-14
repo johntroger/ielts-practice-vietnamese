@@ -1,0 +1,486 @@
+{
+  "slug": "forrest-gump",
+  "baseLevel": "B2",
+  "levels": {
+    "A1": {
+      "taglineEn": "A kind man with a simple heart lives an amazing life and helps many people.",
+      "keyTakeaways": [
+        "Forrest Gump won six Oscars, including Best Picture and Best Actor.",
+        "Forrest is not fast at school, but he is very kind and honest.",
+        "He runs fast, plays ping-pong, and helps his army friends.",
+        "He keeps his promise to Bubba and helps Lieutenant Dan smile again.",
+        "Forrest teaches us that love and kindness matter more than test scores."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. A Man on a Bus Bench",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Forrest Gump won six Oscars, including Best Picture. The film starts with a white feather in the wind. Forrest sits at a bus stop and tells his life story."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "As a boy, Forrest had weak legs and low school scores. Some children laughed at him. His loving mother told him he was just as good as anyone."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Running Fast and Staying Kind",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "On the school bus, a sweet girl named Jenny becomes Forrest's friend. Later, bad boys chase him on bikes. Forrest runs fast, breaks his leg braces, and joins a football team."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Forrest never tries to be famous. He plays ping-pong very well because he watches the ball carefully. He treats rich leaders and simple workers with the same kindness."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Good Friends in the Army",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Forrest joins the army and meets a kind friend named Bubba. Bubba wants to buy a shrimp boat one day. During a fight, Forrest runs into danger and saves many soldiers."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Sadly, Bubba dies in the war. Later, Forrest buys a shrimp boat to keep his promise. He invites his angry commander, Dan, to work with him and find peace."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Running Across the Country",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Forrest meets many famous people by chance over the years. Later, his mother dies and Jenny leaves him again. Forrest feels very sad and starts running."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "He runs across America for more than three years. Crowds follow him and look for a secret message. Forrest simply says he felt like running."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Meeting His Son",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Jenny writes a letter and asks Forrest to visit her. Forrest meets his young son, Little Forrest. He feels very proud when he hears his boy is smart."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Forrest marries Jenny and takes care of her when she gets sick. After she dies, he stands by her grave. He thinks life has both plans and lucky surprises."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. A1 English Ideas",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "At the end, Little Forrest gets on the school bus, and the white feather flies again. The movie shows that kindness and hard work make a good life."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For A1 learners, Forrest Gump gives easy words about friendship and family. You can talk about keeping promises and helping friends in hard times."
+            }
+          ]
+        }
+      ]
+    },
+    "A2": {
+      "taglineEn": "A gentle, honest man walks into big moments of history and changes people's lives through simple kindness.",
+      "keyTakeaways": [
+        "Forrest Gump won six Oscars, including Best Picture and Best Actor for Tom Hanks.",
+        "Although Forrest had leg braces and a low IQ, his mother taught him never to feel inferior.",
+        "The white feather shows how life mixes lucky accidents with our own choices.",
+        "Forrest's true loyalty helps Bubba's family and heals his injured friend Lieutenant Dan.",
+        "The famous line about a box of chocolates teaches us to face surprises with courage."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. A Feather and a Bus Stop Story",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Forrest Gump won six Academy Awards, including Best Picture and Best Actor for Tom Hanks. The story begins with a white feather floating down onto a man's muddy shoes at a bus stop. Wearing a clean shirt and holding a box of chocolates, Forrest starts telling strangers about his amazing life."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Forrest grew up in Alabama with a weak back and a low test score, so schools did not want him at first. Other kids often teased him because he wore metal leg braces. However, his strong mother always believed in him and told him people are judged by what they do."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Running Fast and Staying Honest",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "On his first bus ride, a friendly girl named Jenny shares her seat with Forrest. Later, when mean boys chase him on bikes, Jenny shouts, 'Run, Forrest, run!' His metal braces break apart as he runs so fast that he later wins a college football spot."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "While other people worry about money or status, Forrest always keeps things simple and honest. He becomes a champion ping-pong player just by keeping his eyes on the ball. Whether he meets presidents or ordinary workers, he treats everyone with the same respect."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. True Friendship in Hard Times",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "When Forrest joins the army during the Vietnam War, he becomes best friends with Bubba, who dreams of owning a shrimp boat. During a dangerous jungle attack, Forrest runs back into gunfire many times to carry injured soldiers to safety. He even saves his wounded commander, Lieutenant Dan."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Sadly, Bubba dies in the battle, so Forrest buys a shrimp boat to keep his friend's dream alive. He invites Lieutenant Dan, who lost both legs and feels bitter, to be his partner. Through patient friendship instead of long speeches, Forrest helps Dan find hope again."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Running Across America",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Across many years, Forrest accidentally appears in famous moments of American history. Yet when his mother passes away and Jenny leaves again, deep sadness leaves him feeling lost. One morning, he puts on his shoes and decides to go for a run."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Forrest ends up running back and forth across the country for over three years. Reporters and fans follow him because they think he has a deep political message. When someone asks why he runs, Forrest answers honestly that he just felt like running."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Reunion and a Gentle Lesson",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Back at the bus stop, Forrest explains that he is waiting to visit Jenny after receiving her letter. When they meet again, he learns he has a bright young son named Little Forrest. Hearing that his boy is smart and kind makes Forrest feel deeply proud."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Forrest marries Jenny and cares for her until she dies from illness. Standing under an old tree beside her grave, he thinks about Lieutenant Dan's belief in destiny and his mother's idea about chance. He softly decides that maybe life is a mix of both."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. A2 English Ideas: Kindness & Effort",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "At the end of the film, Little Forrest gets onto the school bus while the white feather floats back into the sky. Forrest Gump reminds us that loyalty, honesty, and a warm heart are often worth much more than high test scores."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For A2 English learners, this movie offers simple ideas for talking about friendship, hard work, and helping people who feel sad or discouraged."
+            }
+          ]
+        }
+      ]
+    },
+    "B1": {
+      "taglineEn": "An ordinary man with a gentle heart quietly influences modern American history through simple loyalty, honesty, and determination.",
+      "keyTakeaways": [
+        "Winner of six Oscars including Best Picture and Best Actor for Tom Hanks, Forrest Gump blends personal warmth with twentieth-century history.",
+        "Although Forrest faces a low IQ and childhood leg braces, his sincerity and lack of prejudice carry him through extraordinary experiences.",
+        "The floating white feather reflects the balance between unpredictable luck and purposeful personal choices.",
+        "Forrest's bonds with his mother, Jenny, Bubba, and Lieutenant Dan show how quiet loyalty can heal deep emotional pain.",
+        "His mother's famous saying—'Life is like a box of chocolates'—encourages facing an uncertain future with courage."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. A White Feather and a Bus Bench",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Winner of six Academy Awards, including Best Picture and Best Actor for Tom Hanks, Forrest Gump opens with a single white feather drifting gently to the ground. It lands beside the muddy sneakers of a polite man waiting at a bus stop in Savannah, Georgia. Holding a box of chocolates, Forrest begins sharing his remarkable life story with strangers nearby."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Born in rural Alabama with a curved spine and a below-average IQ, Forrest was mocked by classmates and initially rejected by local schools. Nevertheless, his determined mother refused to let test scores define his worth. She taught him a lasting principle: people should be judged by their actions, not unfair labels."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. 'Run, Forrest, Run!' and Quiet Focus",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Everything changes on his first school bus ride when a kind girl named Jenny offers him a seat. Soon afterward, bullies chase him on bicycles while Jenny shouts, 'Run, Forrest, run!' As he sprints away, his heavy leg braces shatter—revealing astonishing speed that eventually earns him a college football scholarship."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Unlike ambitious peers driven by pride or cynicism, Forrest approaches every task honestly and wholeheartedly. He becomes a champion ping-pong player simply by never taking his eyes off the ball. Moreover, he treats presidents, famous athletes, and ordinary soldiers with the exact same polite respect."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Keeping Promises in Wartime",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Joining the army during the Vietnam War, Forrest builds a close friendship with Bubba, a gentle soldier who dreams of owning a shrimp boat. When their unit is ambushed in the jungle, Forrest runs repeatedly into heavy gunfire to rescue wounded teammates. Among those he carries to safety is his strict commander, Lieutenant Dan, earning Forrest the Medal of Honor."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Although Bubba dies in the battle, Forrest refuses to let his friend's dream vanish. After returning home, he buys a shrimp boat to honor his promise and invites Lieutenant Dan—who lost both legs and feels bitter toward the world—to become his first mate. Through steady loyalty rather than lectures, Forrest helps Dan slowly regain hope and peace."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Running Without a Hidden Plan",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Over the decades, Forrest accidentally crosses paths with major moments in twentieth-century history, from famous musicians to national scandals. Yet when his mother passes away and Jenny leaves once more, deep grief leaves him unsure of what to do next. Consequently, he puts on his running shoes one morning and simply starts moving."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "For more than three years, Forrest jogs back and forth across the United States. Reporters and admirers follow behind him, hoping to discover a grand spiritual or political message. However, when asked why he runs, Forrest replies plainly that he just felt like running, showing how quiet movement can help heal sorrow."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Destiny, Chance, and Fatherhood",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "At last, the bus stop narrative catches up to the present day: Forrest is traveling to visit Jenny after receiving her letter. When they reunite, he discovers he has an intelligent young son named Little Forrest. Learning that his child is both kind and bright fills Forrest with quiet tears of pride."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "After marrying Jenny and caring for her until illness takes her life, Forrest stands beside her grave beneath an ancient oak tree. Earlier, Lieutenant Dan insisted everyone has a fixed destiny, whereas Forrest's mother compared life to an unpredictable box of chocolates. Looking skyward, Forrest gently concludes that perhaps life combines both."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. B1 IELTS Themes: Character, Effort & Luck",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "In the final scene, Little Forrest climbs onto the school bus while the white feather rises again on the breeze. Forrest Gump reminds audiences that loyalty, emotional warmth, and steady kindness often matter far more than academic grades or wealth."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For B1 IELTS learners, this film supplies clear ideas for discussing what makes a successful life, supporting people with disabilities, and balancing personal effort with good fortune."
+            }
+          ]
+        }
+      ]
+    },
+    "C1": {
+      "taglineEn": "Blending historical satire with heartfelt humanism, Forrest Gump charts how guileless integrity navigates the turbulence of postwar American culture.",
+      "keyTakeaways": [
+        "Garnering six Oscars including Best Picture and Best Actor for Tom Hanks, the film juxtaposes sweeping national history with radical personal simplicity.",
+        "Forrest's literal honesty exposes the artificiality and cynicism of status-driven postwar institutions without ever resorting to malice.",
+        "The drifting white feather operates as a recurring visual motif reconciling deterministic fate with accidental contingency.",
+        "Through his devotion to Bubba, Lieutenant Dan, and Jenny, Forrest demonstrates how unconditional presence heals alienated individuals.",
+        "The film invites critical reflection on whether moral steadiness outweighs conventional cognitive metrics in defining human worth."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. The Feather Motif and Maternal Counter-Narrative",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Winner of six Academy Awards, including Best Picture and Best Actor for Tom Hanks, Robert Zemeckis's Forrest Gump opens with an understated emblem of contingency: a white feather drifting unpredictably until it settles at a Savannah bus stop. Clad in a buttoned plaid shirt with a box of chocolates resting on his knees, Forrest initiates a retrospective confession before passing strangers. The framing device establishes an unhurried intimacy that anchors decades of turbulent public history."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Diagnosed in childhood with spinal curvature and a sub-threshold IQ, Forrest initially encounters institutional exclusion and peer cruelty. Yet Sally Field's fiercely pragmatic Mrs. Gump rejects diagnostic fatalism, instilling in her son a counter-ethic encapsulated in her maxim, 'Stupid is as stupid does.' By prioritizing conduct over credentials, she equips him with quiet immunity against social condescension."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Literal Sincerity Amid Cultural Irony",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Forrest's trajectory pivots upon meeting Jenny Curran, whose simple gesture of shared seating establishes a lifelong emotional anchor. Later, fleeing tormentors at her urgent cry, Forrest shatters his restrictive braces and discovers extraordinary athletic speed. That physical liberation propels him onto collegiate stadiums—not through ambition, but through uncalculating obedience to the moment."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Whereas his contemporaries chase prestige, ideological certainty, or commercial gain, Forrest engages every arena with disarming literalness. Mastering international table tennis through pure perceptual focus, he treats presidents and common soldiers with identical courtesy. His innocence functions structurally as a foil, illuminating the vanity and cynicism of the era."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Fidelity in Trauma: Bubba and Lieutenant Dan",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Conscripted into the Vietnam conflict, Forrest forms an enduring covenant with Bubba, whose modest aspiration of shrimping anchors him amid chaos. During a devastating jungle ambush, Forrest repeatedly braves lethal crossfire to retrieve fallen comrades, rescuing even his fiercely fatalistic commander, Lieutenant Dan. Bravery here springs not from martial ideology, but from instinctive solidarity."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Following Bubba's death, Forrest honors his promise by entering the shrimping trade and welcoming a bitter, double-amputee Dan as first mate. Refusing either pity or moralizing speeches, Forrest extends patient, egalitarian companionship that gives Dan space to confront despair. Through quiet endurance rather than argument, fidelity gradually restores Dan's reconciliation with life."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Historical Serendipity and Grief in Motion",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Across subsequent decades, visual effects weave Forrest effortlessly into pivotal cultural touchstones—from Elvis Presley and Watergate to nascent Silicon Valley enterprise. Yet beneath this playful historical serendipity runs a poignant thread of private bereavement. Confronted by his mother's death and Jenny's repeated departures, Forrest channels wordless sorrow into a solitary three-year marathon across the continent."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Predictably, media commentators and desperate followers project grandiose ideological meanings onto his endurance. Forrest's disarming explanation—'I just felt like running'—satirizes society's compulsion to commodify authenticity. Sometimes kinetic persistence simply allows grief to run its natural course."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Synthesis of Destiny and Contingency",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "As the narrative converges on Savannah's present tense, Jenny's letter brings Forrest to a quiet reunion and the revelation of fatherhood. Learning that Little Forrest possesses sharp intellect and gentleness overwhelms his father with tender relief. For the first time, Forrest sees his protective devotion mirrored in a new generation."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Nursing Jenny through terminal illness and mourning beside her oak-shaded grave, Forrest revisits the philosophical divide between Dan's fatalism and his mother's gospel of unpredictability. Gazing upward, he offers an understated synthesis: perhaps predetermined purpose and random breezes operate simultaneously."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. C1 Critical Perspectives: Character, Merit & Fate",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "As Little Forrest boards the morning bus and the white feather ascends once more, Zemeckis closes an epic life cycle unmarred by resentment. Whatever nostalgia softens the film's historical backdrop, its ethical core remains compelling: moral constancy and empathy cultivate deeper communal wealth than mere cognitive brilliance."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "At the C1 level, Forrest Gump provides nuanced leverage for essays examining meritocracy versus emotional intelligence, disability inclusion, and the interplay of agency and fortune."
+            }
+          ]
+        }
+      ]
+    },
+    "C2": {
+      "taglineEn": "Deploying postmodern historical pastiche in service of disarming earnestness, Forrest Gump interrogates American ambition through the lens of uncorrupted fidelity.",
+      "keyTakeaways": [
+        "Crowned with six Oscars including Best Picture and Best Actor, the film embeds an intimate moral fable within an ironic panorama of postwar America.",
+        "Forrest's literalism acts as an ethical prism, stripping bare institutional pretension while preserving an almost prelapsarian grace.",
+        "The white feather serves as a polyvalent emblem balancing teleological destiny against pure stochastic contingency.",
+        "Through patient stewardship toward Bubba, Lieutenant Dan, and Jenny, the protagonist demonstrates that redemptive love resists cynical calculation.",
+        "Ultimately, the narrative challenges technocratic meritocracy by elevating moral steadiness above quantified intellect."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Stochastic Grace and the Savannah Confessional",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Lauded with six Academy Awards, Robert Zemeckis's Forrest Gump inaugurates its sprawling chronicle with a study in weightless indeterminacy: an errant white feather riding air currents before alighting beside worn sneakers in Savannah. Seated on a municipal bench with a box of chocolates, Forrest recounts a twentieth-century odyssey to transient listeners. This unassuming frame domesticates epic history, rendering national upheaval subordinate to personal tenderness."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Marked early by orthopedic braces and an institutionalized IQ deficit, Forrest confronts bureaucratic gatekeeping designed to sort human worth by metric. Yet his mother's fierce refusal of deterministic stigma—distilled into her folk aphorism 'Stupid is as stupid does'—instills a performative ethic of virtue. Worth, she insists, resides strictly in moral agency rather than diagnostic taxonomy."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Guileless Literalism as Cultural Critique",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Jenny Curran's simple offer of companionship on the school bus initiates a lifelong polarity between Forrest's rooted constancy and her fractured search for belonging. When taunting bullies compel flight, Forrest literally outruns physical constraint, shattering his braces to unlock improbable athletic stardom. His ascent owes nothing to self-promotion, arising purely from unselfconscious immersion in immediate action."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Set against an age increasingly defined by irony, ideological polarization, and performative ambition, Forrest's transparent sincerity operates as quiet satire. Whether excelling at ping-pong through undistracted attention or addressing heads of state with colloquial candor, he remains immune to hierarchy. His innocence exposes the hollowness of status without ever adopting a posture of judgment."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Covenant Amid Carnage: Bubba and Lieutenant Dan",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Thrust into the moral morass of Vietnam, Forrest anchors himself through an unbreakable covenant with Bubba, whose lyrical obsession with shrimping counterpoints wartime absurdity. In the crucible of ambush, Forrest defies lethal fire repeatedly to extract wounded brothers-in-arms, including a resentful Lieutenant Dan robbed of his ancestral expectation of battlefield glory. Courage here manifests not as martial bravado, but as stubborn refusal to abandon kin."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Honoring Bubba posthumously through an unlikely maritime enterprise, Forrest extends quiet partnership to an embittered, double-amputee Dan. Crucially, Forrest neither condescends with pity nor offers facile platitudes; he simply persists beside his commander until rage exhausts itself against storm and sea. Unconditional companionship achieves the existential healing that rhetoric cannot compel."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Pastiche, Bereavement, and Somatic Endurance",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Seamless visual compositing inserts Forrest into the mythic iconography of postwar America—intersecting cultural revolutions, political scandals, and nascent technological capitalism alike. Beneath this ironic pastiche, however, lies an acute study of inarticulate grief. Following maternal bereavement and Jenny's elusive flight, Forrest retreats into a silent, three-year transcontinental run."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Ever hungry for marketable revelation, journalists and disciples swarm behind him to extract prophetic slogans from solitary endurance. Forrest's unadorned reply—that he merely felt compelled to run—punctures modern culture's compulsion to allegorize private pain. Motion itself becomes a pre-verbal grammar for mourning."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Reconciling Providence and Contingency",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Converging upon the present frame, Jenny's summons unveils the existence of Little Forrest—a revelation uniting paternal pride with quiet apprehension. Discovering his son's quick intelligence dissolves lingering insecurities without altering Forrest's humble demeanor. Love persists cleanly across generations even as Jenny succumbs to the era's shadow."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Beside her grave under ancient oaks, Forrest synthesizes the competing philosophies that governed his journey: Lieutenant Dan's rigid fatalism and his mother's doctrine of serendipitous chance. 'I think maybe it's both,' he murmurs—an unpretentious reconciliation of providence and contingency."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. C2 Synthesis: Earnestness, Meritocracy & Grace",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "As the final feather lifts from Little Forrest's departure into sunlit air, the film completes a luminous meditation on unembittered endurance. Whatever nostalgic mythmaking surrounds its historical canvas, Forrest Gump endures as a radical defense of moral simplicity in an age obsessed with credentialed cleverness."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For C2 critical discourse, the work offers rich conceptual resonance regarding the limits of cognitive meritocracy, disability dignity, and the tension between determinism and human choice."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

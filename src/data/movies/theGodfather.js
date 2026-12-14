@@ -15,7 +15,7 @@ export const THE_GODFATHER_MOVIE = {
   imdbRating: '9.2',
   category: 'Crime & Moral Tragedy',
   categoryVi: 'Tội phạm & Bi kịch Đạo đức',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C2',
   estimatedMinutes: 11,
   voice: 'en-US-BrianNeural',
   

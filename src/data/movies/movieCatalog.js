@@ -27,7 +27,7 @@ export const MOVIE_CATALOG = [
     imdbRating: '8.5',
     category: 'Social Satire & Thriller',
     categoryVi: 'Châm biếm Xã hội & Giật gân',
-    cefrLevel: 'C1–C2',
+    cefrLevel: 'C1',
     estimatedMinutes: 10,
     chaptersCount: 6,
     mcqCount: 6,
@@ -111,7 +111,7 @@ export const MOVIE_CATALOG = [
     imdbRating: '9.2',
     category: 'Crime & Moral Tragedy',
     categoryVi: 'Tội phạm & Bi kịch Đạo đức',
-    cefrLevel: 'C1–C2',
+    cefrLevel: 'C2',
     estimatedMinutes: 11,
     chaptersCount: 6,
     mcqCount: 6,
@@ -139,7 +139,7 @@ export const MOVIE_CATALOG = [
     imdbRating: '9.0',
     category: 'Historical Biography & Drama',
     categoryVi: 'Tiểu sử Lịch sử & Chính kịch',
-    cefrLevel: 'C1–C2',
+    cefrLevel: 'C1',
     estimatedMinutes: 11,
     chaptersCount: 6,
     mcqCount: 6,
@@ -251,7 +251,7 @@ export const MOVIE_CATALOG = [
     imdbRating: '7.3',
     category: 'Social Realism & Drama',
     categoryVi: 'Hiện thực Xã hội & Chính kịch',
-    cefrLevel: 'C1–C2',
+    cefrLevel: 'C1',
     estimatedMinutes: 9,
     chaptersCount: 6,
     mcqCount: 6,
@@ -335,7 +335,7 @@ export const MOVIE_CATALOG = [
     imdbRating: '8.7',
     category: 'Sci-Fi & Philosophy',
     categoryVi: 'Khoa học Viễn tưởng & Triết học',
-    cefrLevel: 'C1–C2',
+    cefrLevel: 'C1',
     estimatedMinutes: 10,
     chaptersCount: 6,
     mcqCount: 6,
@@ -622,19 +622,46 @@ const TIMING_LOADERS = {
   'slumdog-millionaire': () => import('./timings/slumdog-millionaire.json').then((m) => m.default || m)
 };
 
+const LEVEL_LOADERS = {
+  'parasite': () => import('./levels/parasite.json').then((m) => m.default || m),
+  'oppenheimer': () => import('./levels/oppenheimer.json').then((m) => m.default || m),
+  'spirited-away': () => import('./levels/spirited-away.json').then((m) => m.default || m),
+  'the-godfather': () => import('./levels/the-godfather.json').then((m) => m.default || m),
+  'schindlers-list': () => import('./levels/schindlers-list.json').then((m) => m.default || m),
+  'everything-everywhere': () => import('./levels/everything-everywhere.json').then((m) => m.default || m),
+  'cinema-paradiso': () => import('./levels/cinema-paradiso.json').then((m) => m.default || m),
+  '12-years-a-slave': () => import('./levels/12-years-a-slave.json').then((m) => m.default || m),
+  'nomadland': () => import('./levels/nomadland.json').then((m) => m.default || m),
+  'anatomy-of-a-fall': () => import('./levels/anatomy-of-a-fall.json').then((m) => m.default || m),
+  'life-is-beautiful': () => import('./levels/life-is-beautiful.json').then((m) => m.default || m),
+  'interstellar': () => import('./levels/interstellar.json').then((m) => m.default || m),
+  'wall-e': () => import('./levels/wall-e.json').then((m) => m.default || m),
+  'finding-nemo': () => import('./levels/finding-nemo.json').then((m) => m.default || m),
+  'toy-story': () => import('./levels/toy-story.json').then((m) => m.default || m),
+  'coco': () => import('./levels/coco.json').then((m) => m.default || m),
+  'the-lion-king': () => import('./levels/the-lion-king.json').then((m) => m.default || m),
+  'inside-out': () => import('./levels/inside-out.json').then((m) => m.default || m),
+  'forrest-gump': () => import('./levels/forrest-gump.json').then((m) => m.default || m),
+  'slumdog-millionaire': () => import('./levels/slumdog-millionaire.json').then((m) => m.default || m)
+};
+
 export async function loadMovieWithTimings(slug) {
   const movieLoader = MOVIE_LOADERS[slug];
   if (!movieLoader) return null;
 
-  const [movie, timings] = await Promise.all([
+  const [movie, timings, leveledData] = await Promise.all([
     movieLoader(),
     TIMING_LOADERS[slug]
       ? TIMING_LOADERS[slug]().catch(() => null)
+      : Promise.resolve(null),
+    LEVEL_LOADERS[slug]
+      ? LEVEL_LOADERS[slug]().catch(() => null)
       : Promise.resolve(null)
   ]);
 
   return {
     ...movie,
-    timings: timings || null
+    timings: timings || null,
+    levels: leveledData?.levels || null
   };
 }

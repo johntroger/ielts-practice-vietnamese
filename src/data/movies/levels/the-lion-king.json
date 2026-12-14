@@ -1,0 +1,486 @@
+{
+  "slug": "the-lion-king",
+  "baseLevel": "B1",
+  "levels": {
+    "A1": {
+      "taglineEn": "A young lion runs away after his father dies. Later he returns home to save his kingdom.",
+      "keyTakeaways": [
+        "The Lion King won two Oscars and three Golden Globes.",
+        "King Mufasa teaches Simba to care for all animals.",
+        "Simba runs away and lives happily with two new friends.",
+        "Rafiki tells Simba to learn from the past, not hide from it.",
+        "Simba returns home, beats Scar, and becomes a brave king."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. A Young Lion Prince",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "The Lion King is a famous Disney film from 1994. It won two Oscars for its great music and songs. The story begins in Africa when baby Simba is born."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "King Mufasa is Simba's father. He teaches Simba about the Circle of Life. A good king respects nature and helps every animal."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Scar's Bad Plan",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Scar is Mufasa's jealous brother. He wants to be the king. Scar makes a dangerous trap and pushes Mufasa off a high rock."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Scar lies to little Simba. He tells Simba the death was his fault. Scared and sad, Simba runs far away into the desert."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. New Friends in the Jungle",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Two funny animals find Simba in the desert. Their names are Timon and Pumbaa. They take him to a green jungle with no worries."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Simba grows into a big lion there. Life feels easy and fun. However, he forgets his family and his duty at home."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. A Wise Message",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Years later, Simba's old friend Nala finds him. She says Scar is a terrible king and the land has no food. Simba still feels too afraid to go back."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Then a wise monkey named Rafiki helps Simba. He says the past can hurt, so we must learn from it. Simba feels brave again."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Going Home to Be King",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Simba goes back to Pride Rock with his friends. During the fight, Scar tells the truth in front of everyone. Everyone learns that Scar killed Mufasa."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Simba beats Scar and becomes the new king. Soon, fresh rain falls on the dry land. Plants and animals are happy and safe again."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. A1 English Ideas",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "The Lion King teaches us to be brave and honest. Running away from problems does not fix them. Good leaders care for other people."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "At A1 level, this film helps you practice simple past stories. You can talk about nature, friends, and doing the right thing."
+            }
+          ]
+        }
+      ]
+    },
+    "A2": {
+      "taglineEn": "A young lion prince runs away after a family tragedy, and then learns to face his past and protect his kingdom.",
+      "keyTakeaways": [
+        "The Lion King won two Academy Awards and three Golden Globes for its unforgettable music and story.",
+        "King Mufasa teaches Simba that a true king respects all living things in the Circle of Life.",
+        "After Mufasa dies, Simba escapes to the jungle and follows 'Hakuna Matata' to forget his worries.",
+        "Wise Rafiki reminds Simba that we can run from painful memories or learn from them.",
+        "Simba returns home to defeat Scar and grows into a brave, responsible leader."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. The Circle of Life at Pride Rock",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Disney's The Lion King came out in 1994 and won two Oscars and three Golden Globes for its wonderful music. At sunrise, animals across the African savanna gather around Pride Rock. They come to celebrate the birth of Simba, King Mufasa's young son."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "As Simba grows, Mufasa teaches him about the Circle of Life. Every animal and plant is connected, so nature stays in balance. A good king does not take everything he wants; instead, he respects all creatures and protects his land."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Scar's Trick and Simba's Escape",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "However, Mufasa's younger brother Scar is jealous and wants to be king. Scar plans a dangerous trap in a narrow valley full of running animals. When Mufasa climbs up a rock to rescue Simba, Scar pushes his brother off the cliff."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Next, Scar lies to young Simba and tells him that Mufasa died because of him. Scar warns Simba to run away and never come back. Feeling scared and guilty, the little lion runs into the desert and leaves his family behind."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Living Without Worries in the Jungle",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Tired and thirsty in the desert, Simba is saved by two friendly animals named Timon and Pumbaa. They bring him to a green forest with plenty of food and water. They also teach him 'Hakuna Matata,' which means having no worries at all."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Simba stays in the jungle for years and grows into a strong adult lion. At first, forgetting his painful past feels very nice. But living without duties also stops Simba from growing up and helping his family."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Learning From the Past",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "One day, Simba's childhood friend Nala finds him in the forest. She explains that Scar's greedy rule has destroyed Pride Rock, leaving everyone hungry and scared. Even so, Simba feels too ashamed to return home."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "That night, the wise monkey Rafiki brings Simba to a quiet pool of water. Simba sees his father's spirit in his own reflection. Rafiki tells him that the past can hurt, so we can either run from it or learn from it, and Simba finally finds his courage."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Facing Scar and Saving the Kingdom",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Simba hurries back to Pride Rock with Nala, Timon, and Pumbaa. On the burning rocks, Scar tries to make Simba admit his guilt in front of the pride. Suddenly, Scar reveals the truth aloud—he himself killed Mufasa."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Now free from that terrible lie, Simba defeats Scar and takes his rightful place as king. Soon, gentle rain washes away the fire and brings green grass back to the savanna. The Circle of Life is healthy and peaceful once more."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. A2 English Ideas: Responsibility & Courage",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "People still love The Lion King because everyone wants to avoid stress sometimes, yet real growth comes from facing problems. Taking a short break is fine, but helping our family and community brings deeper happiness."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For A2 English learners, this story gives useful words about nature, friendship, and bravery. It is also an easy movie to talk about when describing a lesson you learned."
+            }
+          ]
+        }
+      ]
+    },
+    "B2": {
+      "taglineEn": "Haunted by misplaced guilt, an exiled lion prince must reject escapism and reclaim his moral responsibility to a devastated kingdom.",
+      "keyTakeaways": [
+        "Awarded two Oscars and three Golden Globes, The Lion King reimagines Shakespearean tragedy as an ecological parable about leadership.",
+        "Mufasa's philosophy of the 'Circle of Life' defines legitimate authority as stewardship rather than selfish entitlement.",
+        "While Timon and Pumbaa's 'Hakuna Matata' offers temporary comfort from trauma, prolonged escapism fosters moral stagnation.",
+        "Rafiki's guidance transforms painful memory from a source of paralysis into a catalyst for personal growth.",
+        "Simba's confrontation with Scar restores both truth and ecological balance, illustrating the necessity of accountable leadership."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Stewardship and the Circle of Life",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Released in 1994, Disney's The Lion King secured two Academy Awards—for Hans Zimmer's sweeping score and Elton John's songwriting—alongside three Golden Globes. Opening with a majestic dawn gathering across the African savanna, the film establishes Pride Rock as a harmonious realm celebrating the birth of Simba, heir to King Mufasa."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Central to Simba's early education is Mufasa's teaching on the 'Circle of Life,' an ecological and moral framework emphasizing interdependence. Rather than viewing kingship as unlimited privilege, Mufasa frames leadership as disciplined stewardship that respects every creature and preserves delicate natural equilibrium."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Fratricide, Manipulation, and Exile",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "This fragile harmony is shattered by Mufasa's envious brother, Scar, whose ambition knows no ethical restraint. Orchestrating a deadly stampede in a narrow gorge, Scar exploits Mufasa's paternal devotion and murders his brother while pretending to assist him. Power obtained through deceit immediately corrupts the realm's social order."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "To secure his usurpation without resistance, Scar manipulates young Simba's shock, convincing him that he caused his father's death. Overwhelmed by undeserved guilt and fear, the cub flees into the desert, abandoning his community to Scar's authoritarian neglect."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. The Comfort and Trap of 'Hakuna Matata'",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Rescued from exhaustion by two cheerful outcasts, Timon and Pumbaa, Simba discovers a lush jungle sanctuary insulated from hardship. His companions introduce him to 'Hakuna Matata,' a hedonistic creed promising a life wholly free from obligation or regret. Initially, this philosophy provides essential emotional shelter for a traumatized child."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "Over time, however, carefree escapism arrests Simba's moral maturation even as he grows physically strong. By refusing to acknowledge his past, he inadvertently condones Scar's tyranny and denies his identity. What began as healing gradually hardens into avoidance."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Confronting Memory and Reclaiming Agency",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Simba's sheltered existence collapses when his childhood companion Nala arrives, revealing that Scar's exploitation has reduced the Pride Lands to famine and desolation. Despite witnessing the consequences of his absence, Simba initially remains paralyzed by shame, insisting he cannot alter the past."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Intervention comes through the eccentric shaman Rafiki, who leads Simba to a moonlit pool where his reflection merges with Mufasa's legacy. Rafiki distills the film's psychological turning point: 'Oh yes, the past can hurt. But the way I see it, you can either run from it, or learn from it.' Embracing accountability restores Simba's resolve."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Truth, Confrontation, and Renewal",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Returning to Pride Rock alongside Nala, Timon, and Pumbaa, Simba confronts his uncle atop scorched cliffs. Attempting to weaponize Simba's long-held guilt one final time, Scar pushes him to the brink—only to boast carelessly and confess aloud that he murdered Mufasa. Exposure of the lie instantly breaks Scar's psychological hold."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Armed with truth, Simba defeats the usurper and reclaims the throne. Cleansing rain soon extinguishes the flames, symbolizing how ethical governance directly restores ecological vitality. Order returns not through brute force, but through justice and renewed stewardship."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. B2 IELTS Angles: Leadership & Moral Resilience",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "The Lion King retains enduring relevance because it dramatizes a universal tension between retreating from stress into distraction and embracing civic duty. While occasional rest protects mental health, lasting self-respect demands confronting hardship with honesty and courage."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For B2 IELTS learners, the narrative supplies rich vocabulary and clear contrasts for essays on ethical leadership, environmental conservation, and overcoming personal setbacks."
+            }
+          ]
+        }
+      ]
+    },
+    "C1": {
+      "taglineEn": "Blending Shakespearean political tragedy with ecological allegory, The Lion King charts an heir's passage from traumatic escapism to accountable sovereignty.",
+      "keyTakeaways": [
+        "Honored with two Oscars and three Golden Globes, the film synthesizes Hamlet's dynastic crisis with an accessible meditation on ecological balance.",
+        "Mufasa's 'Circle of Life' articulates a relational ethic of power in which sovereignty entails reciprocal care rather than extraction.",
+        "Timon and Pumbaa's 'Hakuna Matata' functions paradoxically as both psychological refuge and an ideology of arrested civic responsibility.",
+        "Rafiki reframes traumatic history from an inescapable sentence into an active horizon of moral instruction.",
+        "Simba's victory ties political legitimacy to ecological regeneration, illustrating how truth-telling heals collective devastation."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Sacral Sovereignty and Ecological Interdependence",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Recipient of two Academy Awards for Hans Zimmer's monumental score and Elton John's compositions alongside three Golden Globes, The Lion King opens with an unforgettable ritual of civic unity. As diverse species converge beneath Pride Rock at dawn, the visual grammar links political legitimacy directly to natural order. Simba's presentation frames kingship as a public trust shared with the entire ecosystem."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Mufasa's instruction regarding the 'Circle of Life' elevates this pageantry into coherent political philosophy. Rather than legitimizing predation as mere dominance, he insists that true authority rests upon restraint, humility, and mutual dependence. A monarch who disregards equilibrium ultimately undermines the very realm he purports to rule."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Usurpation and the Weaponization of Guilt",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Echoing Shakespeare's Hamlet, this normative order fractures through the resentful ambition of Mufasa's brother, Scar. By engineering a fatal stampede and casting his brother into the abyss, Scar substitutes cynicism and entitlement for stewardship. Unchecked ego rapidly transforms a balanced polity into an extractive wasteland."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Crucially, Scar consolidates his coup not merely through violence, but through psychological coercion. Exploiting a child's grief, he persuades Simba to internalize blame for Mufasa's death, driving the rightful heir into self-imposed exile. Guilt thus operates as an instrument of political displacement."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. The Seductive Paralysis of 'Hakuna Matata'",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "In the oasis of Timon and Pumbaa, Simba encounters an appealing counter-ethic: 'Hakuna Matata,' a doctrine of radical presentism that rejects memory and obligation alike. For a displaced orphan haunted by trauma, this carefree sanctuary offers genuine therapeutic relief. Yet as years pass, the mantra reveals its darker implication."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "By severing pleasure from responsibility, Simba's idyllic retreat becomes a posture of moral evasion. His physical maturity contrasts sharply with his arrested civic consciousness while his homeland starves under misrule. Escapism, however comforting, cannot insulate the individual indefinitely from ethical reality."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Dialectics of Memory and Identity",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Nala's sudden appearance pierces this pastoral illusion, confronting Simba with tangible evidence of Scar's predation. Even then, internalized shame immobilizes him, demonstrating how deeply Scar's lie has eroded his sense of worth. Knowing the kingdom suffers is insufficient until Simba confronts his own paralysis."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Rafiki's nocturnal intervention resolves this impasse by reframing inheritance not as burdensome perfection, but as living continuity. Gazing into the water, Simba perceives Mufasa's legacy embedded within his own identity rather than lost to the past. Rafiki's maxim—that we may either flee painful history or extract wisdom from it—catalyzes genuine agency."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Confession, Catharsis, and Ecological Restoration",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Returning to a ravaged Pride Rock, Simba initially faces renewed coercion as Scar attempts to weaponize his silence before the pride. Only when Scar's arrogance compels him to boast of murdering Mufasa does the psychological spell dissolve. Public truth liberates Simba far more decisively than physical strength alone."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Defeating Scar restores moral and environmental coherence simultaneously: purifying rain extinguishes wildfire, reviving the barren savanna. In visual terms, the film affirms that responsible governance and ecological flourishing are inseparable."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. C1 Critical Perspectives: Ethics, Power & Resilience",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "The Lion King endures as cultural touchstone precisely because its fable captures the perennial tension between private self-protection and public stewardship. While temporary respite is vital in moments of grief, enduring integrity requires re-engaging the world one owes a duty to mend."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "At the C1 level, the narrative offers sophisticated analytical leverage for examining accountable leadership, environmental sustainability, and psychological resilience."
+            }
+          ]
+        }
+      ]
+    },
+    "C2": {
+      "taglineEn": "An operatic fable of dynastic usurpation and ecological renewal, The Lion King examines how fabricated guilt and escapist amnesia threaten rightful stewardship.",
+      "keyTakeaways": [
+        "Garnering two Oscars and three Golden Globes, the film distills Shakespearean tragic architecture into an enduring myth of ecological equilibrium.",
+        "Mufasa's 'Circle of Life' articulates a cosmology in which sovereignty derives its moral legitimacy exclusively from restraint and interdependence.",
+        "The hedonistic sanctuary of 'Hakuna Matata' operates simultaneously as trauma palliative and political abdication.",
+        "Rafiki's epistemic intervention transfigures painful memory from debilitating shame into an enduring reservoir of moral courage.",
+        "Simba's ascension fuses public truth-telling with ecological regeneration, binding ethical rule to the vitality of the biosphere."
+      ],
+      "chapters": [
+        {
+          "id": "ch1",
+          "title": "1. Mythic Cosmology and the Covenant of Stewardship",
+          "paragraphs": [
+            {
+              "id": "ch1-p1",
+              "en": "Lauded with dual Academy Awards and three Golden Globes, The Lion King inaugurates its narrative through a wordless ceremonial overture of rare visual grandeur. As diverse herds assemble beneath Pride Rock at daybreak, the staging inscribes sovereignty within a sacred covenant of natural order. Hierarchy here is sanctified not by arbitrary force, but by visible consensus across the ecosystem."
+            },
+            {
+              "id": "ch1-p2",
+              "en": "Mufasa's pedagogy of the 'Circle of Life' translates this spectacle into an ethical ontology of interdependence. By reminding his heir that apex predators remain ultimately indebted to the grass and soil, Mufasa anchors kingship in humility rather than entitlement. Authority divorced from ecological restraint ceases to be noble rule and degenerates into mere appetite."
+            }
+          ]
+        },
+        {
+          "id": "ch2",
+          "title": "2. Dynastic Treachery and the Architecture of False Guilt",
+          "paragraphs": [
+            {
+              "id": "ch2-p1",
+              "en": "Drawing unmistakably upon Shakespeare's Hamlet, this equilibrium fractures under Scar's cynical resentment—an intellect divorced from civic empathy. Engineering Mufasa's murder within the chaos of a canyon stampede, Scar replaces reciprocal stewardship with rapacious extraction. Almost immediately, moral corruption manifests externally as ecological blight."
+            },
+            {
+              "id": "ch2-p2",
+              "en": "Yet Scar's most insidious triumph lies not in fratricide itself, but in his epistemic manipulation of a grieving child. By convincing Simba that filial curiosity caused his father's death, the usurper weaponizes shame to secure uncontested rule. Exile becomes self-policing precisely because the displaced heir carries his captor's falsehood within himself."
+            }
+          ]
+        },
+        {
+          "id": "ch3",
+          "title": "3. Pastoral Amnesia: The Limits of 'Hakuna Matata'",
+          "paragraphs": [
+            {
+              "id": "ch3-p1",
+              "en": "Within the lush refuge inhabited by Timon and Pumbaa, Simba embraces 'Hakuna Matata'—an alluringly buoyant philosophy of deliberate amnesia. Offering immediate sanctuary from unbearable bereavement, this carefree ethos initially preserves the young lion's sanity. However, what heals an acute wound proves corrosive when elevated into a permanent worldview."
+            },
+            {
+              "id": "ch3-p2",
+              "en": "As Simba matures physically amidst abundance, his ethical consciousness remains suspended in perpetual adolescence. Oblivion toward the past quietly slides into indifference toward suffering kin, illustrating how comforting escapism can become complicit with tyranny. Tranquility purchased through historical denial carries an untenable moral cost."
+            }
+          ]
+        },
+        {
+          "id": "ch4",
+          "title": "4. Anamnesis and the Reclamation of Lineage",
+          "paragraphs": [
+            {
+              "id": "ch4-p1",
+              "en": "Nala's arrival ruptures this curated idyll, confronting Simba with the desiccated wreckage of his homeland. Still captive to internalized blame, he initially recoils from responsibility, mistaking self-hatred for humility. Exposure to external crisis proves insufficient until his distorted self-narrative is dismantled from within."
+            },
+            {
+              "id": "ch4-p2",
+              "en": "Rafiki's nocturnal ritual accomplishes that inner reckoning through quiet symbolic recognition: peering into still water, Simba discerns his father's presence alive within his own visage. The shaman's famous aphorism—urging Simba to learn from painful history rather than flee it—restores narrative coherence. Memory ceases to be a prison once reclaimed as moral inheritance."
+            }
+          ]
+        },
+        {
+          "id": "ch5",
+          "title": "5. Desecration, Confession, and Biospheric Renewal",
+          "paragraphs": [
+            {
+              "id": "ch5-p1",
+              "en": "Returning to a scorched Pride Rock, Simba endures one last assault of psychological blackmail before Scar's hubris betrays him. Boasting aloud of Mufasa's murder in a moment of premature triumph, the tyrant shatters the foundational lie that sustained his regime. Truth spoken openly accomplishes an immediate catharsis, uniting the pride around legitimate authority."
+            },
+            {
+              "id": "ch5-p2",
+              "en": "Following Scar's overthrow, torrential rain washes ashes from the stone and awakens dormant earth. In the film's culminating symbolism, political integrity and environmental restoration operate as twin facets of a single moral cosmos."
+            }
+          ]
+        },
+        {
+          "id": "ch6",
+          "title": "6. C2 Synthesis: Stewardship, Memory & Civic Courage",
+          "paragraphs": [
+            {
+              "id": "ch6-p1",
+              "en": "The Lion King retains extraordinary cultural resonance because it exposes the perennial temptation to retreat from burdensome history into pleasant distraction. Genuine adulthood, the fable insists, emerges only when we transform private sorrow into public accountability."
+            },
+            {
+              "id": "ch6-p2",
+              "en": "For C2 critical inquiry, the work supplies rich thematic architecture for essays examining ecological ethics, the fragility of political legitimacy, and the redemptive labor of confronting trauma."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

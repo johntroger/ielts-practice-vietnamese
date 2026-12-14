@@ -15,7 +15,7 @@ export const NOMADLAND_MOVIE = {
   imdbRating: '7.3',
   category: 'Social Realism & Drama',
   categoryVi: 'Hiện thực Xã hội & Chính kịch',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C1',
   estimatedMinutes: 9,
   voice: 'en-GB-SoniaNeural',
   

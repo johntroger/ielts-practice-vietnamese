@@ -15,7 +15,7 @@ export const INTERSTELLAR_MOVIE = {
   imdbRating: '8.7',
   category: 'Sci-Fi & Philosophy',
   categoryVi: 'Khoa học Viễn tưởng & Triết học',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C1',
   estimatedMinutes: 10,
   voice: 'en-US-BrianNeural',
   
