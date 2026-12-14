@@ -242,7 +242,7 @@ BEGIN
                 'events', COUNT(*)
             ) AS row_data
             FROM period_events
-            GROUP BY 1
+            GROUP BY COALESCE(device_type, 'desktop')
             ORDER BY COUNT(DISTINCT session_id) DESC
         ) d
     ),
@@ -255,7 +255,7 @@ BEGIN
                 'events', COUNT(*)
             ) AS row_data
             FROM period_events
-            GROUP BY 1
+            GROUP BY COALESCE(language, 'vi')
             ORDER BY COUNT(DISTINCT session_id) DESC
         ) l
     ),
