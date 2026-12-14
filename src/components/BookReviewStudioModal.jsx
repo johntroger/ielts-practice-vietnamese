@@ -371,11 +371,19 @@ export default function BookReviewStudioModal({
   }, []);
 
   const cefrLevels = useMemo(() => {
+    const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C1–C2', 'C2'];
     const set = new Set();
     BOOK_CATALOG.forEach((b) => {
       if (b.cefrLevel) set.add(b.cefrLevel);
     });
-    return Array.from(set);
+    return Array.from(set).sort((a, b) => {
+      const ia = order.indexOf(a);
+      const ib = order.indexOf(b);
+      if (ia === -1 && ib === -1) return a.localeCompare(b);
+      if (ia === -1) return 1;
+      if (ib === -1) return -1;
+      return ia - ib;
+    });
   }, []);
 
   const libraryStats = useMemo(() => {
@@ -730,8 +738,8 @@ export default function BookReviewStudioModal({
                 {activeBook
                   ? `${activeBook.author} · ${activeBook.voiceLabel}`
                   : (isEn
-                      ? '10–15 min Academic English syntheses · Expressive AI Audio Sync · MCQ & AI Reflection'
-                      : 'Tổng hợp sách kinh điển tiếng Anh học thuật · Giọng đọc AI cảm xúc khớp chữ · Trắc nghiệm & Tự luận AI')}
+                      ? '7–12 min graded English book syntheses (A1–C2) · Synced AI Audio · MCQ & AI Reflection'
+                      : 'Tổng hợp sách hay chuẩn CEFR A1–C2 · Giọng đọc AI khớp chữ · Trắc nghiệm & Tự luận AI')}
               </p>
             </div>
           </div>
@@ -836,12 +844,12 @@ export default function BookReviewStudioModal({
                   <div className="relative z-10 max-w-3xl space-y-2 sm:space-y-2.5">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/10 text-amber-300 text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
                       <Sparkles className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
-                      <span>{isEn ? 'Immersion Reading · IELTS C1–C2' : 'Đọc & Nghe Sách Chuyên Sâu · IELTS C1–C2'}</span>
+                      <span>{isEn ? 'Immersion Reading · All Levels A1–C2' : 'Đọc & Nghe Sách Chuyên Sâu · Mọi Trình Độ A1–C2'}</span>
                     </div>
                     <h1 className="text-lg sm:text-3xl font-black tracking-tight leading-snug">
                       {isEn
-                        ? 'Master Iconic Books in 12 Minutes — With Live AI Narration'
-                        : 'Nắm Trọn Tinh Hoa Sách Kinh Điển Trong 12 Phút Với Giọng Đọc AI Cảm Xúc'}
+                        ? 'Master Iconic Books From A1 to C2 — With Live AI Narration'
+                        : 'Nắm Trọn Tinh Hoa Sách Kinh Điển Từ A1 Đến C2 Với Giọng Đọc AI Cảm Xúc'}
                     </h1>
                     <p className="text-sm text-slate-300 leading-relaxed">
                       {isEn
