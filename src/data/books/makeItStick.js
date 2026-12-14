@@ -11,7 +11,7 @@ export const MAKE_IT_STICK_BOOK = {
   year: 2014,
   category: 'Productivity & Cognition',
   categoryVi: 'Năng suất & Nhận thức',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C1',
   estimatedMinutes: 11,
   voice: 'en-US-AndrewNeural',
   voiceLabel: 'Andrew (Warm Storytelling US)',

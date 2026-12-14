@@ -13,12 +13,11 @@ import {
   BookmarkCheck,
   SlidersHorizontal,
   RotateCcw,
-  GraduationCap,
   CheckCircle2,
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
-import { BOOK_CATALOG, loadBookWithTimings } from '../data/books/bookCatalog';
+import { BOOK_CATALOG, loadBookWithTimings, loadBookVariants } from '../data/books/bookCatalog';
 import BookAudioPlayerDock from './bookReview/BookAudioPlayerDock';
 import BookSyncedReader from './bookReview/BookSyncedReader';
 import BookComprehensionQuiz from './bookReview/BookComprehensionQuiz';
@@ -47,11 +46,16 @@ export default function BookReviewStudioModal({
   const [activeTab, setActiveTab] = useState('read'); // 'read' | 'quiz'
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [selectedLevel, setSelectedLevel] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const libraryMainRef = useRef(null);
+
+  // Multi-level CEFR comparison state (A1 - C2)
+  const [activeLevel, setActiveLevel] = useState('C1');
+  const [bookVariants, setBookVariants] = useState(null);
+  const [isLoadingVariants, setIsLoadingVariants] = useState(false);
+  const [speechCharIndex, setSpeechCharIndex] = useState(-1);
 
   // Persistent progress per book slug
   const [progressMap, setProgressMap] = useState(() => safeGet(PROGRESS_STORAGE_KEY, {}));
@@ -116,6 +120,8 @@ export default function BookReviewStudioModal({
     setDuration(0);
     setHighlightedEvidenceId(null);
     setFallbackActiveParagraphId(null);
+    setSpeechCharIndex(-1);
+    setBookVariants(null);
 
     if (!selectedSlug) {
       setActiveBook(null);
@@ -124,10 +130,12 @@ export default function BookReviewStudioModal({
 
     let cancelled = false;
     setIsLoadingBook(true);
+    setIsLoadingVariants(true);
     loadBookWithTimings(selectedSlug)
       .then((loaded) => {
         if (cancelled) return;
         setActiveBook(loaded);
+        setActiveLevel(loaded?.cefrLevel || 'C1');
         if (loaded?.timings?.duration) {
           setDuration(loaded.timings.duration);
         }
@@ -139,6 +147,14 @@ export default function BookReviewStudioModal({
       })
       .finally(() => {
         if (!cancelled) setIsLoadingBook(false);
+      });
+
+    loadBookVariants(selectedSlug)
+      .then((variants) => {
+        if (!cancelled) setBookVariants(variants);
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingVariants(false);
       });
 
     return () => {
@@ -215,19 +231,51 @@ export default function BookReviewStudioModal({
     return lastStarted;
   }, [activeBook, currentTime]);
 
-  const activeParagraphId = audioError
+  const displayedBook = useMemo(() => {
+    if (!activeBook) return null;
+    if (!activeLevel || activeLevel === activeBook.cefrLevel) return activeBook;
+    const variant = bookVariants?.[activeLevel];
+    if (!variant) return activeBook;
+    return {
+      ...activeBook,
+      taglineEn: variant.taglineEn || activeBook.taglineEn,
+      taglineVi: variant.taglineVi || activeBook.taglineVi,
+      chapters: variant.chapters || activeBook.chapters
+    };
+  }, [activeBook, activeLevel, bookVariants]);
+
+  const isUsingAdaptedSpeech = Boolean(
+    activeBook && (audioError || activeLevel !== activeBook.cefrLevel)
+  );
+
+  const flatParagraphs = useMemo(() => {
+    if (!displayedBook?.chapters) return [];
+    const list = [];
+    for (const ch of displayedBook.chapters) {
+      for (const p of ch.paragraphs || []) {
+        list.push({ ...p, chapterId: ch.id, chapterTitle: ch.title });
+      }
+    }
+    return list;
+  }, [displayedBook]);
+
+  const activeParagraphId = isUsingAdaptedSpeech
     ? fallbackActiveParagraphId
     : activeSegment?.type === 'paragraph'
     ? activeSegment.paragraphId
     : null;
 
   const activeChapterTitle = useMemo(() => {
-    if (!activeBook) return '';
+    if (!displayedBook) return '';
+    if (isUsingAdaptedSpeech && fallbackActiveParagraphId) {
+      const found = flatParagraphs.find((p) => p.id === fallbackActiveParagraphId);
+      if (found) return found.chapterTitle;
+    }
     const chId = activeSegment?.chapterId;
-    if (!chId) return activeBook.title;
-    const ch = activeBook.chapters.find((c) => c.id === chId);
-    return ch ? ch.title : activeBook.title;
-  }, [activeBook, activeSegment]);
+    if (!chId) return displayedBook.title;
+    const ch = displayedBook.chapters.find((c) => c.id === chId);
+    return ch ? ch.title : displayedBook.title;
+  }, [displayedBook, activeSegment, isUsingAdaptedSpeech, fallbackActiveParagraphId, flatParagraphs]);
 
   // Saved vocab words lookup set
   const savedWordsSet = useMemo(() => {
@@ -238,25 +286,71 @@ export default function BookReviewStudioModal({
     return s;
   }, [vocabList]);
 
+  const speechSequenceRef = useRef(0);
+
+  const playSpeechFromParagraph = useCallback((startParagraphId) => {
+    if (!flatParagraphs.length) return;
+    const startIdx = Math.max(0, flatParagraphs.findIndex((p) => p.id === startParagraphId));
+    const seqId = ++speechSequenceRef.current;
+
+    const playAt = (idx) => {
+      if (seqId !== speechSequenceRef.current) return;
+      if (idx >= flatParagraphs.length) {
+        setIsPlaying(false);
+        setSpeechCharIndex(-1);
+        return;
+      }
+      const p = flatParagraphs[idx];
+      setIsPlaying(true);
+      setFallbackActiveParagraphId(p.id);
+      setSpeechCharIndex(0);
+      speakText(p.en, {
+        rate: playbackRate,
+        lang: activeBook?.voice?.includes('en-GB') ? 'en-GB' : 'en-US',
+        onWordBoundary: ({ charIndex }) => {
+          if (seqId === speechSequenceRef.current) {
+            setSpeechCharIndex(charIndex);
+          }
+        },
+        onEnd: () => {
+          if (seqId === speechSequenceRef.current) {
+            playAt(idx + 1);
+          }
+        }
+      });
+    };
+
+    stopSpeech();
+    playAt(startIdx);
+  }, [flatParagraphs, playbackRate, activeBook]);
+
+  const handleChangeLevel = useCallback((nextLevel) => {
+    if (!activeBook || nextLevel === activeLevel) return;
+    speechSequenceRef.current++;
+    stopSpeech();
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    setIsPlaying(false);
+    setSpeechCharIndex(-1);
+    setFallbackActiveParagraphId(null);
+    setActiveLevel(nextLevel);
+  }, [activeBook, activeLevel]);
+
   // Audio transport controls
   const handleTogglePlay = useCallback(() => {
     if (!activeBook) return;
-    if (audioError) {
-      // Browser Web Speech fallback
+    if (isUsingAdaptedSpeech) {
       if (isPlaying) {
+        speechSequenceRef.current++;
         stopSpeech();
         setIsPlaying(false);
+        setSpeechCharIndex(-1);
         return;
       }
-      const firstPara = activeBook.chapters[0]?.paragraphs[0];
-      if (firstPara) {
-        setIsPlaying(true);
-        setFallbackActiveParagraphId(firstPara.id);
-        speakText(firstPara.en, {
-          rate: playbackRate,
-          accent: activeBook.voice?.includes('en-GB') ? 'en-GB' : 'en-US',
-          onEnd: () => setIsPlaying(false)
-        });
+      const targetId = fallbackActiveParagraphId || flatParagraphs[0]?.id;
+      if (targetId) {
+        playSpeechFromParagraph(targetId);
       }
       return;
     }
@@ -301,39 +395,36 @@ export default function BookReviewStudioModal({
   }, [audioError, currentTime, handleSeek]);
 
   const handlePrevParagraph = useCallback(() => {
+    if (isUsingAdaptedSpeech) {
+      if (!flatParagraphs.length) return;
+      const idx = flatParagraphs.findIndex((p) => p.id === fallbackActiveParagraphId);
+      const prevIdx = idx > 0 ? idx - 1 : 0;
+      playSpeechFromParagraph(flatParagraphs[prevIdx].id);
+      return;
+    }
     if (!paragraphSegments.length) return;
     const idx = paragraphSegments.findIndex((s) => s.paragraphId === activeParagraphId);
     const prevIdx = idx > 0 ? idx - 1 : 0;
     handleSeek(paragraphSegments[prevIdx].start, true);
-  }, [paragraphSegments, activeParagraphId, handleSeek]);
+  }, [isUsingAdaptedSpeech, flatParagraphs, fallbackActiveParagraphId, playSpeechFromParagraph, paragraphSegments, activeParagraphId, handleSeek]);
 
   const handleNextParagraph = useCallback(() => {
+    if (isUsingAdaptedSpeech) {
+      if (!flatParagraphs.length) return;
+      const idx = flatParagraphs.findIndex((p) => p.id === fallbackActiveParagraphId);
+      const nextIdx = idx >= 0 && idx < flatParagraphs.length - 1 ? idx + 1 : 0;
+      playSpeechFromParagraph(flatParagraphs[nextIdx].id);
+      return;
+    }
     if (!paragraphSegments.length) return;
     const idx = paragraphSegments.findIndex((s) => s.paragraphId === activeParagraphId);
     const nextIdx = idx >= 0 && idx < paragraphSegments.length - 1 ? idx + 1 : 0;
     handleSeek(paragraphSegments[nextIdx].start, true);
-  }, [paragraphSegments, activeParagraphId, handleSeek]);
+  }, [isUsingAdaptedSpeech, flatParagraphs, fallbackActiveParagraphId, playSpeechFromParagraph, paragraphSegments, activeParagraphId, handleSeek]);
 
   const handlePlayParagraphFallback = useCallback((paragraphId) => {
-    if (!activeBook) return;
-    let found = null;
-    for (const ch of activeBook.chapters) {
-      const p = ch.paragraphs.find((item) => item.id === paragraphId);
-      if (p) {
-        found = p;
-        break;
-      }
-    }
-    if (!found) return;
-    stopSpeech();
-    setIsPlaying(true);
-    setFallbackActiveParagraphId(paragraphId);
-    speakText(found.en, {
-      rate: playbackRate,
-      accent: activeBook.voice?.includes('en-GB') ? 'en-GB' : 'en-US',
-      onEnd: () => setIsPlaying(false)
-    });
-  }, [activeBook, playbackRate]);
+    playSpeechFromParagraph(paragraphId);
+  }, [playSpeechFromParagraph]);
 
   const handleSaveVocab = useCallback((item) => {
     if (!item || !onSaveVocabItem) return;
@@ -370,22 +461,6 @@ export default function BookReviewStudioModal({
     return counts;
   }, []);
 
-  const cefrLevels = useMemo(() => {
-    const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C1–C2', 'C2'];
-    const set = new Set();
-    BOOK_CATALOG.forEach((b) => {
-      if (b.cefrLevel) set.add(b.cefrLevel);
-    });
-    return Array.from(set).sort((a, b) => {
-      const ia = order.indexOf(a);
-      const ib = order.indexOf(b);
-      if (ia === -1 && ib === -1) return a.localeCompare(b);
-      if (ia === -1) return 1;
-      if (ib === -1) return -1;
-      return ia - ib;
-    });
-  }, []);
-
   const libraryStats = useMemo(() => {
     let listened = 0;
     let quizzed = 0;
@@ -400,13 +475,11 @@ export default function BookReviewStudioModal({
   const activeFilterCount =
     (searchQuery.trim() ? 1 : 0) +
     (selectedCategory !== 'all' ? 1 : 0) +
-    (selectedLevel !== 'all' ? 1 : 0) +
     (selectedStatus !== 'all' ? 1 : 0);
 
   const resetFilters = () => {
     setSearchQuery('');
     setSelectedCategory('all');
-    setSelectedLevel('all');
     setSelectedStatus('all');
   };
 
@@ -414,7 +487,6 @@ export default function BookReviewStudioModal({
     const q = searchQuery.trim().toLowerCase();
     return BOOK_CATALOG.filter((b) => {
       if (selectedCategory !== 'all' && b.category !== selectedCategory) return false;
-      if (selectedLevel !== 'all' && b.cefrLevel !== selectedLevel) return false;
       if (selectedStatus !== 'all') {
         const p = progressMap[b.slug] || {};
         const hasQuiz = typeof p.mcqScore === 'number';
@@ -432,11 +504,11 @@ export default function BookReviewStudioModal({
         b.taglineEn.toLowerCase().includes(q)
       );
     });
-  }, [searchQuery, selectedCategory, selectedLevel, selectedStatus, progressMap, isEn]);
+  }, [searchQuery, selectedCategory, selectedStatus, progressMap, isEn]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchQuery, selectedCategory, selectedLevel, selectedStatus]);
+  }, [searchQuery, selectedCategory, selectedStatus]);
 
   const totalPages = Math.max(1, Math.ceil(filteredBooks.length / BOOKS_PER_PAGE));
   const safeCurrentPage = Math.min(currentPage, totalPages);
@@ -564,41 +636,6 @@ export default function BookReviewStudioModal({
               </button>
             );
           })}
-        </div>
-
-        {/* CEFR Level */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>{isEn ? 'CEFR Level' : 'Trình độ CEFR'}</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSelectedLevel('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                selectedLevel === 'all'
-                  ? 'bg-indigo-600 text-white border-indigo-600'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
-              }`}
-            >
-              {isEn ? 'All' : 'Tất cả'}
-            </button>
-            {cefrLevels.map((lvl) => (
-              <button
-                key={lvl}
-                type="button"
-                onClick={() => setSelectedLevel(lvl)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                  selectedLevel === lvl
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
-                }`}
-              >
-                {lvl}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Progress Status */}
@@ -916,7 +953,7 @@ export default function BookReviewStudioModal({
                       <div className={`p-5 bg-gradient-to-br ${book.coverGradient} text-white relative min-h-[156px] flex flex-col justify-between`}>
                         <div className="flex items-center justify-between gap-2">
                           <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-white/20 backdrop-blur-sm">
-                            {book.cefrLevel}
+                            {isEn ? '6 Levels · A1–C2' : '6 Cấp Độ · A1–C2'}
                           </span>
                           <span className="inline-flex items-center gap-1 text-[11px] font-bold bg-black/25 px-2.5 py-0.5 rounded-full">
                             <Clock className="w-3 h-3" />
@@ -1043,9 +1080,14 @@ export default function BookReviewStudioModal({
             {activeTab === 'read' ? (
               <>
                 <BookSyncedReader
-                  book={activeBook}
-                  timings={activeBook.timings}
+                  book={displayedBook}
+                  timings={activeLevel === activeBook.cefrLevel ? activeBook.timings : null}
+                  activeLevel={activeLevel}
+                  nativeLevel={activeBook.cefrLevel}
+                  isLoadingVariants={isLoadingVariants}
+                  onChangeLevel={handleChangeLevel}
                   currentTime={currentTime}
+                  speechCharIndex={speechCharIndex}
                   isPlaying={isPlaying}
                   activeParagraphId={activeParagraphId}
                   highlightedEvidenceId={highlightedEvidenceId}
@@ -1056,7 +1098,14 @@ export default function BookReviewStudioModal({
                   showViTranslation={showViTranslation}
                   isEn={isEn}
                   savedWordsSet={savedWordsSet}
-                  onSeekToTime={(sec, play) => handleSeek(sec, play)}
+                  onSeekToTime={(sec, play) => {
+                    if (isUsingAdaptedSpeech) {
+                      const seg = activeBook.timings?.segments?.find((s) => s.type === 'paragraph' && Math.abs(s.start - sec) < 0.5);
+                      if (seg) playSpeechFromParagraph(seg.paragraphId);
+                    } else {
+                      handleSeek(sec, play);
+                    }
+                  }}
                   onPlayParagraph={handlePlayParagraphFallback}
                   onSaveVocab={handleSaveVocab}
                   onGoToQuiz={() => setActiveTab('quiz')}
@@ -1065,7 +1114,7 @@ export default function BookReviewStudioModal({
                 <BookAudioPlayerDock
                   isPlaying={isPlaying}
                   isAudioLoading={isAudioLoading}
-                  audioError={audioError}
+                  audioError={isUsingAdaptedSpeech}
                   currentTime={currentTime}
                   duration={duration}
                   playbackRate={playbackRate}
@@ -1076,7 +1125,11 @@ export default function BookReviewStudioModal({
                   showViTranslation={showViTranslation}
                   isEn={isEn}
                   activeChapterTitle={activeChapterTitle}
-                  voiceLabel={activeBook.voiceLabel}
+                  voiceLabel={
+                    activeLevel === activeBook.cefrLevel
+                      ? activeBook.voiceLabel
+                      : `${activeLevel} · ${isEn ? 'Live Synced Voice' : 'Giọng đọc đồng bộ'}`
+                  }
                   onTogglePlay={handleTogglePlay}
                   onSeek={(sec) => handleSeek(sec, false)}
                   onSkipSeconds={handleSkipSeconds}

@@ -229,7 +229,8 @@ export function speakText(text, {
   playChimeFirst = false,
   onStart,
   onEnd,
-  onError
+  onError,
+  onWordBoundary
 } = {}) {
   if (!text || typeof text !== 'string') {
     onEnd?.();
@@ -274,6 +275,17 @@ export function speakText(text, {
 
     let currentIndex = 0;
     let hasStarted = false;
+    let searchOffset = 0;
+    const chunkOffsets = chunks.map((c) => {
+      const idx = text.indexOf(c, searchOffset);
+      if (idx !== -1) {
+        searchOffset = idx + c.length;
+        return idx;
+      }
+      const prev = searchOffset;
+      searchOffset += c.length + 1;
+      return prev;
+    });
 
     const playNextChunk = () => {
       // Abandon if superseded by another speech request or stopSpeech()
@@ -306,6 +318,17 @@ export function speakText(text, {
         window.__activeUtterances.add(utterance);
       }
       window.__activeSpeechUtterance = utterance;
+
+      utterance.onboundary = (e) => {
+        if (sessionId !== activeSpeechSessionId) return;
+        if (e.name === 'word' && onWordBoundary) {
+          const globalChar = (chunkOffsets[currentIndex] || 0) + (e.charIndex || 0);
+          onWordBoundary({
+            charIndex: globalChar,
+            charLength: e.charLength || 0
+          });
+        }
+      };
 
       utterance.onstart = () => {
         if (sessionId !== activeSpeechSessionId) return;

@@ -936,6 +936,20 @@ const TIMING_LOADERS = {
   'how-to-win-friends': () => import('./timings/how-to-win-friends.json').then((m) => m.default || m)
 };
 
+const VARIANT_MODULES = import.meta.glob('./variants/*.js');
+
+export async function loadBookVariants(slug) {
+  const key = `./variants/${slug}.js`;
+  const loader = VARIANT_MODULES[key];
+  if (!loader) return null;
+  try {
+    const mod = await loader();
+    return mod?.BOOK_VARIANTS || null;
+  } catch (e) {
+    return null;
+  }
+}
+
 export async function loadBookWithTimings(slug) {
   const bookLoader = BOOK_LOADERS[slug];
   if (!bookLoader) return null;

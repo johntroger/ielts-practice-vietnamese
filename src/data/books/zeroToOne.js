@@ -11,7 +11,7 @@ export const ZERO_TO_ONE_BOOK = {
   year: 2014,
   category: 'Finance & Decision-Making',
   categoryVi: 'Tài chính & Tư duy Ra quyết định',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C1',
   estimatedMinutes: 10,
   voice: 'en-US-BrianNeural',
   voiceLabel: 'Brian (Articulate Documentary US)',

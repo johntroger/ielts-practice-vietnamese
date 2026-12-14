@@ -11,7 +11,7 @@ export const MANS_SEARCH_FOR_MEANING_BOOK = {
   year: 1946,
   category: 'Philosophy & Meaning',
   categoryVi: 'Triết học & Ý nghĩa sống',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C2',
   estimatedMinutes: 10,
   voice: 'en-US-AndrewNeural',
   voiceLabel: 'Andrew (Warm Storytelling US)',

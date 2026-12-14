@@ -20,10 +20,44 @@ function SyncedParagraphText({
   wordsTimings,
   isActive,
   currentTime,
+  speechCharIndex,
   readerTheme,
   onWordClick
 }) {
   if (!Array.isArray(wordsTimings) || wordsTimings.length === 0) {
+    if (isActive && typeof speechCharIndex === 'number' && speechCharIndex >= 0) {
+      const chunks = text.split(/(\s+)/);
+      let cursor = 0;
+      return (
+        <span>
+          {chunks.map((chunk, i) => {
+            const start = cursor;
+            const end = cursor + chunk.length;
+            cursor = end;
+            if (!chunk.trim()) return <React.Fragment key={i}>{chunk}</React.Fragment>;
+            const isCurrent = speechCharIndex >= start && speechCharIndex < end;
+            const isSpoken = end <= speechCharIndex;
+            return (
+              <span
+                key={i}
+                data-active-word={isCurrent ? 'true' : undefined}
+                className={`rounded px-0.5 transition-colors duration-100 ${
+                  isCurrent
+                    ? 'bg-amber-300/95 text-slate-950 font-semibold shadow-sm'
+                    : isSpoken
+                    ? readerTheme === 'dark'
+                      ? 'text-indigo-200'
+                      : 'text-indigo-950'
+                    : ''
+                }`}
+              >
+                {chunk}
+              </span>
+            );
+          })}
+        </span>
+      );
+    }
     return <span>{text}</span>;
   }
 
@@ -133,7 +167,12 @@ function SyncedParagraphText({
 export default function BookSyncedReader({
   book,
   timings,
+  activeLevel = 'C1',
+  nativeLevel = 'C1',
+  isLoadingVariants = false,
+  onChangeLevel,
   currentTime,
+  speechCharIndex = -1,
   isPlaying,
   activeParagraphId,
   highlightedEvidenceId,
@@ -222,7 +261,7 @@ export default function BookSyncedReader({
       const targetTop = Math.max(0, container.scrollTop + (relY - targetEyeY));
       container.scrollTo({ top: targetTop, behavior: 'smooth' });
     }
-  }, [currentTime, isPlaying, autoScroll, userScrolledAway, activeParagraphId]);
+  }, [currentTime, speechCharIndex, isPlaying, autoScroll, userScrolledAway, activeParagraphId]);
 
   // Jump to evidence paragraph when user clicks "Jump to Evidence" from Quiz
   useEffect(() => {
@@ -302,7 +341,7 @@ export default function BookSyncedReader({
                 {isEn ? book.category : book.categoryVi}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">
-                CEFR {book.cefrLevel}
+                CEFR {activeLevel}
               </span>
               <span className="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">
                 ~{timings?.duration ? Math.round(timings.duration / 60) : book.estimatedMinutes} {isEn ? 'min listen' : 'phút nghe'}
@@ -318,6 +357,65 @@ export default function BookSyncedReader({
               {isEn ? book.taglineEn : book.taglineVi}
             </p>
           </div>
+        </div>
+
+        {/* 6-Level CEFR Comparison Switcher (A1 -> C2) */}
+        <div className={`rounded-2xl border p-3.5 sm:p-4 shadow-sm ${cardClasses}`}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                {isEn ? 'Reading Level (Compare A1–C2)' : 'Chọn Trình Độ Để So Sánh (A1–C2)'}
+              </span>
+              {isLoadingVariants && (
+                <span className="w-3.5 h-3.5 border-2 border-indigo-300 border-t-indigo-600 rounded-full animate-spin" />
+              )}
+            </div>
+            <div className="grid grid-cols-6 gap-1.5 sm:flex sm:items-center">
+              {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((lvl) => {
+                const isSelected = activeLevel === lvl;
+                const isNative = nativeLevel === lvl;
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => onChangeLevel?.(lvl)}
+                    title={
+                      isNative
+                        ? (isEn ? `${lvl} (Original Studio R2 Audio)` : `${lvl} (Bản gốc Studio Audio R2)`)
+                        : (isEn ? `Read & listen at ${lvl} level` : `Đọc & nghe ở trình độ ${lvl}`)
+                    }
+                    className={`relative px-2.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
+                      isSelected
+                        ? 'bg-indigo-600 text-white shadow-sm'
+                        : readerTheme === 'dark'
+                        ? 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                        : readerTheme === 'sepia'
+                        ? 'bg-[#eae0c7] hover:bg-[#dfd2b3] text-[#3d3122]'
+                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    }`}
+                  >
+                    <span>{lvl}</span>
+                    {isNative && (
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          isSelected ? 'bg-amber-300' : 'bg-indigo-500'
+                        }`}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <p className="text-[11px] opacity-70 mt-2">
+            {activeLevel === nativeLevel
+              ? (isEn
+                  ? `Playing Studio Neural Audiobook (${book.voiceLabel}) with exact word-by-word sync.`
+                  : `Đang dùng bản gốc Studio Neural Audiobook (${book.voiceLabel}) khớp từng từ.`)
+              : (isEn
+                  ? `Adapted to CEFR ${activeLevel} for side-by-side level comparison — tap any paragraph to listen with live word sync.`
+                  : `Phiên bản chuyển thể trình độ ${activeLevel} để so sánh — chạm vào đoạn bất kỳ để nghe giọng đọc chạy chữ.`)}
+          </p>
         </div>
 
         {/* Key Takeaways Summary Box */}
@@ -468,9 +566,10 @@ export default function BookSyncedReader({
                       <p className={`font-serif tracking-[0.005em] ${fontClass}`}>
                         <SyncedParagraphText
                           text={p.en}
-                          wordsTimings={seg?.words}
+                          wordsTimings={activeLevel === nativeLevel ? seg?.words : null}
                           isActive={isActive}
                           currentTime={currentTime}
+                          speechCharIndex={isActive ? speechCharIndex : -1}
                           readerTheme={readerTheme}
                           onWordClick={(t) => onSeekToTime?.(t, true)}
                         />

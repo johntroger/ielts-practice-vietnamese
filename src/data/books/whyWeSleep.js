@@ -11,7 +11,7 @@ export const WHY_WE_SLEEP_BOOK = {
   year: 2017,
   category: 'Science & Technology',
   categoryVi: 'Khoa học & Công nghệ',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C2',
   estimatedMinutes: 11,
   voice: 'en-US-BrianNeural',
   voiceLabel: 'Brian (Articulate Documentary US)',

@@ -11,7 +11,7 @@ export const INFLUENCE_BOOK = {
   year: 1984,
   category: 'Behavioral Psychology',
   categoryVi: 'Tâm lý học Hành vi',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C1',
   estimatedMinutes: 10,
   voice: 'en-US-BrianNeural',
   voiceLabel: 'Brian (Articulate Documentary US)',

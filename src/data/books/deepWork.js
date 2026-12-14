@@ -11,7 +11,7 @@ export const DEEP_WORK_BOOK = {
   year: 2016,
   category: 'Productivity & Cognition',
   categoryVi: 'Năng suất & Nhận thức',
-  cefrLevel: 'C1–C2',
+  cefrLevel: 'C1',
   estimatedMinutes: 12,
   voice: 'en-US-BrianNeural',
   voiceLabel: 'Brian (Articulate Documentary US)',
