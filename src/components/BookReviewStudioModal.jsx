@@ -53,6 +53,7 @@ export default function BookReviewStudioModal({
 
   // Multi-level CEFR comparison state (A1 - C2)
   const [activeLevel, setActiveLevel] = useState('C1');
+  const [compareLevel, setCompareLevel] = useState(null);
   const [bookVariants, setBookVariants] = useState(null);
   const [isLoadingVariants, setIsLoadingVariants] = useState(false);
   const [speechCharIndex, setSpeechCharIndex] = useState(-1);
@@ -121,6 +122,7 @@ export default function BookReviewStudioModal({
     setHighlightedEvidenceId(null);
     setFallbackActiveParagraphId(null);
     setSpeechCharIndex(-1);
+    setCompareLevel(null);
     setBookVariants(null);
 
     if (!selectedSlug) {
@@ -335,7 +337,16 @@ export default function BookReviewStudioModal({
     setSpeechCharIndex(-1);
     setFallbackActiveParagraphId(null);
     setActiveLevel(nextLevel);
-  }, [activeBook, activeLevel]);
+    if (compareLevel === nextLevel) {
+      setCompareLevel(null);
+    }
+  }, [activeBook, activeLevel, compareLevel]);
+
+  const compareChapters = useMemo(() => {
+    if (!activeBook || !compareLevel) return null;
+    if (compareLevel === activeBook.cefrLevel) return activeBook.chapters;
+    return bookVariants?.[compareLevel]?.chapters || null;
+  }, [activeBook, compareLevel, bookVariants]);
 
   // Audio transport controls
   const handleTogglePlay = useCallback(() => {
@@ -1084,8 +1095,11 @@ export default function BookReviewStudioModal({
                   timings={activeLevel === activeBook.cefrLevel ? activeBook.timings : null}
                   activeLevel={activeLevel}
                   nativeLevel={activeBook.cefrLevel}
+                  compareLevel={compareLevel}
+                  compareChapters={compareChapters}
                   isLoadingVariants={isLoadingVariants}
                   onChangeLevel={handleChangeLevel}
+                  onChangeCompareLevel={setCompareLevel}
                   currentTime={currentTime}
                   speechCharIndex={speechCharIndex}
                   isPlaying={isPlaying}

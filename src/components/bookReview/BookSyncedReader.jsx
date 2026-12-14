@@ -8,7 +8,8 @@ import {
   BookmarkPlus,
   Check,
   BookOpen,
-  ArrowRight
+  ArrowRight,
+  Columns2
 } from 'lucide-react';
 
 /**
@@ -169,8 +170,11 @@ export default function BookSyncedReader({
   timings,
   activeLevel = 'C1',
   nativeLevel = 'C1',
+  compareLevel = null,
+  compareChapters = null,
   isLoadingVariants = false,
   onChangeLevel,
+  onChangeCompareLevel,
   currentTime,
   speechCharIndex = -1,
   isPlaying,
@@ -216,6 +220,17 @@ export default function BookSyncedReader({
     }
     return map;
   }, [timings]);
+
+  const compareParaMap = useMemo(() => {
+    if (!compareLevel || !Array.isArray(compareChapters)) return {};
+    const map = {};
+    for (const ch of compareChapters) {
+      for (const p of ch.paragraphs || []) {
+        map[p.id] = p;
+      }
+    }
+    return map;
+  }, [compareLevel, compareChapters]);
 
   const scrollToParagraph = useCallback((paragraphId, behavior = 'smooth') => {
     const container = scrollContainerRef.current;
@@ -331,7 +346,7 @@ export default function BookSyncedReader({
         </button>
       )}
 
-      <div className="max-w-3xl mx-auto space-y-6 sm:space-y-8 pb-20 sm:pb-12">
+      <div className={`${compareLevel ? 'max-w-5xl' : 'max-w-3xl'} mx-auto space-y-6 sm:space-y-8 pb-20 sm:pb-12 transition-all duration-300`}>
         {/* Book Editorial Header */}
         <div className={`rounded-2xl sm:rounded-3xl p-5 sm:p-8 bg-gradient-to-br ${book.coverGradient} text-white shadow-xl relative overflow-hidden`}>
           <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none" />
@@ -359,62 +374,121 @@ export default function BookSyncedReader({
           </div>
         </div>
 
-        {/* 6-Level CEFR Comparison Switcher (A1 -> C2) */}
+        {/* 6-Level CEFR Switcher & Side-by-Side Compare Bar */}
         <div className={`rounded-2xl border p-3.5 sm:p-4 shadow-sm ${cardClasses}`}>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                {isEn ? 'Reading Level (Compare A1–C2)' : 'Chọn Trình Độ Để So Sánh (A1–C2)'}
+                {isEn ? 'Reading Level:' : 'Cấp Độ Đọc:'}
               </span>
               {isLoadingVariants && (
                 <span className="w-3.5 h-3.5 border-2 border-indigo-300 border-t-indigo-600 rounded-full animate-spin" />
               )}
+              <div className="grid grid-cols-6 gap-1 sm:flex sm:items-center">
+                {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((lvl) => {
+                  const isSelected = activeLevel === lvl;
+                  const isNative = nativeLevel === lvl;
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => onChangeLevel?.(lvl)}
+                      title={
+                        isNative
+                          ? (isEn ? `${lvl} (Original Studio R2 Audio)` : `${lvl} (Bản gốc Studio Audio R2)`)
+                          : (isEn ? `Read & listen at ${lvl} level` : `Đọc & nghe ở trình độ ${lvl}`)
+                      }
+                      className={`relative px-2.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
+                        isSelected
+                          ? 'bg-indigo-600 text-white shadow-sm'
+                          : readerTheme === 'dark'
+                          ? 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                          : readerTheme === 'sepia'
+                          ? 'bg-[#eae0c7] hover:bg-[#dfd2b3] text-[#3d3122]'
+                          : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                      }`}
+                    >
+                      <span>{lvl}</span>
+                      {isNative && (
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            isSelected ? 'bg-amber-300' : 'bg-indigo-500'
+                          }`}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div className="grid grid-cols-6 gap-1.5 sm:flex sm:items-center">
-              {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map((lvl) => {
-                const isSelected = activeLevel === lvl;
-                const isNative = nativeLevel === lvl;
-                return (
-                  <button
-                    key={lvl}
-                    type="button"
-                    onClick={() => onChangeLevel?.(lvl)}
-                    title={
-                      isNative
-                        ? (isEn ? `${lvl} (Original Studio R2 Audio)` : `${lvl} (Bản gốc Studio Audio R2)`)
-                        : (isEn ? `Read & listen at ${lvl} level` : `Đọc & nghe ở trình độ ${lvl}`)
-                    }
-                    className={`relative px-2.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1 ${
-                      isSelected
-                        ? 'bg-indigo-600 text-white shadow-sm'
-                        : readerTheme === 'dark'
-                        ? 'bg-slate-800 hover:bg-slate-700 text-slate-300'
-                        : readerTheme === 'sepia'
-                        ? 'bg-[#eae0c7] hover:bg-[#dfd2b3] text-[#3d3122]'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                    }`}
-                  >
-                    <span>{lvl}</span>
-                    {isNative && (
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full ${
-                          isSelected ? 'bg-amber-300' : 'bg-indigo-500'
-                        }`}
-                      />
-                    )}
-                  </button>
-                );
-              })}
+
+            {/* Side-by-Side Compare Controls */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  if (compareLevel) {
+                    onChangeCompareLevel?.(null);
+                  } else {
+                    const fallback =
+                      activeLevel !== nativeLevel
+                        ? nativeLevel
+                        : activeLevel === 'C1' || activeLevel === 'C2'
+                        ? 'A2'
+                        : 'C1';
+                    onChangeCompareLevel?.(fallback);
+                  }
+                }}
+                className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  compareLevel
+                    ? 'bg-amber-500 text-white border-amber-500 shadow-sm'
+                    : readerTheme === 'dark'
+                    ? 'bg-slate-800 border-slate-700 hover:border-amber-400 text-slate-200'
+                    : readerTheme === 'sepia'
+                    ? 'bg-[#eae0c7] border-[#d5c5a1] hover:border-amber-500 text-[#3d3122]'
+                    : 'bg-white border-slate-200 hover:border-amber-400 text-slate-700'
+                }`}
+              >
+                <Columns2 className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Compare' : 'So sánh'}</span>
+              </button>
+
+              {compareLevel && (
+                <select
+                  value={compareLevel}
+                  onChange={(e) => onChangeCompareLevel?.(e.target.value)}
+                  aria-label={isEn ? 'Compare with level' : 'So sánh với cấp độ'}
+                  className={`px-2.5 py-1.5 rounded-xl border text-xs font-extrabold outline-none cursor-pointer ${
+                    readerTheme === 'dark'
+                      ? 'bg-slate-800 border-slate-700 text-white'
+                      : readerTheme === 'sepia'
+                      ? 'bg-[#fbf6ea] border-[#d5c5a1] text-[#3d3122]'
+                      : 'bg-white border-slate-300 text-slate-800'
+                  }`}
+                >
+                  {['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+                    .filter((l) => l !== activeLevel)
+                    .map((lvl) => (
+                      <option key={lvl} value={lvl}>
+                        vs. {lvl}
+                      </option>
+                    ))}
+                </select>
+              )}
             </div>
           </div>
           <p className="text-[11px] opacity-70 mt-2">
-            {activeLevel === nativeLevel
+            {compareLevel
+              ? (isEn
+                  ? `Side-by-side comparison: ${activeLevel} (synced audio) vs. ${compareLevel}.`
+                  : `Đang so sánh song song: ${activeLevel} (có giọng đọc) đối chiếu với ${compareLevel}.`)
+              : activeLevel === nativeLevel
               ? (isEn
                   ? `Playing Studio Neural Audiobook (${book.voiceLabel}) with exact word-by-word sync.`
                   : `Đang dùng bản gốc Studio Neural Audiobook (${book.voiceLabel}) khớp từng từ.`)
               : (isEn
-                  ? `Adapted to CEFR ${activeLevel} for side-by-side level comparison — tap any paragraph to listen with live word sync.`
-                  : `Phiên bản chuyển thể trình độ ${activeLevel} để so sánh — chạm vào đoạn bất kỳ để nghe giọng đọc chạy chữ.`)}
+                  ? `Adapted to CEFR ${activeLevel} — tap Compare to view two levels side-by-side.`
+                  : `Phiên bản chuyển thể trình độ ${activeLevel} — bấm So sánh để đối chiếu song song 2 cấp độ.`)}
           </p>
         </div>
 
@@ -562,18 +636,47 @@ export default function BookSyncedReader({
                         )}
                       </div>
 
-                      {/* Synced Academic English Text */}
-                      <p className={`font-serif tracking-[0.005em] ${fontClass}`}>
-                        <SyncedParagraphText
-                          text={p.en}
-                          wordsTimings={activeLevel === nativeLevel ? seg?.words : null}
-                          isActive={isActive}
-                          currentTime={currentTime}
-                          speechCharIndex={isActive ? speechCharIndex : -1}
-                          readerTheme={readerTheme}
-                          onWordClick={(t) => onSeekToTime?.(t, true)}
-                        />
-                      </p>
+                      {/* Synced Academic English Text (Single or Side-by-Side Compare) */}
+                      {compareLevel && compareParaMap[p.id] ? (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-1.5">
+                            <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-indigo-600/15 text-indigo-600 dark:text-indigo-400">
+                              {activeLevel}
+                            </span>
+                            <p className={`font-serif tracking-[0.005em] ${fontClass}`}>
+                              <SyncedParagraphText
+                                text={p.en}
+                                wordsTimings={activeLevel === nativeLevel ? seg?.words : null}
+                                isActive={isActive}
+                                currentTime={currentTime}
+                                speechCharIndex={isActive ? speechCharIndex : -1}
+                                readerTheme={readerTheme}
+                                onWordClick={(t) => onSeekToTime?.(t, true)}
+                              />
+                            </p>
+                          </div>
+                          <div className="space-y-1.5 md:border-l md:border-current/15 md:pl-4 pt-3 md:pt-0 border-t md:border-t-0 border-current/15">
+                            <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-amber-500/20 text-amber-700 dark:text-amber-300">
+                              {compareLevel}
+                            </span>
+                            <p className={`font-serif tracking-[0.005em] opacity-90 ${fontClass}`}>
+                              {compareParaMap[p.id].en}
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <p className={`font-serif tracking-[0.005em] ${fontClass}`}>
+                          <SyncedParagraphText
+                            text={p.en}
+                            wordsTimings={activeLevel === nativeLevel ? seg?.words : null}
+                            isActive={isActive}
+                            currentTime={currentTime}
+                            speechCharIndex={isActive ? speechCharIndex : -1}
+                            readerTheme={readerTheme}
+                            onWordClick={(t) => onSeekToTime?.(t, true)}
+                          />
+                        </p>
+                      )}
 
                       {/* Pull Quote if present */}
                       {p.highlightQuote && (
