@@ -12,7 +12,7 @@ import { FEATURE_CATALOG, GA_MEASUREMENT_ID } from './analyticsService';
 
 const LOOKER_EMBED_STORAGE_KEY = 'ielts_admin_looker_embed_url_v1';
 
-const DEFAULT_ADMIN_EMAILS = ['tran.tung@ntt.edu.vn'];
+const DEFAULT_ADMIN_EMAILS = ['tranthanhtung37@gmail.com', 'tran.tung@ntt.edu.vn'];
 
 export function getConfiguredAdminEmails() {
   const envRaw =

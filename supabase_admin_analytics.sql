@@ -14,10 +14,12 @@ CREATE TABLE IF NOT EXISTS public.admin_users (
 
 ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
 
--- Nạp sẵn email Founder / Admin mặc định (có thể thêm email khác bất cứ lúc nào)
+-- Nạp sẵn email Founder / Super Admin mặc định (có thể thêm email khác bất cứ lúc nào)
 INSERT INTO public.admin_users (email, role, note)
-VALUES ('tran.tung@ntt.edu.vn', 'super_admin', 'Founder & Primary Admin')
-ON CONFLICT (email) DO NOTHING;
+VALUES
+  ('tranthanhtung37@gmail.com', 'super_admin', 'Primary Super Admin'),
+  ('tran.tung@ntt.edu.vn', 'admin', 'Founder Academic Email')
+ON CONFLICT (email) DO UPDATE SET role = EXCLUDED.role, note = EXCLUDED.note;
 
 -- Hàm kiểm tra quyền Admin dựa trên JWT email của Supabase Auth
 CREATE OR REPLACE FUNCTION public.is_admin_user()
