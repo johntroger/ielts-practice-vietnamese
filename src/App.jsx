@@ -8,6 +8,7 @@ const ListeningWorkspace = React.lazy(() => import('./components/listening/Liste
 const SpeakingWorkspace = React.lazy(() => import('./components/speaking/SpeakingWorkspace'));
 const AboutPage = React.lazy(() => import('./pages/AboutPage'));
 const FounderPage = React.lazy(() => import('./pages/FounderPage'));
+const AdminDashboardPage = React.lazy(() => import('./pages/AdminDashboardPage'));
 
 import AppModalHost from './components/modals/AppModalHost';
 import { useStudyData } from './hooks/useStudyData';
@@ -31,7 +32,7 @@ import { INITIAL_TASKS } from './data/sampleTasks';
 import { countWords } from './utils/textAnalytics';
 import { setCdiFontSize as setCdiFontSizeInStore, setCdiContrast as setCdiContrastInStore } from './core/appStore';
 import { auditAndCleanWebsiteContent } from './services/deduplicationService';
-import { trackSkillView } from './services/analyticsService.js';
+import { trackSkillView, trackSessionStart, setAnalyticsUser, trackFeatureAction } from './services/analyticsService.js';
 import { useTranslation } from './i18n';
 import { addVocabUnique } from './utils/vocabDuplicate';
 import { GITBOOK_FEATURES_BASE_URL } from './core/gitbookConfig';
@@ -78,6 +79,16 @@ export default function App() {
   const [isBeginnerBannerDismissed, setIsBeginnerBannerDismissed] = useState(() => safeGet('ielts_dismiss_beginner_banner', false));
   const [isAboutViewOpen, setIsAboutViewOpen] = useState(false);
   const [isFounderViewOpen, setIsFounderViewOpen] = useState(false);
+  const [isAdminViewOpen, setIsAdminViewOpen] = useState(false);
+
+  // Sync user identity & session start with Dual-Tracking Analytics (GA4 + Supabase)
+  useEffect(() => {
+    setAnalyticsUser(currentUser);
+  }, [currentUser]);
+
+  useEffect(() => {
+    trackSessionStart();
+  }, []);
 
   // Keep active skill in localStorage safely & track virtual pageview in GA4
   const isFirstSkillMountRef = React.useRef(true);
@@ -518,6 +529,8 @@ export default function App() {
     setIsAboutViewOpen,
     isFounderViewOpen,
     setIsFounderViewOpen,
+    isAdminViewOpen,
+    setIsAdminViewOpen,
     activeSkill
   });
 
@@ -663,6 +676,13 @@ export default function App() {
         saveUserSubmission(currentUser.id, newSubmission);
       }
 
+      // Dual-track Writing submission & AI evaluation event
+      trackFeatureAction('submit_essay', 'submit_essay', {
+        task_type: currentTask?.type || 'task2',
+        word_count: wordCount,
+        band: evaluation?.overallBand || evaluation?.band || null
+      });
+
       // CDI Marathon Final Stage completion check
       if (marathonSession?.active && marathonSession.stage === 'writing') {
         const band = evaluation?.overallBand || evaluation?.band || '6.5';
@@ -693,9 +713,28 @@ export default function App() {
     <div 
       data-cdi-font={cdiFontSize}
       data-cdi-contrast={cdiContrast}
-      className={`${(isAboutViewOpen || isFounderViewOpen) ? 'min-h-[100dvh] overflow-y-auto' : activeSkill === 'writing' ? 'min-h-[100dvh] md:h-[100dvh] md:overflow-hidden' : 'h-[100dvh] overflow-hidden'} flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-red-100 selection:text-red-900 relative overflow-x-clip w-full max-w-full`}>
+      className={`${(isAboutViewOpen || isFounderViewOpen || isAdminViewOpen) ? 'min-h-[100dvh] overflow-y-auto' : activeSkill === 'writing' ? 'min-h-[100dvh] md:h-[100dvh] md:overflow-hidden' : 'h-[100dvh] overflow-hidden'} flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-red-100 selection:text-red-900 relative overflow-x-clip w-full max-w-full`}>
       
-      {isFounderViewOpen ? (
+      {isAdminViewOpen ? (
+        <React.Suspense fallback={
+          <div className="min-h-screen flex items-center justify-center p-12 text-slate-500 font-bold text-sm bg-slate-50 dark:bg-slate-950">
+            <div className="flex items-center space-x-2">
+              <span className="w-3 h-3 rounded-full bg-indigo-600 animate-ping" />
+              <span>{language === 'en' ? 'Loading Admin Analytics Dashboard...' : 'Đang tải bảng điều khiển Admin Analytics...'}</span>
+            </div>
+          </div>
+        }>
+          <AdminDashboardPage
+            currentUser={currentUser}
+            onOpenAuth={() => openModal('auth')}
+            onBackToApp={() => {
+              setIsAdminViewOpen(false);
+              setIsAboutViewOpen(false);
+              setIsFounderViewOpen(false);
+            }}
+          />
+        </React.Suspense>
+      ) : isFounderViewOpen ? (
         <React.Suspense fallback={
           <div className="min-h-screen flex items-center justify-center p-12 text-slate-500 font-bold text-sm bg-slate-50 dark:bg-slate-950">
             <div className="flex items-center space-x-2">
@@ -875,6 +914,7 @@ export default function App() {
           onOpenAuth={() => openModal('auth')}
           onOpenCDIDisplay={() => openModal('cdiDisplay')}
           onOpenAbout={() => setIsAboutViewOpen(true)}
+        onOpenAdmin={() => setIsAdminViewOpen(true)}
         />
       )}
 

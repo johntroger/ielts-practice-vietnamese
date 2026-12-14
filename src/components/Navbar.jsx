@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { isClientWhitelistedAdmin } from '../services/adminAnalyticsService';
+import { BarChart3 } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { 
   Sparkles, 
@@ -85,7 +87,8 @@ export default function Navbar({
   user,
   onOpenAuth,
   onOpenCDIDisplay,
-  onOpenAbout
+  onOpenAbout,
+  onOpenAdmin
 }) {
   const appStore = useAppStore();
   const activeSkill = activeSkillProp || appStore.activeSkill || 'writing';
@@ -1277,6 +1280,18 @@ export default function Navbar({
                 </span>
               </div>
             </button>
+
+            {/* Admin-Only Quick Dashboard Button (visible only to whitelisted admin email) */}
+            {isClientWhitelistedAdmin(user) && onOpenAdmin && (
+              <button
+                onClick={onOpenAdmin}
+                className="hidden xl:flex items-center space-x-1 px-2 2xl:px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition-all shadow-2xs shrink-0 cursor-pointer"
+                title={isEn ? 'Open Admin Analytics Dashboard (/admin)' : 'Mở Bảng điều khiển Admin Analytics (/admin)'}
+              >
+                <BarChart3 className="w-3.5 h-3.5 shrink-0 text-indigo-600" />
+                <span className="text-[11px]">Admin</span>
+              </button>
+            )}
 
             {/* Desktop Only (>= 1280px): User Profile Button */}
             <button

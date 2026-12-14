@@ -48,6 +48,8 @@ export function useUrlDeepLinking({
   setIsAboutViewOpen,
   isFounderViewOpen,
   setIsFounderViewOpen,
+  isAdminViewOpen,
+  setIsAdminViewOpen,
   activeSkill = 'writing'
 }) {
   const restoreSkillTitle = () => {
@@ -237,8 +239,8 @@ export function useUrlDeepLinking({
     }
   }, [isAboutViewOpen]);
 
-  // 3b. Founder / Admin profile (/founder, /admin, /tac-gia)
-  const FOUNDER_PATHS = ['/founder', '/admin', '/tac-gia'];
+  // 3b. Founder profile (/founder, /tac-gia)
+  const FOUNDER_PATHS = ['/founder', '/tac-gia'];
   const isFounderPath = () => {
     const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
     const hash = window.location.hash.toLowerCase();
@@ -253,6 +255,7 @@ export function useUrlDeepLinking({
     () => !!setIsFounderViewOpen && isFounderPath(),
     () => {
       setIsAboutViewOpen(false);
+      setIsAdminViewOpen && setIsAdminViewOpen(false);
       setIsFounderViewOpen && setIsFounderViewOpen(true);
       trackSkillView('founder');
     },
@@ -274,7 +277,7 @@ export function useUrlDeepLinking({
     } else if (!isFounderViewOpen && onFounder) {
       if (isAboutViewOpen) {
         setDocumentTitle(SKILL_TITLES.about);
-      } else {
+      } else if (!isAdminViewOpen) {
         restoreSkillTitle();
       }
       try {
@@ -284,6 +287,49 @@ export function useUrlDeepLinking({
       }
     }
   }, [isFounderViewOpen]);
+
+  // 3c. Admin Analytics Dashboard (/admin)
+  const isAdminPath = () => {
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const hash = window.location.hash.toLowerCase();
+    return (
+      pathname === '/admin' ||
+      pathname.endsWith('/admin') ||
+      hash === '#admin'
+    );
+  };
+
+  useRouteListener(
+    () => !!setIsAdminViewOpen && isAdminPath(),
+    () => {
+      setIsAboutViewOpen(false);
+      setIsFounderViewOpen && setIsFounderViewOpen(false);
+      setIsAdminViewOpen && setIsAdminViewOpen(true);
+      setDocumentTitle(SKILL_TITLES.admin);
+    },
+    () => setIsAdminViewOpen && setIsAdminViewOpen(false),
+    []
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !setIsAdminViewOpen) return;
+    const onAdmin = isAdminPath();
+    if (isAdminViewOpen && !onAdmin) {
+      setDocumentTitle(SKILL_TITLES.admin);
+      try {
+        window.history.pushState({ page: 'admin' }, '', '/admin');
+      } catch (e) {
+        window.location.hash = 'admin';
+      }
+    } else if (!isAdminViewOpen && onAdmin) {
+      restoreSkillTitle();
+      try {
+        window.history.pushState(null, '', '/');
+      } catch (e) {
+        window.history.replaceState(null, '', '/');
+      }
+    }
+  }, [isAdminViewOpen]);
 
   // 4. Micro-Drills (/micro-drills, /micro-drill, /drills)
   const extractDrillParams = () => {
