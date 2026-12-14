@@ -476,7 +476,7 @@ export default function AboutPage({
     <div className="min-h-[100dvh] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-indigo-500 selection:text-white transition-colors duration-200">
       {/* 1. STICKY GLASS NAVIGATION BAR */}
       <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 h-14 sm:h-16 flex items-center justify-between gap-2">
           {/* Logo & Platform Name */}
           <div
             onClick={() => onStartPractice && onStartPractice()}
@@ -623,7 +623,7 @@ export default function AboutPage({
         />
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-gradient-to-r from-indigo-500/15 via-emerald-400/10 to-sky-500/15 blur-3xl rounded-full pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Hero Left Copy */}
             <div className="lg:col-span-7 text-left space-y-6">
@@ -868,7 +868,7 @@ export default function AboutPage({
         id="personas"
         className="py-16 md:py-20 bg-white dark:bg-slate-900/50 border-b border-slate-200/80 dark:border-slate-800/80"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
               {isEn ? 'Tailored To Your Starting Point' : 'Thiết Kế Cho Từng Mục Tiêu'}
@@ -933,7 +933,7 @@ export default function AboutPage({
       </section>
 
       {/* 4. INTERACTIVE 4-SKILL CDI WORKSPACE SHOWCASE */}
-      <section id="workspaces" className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="workspaces" className="py-16 md:py-24 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
             {isEn ? '1:1 Computer-Delivered IELTS Simulation' : 'Mô Phỏng 1:1 Phòng Thi Máy Quốc Tế'}
@@ -1073,7 +1073,7 @@ export default function AboutPage({
         id="features-explorer"
         className="py-16 md:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
             <div className="max-w-3xl">
               <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
@@ -1196,7 +1196,7 @@ export default function AboutPage({
       </section>
 
       {/* 6. ACADEMIC RIGOR & CAMBRIDGE ALIGNMENT (BEFORE & AFTER) */}
-      <section id="academic" className="py-16 md:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="academic" className="py-16 md:py-24 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
             {isEn ? 'Rigorous Evaluation Standard' : 'Chuẩn Mực Khảo Thí Nghiêm Ngặt'}
@@ -1334,7 +1334,7 @@ export default function AboutPage({
         id="whitepaper"
         className="py-16 md:py-24 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800/80"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
           {/* Header */}
           <div className="text-center max-w-4xl mx-auto mb-12">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold uppercase tracking-wider mb-3">
@@ -1653,7 +1653,7 @@ export default function AboutPage({
       </section>
 
       {/* 8. GAMIFICATION HIGHLIGHT: ATLAS ENGLISH ARENA + MASCOT ATLI */}
-      <section id="arena" className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="arena" className="py-16 md:py-24 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
         <div className="rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 text-white p-6 sm:p-12 border border-indigo-700/50 shadow-2xl relative overflow-hidden">
           <div className="absolute -right-24 -top-24 w-80 h-80 bg-amber-500/15 blur-3xl rounded-full pointer-events-none" />
 
@@ -1814,7 +1814,7 @@ export default function AboutPage({
         id="philosophy"
         className="py-16 md:py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
               {isEn ? 'Core Philosophy' : 'Cam Kết Cốt Lõi'}
@@ -1969,7 +1969,7 @@ export default function AboutPage({
         id="ecosystem"
         className="py-16 md:py-24 bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/70 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-3">
               <img src="/logo.png" alt="VNEconomics" className="w-4 h-4 object-contain rounded-sm" />
@@ -2037,7 +2037,7 @@ export default function AboutPage({
       </section>
 
       {/* 11. FREQUENTLY ASKED QUESTIONS (6 QUESTIONS) */}
-      <section id="faq" className="py-16 md:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="faq" className="py-16 md:py-24 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
         <div className="text-center mb-12">
           <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
             {isEn ? 'Got Questions?' : 'Giải Đáp Thắc Mắc'}
@@ -2047,7 +2047,7 @@ export default function AboutPage({
           </h2>
         </div>
 
-        <div className="space-y-3.5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           {faqs.map((faq, idx) => {
             const isExpanded = expandedFaqIndex === idx;
             return (
@@ -2079,7 +2079,7 @@ export default function AboutPage({
 
       {/* 12. FINAL CONVERSION BANNER */}
       <section className="py-16 md:py-20 bg-gradient-to-tr from-indigo-700 via-indigo-600 to-emerald-600 text-white text-center relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 relative z-10">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
             {t('about.finalTitle', 'Sẵn Sàng Chinh Phục Mục Tiêu IELTS Của Bạn?')}
           </h2>
@@ -2115,7 +2115,7 @@ export default function AboutPage({
 
       {/* 13. MULTI-COLUMN PROFESSIONAL FOOTER */}
       <footer className="py-12 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-200/80 dark:border-slate-800/80">
             {/* Brand */}
             <div className="space-y-3">
