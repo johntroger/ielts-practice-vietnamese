@@ -162,9 +162,9 @@ export default function ArenaGateSummaryModal({
         <button
           type="button"
           onClick={onReplay}
-          className="w-full sm:flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 transition-all cursor-pointer shadow-xs active:scale-95"
+          className="arena-btn-obsidian w-full sm:flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm cursor-pointer"
         >
-          <RotateCcw className="w-4 h-4 text-slate-300" />
+          <RotateCcw className="w-4 h-4 text-amber-300" />
           <span>{isEn ? 'Replay' : 'Chơi Lại'}</span>
         </button>
 
@@ -172,7 +172,7 @@ export default function ArenaGateSummaryModal({
           <button
             type="button"
             onClick={onNextGate}
-            className="w-full sm:flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-black text-xs sm:text-sm shadow-md shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
+            className="arena-btn-gold w-full sm:flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm cursor-pointer"
           >
             <span>{isEn ? 'Next Gate' : 'Ải Tiếp Theo'}</span>
             <ChevronRight className="w-4 h-4" />
@@ -181,7 +181,7 @@ export default function ArenaGateSummaryModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs sm:text-sm shadow-md shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
+            className="arena-btn-gold w-full sm:flex-1 flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm cursor-pointer"
           >
             <span>{isEn ? 'Return' : 'Quay Lại'}</span>
           </button>

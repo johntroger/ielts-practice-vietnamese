@@ -98,17 +98,17 @@ export default function ArenaGatePortalCard({
               e.stopPropagation();
               handleCardClick();
             }}
-            className={`flex items-center gap-1 px-3 py-1.5 min-h-[34px] rounded-xl font-black text-xs transition-all shadow-xs cursor-pointer active:scale-95 shrink-0 ${
+            className={`flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-xl font-black text-xs cursor-pointer shrink-0 ${
               isMastered
-                ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40'
+                ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 transition-all active:scale-95'
                 : isPassed
-                  ? 'bg-slate-800 hover:bg-indigo-600/30 text-indigo-200 border border-slate-700 hover:border-indigo-500/60'
-                  : 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md shadow-indigo-600/20'
+                  ? 'arena-btn-obsidian'
+                  : 'arena-btn-gold'
             }`}
           >
             {isPassed ? (
               <>
-                <RotateCcw className="w-3 h-3 text-indigo-300" />
+                <RotateCcw className="w-3 h-3 text-amber-300" />
                 <span>{isEn ? 'Replay' : 'Chơi lại'}</span>
               </>
             ) : (

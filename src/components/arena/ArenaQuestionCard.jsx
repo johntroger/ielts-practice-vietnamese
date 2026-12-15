@@ -366,16 +366,16 @@ export default function ArenaQuestionCard({
             const isSpelling = question.type === 'spelling' || question.skillCategory === 'spelling';
             const isEliminated = Array.isArray(eliminatedOptions) && eliminatedOptions.includes(idx);
             
-            let btnStyle = 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/80 text-slate-100 hover:border-slate-500 cursor-pointer shadow-[0_3px_0_0_#1e293b] active:shadow-none active:translate-y-[2px]';
+            let btnStyle = 'bg-[#111827]/90 hover:bg-slate-800/90 border-slate-700/80 text-slate-100 hover:border-amber-500/40 cursor-pointer shadow-[0_3px_0_0_#020617] active:shadow-none active:translate-y-[2px]';
             if (isEliminated) {
               btnStyle = 'opacity-35 line-through bg-slate-950/70 border-slate-800 text-slate-500 cursor-not-allowed pointer-events-none shadow-none';
             } else if (isSelected && !isAnswerChecked) {
-              btnStyle = 'bg-indigo-600/30 border-indigo-400 text-white ring-2 ring-indigo-500/50 cursor-pointer shadow-[0_3px_0_0_#4338ca] translate-y-[1px]';
+              btnStyle = 'bg-amber-500/15 border-amber-400 text-amber-50 ring-1 ring-amber-400/50 cursor-pointer shadow-[0_3px_0_0_#b45309] translate-y-[1px]';
             } else if (isAnswerChecked) {
               if (isOptionCorrect) {
-                btnStyle = 'bg-emerald-600/30 border-emerald-400 text-emerald-100 ring-2 ring-emerald-500/50 font-bold cursor-default shadow-[0_3px_0_0_#059669] translate-y-[1px]';
+                btnStyle = 'bg-emerald-500/20 border-emerald-400 text-emerald-50 ring-1 ring-emerald-400/50 font-bold cursor-default shadow-[0_3px_0_0_#047857] translate-y-[1px]';
               } else if (isSelected && !isCorrect) {
-                btnStyle = 'bg-red-600/30 border-red-400 text-red-100 ring-2 ring-red-500/50 cursor-default shadow-[0_3px_0_0_#dc2626] translate-y-[1px]';
+                btnStyle = 'bg-rose-500/20 border-rose-400 text-rose-50 ring-1 ring-rose-400/50 cursor-default shadow-[0_3px_0_0_#be123c] translate-y-[1px]';
               } else {
                 btnStyle = 'bg-slate-900/40 border-slate-800/60 text-slate-500 opacity-50 cursor-default shadow-none';
               }
@@ -494,15 +494,23 @@ export default function ArenaQuestionCard({
         </div>
       )}
 
-      {/* 2-Step Action CTA & Skip Button & Active Perk Trigger (Sticky Thumb Dock on Mobile) */}
-      <div className="sticky bottom-0 z-20 -mx-3 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] bg-slate-950/95 backdrop-blur-md border-t border-slate-800/90 sm:static sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:bg-transparent sm:backdrop-blur-none sm:border-0 mt-1 sm:mt-1.5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 sm:gap-2.5">
+      {/* 2-Step Action CTA & Skip Button & Active Perk Trigger (Duolingo-Style Sticky Tactile Dock on Mobile) */}
+      <div className={`sticky bottom-0 z-20 -mx-3 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-xl border-t sm:static sm:mx-0 sm:px-0 sm:pt-0 sm:pb-0 sm:bg-transparent sm:backdrop-blur-none sm:border-0 mt-1 sm:mt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2 sm:gap-2.5 transition-colors duration-200 ${
+        isAnswerChecked
+          ? isSkipped
+            ? 'bg-amber-950/95 border-amber-500/40 animate-arena-dock-pop'
+            : isCorrect
+              ? 'bg-emerald-950/95 border-emerald-500/40 animate-arena-dock-pop'
+              : 'bg-rose-950/95 border-rose-500/40 animate-arena-dock-pop'
+          : 'bg-[#080c14]/95 border-amber-500/15'
+      }`}>
         {!isAnswerChecked ? (
           <>
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => (onSkipQuestion || onSkip)?.()}
-                className="flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 min-h-[40px] rounded-xl border border-slate-700/80 bg-slate-800/60 hover:bg-slate-800 hover:border-slate-600 text-slate-300 hover:text-white text-xs sm:text-sm font-bold transition-all cursor-pointer select-none active:scale-95 shadow-xs"
+                className="arena-btn-obsidian flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 min-h-[42px] rounded-xl text-xs sm:text-sm font-bold cursor-pointer select-none"
                 title={isEn ? "Don't know this answer? Skip to reveal explanation (Esc)" : "Không biết câu này? Bỏ qua để xem đáp án (Esc)"}
               >
                 <SkipForward className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400" />
@@ -524,10 +532,10 @@ export default function ArenaQuestionCard({
                         triggerHaptic('combo');
                         onActivatePerk?.(pId);
                       }}
-                      className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[40px] rounded-xl border font-bold text-xs sm:text-sm transition-all cursor-pointer select-none active:scale-95 shadow-md ${
+                      className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[42px] rounded-xl border font-bold text-xs sm:text-sm transition-all cursor-pointer select-none active:scale-95 shadow-md ${
                         pId === 'chronos_freeze'
-                          ? 'border-amber-400/80 bg-gradient-to-r from-amber-600/30 to-amber-500/20 text-amber-200 hover:bg-amber-500/30 ring-1 ring-amber-400/50 animate-pulse'
-                          : 'border-purple-400/80 bg-gradient-to-r from-purple-600/30 to-indigo-500/20 text-purple-200 hover:bg-purple-500/30 ring-1 ring-purple-400/50 animate-pulse'
+                          ? 'border-amber-400/80 bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 ring-1 ring-amber-400/40'
+                          : 'border-emerald-400/80 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30 ring-1 ring-emerald-400/40'
                       }`}
                       title={isEn ? pInfo.descEn : pInfo.descVi}
                     >
@@ -549,7 +557,7 @@ export default function ArenaQuestionCard({
                     triggerHaptic('loot');
                     onConsumeAegisElixir();
                   }}
-                  className="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[40px] rounded-xl border border-rose-400/80 bg-gradient-to-r from-rose-600/30 to-pink-500/20 text-rose-200 hover:bg-rose-500/30 ring-1 ring-rose-400/60 animate-bounce font-black text-xs sm:text-sm transition-all cursor-pointer select-none active:scale-95 shadow-md"
+                  className="arena-btn-crimson flex items-center gap-1.5 px-3 sm:px-3.5 py-2 sm:py-2.5 min-h-[42px] rounded-xl font-black text-xs sm:text-sm cursor-pointer select-none"
                   title={isEn ? "Drink Aegis Elixir to restore +1 Shield" : "Uống Đan Dược để hồi +1 Khiên"}
                 >
                   <span>🧪</span>
@@ -562,17 +570,40 @@ export default function ArenaQuestionCard({
               type="button"
               disabled={isTextInput ? !userInputText?.trim() : selectedOption === null}
               onClick={() => handleCheck?.()}
-              className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 disabled:hover:bg-indigo-600 disabled:cursor-not-allowed cursor-pointer text-white font-bold text-sm px-6 sm:px-8 py-3 sm:py-2.5 min-h-[44px] rounded-xl shadow-lg shadow-indigo-600/25 transition-all select-none w-full sm:w-auto sm:ml-auto active:scale-95"
+              className="arena-btn-gold flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer font-black text-sm px-6 sm:px-8 py-3 sm:py-2.5 min-h-[46px] rounded-xl select-none w-full sm:w-auto sm:ml-auto tracking-wide"
             >
               <span>{t('arena.checkAnswer') || (isEn ? 'Check' : 'Kiểm Tra')}</span>
             </button>
           </>
         ) : (
-          <div className="w-full flex justify-end">
+          <div className="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+            <div className="flex sm:hidden items-center justify-between px-0.5">
+              <div className={`flex items-center gap-1.5 text-xs font-black ${
+                isSkipped ? 'text-amber-300' : isCorrect ? 'text-emerald-300' : 'text-rose-300'
+              }`}>
+                {isSkipped ? (
+                  <SkipForward className="w-4 h-4" />
+                ) : isCorrect ? (
+                  <CheckCircle2 className="w-4 h-4" />
+                ) : (
+                  <XCircle className="w-4 h-4" />
+                )}
+                <span>
+                  {isSkipped
+                    ? (isEn ? 'Skipped • See logic above' : 'Đã bỏ qua • Xem giải thích ở trên')
+                    : isCorrect
+                      ? (isEn ? 'Sharp reflex! Keep going' : 'Chuẩn xác! Tiếp tục nào')
+                      : (isEn ? 'Watch that Cambridge trap' : 'Cẩn thận bẫy Cambridge nhé')}
+                </span>
+              </div>
+            </div>
+
             <button
               type="button"
               onClick={() => onNextQuestion?.()}
-              className="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 cursor-pointer text-white font-bold text-sm px-6 sm:px-8 py-3 sm:py-2.5 min-h-[44px] rounded-xl shadow-lg shadow-emerald-600/25 transition-all select-none w-full sm:w-auto active:scale-95"
+              className={`${
+                isSkipped ? 'arena-btn-gold' : isCorrect ? 'arena-btn-emerald' : 'arena-btn-crimson'
+              } flex items-center justify-center gap-2 cursor-pointer font-black text-sm px-6 sm:px-8 py-3 sm:py-2.5 min-h-[46px] rounded-xl select-none w-full sm:w-auto sm:ml-auto tracking-wide`}
             >
               <span>{t('arena.nextQuestion') || (isEn ? 'Next' : 'Tiếp Tục')}</span>
               <ArrowRight className="w-4 h-4" />

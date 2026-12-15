@@ -114,7 +114,7 @@ export default function ArenaDifficultySelector({
           />
         </div>
         {currentTopic && (
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold px-2 sm:px-2.5 py-0.5 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 truncate max-w-[190px] sm:max-w-none">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold px-2 sm:px-2.5 py-0.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 truncate max-w-[190px] sm:max-w-none">
             <span className="text-xs shrink-0">{currentTopic.icon}</span>
             <span className="truncate">{isEn ? currentTopic.nameEn : currentTopic.nameVi}</span>
           </div>

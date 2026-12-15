@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { Swords, Flame, Trophy, Play, RotateCcw, X, ShieldAlert, Maximize2, Minimize2, Share2, Check, Target, Zap } from 'lucide-react';
+import { Swords, Flame, Trophy, Play, RotateCcw, X, ShieldAlert, Maximize2, Minimize2, Share2, Check, Target, Zap, Compass, Castle, Headphones, Coins, Sparkles } from 'lucide-react';
 import { useTranslation } from '../../i18n';
 import { 
   useArenaSprintEngine, 
@@ -965,21 +965,30 @@ export default function AtlasEnglishArenaModal({
 
   const currentQ = sprint.questions[sprint.currentIndex];
 
+  const battleAtmosphereClass =
+    sprint.phase === ARENA_SPRINT_PHASES.ACTIVE || sprint.phase === ARENA_SPRINT_PHASES.REVIEWING_ANSWER
+      ? sprint.timeRemaining <= 30
+        ? 'arena-battle-bg-danger'
+        : sprint.combo >= 3
+          ? 'arena-battle-bg-combo'
+          : 'arena-obsidian-bg'
+      : 'arena-obsidian-bg';
+
   return (
     <div 
-      className="fixed inset-0 z-50 bg-slate-950 text-white flex flex-col w-full h-[100dvh] overflow-hidden select-none animate-fade-in"
+      className={`fixed inset-0 z-50 text-white flex flex-col w-full h-[100dvh] overflow-hidden select-none animate-fade-in transition-colors duration-500 ${battleAtmosphereClass}`}
       onClick={unlockAudio}
     >
-      <div className="w-full h-full flex flex-col bg-slate-950 overflow-hidden">
+      <div className="w-full h-full flex flex-col overflow-hidden">
         {/* State 1: IDLE / Full-Screen Lobby Screen */}
         {sprint.phase === ARENA_SPRINT_PHASES.IDLE && (
           <div className="flex flex-col flex-1 h-full min-h-0 overflow-hidden">
             <div className="flex-1 overflow-y-auto min-h-0 flex flex-col">
-            {/* Unified Sticky Header */}
-            <div className="sticky top-0 z-30 w-full shrink-0 shadow-md">
-              <header className="w-full bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+            {/* Unified Sticky Header (Obsidian Glass HUD) */}
+            <div className="sticky top-0 z-30 w-full shrink-0 shadow-[0_6px_24px_rgba(2,6,23,0.65)]">
+              <header className="w-full bg-[#0b101c]/90 backdrop-blur-xl border-b border-amber-500/15 px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                  <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden border border-amber-400/80 shadow-md shadow-indigo-600/30 shrink-0 ring-1 ring-indigo-500/50">
+                  <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden border border-amber-400/80 shadow-md shadow-amber-500/20 shrink-0 ring-1 ring-amber-400/30">
                     <img 
                       src="/mascot/atli_hero.jpg" 
                       alt="Atli" 
@@ -987,7 +996,7 @@ export default function AtlasEnglishArenaModal({
                     />
                   </div>
                   <div className="min-w-0">
-                    <h1 className="text-xs sm:text-base font-black tracking-wide bg-gradient-to-r from-white via-indigo-200 to-indigo-400 bg-clip-text text-transparent leading-snug truncate">
+                    <h1 className="text-sm sm:text-base font-black tracking-tight bg-gradient-to-r from-amber-100 via-amber-200 to-amber-400 bg-clip-text text-transparent leading-snug truncate">
                       <span className="sm:hidden">Atlas Arena</span>
                       <span className="hidden sm:inline">{t('arena.title')}</span>
                     </h1>
@@ -998,32 +1007,32 @@ export default function AtlasEnglishArenaModal({
                 </div>
 
                 {/* Header Right Actions */}
-                <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+                <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                   {/* Streak Badge with Atlas Streak Shield Indicator */}
                   <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                     {streak > 0 && (
-                      <div className="flex items-center gap-1 bg-amber-500/10 border border-amber-500/30 px-1.5 sm:px-2 py-1 rounded-lg text-amber-400 text-[11px] sm:text-xs font-bold">
-                        <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-400" />
+                      <div className="flex items-center gap-1 bg-amber-500/10 border border-amber-500/30 px-2 py-1 rounded-xl text-amber-300 text-[11px] sm:text-xs font-bold font-tabular">
+                        <Flame className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-400 text-amber-400" />
                         <span>{streak}{isEn ? 'd' : 'n'}</span>
                       </div>
                     )}
                     {streakShieldState?.shieldsRemaining > 0 && (
                       <div 
-                        className="hidden sm:flex items-center gap-1 bg-cyan-500/10 border border-cyan-500/30 px-1.5 py-1 rounded-lg text-cyan-300 text-[11px] sm:text-xs font-bold"
+                        className="hidden sm:flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded-xl text-emerald-300 text-[11px] sm:text-xs font-bold"
                         title={t('arena.streakShieldTooltip')}
                       >
                         <span className="text-xs">🛡️</span>
-                        <span className="font-mono">{streakShieldState.shieldsRemaining}/2</span>
+                        <span className="font-mono font-tabular">{streakShieldState.shieldsRemaining}/2</span>
                       </div>
                     )}
                     {surgeSeconds > 0 && (
                       <div 
-                        className="flex items-center gap-1 bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-amber-600/20 border border-amber-400/50 px-1.5 sm:px-2 py-1 rounded-lg text-amber-300 text-[11px] sm:text-xs font-black shadow-[0_0_10px_rgba(245,158,11,0.25)] animate-pulse"
+                        className="flex items-center gap-1 bg-amber-500/20 border border-amber-400/60 px-2 py-1 rounded-xl text-amber-200 text-[11px] sm:text-xs font-black shadow-[0_0_12px_rgba(245,158,11,0.3)] animate-pulse"
                         title={t('arena.sprintSurgeTooltip')}
                       >
-                        <Zap className="w-3 h-3 text-amber-400 fill-amber-400" />
-                        <span className="font-mono hidden sm:inline">{formatSurgeTimer(surgeSeconds)}</span>
-                        <span className="text-[9px] uppercase tracking-wider font-extrabold text-amber-200 bg-amber-500/30 px-1 py-0.2 rounded">2x</span>
+                        <Zap className="w-3 h-3 text-amber-300 fill-amber-300" />
+                        <span className="font-mono font-tabular hidden sm:inline">{formatSurgeTimer(surgeSeconds)}</span>
+                        <span className="text-[9px] uppercase tracking-wider font-extrabold text-slate-950 bg-amber-400 px-1 rounded">2x</span>
                       </div>
                     )}
                   </div>
@@ -1036,16 +1045,16 @@ export default function AtlasEnglishArenaModal({
                       setIsTreasuryOpen(true);
                       triggerHaptic('chipTap');
                     }}
-                    className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 min-h-[34px] bg-gradient-to-r from-amber-500/10 via-slate-800 to-cyan-500/10 hover:border-amber-400/50 border border-slate-700/80 rounded-lg text-xs font-mono font-black transition-all cursor-pointer shadow-xs active:scale-95"
+                    className="flex items-center gap-1.5 px-2.5 py-1 min-h-[34px] bg-slate-900/90 hover:bg-slate-800/90 hover:border-amber-400/60 border border-amber-500/25 rounded-xl text-xs font-mono font-black font-tabular transition-all cursor-pointer shadow-inner active:scale-95"
                     title={isEn ? "Open Atlas Treasury & Store" : "Mở Kho Báu & Cửa Hàng Atlas"}
                   >
                     <span className="flex items-center gap-1 text-amber-300">
-                      <span className="text-[11px]">🪙</span>
+                      <Coins className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <span>{walletBalance.gold || 0}</span>
                     </span>
-                    <span className="text-slate-600 font-sans">|</span>
-                    <span className="flex items-center gap-1 text-cyan-300">
-                      <span className="text-[11px]">💎</span>
+                    <span className="text-slate-700 font-sans">|</span>
+                    <span className="flex items-center gap-1 text-emerald-300">
+                      <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                       <span>{walletBalance.diamonds || 0}</span>
                     </span>
                   </button>
@@ -1054,10 +1063,10 @@ export default function AtlasEnglishArenaModal({
                   <button
                     type="button"
                     onClick={handleShareArena}
-                    className="hidden sm:flex items-center gap-1.5 px-2 sm:px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 hover:text-white rounded-lg text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+                    className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/40 text-slate-300 hover:text-amber-200 rounded-xl text-xs font-bold transition-all cursor-pointer active:scale-95"
                     title={isEn ? "Copy direct link to Atlas Arena (/atlas-arena)" : "Sao chép liên kết trực tiếp Đấu Trường (/atlas-arena)"}
                   >
-                    {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 text-indigo-400" />}
+                    {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 text-amber-400" />}
                     <span className="font-bold">
                       {copiedLink ? t('arena.linkCopied') : t('arena.shareArena')}
                     </span>
@@ -1066,7 +1075,7 @@ export default function AtlasEnglishArenaModal({
                   <button
                     type="button"
                     onClick={toggleFullscreen}
-                    className="hidden sm:flex p-1.5 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer"
+                    className="hidden sm:flex p-1.5 text-slate-400 hover:text-amber-200 hover:bg-slate-800/80 rounded-xl transition-colors cursor-pointer"
                     title={isFullscreen ? t('arena.minimizeWindow') : t('arena.fullscreenWindow')}
                   >
                     {isFullscreen ? <Minimize2 className="w-4 h-4 sm:w-5 sm:h-5" /> : <Maximize2 className="w-4 h-4 sm:w-5 sm:h-5" />}
@@ -1075,7 +1084,7 @@ export default function AtlasEnglishArenaModal({
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors cursor-pointer"
+                    className="p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-xl transition-colors cursor-pointer"
                     title={t('arena.exitArena')}
                     aria-label={t('arena.exitArena')}
                   >
@@ -1088,8 +1097,8 @@ export default function AtlasEnglishArenaModal({
             {/* Main Fullscreen Lobby Body */}
             <main className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 pt-2.5 sm:pt-3 pb-4 sm:pb-6 flex flex-col justify-start min-h-0">
               {/* Desktop Game Mode Switcher Tab Bar (Mobile uses Bottom Tab Bar) */}
-              <div className="hidden lg:flex w-full items-center justify-center gap-2 mt-0.5 mb-2.5 shrink-0">
-                <div className="flex items-center p-1 bg-slate-900/90 rounded-2xl border border-slate-800 shadow-inner max-w-xl w-full">
+              <div className="hidden lg:flex w-full items-center justify-center gap-2 mt-0.5 mb-3 shrink-0">
+                <div className="flex items-center p-1 bg-slate-900/90 rounded-2xl border border-slate-800/90 shadow-inner max-w-xl w-full">
                   <button
                     type="button"
                     onClick={() => {
@@ -1097,14 +1106,14 @@ export default function AtlasEnglishArenaModal({
                       safeSet('ielts_arena_game_mode', 'blitz');
                       triggerHaptic('chipTap');
                     }}
-                    className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    className={`flex-1 py-2 px-3 rounded-xl text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       gameMode === 'blitz'
-                        ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-600/30'
+                        ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-md shadow-amber-500/25'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    <span className="hidden sm:inline">{t('arena.modeBlitz')}</span>
-                    <span className="sm:hidden">{isEn ? '⚡ Blitz' : '⚡ Tốc Chiến'}</span>
+                    <Zap className="w-4 h-4" />
+                    <span>{t('arena.modeBlitz')}</span>
                   </button>
                   <button
                     type="button"
@@ -1113,14 +1122,14 @@ export default function AtlasEnglishArenaModal({
                       safeSet('ielts_arena_game_mode', 'realms');
                       triggerHaptic('chipTap');
                     }}
-                    className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    className={`flex-1 py-2 px-3 rounded-xl text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       gameMode === 'realms'
-                        ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/30'
+                        ? 'bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 shadow-md shadow-emerald-500/25'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    <span className="hidden sm:inline">{t('arena.modeRealms')}</span>
-                    <span className="sm:hidden">{isEn ? '🏛️ Realms' : '🏛️ 4 Kỹ Năng'}</span>
+                    <Compass className="w-4 h-4" />
+                    <span>{t('arena.modeRealms')}</span>
                   </button>
                   <button
                     type="button"
@@ -1129,14 +1138,14 @@ export default function AtlasEnglishArenaModal({
                       safeSet('ielts_arena_game_mode', 'tower');
                       triggerHaptic('chipTap');
                     }}
-                    className={`flex-1 py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    className={`flex-1 py-2 px-3 rounded-xl text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       gameMode === 'tower'
-                        ? 'bg-gradient-to-r from-amber-600 to-rose-600 text-white shadow-md shadow-amber-600/30'
+                        ? 'bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-md shadow-rose-500/25'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    <span className="hidden sm:inline">{t('arena.modeTower')}</span>
-                    <span className="sm:hidden">{isEn ? '🏰 Babel' : '🏰 Tháp Babel'}</span>
+                    <Castle className="w-4 h-4" />
+                    <span>{t('arena.modeTower')}</span>
                   </button>
                 </div>
               </div>
@@ -1150,12 +1159,12 @@ export default function AtlasEnglishArenaModal({
                     onRestartRun={handleStartNewTowerExpedition}
                   />
                 ) : (
-                  <div className="w-full max-w-3xl mx-auto flex flex-col items-center justify-center text-center p-5 sm:p-7 bg-gradient-to-b from-amber-950/30 via-slate-900/80 to-purple-950/30 border-2 border-amber-500/40 rounded-2xl shadow-2xl gap-3.5 animate-fade-in my-auto">
-                    <div className="p-3 rounded-2xl bg-amber-500/20 text-amber-300 border border-amber-500/50 text-3xl animate-bounce">
+                  <div className="w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center p-5 sm:p-7 arena-surface-gold rounded-3xl gap-3.5 animate-fade-in my-auto">
+                    <div className="p-3.5 rounded-2xl bg-amber-500/15 text-amber-300 border border-amber-400/40 text-3xl shadow-inner">
                       🏰
                     </div>
                     <div className="flex flex-col gap-1 max-w-lg">
-                      <h2 className="text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-300 to-purple-300 flex items-center justify-center">
+                      <h2 className="text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-300 to-rose-300 flex items-center justify-center">
                         <span>{isEn ? 'Tower of Babel' : 'Tháp Babel'}</span>
                         <HeadingInfoTip
                           content={isEn
@@ -1169,19 +1178,19 @@ export default function AtlasEnglishArenaModal({
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full max-w-md my-1 text-xs">
-                      <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col items-center gap-1">
+                      <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/90 flex flex-col items-center gap-1">
                         <span className="text-lg">⚔️</span>
                         <span className="font-bold text-slate-200">{isEn ? '10 Floors' : '10 Tầng'}</span>
                       </div>
-                      <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col items-center gap-1">
+                      <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/90 flex flex-col items-center gap-1">
                         <span className="text-lg">💎</span>
                         <span className="font-bold text-slate-200">{isEn ? '16+ Relics' : '16 Cổ Vật'}</span>
                       </div>
-                      <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col items-center gap-1">
+                      <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/90 flex flex-col items-center gap-1">
                         <span className="text-lg">🏪</span>
                         <span className="font-bold text-slate-200">{isEn ? 'Merchant' : 'Nhà Buôn'}</span>
                       </div>
-                      <div className="p-2 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col items-center gap-1">
+                      <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800/90 flex flex-col items-center gap-1">
                         <span className="text-lg">👑</span>
                         <span className="font-bold text-slate-200">{isEn ? 'Boss Fight' : 'Trùm Tầng 10'}</span>
                       </div>
@@ -1190,7 +1199,7 @@ export default function AtlasEnglishArenaModal({
                     <button
                       type="button"
                       onClick={handleStartNewTowerExpedition}
-                      className="w-full sm:w-auto px-6 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-white font-black text-xs sm:text-sm shadow-xl shadow-amber-500/25 transition-all cursor-pointer transform hover:scale-105 active:scale-95"
+                      className="arena-btn-gold w-full sm:w-auto px-8 py-3 rounded-2xl font-black text-sm cursor-pointer tracking-wide"
                     >
                       {isEn ? 'Begin Run →' : 'Bắt Đầu Leo Tháp →'}
                     </button>
@@ -1207,67 +1216,58 @@ export default function AtlasEnglishArenaModal({
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-6 items-start pb-1 sm:pb-2">
                 {/* Left: Hero Banner, Difficulty & Action Controls */}
-                <div className={`lg:col-span-6 xl:col-span-7 flex flex-col gap-2 sm:gap-2.5 bg-gradient-to-br from-indigo-950/40 via-slate-900/60 to-purple-950/30 border border-indigo-900/40 rounded-2xl p-3 sm:p-4.5 md:p-5 backdrop-blur-md shadow-xl ${
+                <div className={`lg:col-span-6 xl:col-span-7 flex flex-col gap-2.5 sm:gap-3 arena-surface rounded-2xl p-3 sm:p-5 backdrop-blur-md ${
                   activeMobileTab === 'match' ? 'flex' : 'hidden lg:flex'
                 }`}>
-                  {/* Atli Mascot Companion Card (Dynamic Emotion & Reactive Context) */}
-                  <div className="flex items-center gap-2.5 p-2 sm:p-2.5 bg-gradient-to-r from-indigo-950/80 via-slate-900/90 to-purple-950/70 border border-indigo-500/40 rounded-xl shadow-md relative overflow-hidden group">
-                    <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden shrink-0 border border-amber-400/80 shadow-md ring-1 ring-indigo-500/40 group-hover:scale-105 transition-transform duration-300">
+                  {/* Atli Mascot Companion Hero Stage (Obsidian & Burnished Gold) */}
+                  <div className="flex items-center gap-3 p-2.5 sm:p-3 arena-surface-gold rounded-2xl relative overflow-hidden group">
+                    <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden shrink-0 border-2 border-amber-400/90 shadow-lg shadow-amber-500/20 ring-2 ring-amber-400/20 group-hover:scale-105 transition-transform duration-300">
                       <img 
                         src={streakShieldState?.shieldsRemaining === 0 ? "/mascot/atli_comfort.jpg" : (streak >= 3 ? "/mascot/atli_victory.jpg" : "/mascot/atli_hero.jpg")} 
                         alt="Atli" 
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute bottom-0 right-0 w-2 h-2 bg-emerald-400 rounded-full border border-slate-950 shadow-xs" title="Atli Companion Online" />
+                      <span className="absolute bottom-0.5 right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full border-2 border-slate-950 shadow-xs" title="Atli Companion Online" />
                     </div>
 
                     <div className="flex flex-col min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-xs sm:text-sm font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-indigo-300">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs sm:text-sm font-black tracking-tight text-amber-300 truncate">
                           Atli • {isEn ? 'Little Titan' : 'Tiểu Titan'}
                         </span>
+                        <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-slate-300 shrink-0">
+                          <span className="px-1.5 py-0.5 rounded-md bg-slate-900/80 border border-slate-700/70">180s</span>
+                          <span className="px-1.5 py-0.5 rounded-md bg-slate-900/80 border border-emerald-500/30 text-emerald-300">{t('arena.shieldsUnit')}🛡️</span>
+                          <span className="px-1.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300">~{ARENA_DIFFICULTY_CONFIG[selectedDifficulty]?.maxSprintXp || 200}</span>
+                        </div>
                       </div>
-                      <p className="text-[11px] text-slate-300 leading-tight mt-0.5">
+                      <p className="text-[11px] sm:text-xs text-slate-300 leading-snug mt-0.5 line-clamp-2">
                         {streakShieldState?.shieldsRemaining === 0
-                          ? (isEn ? "⚠️ Shields depleted! Grab an Aegis Elixir in Treasury or clear Revenge to recover!" : "⚠️ Khiên đã cạn! Hãy ghé Kho Báu lấy Bình Khiên Aegis hoặc phục thù lỗi cũ nhé!")
+                          ? (isEn ? "Shields depleted! Grab an Aegis Elixir in Treasury or clear Revenge to recover." : "Khiên đã cạn! Ghé Kho Báu lấy Bình Khiên Aegis hoặc phục thù lỗi cũ nhé.")
                           : streak >= 3
-                          ? (isEn ? `🔥 ${streak}-day streak! Keep up the momentum, Scholar!` : `🔥 Chuỗi ${streak} ngày rực lửa! Hãy cùng Atli giữ vững phong độ!`)
-                          : (isEn ? "Ready for a 3-minute blitz? Every correct answer boosts your IELTS Band!" : "Sẵn sàng cho 3 phút tốc chiến chưa? Mỗi câu đúng sẽ gia tăng điểm Band của bạn!")
+                          ? (isEn ? `${streak}-day streak! Keep up the momentum, Scholar.` : `Chuỗi ${streak} ngày rực lửa! Cùng Atli giữ vững phong độ nhé.`)
+                          : (isEn ? "Ready for a 3-minute blitz? Every right answer sharpens your IELTS reflex." : "Sẵn sàng cho 3 phút tốc chiến chưa? Mỗi câu đúng sẽ tăng tốc phản xạ IELTS!")
                         }
                       </p>
                     </div>
                   </div>
 
-                  <h2 className="text-sm sm:text-lg lg:text-xl font-black text-slate-100 leading-tight sm:leading-snug tracking-tight flex items-center justify-center">
-                    <span>{t('arena.heroTitle')}</span>
-                    <HeadingInfoTip
-                      title={t('arena.heroTitle')}
-                      content={isEn 
-                        ? '• Rules: 7 questions • 180s timer • 5 shields max\n• Scoring: Speed bonus + streak multiplier + difficulty scale\n• Cambridge Traps: Beware paraphrasing and auditory distractors!'
-                        : '• Quy tắc: 7 câu hỏi • Giới hạn 180s • Tối đa 5 khiên\n• Điểm số: Thưởng tốc độ + hệ số chuỗi + cấp độ câu hỏi\n• Bẫy Cambridge: Cẩn thận các bẫy đảo ngữ, bẫy nghe và paraphrase!'}
-                      dark={true}
-                      isEn={isEn}
-                    />
-                  </h2>
-
-                  <div className="grid grid-cols-3 gap-2 pt-0.5">
-                    <div className="bg-slate-900/80 border border-slate-800 rounded-lg py-1 px-2 text-center shadow-xs">
-                      <div className="text-sm sm:text-base font-black text-indigo-300 font-mono">180s</div>
-                      <div className="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate">{t('arena.durationLabel')}</div>
-                    </div>
-                    <div className="bg-slate-900/80 border border-slate-800 rounded-lg py-1 px-2 text-center shadow-xs">
-                      <div className="text-sm sm:text-base font-black text-emerald-300 flex items-center justify-center gap-1">
-                        <span>{t('arena.shieldsUnit')}</span>
-                        <span className="text-xs">🛡️</span>
-                      </div>
-                      <div className="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate">{t('arena.shieldsLabel')}</div>
-                    </div>
-                    <div className="bg-slate-900/80 border border-slate-800 rounded-lg py-1 px-2 text-center shadow-xs">
-                      <div className="text-sm sm:text-base font-black text-amber-300 font-mono">
-                        ~{ARENA_DIFFICULTY_CONFIG[selectedDifficulty]?.maxSprintXp || 200}
-                      </div>
-                      <div className="text-[10px] sm:text-[11px] text-slate-400 font-medium truncate">{t('arena.maxRewardLabel')}</div>
-                    </div>
+                  {/* Section Title with Info Tip */}
+                  <div className="flex items-center justify-between gap-2 px-0.5">
+                    <h2 className="text-sm sm:text-lg font-black text-slate-100 leading-tight tracking-tight flex items-center">
+                      <span>{t('arena.heroTitle')}</span>
+                      <HeadingInfoTip
+                        title={t('arena.heroTitle')}
+                        content={isEn 
+                          ? '• Rules: 7 questions • 180s timer • 5 shields max\n• Scoring: Speed bonus + streak multiplier + difficulty scale\n• Cambridge Traps: Beware paraphrasing and auditory distractors!'
+                          : '• Quy tắc: 7 câu hỏi • Giới hạn 180s • Tối đa 5 khiên\n• Điểm số: Thưởng tốc độ + hệ số chuỗi + cấp độ câu hỏi\n• Bẫy Cambridge: Cẩn thận các bẫy đảo ngữ, bẫy nghe và paraphrase!'}
+                        dark={true}
+                        isEn={isEn}
+                      />
+                    </h2>
+                    <span className="text-[10px] font-mono font-bold text-amber-400/90 uppercase tracking-wider">
+                      {isEn ? '7 Questions' : '7 Câu Hỏi'}
+                    </span>
                   </div>
 
                   {/* 4-Tier Difficulty Selector & Topic Preview */}
@@ -1278,10 +1278,10 @@ export default function AtlasEnglishArenaModal({
                   />
 
                   {/* Compact Tactical Perk Selector (Select 1 of 4, or up to 2 if Dual-Perk Slot owned) */}
-                  <div className="flex flex-col gap-1 pt-0.5">
+                  <div className="flex flex-col gap-1.5 pt-0.5">
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-300">
-                      <span className="flex items-center gap-1 uppercase tracking-wider text-indigo-300">
-                        <span>⚡</span>
+                      <span className="flex items-center gap-1 tracking-wide text-amber-300/90">
+                        <Zap className="w-3.5 h-3.5 text-amber-400" />
                         <span>{isEn ? 'Tactical Perks' : 'Kỹ Năng Bổ Trợ'}</span>
                         <HeadingInfoTip
                           title={isEn ? 'Tactical Perks' : 'Kỹ Năng Bổ Trợ Chiến Thuật'}
@@ -1293,7 +1293,7 @@ export default function AtlasEnglishArenaModal({
                         />
                       </span>
                       {hasDualPerkSlot && (
-                        <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-black uppercase tracking-wider">
+                        <span className="px-1.5 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/35 text-[9px] font-black uppercase tracking-wider">
                           {isEn ? 'Dual-Slot Active' : '2 Ô Bổ Trợ'}
                         </span>
                       )}
@@ -1307,10 +1307,10 @@ export default function AtlasEnglishArenaModal({
                             key={perk.id}
                             type="button"
                             onClick={() => handleTogglePerk(perk.id)}
-                            className={`flex items-center justify-between py-1.5 px-2 rounded-lg border text-left transition-all cursor-pointer select-none text-[11px] font-bold ${
+                            className={`flex items-center justify-between py-2 px-2.5 min-h-[42px] rounded-xl border text-left transition-all cursor-pointer select-none text-[11px] font-bold active:scale-[0.98] ${
                               isSelected
-                                ? 'bg-indigo-600/30 border-indigo-400 text-white ring-1 ring-indigo-500/50 shadow-xs'
-                                : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                                ? 'bg-amber-500/15 border-amber-400/80 text-amber-100 ring-1 ring-amber-400/40 shadow-sm shadow-amber-500/10'
+                                : 'bg-slate-900/70 border-slate-800/90 text-slate-400 hover:text-slate-200 hover:border-slate-700'
                             }`}
                             title={isEn ? perk.descEn : perk.descVi}
                           >
@@ -1319,7 +1319,7 @@ export default function AtlasEnglishArenaModal({
                               <span className="truncate">{isEn ? perk.nameEn : perk.nameVi}</span>
                             </div>
                             {isSelected && hasDualPerkSlot && (
-                              <span className="ml-1 text-[9px] px-1 py-0.2 rounded bg-indigo-500 text-white font-mono font-black shrink-0">
+                              <span className="ml-1 text-[9px] px-1 py-0.2 rounded bg-amber-400 text-slate-950 font-mono font-black shrink-0">
                                 #{perkIdx + 1}
                               </span>
                             )}
@@ -1329,8 +1329,8 @@ export default function AtlasEnglishArenaModal({
                     </div>
                   </div>
 
-                  {/* Action Buttons: Primary Full-Width + Secondary Row */}
-                  <div className="mt-1 sm:mt-1.5 flex flex-col gap-2">
+                  {/* Primary 3D Tactile Play Dock */}
+                  <div className="mt-1 sm:mt-2 flex flex-col gap-2.5">
                     <button
                       type="button"
                       onClick={() => {
@@ -1338,13 +1338,13 @@ export default function AtlasEnglishArenaModal({
                         setCurrentTopic(nextTopic);
                         sprint.startSprint(null, selectedDifficulty);
                       }}
-                      className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-black text-sm sm:text-base py-2.5 sm:py-3 px-6 rounded-xl shadow-lg shadow-indigo-600/30 transition-all cursor-pointer transform hover:scale-[1.01] active:scale-[0.98]"
+                      className="arena-btn-gold w-full flex items-center justify-center gap-2.5 font-black text-sm sm:text-base py-3 sm:py-3.5 px-6 rounded-2xl cursor-pointer tracking-wide"
                     >
-                      <Play className="w-4 h-4 fill-white shrink-0" />
+                      <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-slate-950 text-slate-950 shrink-0" />
                       <span>{t('arena.startSprint')}</span>
                     </button>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
+                    <div className="grid grid-cols-2 gap-2 w-full">
                       <button
                         type="button"
                         onClick={() => {
@@ -1358,11 +1358,12 @@ export default function AtlasEnglishArenaModal({
                             sprint.startSprint(null, selectedDifficulty, { isAudioSprint: true });
                           }
                         }}
-                        className="flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-600 to-emerald-600 hover:from-cyan-500 hover:to-emerald-500 text-white font-black text-xs sm:text-sm py-2 sm:py-2.5 px-3 rounded-xl shadow-md shadow-cyan-600/30 transition-all cursor-pointer border border-cyan-400/40 min-w-0"
+                        className="arena-btn-emerald flex items-center justify-center gap-1.5 sm:gap-2 font-black text-xs sm:text-sm py-2.5 px-2.5 sm:px-3 rounded-xl cursor-pointer min-w-0 min-h-[44px]"
                         title={t('arena.audioBlitzDesc')}
                       >
-                        <span className="shrink-0">🎧</span>
-                        <span className="truncate">{t('arena.audioBlitzTitle')}</span>
+                        <Headphones className="w-4 h-4 shrink-0" />
+                        <span className="truncate">{isEn ? 'Audio Blitz' : 'Luyện Nghe'}</span>
+                        <span className="hidden sm:inline text-[10px] font-mono bg-slate-950/20 px-1.5 py-0.5 rounded-md">+25%</span>
                       </button>
 
                       {getUnresolvedMistakeCount() > 0 ? (
@@ -1374,24 +1375,26 @@ export default function AtlasEnglishArenaModal({
                               sprint.startSprint(revengeQuestions, selectedDifficulty);
                             }
                           }}
-                          className="flex items-center justify-center gap-2 bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-black text-xs sm:text-sm py-2 sm:py-2.5 px-3 rounded-xl shadow-md shadow-rose-600/30 transition-all cursor-pointer border border-rose-400/40 min-w-0"
+                          className="arena-btn-crimson flex items-center justify-center gap-1.5 sm:gap-2 font-black text-xs sm:text-sm py-2.5 px-2.5 sm:px-3 rounded-xl cursor-pointer min-w-0 min-h-[44px]"
                           title={t('arena.revengeSprintTitle')}
                         >
                           <RotateCcw className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate">{t('arena.revengeSprint', { count: getUnresolvedMistakeCount() })}</span>
+                          <span className="truncate">
+                            {isEn ? `Revenge (${getUnresolvedMistakeCount()})` : `Phục Thù (${getUnresolvedMistakeCount()})`}
+                          </span>
                           {streakShieldState?.shieldsRemaining < 2 && (
                             <span 
-                              className="px-1.5 py-0.2 rounded-md bg-cyan-400/20 text-cyan-200 border border-cyan-400/40 text-[9px] font-black uppercase tracking-wider shrink-0"
+                              className="hidden sm:inline px-1.5 py-0.2 rounded-md bg-white/20 text-white text-[9px] font-black shrink-0"
                               title={t('arena.recoverShieldHint')}
                             >
-                              🛡️ +1
+                              🛡️+1
                             </span>
                           )}
                         </button>
                       ) : (
-                        <div className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-slate-900/60 border border-slate-800 text-slate-500 text-xs font-semibold">
-                          <span>✨</span>
-                          <span className="truncate">{isEn ? 'Zero Unresolved Mistakes' : 'Không Có Lỗi Cần Sửa'}</span>
+                        <div className="flex items-center justify-center gap-1.5 py-2.5 px-3 min-h-[44px] rounded-xl bg-slate-900/60 border border-slate-800/80 text-emerald-400/80 text-xs font-bold">
+                          <Check className="w-3.5 h-3.5 shrink-0" />
+                          <span className="truncate">{isEn ? 'No Mistakes' : 'Sạch Lỗi'}</span>
                         </div>
                       )}
                     </div>
@@ -1399,24 +1402,24 @@ export default function AtlasEnglishArenaModal({
                 </div>
 
                 {/* Right: Real Learner Leaderboard, Atlas Daily Sprints & Daily World Boss Raid */}
-                <div className={`lg:col-span-6 xl:col-span-5 w-full flex flex-col gap-2 min-w-0 ${
+                <div className={`lg:col-span-6 xl:col-span-5 w-full flex flex-col gap-2.5 min-w-0 ${
                   activeMobileTab === 'leaderboard' ? 'flex' : 'hidden lg:flex'
                 }`}>
                   {/* Right Pane Segmented Tabs */}
-                  <div className="flex items-center p-1 bg-slate-900/95 rounded-2xl border border-slate-800 shadow-inner w-full shrink-0">
+                  <div className="flex items-center p-1 bg-slate-900/90 rounded-2xl border border-slate-800/90 shadow-inner w-full shrink-0">
                     <button
                       type="button"
                       onClick={() => {
                         setRightPanelTab('leaderboard');
                         triggerHaptic('chipTap');
                       }}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
                         rightPanelTab === 'leaderboard'
-                          ? 'bg-gradient-to-r from-amber-600 to-yellow-600 text-white shadow-md shadow-amber-600/30'
+                          ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
                           : 'text-slate-400 hover:text-slate-200'
                       }`}
                     >
-                      <Trophy className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                      <Trophy className={`w-3.5 h-3.5 shrink-0 ${rightPanelTab === 'leaderboard' ? 'text-slate-950' : 'text-amber-400'}`} />
                       <span className="truncate">{isEn ? 'League' : 'Bảng Đấu'}</span>
                     </button>
 
@@ -1426,13 +1429,13 @@ export default function AtlasEnglishArenaModal({
                         setRightPanelTab('sprints');
                         triggerHaptic('chipTap');
                       }}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
                         rightPanelTab === 'sprints'
-                          ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-600/30'
+                          ? 'bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 shadow-md shadow-emerald-500/20'
                           : 'text-slate-400 hover:text-slate-200'
                       }`}
                     >
-                      <Target className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
+                      <Target className={`w-3.5 h-3.5 shrink-0 ${rightPanelTab === 'sprints' ? 'text-slate-950' : 'text-emerald-400'}`} />
                       <span className="truncate">{isEn ? 'Daily Sprints' : 'Mục Tiêu'}</span>
                     </button>
 
@@ -1442,13 +1445,13 @@ export default function AtlasEnglishArenaModal({
                         setRightPanelTab('boss');
                         triggerHaptic('chipTap');
                       }}
-                      className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                      className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
                         rightPanelTab === 'boss'
-                          ? 'bg-gradient-to-r from-rose-600 to-orange-600 text-white shadow-md shadow-rose-600/30'
+                          ? 'bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-md shadow-rose-500/25'
                           : 'text-slate-400 hover:text-slate-200'
                       }`}
                     >
-                      <Flame className="w-3.5 h-3.5 text-rose-300 shrink-0" />
+                      <Flame className={`w-3.5 h-3.5 shrink-0 ${rightPanelTab === 'boss' ? 'text-white' : 'text-rose-400'}`} />
                       <span className="truncate">{isEn ? 'World Boss' : 'Săn Boss'}</span>
                     </button>
                   </div>
@@ -1503,12 +1506,12 @@ export default function AtlasEnglishArenaModal({
           </main>
             </div>
 
-            {/* Mobile Bottom Navigation Bar (Thumb-Ergonomic 4-Tab Bar for < lg screens) */}
+            {/* Mobile Bottom Navigation Bar (Obsidian Glassmorphic 4-Tab Bar with Vector Icons) */}
             <nav
-              className="lg:hidden shrink-0 w-full bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.4)]"
+              className="lg:hidden shrink-0 w-full bg-[#0b101c]/95 backdrop-blur-xl border-t border-amber-500/15 px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] z-30 shadow-[0_-8px_28px_rgba(2,6,23,0.75)]"
               aria-label={isEn ? 'Arena Navigation' : 'Điều hướng Đấu Trường'}
             >
-              <div className="grid grid-cols-4 gap-1 max-w-md mx-auto">
+              <div className="grid grid-cols-4 gap-1.5 max-w-md mx-auto">
                 <button
                   type="button"
                   onClick={() => {
@@ -1517,13 +1520,16 @@ export default function AtlasEnglishArenaModal({
                     setActiveMobileTab('match');
                     triggerHaptic('chipTap');
                   }}
-                  className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-black transition-all cursor-pointer active:scale-95 ${
+                  className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold transition-all cursor-pointer active:scale-95 ${
                     gameMode === 'blitz' && activeMobileTab === 'match'
-                      ? 'bg-gradient-to-b from-indigo-600/35 to-purple-600/25 text-white border border-indigo-400/50 shadow-sm'
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-400/40 shadow-inner'
                       : 'text-slate-400 hover:text-slate-200 border border-transparent'
                   }`}
                 >
-                  <span className="text-base leading-none mb-1">⚡</span>
+                  {gameMode === 'blitz' && activeMobileTab === 'match' && (
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
+                  )}
+                  <Zap className={`w-4 h-4 mb-0.5 ${gameMode === 'blitz' && activeMobileTab === 'match' ? 'text-amber-400 fill-amber-400/30' : ''}`} />
                   <span className="truncate w-full text-center">{isEn ? 'Blitz' : 'Tốc Chiến'}</span>
                 </button>
 
@@ -1534,13 +1540,16 @@ export default function AtlasEnglishArenaModal({
                     safeSet('ielts_arena_game_mode', 'realms');
                     triggerHaptic('chipTap');
                   }}
-                  className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-black transition-all cursor-pointer active:scale-95 ${
+                  className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold transition-all cursor-pointer active:scale-95 ${
                     gameMode === 'realms'
-                      ? 'bg-gradient-to-b from-emerald-600/35 to-teal-600/25 text-white border border-emerald-400/50 shadow-sm'
+                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 shadow-inner'
                       : 'text-slate-400 hover:text-slate-200 border border-transparent'
                   }`}
                 >
-                  <span className="text-base leading-none mb-1">🏛️</span>
+                  {gameMode === 'realms' && (
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+                  )}
+                  <Compass className={`w-4 h-4 mb-0.5 ${gameMode === 'realms' ? 'text-emerald-400' : ''}`} />
                   <span className="truncate w-full text-center">{isEn ? 'Realms' : '4 Kỹ Năng'}</span>
                 </button>
 
@@ -1551,13 +1560,16 @@ export default function AtlasEnglishArenaModal({
                     safeSet('ielts_arena_game_mode', 'tower');
                     triggerHaptic('chipTap');
                   }}
-                  className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-black transition-all cursor-pointer active:scale-95 ${
+                  className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold transition-all cursor-pointer active:scale-95 ${
                     gameMode === 'tower'
-                      ? 'bg-gradient-to-b from-amber-600/35 to-rose-600/25 text-white border border-amber-400/50 shadow-sm'
+                      ? 'bg-rose-500/15 text-rose-300 border border-rose-400/40 shadow-inner'
                       : 'text-slate-400 hover:text-slate-200 border border-transparent'
                   }`}
                 >
-                  <span className="text-base leading-none mb-1">🏰</span>
+                  {gameMode === 'tower' && (
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.9)]" />
+                  )}
+                  <Castle className={`w-4 h-4 mb-0.5 ${gameMode === 'tower' ? 'text-rose-400' : ''}`} />
                   <span className="truncate w-full text-center">{isEn ? 'Babel' : 'Tháp Babel'}</span>
                 </button>
 
@@ -1569,13 +1581,16 @@ export default function AtlasEnglishArenaModal({
                     setActiveMobileTab('leaderboard');
                     triggerHaptic('chipTap');
                   }}
-                  className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-black transition-all cursor-pointer active:scale-95 ${
+                  className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold transition-all cursor-pointer active:scale-95 ${
                     gameMode === 'blitz' && activeMobileTab === 'leaderboard'
-                      ? 'bg-gradient-to-b from-amber-600/35 to-rose-600/25 text-white border border-amber-400/50 shadow-sm'
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-400/40 shadow-inner'
                       : 'text-slate-400 hover:text-slate-200 border border-transparent'
                   }`}
                 >
-                  <span className="text-base leading-none mb-1">🏆</span>
+                  {gameMode === 'blitz' && activeMobileTab === 'leaderboard' && (
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
+                  )}
+                  <Trophy className={`w-4 h-4 mb-0.5 ${gameMode === 'blitz' && activeMobileTab === 'leaderboard' ? 'text-amber-400' : ''}`} />
                   <span className="truncate w-full text-center">{isEn ? 'Ranks' : 'Xếp Hạng'}</span>
                 </button>
               </div>

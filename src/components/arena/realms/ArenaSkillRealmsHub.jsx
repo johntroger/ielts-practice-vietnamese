@@ -129,34 +129,46 @@ export default function ArenaSkillRealmsHub({
         })}
       </div>
 
-      {/* Grid of Gates for Active Realm + Guardian Climax Boss at Bottom */}
+      {/* Progression Path of Gates (Vertical Journey Connector on Mobile, Grid on Desktop) + Guardian Boss */}
       <div className="w-full lg:flex-1 lg:overflow-y-auto lg:pr-1 flex flex-col gap-2 sm:gap-2.5 pb-2">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5">
+        <div className="relative flex flex-col md:grid md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5 pl-5 md:pl-0">
+          {/* Vertical Progression Rail (Mobile Journey Path) */}
+          <div className="md:hidden absolute left-[9px] top-4 bottom-4 w-0.5 bg-gradient-to-b from-amber-500/50 via-slate-700/70 to-amber-500/30 rounded-full pointer-events-none" />
+
           {activeRealm.gates.map(gate => {
             const gateStars = getGateStars(progress, gate.id);
             const unlocked = isGateUnlocked(progress, activeRealm.id, gate.id);
             const gateProg = progress?.gates?.[gate.id];
+            const nodeDotClass = gateStars >= 3
+              ? 'bg-amber-400 border-amber-200 shadow-[0_0_8px_rgba(251,191,36,0.8)]'
+              : gateStars >= 1
+                ? 'bg-emerald-400 border-emerald-200 shadow-[0_0_8px_rgba(52,211,153,0.7)]'
+                : unlocked
+                  ? 'bg-amber-500/90 border-amber-200 animate-pulse'
+                  : 'bg-slate-800 border-slate-600';
 
             return (
-              <ArenaGatePortalCard
-                key={gate.id}
-                gate={gate}
-                stars={gateStars}
-                isUnlocked={unlocked}
-                bestScore={gateProg?.bestScore || 0}
-                onEnterGate={onEnterGate}
-              />
+              <div key={gate.id} className="relative">
+                <span className={`md:hidden absolute -left-[16px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 z-10 ${nodeDotClass}`} />
+                <ArenaGatePortalCard
+                  gate={gate}
+                  stars={gateStars}
+                  isUnlocked={unlocked}
+                  bestScore={gateProg?.bestScore || 0}
+                  onEnterGate={onEnterGate}
+                />
+              </div>
             );
           })}
         </div>
 
         {/* Guardian Trial Climax Banner (Positioned cleanly after the Gates) */}
-        <div className={`w-full p-2.5 sm:p-3 rounded-xl border flex items-center justify-between gap-2 shrink-0 shadow-md ${
+        <div className={`w-full p-2.5 sm:p-3 rounded-2xl border flex items-center justify-between gap-2 shrink-0 shadow-md ${
           realmStats.isGuardianDefeated
-            ? 'bg-gradient-to-r from-amber-950/60 via-purple-950/50 to-slate-900 border-amber-400/70 shadow-amber-950/30 ring-1 ring-amber-400/30'
+            ? 'arena-surface-gold ring-1 ring-amber-400/30'
             : realmStats.isGuardianUnlocked
-              ? 'bg-gradient-to-r from-amber-950/40 via-purple-950/40 to-slate-900 border-amber-500/50'
-              : 'bg-slate-900/50 border-slate-800/80 text-slate-400'
+              ? 'arena-surface-gold'
+              : 'arena-surface text-slate-400'
         }`}>
           <div className="flex items-center gap-2 min-w-0 flex-1">
             <div className="w-8 h-8 rounded-lg bg-slate-800/80 border border-amber-500/40 flex items-center justify-center text-base shrink-0">

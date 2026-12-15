@@ -41,11 +41,11 @@ export default function ArenaHeaderBar({
   };
 
   return (
-    <header className="w-full bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white select-none shrink-0 relative">
+    <header className="w-full bg-[#0b101c]/92 backdrop-blur-xl border-b border-amber-500/15 text-white select-none shrink-0 relative">
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-6 py-2 sm:py-3">
         {/* Left: Progress & Combo Burst */}
         <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
-          <div className="flex items-center gap-1 bg-slate-800/80 px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-300 border border-slate-700/60 shadow-xs shrink-0">
+          <div className="flex items-center gap-1 bg-slate-900/90 px-2 sm:px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold font-tabular text-amber-200 border border-amber-500/25 shadow-inner shrink-0">
             <span>{t('arena.stageQuestionHeader', { num: currentIndex + 1, total: totalQuestions }) || `Q${currentIndex + 1}/${totalQuestions}`}</span>
           </div>
 
@@ -182,14 +182,14 @@ export default function ArenaHeaderBar({
       </div>
 
       {/* Full-width dynamic energy bar running along header bottom */}
-      <div className="w-full h-1 bg-slate-800/80 relative overflow-hidden">
+      <div className="w-full h-1 bg-slate-900 relative overflow-hidden">
         <div 
           className={`h-full transition-all duration-300 ${
             isDanger 
               ? 'bg-gradient-to-r from-rose-600 via-red-500 to-rose-400 animate-pulse shadow-xs shadow-rose-500' 
               : isWarning 
                 ? 'bg-gradient-to-r from-amber-500 via-orange-400 to-amber-300' 
-                : 'bg-gradient-to-r from-cyan-400 via-indigo-500 to-purple-500'
+                : 'bg-gradient-to-r from-amber-400 via-emerald-400 to-emerald-500'
           }`}
           style={{ width: `${progressPercent}%` }}
         />

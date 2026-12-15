@@ -135,7 +135,7 @@ export default function AtlasTreasuryModal({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in select-none">
       <div 
-        className="relative w-full max-w-2xl bg-slate-900 border-2 border-indigo-500/50 rounded-3xl shadow-2xl text-white flex flex-col max-h-[92dvh] overflow-hidden animate-in zoom-in-95 duration-200"
+        className="relative w-full max-w-2xl arena-surface border border-amber-500/35 rounded-3xl shadow-2xl text-white flex flex-col max-h-[92dvh] overflow-hidden animate-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
       >
@@ -191,13 +191,13 @@ export default function AtlasTreasuryModal({ isOpen, onClose }) {
         </div>
 
         {/* 4 Category Tabs (Icon + Label visible on all screen sizes) */}
-        <div className="grid grid-cols-4 gap-1 p-1 bg-slate-950/80 border-b border-slate-800 text-[10px] sm:text-xs font-black shrink-0">
+        <div className="grid grid-cols-4 gap-1 p-1.5 bg-[#080c14]/90 border-b border-slate-800 text-[10px] sm:text-xs font-black shrink-0">
           <button
             type="button"
             onClick={() => { setActiveTab(TREASURY_TABS.SURVIVAL); setFeedbackMsg(null); }}
             className={`py-1.5 sm:py-2 px-1 rounded-xl transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 cursor-pointer ${
               activeTab === TREASURY_TABS.SURVIVAL
-                ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md'
+                ? 'bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-md'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -209,7 +209,7 @@ export default function AtlasTreasuryModal({ isOpen, onClose }) {
             onClick={() => { setActiveTab(TREASURY_TABS.TACTICAL); setFeedbackMsg(null); }}
             className={`py-1.5 sm:py-2 px-1 rounded-xl transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 cursor-pointer ${
               activeTab === TREASURY_TABS.TACTICAL
-                ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-md'
+                ? 'bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 shadow-md'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -221,7 +221,7 @@ export default function AtlasTreasuryModal({ isOpen, onClose }) {
             onClick={() => { setActiveTab(TREASURY_TABS.SCHOLASTIC); setFeedbackMsg(null); }}
             className={`py-1.5 sm:py-2 px-1 rounded-xl transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 cursor-pointer ${
               activeTab === TREASURY_TABS.SCHOLASTIC
-                ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md'
+                ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -233,7 +233,7 @@ export default function AtlasTreasuryModal({ isOpen, onClose }) {
             onClick={() => { setActiveTab(TREASURY_TABS.PRESTIGE); setFeedbackMsg(null); }}
             className={`py-1.5 sm:py-2 px-1 rounded-xl transition-all flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 cursor-pointer ${
               activeTab === TREASURY_TABS.PRESTIGE
-                ? 'bg-gradient-to-r from-amber-600 to-rose-600 text-white shadow-md'
+                ? 'bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-md'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -314,11 +314,11 @@ export default function AtlasTreasuryModal({ isOpen, onClose }) {
                     type="button"
                     disabled={isMaxOwned || !canAfford}
                     onClick={() => handlePurchase(item)}
-                    className={`px-3 py-1.5 rounded-xl font-black text-xs transition-all flex items-center gap-1 cursor-pointer active:scale-95 ${
+                    className={`px-3.5 py-2 min-h-[38px] rounded-xl font-black text-xs transition-all flex items-center gap-1 cursor-pointer ${
                       isMaxOwned
                         ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700/50'
                         : canAfford
-                          ? 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-md shadow-indigo-600/30'
+                          ? 'arena-btn-gold'
                           : 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700/50'
                     }`}
                   >

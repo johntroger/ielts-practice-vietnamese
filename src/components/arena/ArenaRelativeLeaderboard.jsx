@@ -42,7 +42,7 @@ export default function ArenaRelativeLeaderboard({
   const pacing = useMemo(() => computeGhostRivalPacing(rivals, currentUserId), [rivals, currentUserId]);
 
   return (
-    <div className="w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5 shadow-2xl backdrop-blur-md">
+    <div className="w-full arena-surface rounded-2xl p-3 sm:p-4 flex flex-col gap-2.5 backdrop-blur-md">
       {/* Header: League Tier & Real Users Badge */}
       <div className="flex items-center justify-between pb-2 border-b border-slate-800">
         <div className="flex flex-col gap-0.5">

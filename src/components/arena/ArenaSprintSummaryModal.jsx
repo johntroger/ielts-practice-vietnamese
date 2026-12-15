@@ -61,7 +61,7 @@ export default function ArenaSprintSummaryModal({
   }, [summary.mysteryLoot, summary.isBossCleared, summary.awardedSurge, summary.recoveredShield, summary.isDefeated]);
 
   return (
-    <div className="w-full max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-5 text-white shadow-2xl flex flex-col items-center gap-3.5 text-center animate-fade-in max-h-[92dvh] overflow-y-auto">
+    <div className="w-full max-w-xl mx-auto arena-surface rounded-3xl p-4 sm:p-5 text-white shadow-2xl flex flex-col items-center gap-3.5 text-center animate-fade-in max-h-[92dvh] overflow-y-auto">
       {/* Atli Celebratory / Resilient Mascot */}
       <div className="relative my-0.5 flex flex-col items-center">
         <div className="relative">
@@ -460,7 +460,7 @@ export default function ArenaSprintSummaryModal({
         <button
           type="button"
           onClick={onPlayAgain}
-          className="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm py-2.5 sm:py-3 px-4 rounded-xl shadow-lg shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
+          className="arena-btn-gold flex-1 flex items-center justify-center gap-2 font-black text-xs sm:text-sm py-3 px-4 rounded-xl cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           <span>{t('arena.startSprint')}</span>
@@ -469,7 +469,7 @@ export default function ArenaSprintSummaryModal({
         <button
           type="button"
           onClick={onClose}
-          className="p-2.5 sm:p-3 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-xl border border-slate-700/80 transition-colors cursor-pointer"
+          className="arena-btn-obsidian p-3 rounded-xl cursor-pointer"
           title={t('arena.backToLeaderboard')}
         >
           <X className="w-4 h-4" />

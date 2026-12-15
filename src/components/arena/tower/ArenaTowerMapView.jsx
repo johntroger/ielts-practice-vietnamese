@@ -127,23 +127,34 @@ export default function ArenaTowerMapView({
         </div>
       )}
 
-      {/* Vertical Map Floors Ascension View */}
-      <div className="w-full lg:flex-1 bg-slate-950/80 border border-slate-800/80 rounded-2xl p-2 sm:p-4 lg:overflow-y-auto overflow-x-hidden flex flex-col-reverse gap-1.5 sm:gap-2 shadow-2xl relative">
+      {/* Vertical Ascension Ladder Map Floors */}
+      <div className="w-full lg:flex-1 arena-surface rounded-2xl p-2 sm:p-4 lg:overflow-y-auto overflow-x-hidden flex flex-col-reverse gap-2 relative pl-6 sm:pl-7">
+        {/* Vertical Ascension Spine */}
+        <div className="absolute left-[13px] sm:left-[15px] top-4 bottom-4 w-0.5 bg-gradient-to-t from-emerald-500/60 via-amber-500/50 to-rose-500/70 rounded-full pointer-events-none" />
+
         {floors.map((floor, idx) => {
           const isCurrent = idx === currentFloorIdx;
           const isPast = idx < currentFloorIdx;
+          const ladderDot = isCurrent
+            ? 'bg-amber-400 border-amber-100 shadow-[0_0_10px_rgba(251,191,36,0.9)] animate-pulse'
+            : isPast
+              ? 'bg-emerald-400 border-emerald-200'
+              : floor.type === TOWER_NODE_TYPES.BOSS
+                ? 'bg-rose-500 border-rose-200'
+                : 'bg-slate-800 border-slate-600';
 
           return (
             <div
               key={floor.floorNumber}
-              className={`w-full flex items-center justify-between p-2 sm:p-2.5 rounded-xl border gap-2 transition-all duration-200 ${
+              className={`relative w-full flex items-center justify-between p-2 sm:p-2.5 rounded-xl border gap-2 transition-all duration-200 ${
                 isCurrent
-                  ? 'bg-gradient-to-r from-indigo-950/80 via-slate-900 to-purple-950/60 border-indigo-500 text-white shadow-lg ring-1 ring-indigo-400/40'
+                  ? 'arena-surface-gold text-white ring-1 ring-amber-400/40'
                   : isPast
-                    ? 'bg-slate-900/50 hover:bg-slate-900/80 border-slate-700/60 text-slate-300 shadow-xs'
-                    : 'bg-slate-900/60 border-slate-800/80 text-slate-400 opacity-55'
+                    ? 'bg-slate-900/60 hover:bg-slate-900/90 border-emerald-500/25 text-slate-300 shadow-xs'
+                    : 'bg-slate-900/50 border-slate-800/80 text-slate-400 opacity-60'
               }`}
             >
+              <span className={`absolute -left-[16px] sm:-left-[18px] top-1/2 -translate-y-1/2 w-3 h-3 rounded-full border-2 z-10 ${ladderDot}`} />
               <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
                 <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center font-black text-sm sm:text-base border shrink-0 ${getNodeBadgeColor(floor.type)}`}>
                   {floor.icon}
@@ -154,7 +165,7 @@ export default function ArenaTowerMapView({
                       {isEn ? floor.titleEn : floor.titleVi}
                     </span>
                     {isCurrent && (
-                      <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 text-[9px] font-black uppercase tracking-wider animate-pulse shrink-0">
+                      <span className="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider shrink-0">
                         {isEn ? 'Now' : 'Hiện tại'}
                       </span>
                     )}
@@ -169,7 +180,7 @@ export default function ArenaTowerMapView({
                 <button
                   type="button"
                   onClick={() => onEnterFloor?.(floor, false)}
-                  className="shrink-0 flex items-center justify-center gap-1 px-3 sm:px-4 py-1.5 min-h-[34px] rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-black text-xs shadow-md shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
+                  className="arena-btn-gold shrink-0 flex items-center justify-center gap-1 px-3 sm:px-4 py-1.5 min-h-[36px] rounded-xl font-black text-xs cursor-pointer"
                 >
                   <span>{isEn ? 'Enter' : 'Tiến Vào'}</span>
                   <ChevronRight className="w-3.5 h-3.5 shrink-0" />
@@ -180,10 +191,10 @@ export default function ArenaTowerMapView({
                 <button
                   type="button"
                   onClick={() => onEnterFloor?.(floor, true)}
-                  className="shrink-0 flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded-xl bg-slate-800 hover:bg-indigo-600/30 border border-slate-700 hover:border-indigo-500/60 text-slate-200 hover:text-indigo-200 font-bold text-[11px] shadow-xs transition-all cursor-pointer active:scale-95"
+                  className="arena-btn-obsidian shrink-0 flex items-center justify-center gap-1 px-2.5 py-1.5 min-h-[34px] rounded-xl font-bold text-[11px] cursor-pointer"
                   title={isEn ? `Replay Floor ${floor.floorNumber}` : `Chơi lại Tầng ${floor.floorNumber}`}
                 >
-                  <RotateCcw className="w-3 h-3 text-indigo-400 shrink-0" />
+                  <RotateCcw className="w-3 h-3 text-amber-400 shrink-0" />
                   <span>{isEn ? 'Replay' : 'Chơi Lại'}</span>
                 </button>
               )}

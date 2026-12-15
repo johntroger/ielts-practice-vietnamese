@@ -44,11 +44,11 @@ export default function AtlasDailySprintCard({ onClaimVault, onStartSprint }) {
   };
 
   return (
-    <div className="w-full bg-gradient-to-br from-slate-900/90 via-indigo-950/40 to-slate-900/90 border border-indigo-500/30 rounded-2xl p-3 sm:p-3.5 backdrop-blur-md shadow-lg shadow-indigo-950/20">
+    <div className="w-full arena-surface rounded-2xl p-3 sm:p-3.5 backdrop-blur-md">
       {/* Header: Title + Progress Counter */}
       <div className="flex items-center justify-between mb-2.5">
         <div className="flex items-center gap-1.5 min-w-0">
-          <div className="w-6 h-6 rounded-lg bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 shrink-0">
+          <div className="w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 shrink-0">
             <Target className="w-3.5 h-3.5" />
           </div>
           <span className="text-xs sm:text-sm font-black text-slate-100 truncate">
@@ -57,12 +57,12 @@ export default function AtlasDailySprintCard({ onClaimVault, onStartSprint }) {
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[11px] font-mono font-bold text-indigo-300">
+          <span className="text-[11px] font-mono font-bold text-amber-300">
             {completedCount}/3
           </span>
           <div className="w-16 h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700/60">
             <div 
-              className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-500 rounded-full"
+              className="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500 rounded-full"
               style={{ width: `${(completedCount / 3) * 100}%` }}
             />
           </div>
