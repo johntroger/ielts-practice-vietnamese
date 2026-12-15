@@ -76,6 +76,31 @@ export const FEATURE_CATEGORIES = [
 export const FEATURE_REGISTRY = [
   // --- NHÓM 1: CÁC TÍNH NĂNG MỚI NHẤT (PHASE 2026 RELEASES) ---
   {
+    id: 'feat-book-review-studio',
+    version: 'v4.0',
+    status: 'new',
+    badge: 'Mới Ra Mắt',
+    category: 'practice_tools',
+    targetSkills: ['reading', 'listening', 'writing', 'speaking'],
+    title: 'Thư Viện Review Sách Kinh Điển Đa Trình Độ (/book-review)',
+    shortDesc: 'Kho bình luận và tóm tắt chuyên sâu 42 cuốn sách kinh điển toàn cầu (Kinh tế, Tâm lý học, Triết học, Khoa học, Lãnh đạo, Văn học), hỗ trợ chuyển đổi 6 cấp độ CEFR (A1, A2, B1, B2, C1–C2), chế độ So Sánh Song Song (Compare Mode), giọng đọc Neural khớp từng từ và chấm tự luận AI.',
+    icon: 'BookOpen',
+    shortcut: null,
+    updatedAt: '2026-12-15',
+    highlights: [
+      '42 Tác Phẩm Kinh Điển & Chuyển Đổi 6 Cấp Độ CEFR (/book-review): Lọc theo chủ đề chuyên môn, chuyển mượt giữa các phiên bản A1–C2 để đọc hiểu đúng trình độ và nâng cấp dần sang văn phong học thuật C1–C2.',
+      'Chế Độ So Sánh Song Song (Side-by-Side Compare Mode): Đặt 2 cấp độ CEFR cạnh nhau (ví dụ B1 và C1) để quan sát trực tiếp cách nâng cấp từ vựng, cấu trúc câu và lập luận IELTS.',
+      'Giọng Đọc Neural & Lưu Từ Vựng 1 Chạm: Đọc nối tiếp từng đoạn với tốc độ 0.75x–1.5x, nền Sáng/Giấy/Tối, Focus Mode, bật/tắt bản dịch tiếng Việt và lưu thuật ngữ vào Sổ Tay Từ Vựng.',
+      'Trắc Nghiệm Dẫn Chứng & Tự Luận AI: Câu hỏi đọc hiểu nhảy thẳng tới đoạn dẫn chứng trong bài kèm đề tự luận phản biện chấm bởi Gemini AI.'
+    ],
+    usageGuide: 'Mở menu "Review" trên thanh Navbar và chọn "Review Sách (/book-review)" hoặc truy cập trực tiếp đường dẫn /book-review.',
+    quickAction: {
+      type: 'open_modal',
+      target: 'bookReview',
+      label: 'Mở Thư Viện Review Sách'
+    }
+  },
+  {
     id: 'feat-movie-review-studio',
     version: 'v3.9',
     status: 'new',

@@ -1,15 +1,39 @@
 # 🛠️ Kho Đề Thi & Bộ Công Cụ Luyện Tập 4 Kỹ Năng
 
-> **Chuyên mục**: `practice_tools` | **Số lượng**: **18 tính năng**  
+> **Chuyên mục**: `practice_tools` | **Số lượng**: **19 tính năng**  
 > **Tổng quan**: Bộ sưu tập công cụ hỗ trợ người học: nạp đề từ ảnh chụp Task 1 (OCR), ma trận phát triển ý tưởng, từ điển đồng nghĩa và phân tầng trình độ.
 
 [← Quay lại Trung Tâm Tính Năng](README.md)
 
 ---
 
+<a id="feat-book-review-studio"></a>
+
+## 1. Thư Viện Review Sách Kinh Điển Đa Trình Độ (/book-review)
+
+> **Phiên bản**: `v4.0` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Reading** • **Listening** • **Writing** • **Speaking** | **Phím tắt**: _Không có_
+
+### 📝 Mô Tả Tính Năng
+Kho bình luận và tóm tắt chuyên sâu 42 cuốn sách kinh điển toàn cầu (Kinh tế, Tâm lý học, Triết học, Khoa học, Lãnh đạo, Văn học), hỗ trợ chuyển đổi 6 cấp độ CEFR (A1, A2, B1, B2, C1–C2), chế độ So Sánh Song Song (Compare Mode), giọng đọc Neural khớp từng từ và chấm tự luận AI.
+
+### 💎 Điểm Nổi Bật & Giá Trị Học Thuật
+- 42 Tác Phẩm Kinh Điển & Chuyển Đổi 6 Cấp Độ CEFR (/book-review): Lọc theo chủ đề chuyên môn, chuyển mượt giữa các phiên bản A1–C2 để đọc hiểu đúng trình độ và nâng cấp dần sang văn phong học thuật C1–C2.
+- Chế Độ So Sánh Song Song (Side-by-Side Compare Mode): Đặt 2 cấp độ CEFR cạnh nhau (ví dụ B1 và C1) để quan sát trực tiếp cách nâng cấp từ vựng, cấu trúc câu và lập luận IELTS.
+- Giọng Đọc Neural & Lưu Từ Vựng 1 Chạm: Đọc nối tiếp từng đoạn với tốc độ 0.75x–1.5x, nền Sáng/Giấy/Tối, Focus Mode, bật/tắt bản dịch tiếng Việt và lưu thuật ngữ vào Sổ Tay Từ Vựng.
+- Trắc Nghiệm Dẫn Chứng & Tự Luận AI: Câu hỏi đọc hiểu nhảy thẳng tới đoạn dẫn chứng trong bài kèm đề tự luận phản biện chấm bởi Gemini AI.
+
+### 🎯 Hướng Dẫn Thao Tác Từng Bước
+```text
+Mở menu "Review" trên thanh Navbar và chọn "Review Sách (/book-review)" hoặc truy cập trực tiếp đường dẫn /book-review.
+```
+
+> 💡 **Thao tác nhanh trên Web**: Tính năng này được tích hợp sẵn 1-click action **"Mở Thư Viện Review Sách"** trong giao diện làm bài.
+
+---
+
 <a id="feat-movie-review-studio"></a>
 
-## 1. Thư Viện Review Phim Đạt Giải Quốc Tế (/movie-review)
+## 2. Thư Viện Review Phim Đạt Giải Quốc Tế (/movie-review)
 
 > **Phiên bản**: `v3.9` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Reading** • **Listening** • **Writing** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -33,7 +57,7 @@ Mở menu "Review" trên thanh Navbar và chọn "Review Phim Đạt Giải Qu�
 
 <a id="feat-speech-oratory-studio"></a>
 
-## 2. Phòng Luyện Diễn Thuyết & Teleprompter YouTube (/speech)
+## 3. Phòng Luyện Diễn Thuyết & Teleprompter YouTube (/speech)
 
 > **Phiên bản**: `v3.8` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Speaking** • **Listening** | **Phím tắt**: _Không có_
 
@@ -57,7 +81,7 @@ Mở menu "Shadowing" trên thanh Navbar hoặc bấm nút "/speech" trong phòn
 
 <a id="feat-music-listening-studio"></a>
 
-## 3. Phòng Luyện Nghe Nhạc & Chép Lời Tiếng Anh (/music-listening)
+## 4. Phòng Luyện Nghe Nhạc & Chép Lời Tiếng Anh (/music-listening)
 
 > **Phiên bản**: `v3.7` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Listening** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -81,7 +105,7 @@ Mở menu "Công Cụ" trên thanh Navbar và chọn "Luyện Nghe Nhạc & Ché
 
 <a id="feat-conversation-studio"></a>
 
-## 4. Phòng Luyện Hội Thoại & Speech Shadowing (/conversation)
+## 5. Phòng Luyện Hội Thoại & Speech Shadowing (/conversation)
 
 > **Phiên bản**: `v3.6` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Speaking** • **Listening** | **Phím tắt**: _Không có_
 
@@ -105,7 +129,7 @@ Mở menu "Công Cụ" trên thanh Navbar và chọn "Luyện Hội Thoại Đ�
 
 <a id="feat-pronunciation-studio"></a>
 
-## 5. Phòng Luyện Phát Âm & Ngữ Điệu Chuẩn Cambridge (/pronunciation)
+## 6. Phòng Luyện Phát Âm & Ngữ Điệu Chuẩn Cambridge (/pronunciation)
 
 > **Phiên bản**: `v3.5` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Speaking** • **Listening** | **Phím tắt**: _Không có_
 
@@ -129,7 +153,7 @@ Truy cập menu "Công Cụ" trên thanh Navbar và chọn "Luyện Phát Âm & 
 
 <a id="feat-beginner-foundation-hub"></a>
 
-## 6. Trung Tâm Khởi Động Cho Người Mới Bắt Đầu (Beginner Foundation Hub)
+## 7. Trung Tâm Khởi Động Cho Người Mới Bắt Đầu (Beginner Foundation Hub)
 
 > **Phiên bản**: `v3.4` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Writing** • **Speaking** • **Reading** • **Listening** | **Phím tắt**: _Không có_
 
@@ -153,7 +177,7 @@ Bấm vào nút "🌱 Người Mới" trên thanh Navbar hoặc thẻ "Bắt Đ�
 
 <a id="feat-adaptive-30min-sprint"></a>
 
-## 7. Huấn Luyện Viên Cá Nhân Hóa (Adaptive 30-Min Sprint Coach)
+## 8. Huấn Luyện Viên Cá Nhân Hóa (Adaptive 30-Min Sprint Coach)
 
 > **Phiên bản**: `v3.3` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Writing** • **Speaking** • **Reading** • **Listening** | **Phím tắt**: _Không có_
 
@@ -177,7 +201,7 @@ Tại thanh Navbar mục "Luyện Tập" hoặc banner trên trang chủ, bấm 
 
 <a id="feat-in-situ-lexical-upgrader"></a>
 
-## 8. Nâng Cấp Từ Vựng Ngữ Cảnh 1-Chạm (In-situ Lexical Upgrader)
+## 9. Nâng Cấp Từ Vựng Ngữ Cảnh 1-Chạm (In-situ Lexical Upgrader)
 
 > **Phiên bản**: `v3.2` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Writing** | **Phím tắt**: _Không có_
 
@@ -201,7 +225,7 @@ Trong phòng luyện IELTS Writing, bôi đen từ cần nâng cấp trong bài 
 
 <a id="feat-band-55-60-expansion"></a>
 
-## 9. Mở Rộng Phân Tầng Trình Độ: Dải Điểm Band 5.5 - 6.0
+## 10. Mở Rộng Phân Tầng Trình Độ: Dải Điểm Band 5.5 - 6.0
 
 > **Phiên bản**: `v2.6` | **Huy hiệu**: `Học Thuật` | **Kỹ năng**: **Writing** • **Reading** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -225,7 +249,7 @@ Mở "Vocab & Lỗi Sai" -> Chọn tab "📗 Band 5.5 - 6.0" hoặc mở "Cẩm 
 
 <a id="feat-task1-image-upload"></a>
 
-## 10. Tải Lên & Dán Trực Tiếp Ảnh Biểu Đồ Writing Task 1 (Ctrl + V)
+## 11. Tải Lên & Dán Trực Tiếp Ảnh Biểu Đồ Writing Task 1 (Ctrl + V)
 
 > **Phiên bản**: `v2.5` | **Huy hiệu**: `Hot` | **Kỹ năng**: **Writing** | **Phím tắt**: `Ctrl + V`
 
@@ -249,7 +273,7 @@ Vào "Kho Đề Thi" -> Bấm "Nạp Đề Cá Nhân Mới (Task 1)" -> Dán ả
 
 <a id="feat-ai-generator-pro"></a>
 
-## 11. Trình Sinh Đề & Bài Mẫu AI (AI Prompt & Task Generator)
+## 12. Trình Sinh Đề & Bài Mẫu AI (AI Prompt & Task Generator)
 
 > **Phiên bản**: `v2.2` | **Huy hiệu**: `AI Pro` | **Kỹ năng**: **Writing** • **Reading** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -272,7 +296,7 @@ Bấm nút "Sinh Đề (AI)" trên thanh điều hướng hoặc trong Menu Côn
 
 <a id="feat-idea-matrix"></a>
 
-## 12. Ma Trận Phát Triển Ý Tưởng (Idea Matrix & Critical Thinking)
+## 13. Ma Trận Phát Triển Ý Tưởng (Idea Matrix & Critical Thinking)
 
 > **Phiên bản**: `v2.1` | **Huy hiệu**: `Tư Duy` | **Kỹ năng**: **Writing** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -295,7 +319,7 @@ Bấm nút "Ma Trận Ý" trên thanh điều hướng hoặc trong Menu Luyện
 
 <a id="feat-paraphrase-helper"></a>
 
-## 13. Trợ Thủ Paraphrase Học Thuật C1-C2 (Academic Rewriter)
+## 14. Trợ Thủ Paraphrase Học Thuật C1-C2 (Academic Rewriter)
 
 > **Phiên bản**: `v2.1` | **Huy hiệu**: `Từ Vựng` | **Kỹ năng**: **Writing** • **Speaking** • **Reading** | **Phím tắt**: _Không có_
 
@@ -318,7 +342,7 @@ Nhấn vào "Trợ Thủ Paraphrase" trong Menu Công Cụ hoặc bấm vào bi�
 
 <a id="feat-micro-drills-studio"></a>
 
-## 14. Phòng Luyện Phản Xạ Vi Mô (Micro-Drills Studio)
+## 15. Phòng Luyện Phản Xạ Vi Mô (Micro-Drills Studio)
 
 > **Phiên bản**: `v2.0` | **Huy hiệu**: `Bài Tập Nhanh` | **Kỹ năng**: **Writing** • **Reading** • **Speaking** • **Listening** | **Phím tắt**: _Không có_
 
@@ -341,7 +365,7 @@ Bấm nút "Phòng Luyện" trên Navbar -> Chọn dạng bài tập bạn muố
 
 <a id="feat-raw-task-ingest"></a>
 
-## 15. Công Cụ Nạp Đề & Bài Mẫu Thô Hàng Loạt (Raw Task Ingest)
+## 16. Công Cụ Nạp Đề & Bài Mẫu Thô Hàng Loạt (Raw Task Ingest)
 
 > **Phiên bản**: `v2.3` | **Huy hiệu**: `Nạp Đề Nhanh` | **Kỹ năng**: **Writing** • **Reading** | **Phím tắt**: _Không có_
 
@@ -363,7 +387,7 @@ Mở Menu Công Cụ -> Chọn "Nạp Đề & Bài Mẫu Thô" -> Dán nội dun
 
 <a id="feat-daily-error-prescription"></a>
 
-## 16. Đơn Thuốc Sửa Lỗi Sai Mỗi Ngày (Spaced Repetition Micro-Drill)
+## 17. Đơn Thuốc Sửa Lỗi Sai Mỗi Ngày (Spaced Repetition Micro-Drill)
 
 > **Phiên bản**: `v3.0` | **Huy hiệu**: `Đơn Thuốc Lỗi` | **Kỹ năng**: **Writing** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -387,7 +411,7 @@ Vào Toolbar Writing -> Bấm "Tiện Ích Khác" -> Chọn "Đơn Thuốc Sửa
 
 <a id="feat-smart-filters-social-proof"></a>
 
-## 17. Bộ Lọc Đa Chiều & Đánh Giá Sao Xã Hội (Smart Discovery & Rating)
+## 18. Bộ Lọc Đa Chiều & Đánh Giá Sao Xã Hội (Smart Discovery & Rating)
 
 > **Phiên bản**: `2.5.0` | **Huy hiệu**: `Đột Phá 2.0` | **Kỹ năng**: **Writing** • **Reading** • **Listening** • **Speaking** | **Phím tắt**: _Không có_
 
@@ -412,7 +436,7 @@ Mở Kho Đề Thi, Phòng Micro-Drills hoặc Luyện Từ Vựng/Ngữ Pháp. 
 
 <a id="feat-smart-recommendation-engine"></a>
 
-## 18. Thẻ Gợi Ý Bài Tập Thông Minh Hàng Ngày (Smart Daily Recommendation)
+## 19. Thẻ Gợi Ý Bài Tập Thông Minh Hàng Ngày (Smart Daily Recommendation)
 
 > **Phiên bản**: `v4.5` | **Huy hiệu**: `Định Hướng AI` | **Kỹ năng**: **Writing** • **Reading** • **Listening** • **Speaking** | **Phím tắt**: _Không có_
 

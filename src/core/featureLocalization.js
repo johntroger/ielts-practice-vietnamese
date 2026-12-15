@@ -44,6 +44,19 @@ export const BADGE_LOCALIZATION_EN = {
 };
 
 export const FEATURE_LOCALIZATION_EN = {
+  'feat-book-review-studio': {
+    title: 'Multi-Level Classic Book Review Studio (/book-review)',
+    shortDesc: 'In-depth analytical reviews of 42 landmark books across Economics, Psychology, Philosophy, Science, Leadership, and Literature — featuring 6 CEFR levels (A1–C2), Side-by-Side Compare Mode, expressive Neural audio narration, 1-click vocabulary saving, evidence-linked MCQs, and AI essay grading.',
+    badge: 'New Release',
+    highlights: [
+      '42 Landmark Books & A1–C2 Level Switcher (/book-review): Filter by topic and switch seamlessly across 6 CEFR tiers to bridge from accessible reading to C1–C2 academic prose.',
+      'Side-by-Side Compare Mode: Place any two CEFR levels side-by-side to study lexical upgrading, syntactic complexity, and IELTS-ready argumentation.',
+      'Neural Audio Narration & Reader UX: Auto-advancing English narration (0.75x–1.5x), Focus Mode, Light/Sepia/Dark themes, and 1-click Vocab Vault saving.',
+      'Evidence-Linked Quiz & AI Essay Grading: Comprehension MCQs with jump-to-evidence links plus critical reflection prompts graded by Gemini AI.'
+    ],
+    usageGuide: 'Open the "Review" dropdown on the Navbar and select "Book Review Studio (/book-review)" or navigate directly to /book-review.',
+    quickActionLabel: 'Open Book Review Studio'
+  },
   'feat-movie-review-studio': {
     title: 'Award-Winning Movie Review Studio (/movie-review)',
     shortDesc: 'Leveled CEFR A1–C2 film criticism library showcasing 20 internationally acclaimed masterpieces honored at the Oscars, Cannes, Venice, Berlinale, BAFTA & Golden Globes — complete with expressive Neural audio narration, word-by-word sync, cinema glossary, evidence-linked MCQs, and AI-graded reflection essays.',

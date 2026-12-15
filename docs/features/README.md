@@ -1,7 +1,7 @@
 # 🚀 Trung Tâm Hướng Dẫn & Tính Năng Nền Tảng (Feature Matrix)
 
 > **Cập nhật tự động**: Trang tài liệu này được đồng bộ trực tiếp từ Codebase (`src/core/featureRegistry.js`).  
-> **Tổng số tính năng hiện có**: **50 tính năng chuyên sâu** | **Phiên bản mới nhất**: `v3.5 (2026 Edition)`  
+> **Tổng số tính năng hiện có**: **51 tính năng chuyên sâu** | **Phiên bản mới nhất**: `v3.5 (2026 Edition)`  
 > 📄 **Hồ sơ toàn cảnh dự án & Cách vận hành**: [Xem Hồ Sơ Dự Án & Kiến Trúc Vận Hành (Project Whitepaper) ↗](../project-whitepaper.md)
 
 ---
@@ -15,7 +15,7 @@ Hệ thống **IELTS Practice Vietnamese** được thiết kế theo tiêu chu�
 | Chuyên Mục Tính Năng | Số Lượng | Trạng Thái Nổi Bật | Xem Tài Liệu |
 | :--- | :---: | :--- | :--- |
 | 🤖 **Phân Hệ AI** | **6** tính năng | Đầy đủ hướng dẫn & mẹo thi | [Xem chi tiết ↗](ai-evaluation.md) |
-| 🛠️ **Kho Đề Thi** | **18** tính năng | Đầy đủ hướng dẫn & mẹo thi | [Xem chi tiết ↗](practice-tools.md) |
+| 🛠️ **Kho Đề Thi** | **19** tính năng | Đầy đủ hướng dẫn & mẹo thi | [Xem chi tiết ↗](practice-tools.md) |
 | ⏱️ **Phòng Thi Thử Chuẩn CDI** | **6** tính năng | Đầy đủ hướng dẫn & mẹo thi | [Xem chi tiết ↗](exam-simulation.md) |
 | 📖 **Cẩm Nang Lý Thuyết** | **5** tính năng | Đầy đủ hướng dẫn & mẹo thi | [Xem chi tiết ↗](theory-vocab.md) |
 | 📊 **Theo Dõi Tiến Độ, Hồ Sơ Cá Nhân** | **8** tính năng | Đầy đủ hướng dẫn & mẹo thi | [Xem chi tiết ↗](analytics-profile.md) |
@@ -42,6 +42,11 @@ Hệ thống tích hợp toàn bộ các phím tắt tiêu chuẩn quốc tế g
 ## 🌟 Các Tính Năng Mới Cập Nhật (Release 2026)
 
 Dưới đây là các tính năng học thuật mới nhất được nâng cấp trên hệ thống:
+
+### ✦ [Thư Viện Review Sách Kinh Điển Đa Trình Độ (/book-review)](practice-tools.md#feat-book-review-studio)
+- **Phiên bản**: `v4.0` | **Kỹ năng**: **Reading** • **Listening** • **Writing** • **Speaking**
+- **Tóm tắt**: Kho bình luận và tóm tắt chuyên sâu 42 cuốn sách kinh điển toàn cầu (Kinh tế, Tâm lý học, Triết học, Khoa học, Lãnh đạo, Văn học), hỗ trợ chuyển đổi 6 cấp độ CEFR (A1, A2, B1, B2, C1–C2), chế độ So Sánh Song Song (Compare Mode), giọng đọc Neural khớp từng từ và chấm tự luận AI.
+- **Cách dùng nhanh**: Mở menu "Review" trên thanh Navbar và chọn "Review Sách (/book-review)" hoặc truy cập trực tiếp đường dẫn /book-review.
 
 ### ✦ [Thư Viện Review Phim Đạt Giải Quốc Tế (/movie-review)](practice-tools.md#feat-movie-review-studio)
 - **Phiên bản**: `v3.9` | **Kỹ năng**: **Reading** • **Listening** • **Writing** • **Speaking**

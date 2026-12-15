@@ -13,8 +13,8 @@
 import { FEATURE_REGISTRY } from './featureRegistry.js';
 
 export const WHITEPAPER_METADATA = {
-  version: 'v3.5 (2026 Living Edition)',
-  lastUpdated: '2026-11-01',
+  version: 'v4.0 (2026 Living Edition)',
+  lastUpdated: '2026-12-15',
   docFileName: 'project-whitepaper.md',
   wordFileName: 'Ho_So_Mo_Ta_Du_An_Va_Goi_Von_IELTS_Platform.docx'
 };
