@@ -1241,8 +1241,10 @@ export default function Navbar({
               aria-label="Switch Language"
             >
               <Globe className="w-3.5 h-3.5 text-slate-600 group-hover:text-blue-600 group-hover:rotate-45 transition-all shrink-0" />
-              <span className="text-[11px] font-black tracking-wider text-slate-800 group-hover:text-blue-600 transition-colors">
-                {isEn ? 'EN' : 'VI'}
+              <span className="text-[11px] tracking-wider flex items-center space-x-0.5">
+                <span className={!isEn ? 'font-black text-blue-600' : 'font-semibold text-slate-400'}>VI</span>
+                <span className="text-slate-300 font-normal">/</span>
+                <span className={isEn ? 'font-black text-blue-600' : 'font-semibold text-slate-400'}>EN</span>
               </span>
             </button>
 
