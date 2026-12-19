@@ -8,6 +8,7 @@ import {
   Briefcase,
   Building2,
   CheckCircle2,
+  Coffee,
   ExternalLink,
   Globe,
   GraduationCap,
@@ -562,9 +563,22 @@ export default function FounderPage({ onBackToAbout, onStartPractice }) {
       {/* FOOTER */}
       <footer className="py-8 bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800/80 text-center text-xs text-slate-500 dark:text-slate-400">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center space-x-2 font-semibold text-slate-700 dark:text-slate-300">
-            <img src="/logo.png" alt="VNEconomics" className="w-5 h-5 object-contain rounded" />
-            <span>Tran Thanh Tung, MBA • VNEconomics Ecosystem</span>
+          <div className="flex flex-col items-center sm:items-start gap-2">
+            <div className="flex items-center space-x-2 font-semibold text-slate-700 dark:text-slate-300">
+              <img src="/logo.png" alt="VNEconomics" className="w-5 h-5 object-contain rounded" />
+              <span>Tran Thanh Tung, MBA • VNEconomics Ecosystem</span>
+            </div>
+            <a
+              href="https://ko-fi.com/N0X82CP8UB"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={isEn ? 'Buy Me a Coffee at ko-fi.com' : 'Mời tôi cà phê qua Ko-fi'}
+              title={isEn ? 'Buy Me a Coffee at ko-fi.com' : 'Mời tôi cà phê qua Ko-fi'}
+              className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#FF5E5B] hover:bg-[#f04f4c] active:scale-[0.98] text-white font-bold text-xs shadow-sm hover:shadow-md transition-all"
+            >
+              <Coffee className="w-4 h-4 shrink-0" />
+              <span>{isEn ? 'Buy Me a Coffee' : 'Mời tôi cà phê'}</span>
+            </a>
           </div>
           <div className="flex items-center space-x-4">
             <button

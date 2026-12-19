@@ -37,7 +37,8 @@ import {
   FileCheck2,
   Keyboard,
   BarChart3,
-  BookMarked
+  BookMarked,
+  Coffee
 } from 'lucide-react';
 import { useTranslation } from '../i18n/index.js';
 import { getTheme, toggleTheme, subscribeTheme } from '../utils/themeService';
@@ -2143,6 +2144,19 @@ export default function AboutPage({
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
+              <div className="pt-1">
+                <a
+                  href="https://ko-fi.com/N0X82CP8UB"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={isEn ? 'Buy Me a Coffee at ko-fi.com' : 'Mời tôi cà phê qua Ko-fi'}
+                  title={isEn ? 'Buy Me a Coffee at ko-fi.com' : 'Mời tôi cà phê qua Ko-fi'}
+                  className="inline-flex items-center gap-2 h-9 px-4 rounded-xl bg-[#FF5E5B] hover:bg-[#f04f4c] active:scale-[0.98] text-white font-bold text-xs shadow-sm hover:shadow-md transition-all"
+                >
+                  <Coffee className="w-4 h-4 shrink-0" />
+                  <span>{isEn ? 'Buy Me a Coffee' : 'Mời tôi cà phê'}</span>
+                </a>
+              </div>
             </div>
 
             {/* 4 Skills */}
