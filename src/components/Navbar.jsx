@@ -1219,15 +1219,16 @@ export default function Navbar({
                 <span className="hidden 2xl:inline">{isEn ? 'Buy Me a Coffee' : 'Mời tôi cà phê'}</span>
                 <span className="2xl:hidden text-[11px]">{isEn ? 'Coffee' : 'Cà phê'}</span>
               </a>
-              {/* About Page (/about) Link Button - Compact Home Icon */}
+              {/* About Page (/about) Link Button */}
               <button
                 type="button"
                 onClick={doOpenAbout}
-                className="flex items-center justify-center w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-indigo-600 transition-all shadow-2xs shrink-0 cursor-pointer active:scale-95 group"
+                className="flex items-center justify-center space-x-1.5 px-2.5 h-9 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-indigo-600 text-xs font-bold transition-all shadow-2xs shrink-0 cursor-pointer active:scale-95 group whitespace-nowrap"
                 title={isEn ? "About & Introduction (/about)" : "Giới thiệu & Trang chủ (/about)"}
                 aria-label={isEn ? "About Page" : "Trang Giới Thiệu"}
               >
-                <Home className="w-4 h-4 text-slate-600 group-hover:text-indigo-600 transition-colors shrink-0" />
+                <Home className="w-3.5 h-3.5 text-slate-600 group-hover:text-indigo-600 transition-colors shrink-0" />
+                <span className="hidden lg:inline text-[11px]">{isEn ? 'About' : 'Giới thiệu'}</span>
               </button>
             </div>
 
