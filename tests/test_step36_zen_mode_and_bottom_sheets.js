@@ -46,14 +46,14 @@ assert(mistakeSource.includes('items-end sm:items-center'), 'MistakeLogModal mus
 assert(mistakeSource.includes('rounded-t-3xl sm:rounded-3xl'), 'MistakeLogModal must use rounded-t-3xl for bottom sheet');
 assert(mistakeSource.includes('w-12 h-1.5'), 'MistakeLogModal must include mobile swipe grab handle');
 
-// 5. VocabNotebookModal Mobile Bottom Sheet
-console.log('Test 5: Verifying VocabNotebookModal mobile bottom sheet layout');
+// 5. VocabNotebookModal Mobile Ergonomic Layout (Bottom Sheet or Full-Screen dvh)
+console.log('Test 5: Verifying VocabNotebookModal mobile layout');
 const vocabPath = path.join(__dirname, '../src/components/VocabNotebookModal.jsx');
 const vocabSource = fs.readFileSync(vocabPath, 'utf8');
 
-assert(vocabSource.includes('items-end sm:items-center'), 'VocabNotebookModal must use bottom sheet positioning on mobile');
-assert(vocabSource.includes('rounded-t-3xl sm:rounded-3xl'), 'VocabNotebookModal must use rounded-t-3xl for bottom sheet');
-assert(vocabSource.includes('w-12 h-1.5'), 'VocabNotebookModal must include mobile swipe grab handle');
+const hasBottomSheet = vocabSource.includes('items-end sm:items-center') && vocabSource.includes('rounded-t-3xl sm:rounded-3xl');
+const hasFullScreenDvh = vocabSource.includes('fixed inset-0') && vocabSource.includes('h-dvh');
+assert(hasBottomSheet || hasFullScreenDvh, 'VocabNotebookModal must use mobile bottom sheet or full-screen h-dvh layout');
 
 console.log('Passed: 5/5 tests in Step 36');
 console.log('✅ ALL TEST STEP 36 CHECKS PASSED SUCCESSFULLY!');

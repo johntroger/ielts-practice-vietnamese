@@ -53,7 +53,7 @@ import WebsiteQRCodeModal from './WebsiteQRCodeModal';
 import { getTheme, toggleTheme, subscribeTheme } from '../utils/themeService';
 import { useTranslation } from '../i18n/index.js';
 
-export default function Navbar({
+function Navbar({
   currentTask,
   allTasks,
   onSelectTask,
@@ -2030,3 +2030,5 @@ export default function Navbar({
     </>
   );
 }
+
+export default React.memo(Navbar);

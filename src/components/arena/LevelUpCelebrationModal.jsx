@@ -67,7 +67,7 @@ export default function LevelUpCelebrationModal({
           
           <div className={`relative w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden bg-slate-900 border-2 border-amber-400/90 shadow-2xl ring-4 ${titanTier.ringColor} transition-transform transform hover:scale-105`}>
             <img 
-              src="/mascot/atli_victory.jpg" 
+              src="/mascot/atli_.webp" 
               alt="Atli Level Up" 
               className="w-full h-full object-cover"
             />

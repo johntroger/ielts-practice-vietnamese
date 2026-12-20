@@ -1,5 +1,6 @@
 import { getLocalizedVocabMeaning } from './vocabLocalization';
 import { isItemDue } from './srsService';
+import { safeSetRaw } from './storageService.js';
 
 /**
  * Local (no-AI) vocabulary practice helpers for the Vocab Vault.
@@ -213,7 +214,7 @@ export function recordPracticeRound({ answered, correct, bestCombo }) {
     bestCombo: Math.max(prev.bestCombo, bestCombo || 0)
   };
   try {
-    localStorage.setItem(STATS_KEY, JSON.stringify(next));
+    safeSetRaw(STATS_KEY, JSON.stringify(next));
   } catch {
     // storage unavailable; stats are best-effort
   }

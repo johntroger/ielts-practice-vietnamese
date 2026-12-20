@@ -1,3 +1,4 @@
+import { safeSetRaw } from '../utils/storageService.js';
 const memoryStorage = new Map();
 
 function safeStorageGet(key, fallback = null) {
@@ -18,7 +19,7 @@ function safeStorageGet(key, fallback = null) {
 function safeStorageSet(key, value) {
   try {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(key, JSON.stringify(value));
+      safeSetRaw(key, JSON.stringify(value));
       return;
     }
   } catch {}

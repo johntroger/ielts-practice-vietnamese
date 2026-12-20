@@ -144,7 +144,7 @@ export default function AtlasTreasuryModal({ isOpen, onClose }) {
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-amber-400/80 shadow-md ring-2 ring-amber-500/40 shrink-0">
               <img 
-                src="/mascot/atli_treasure.jpg" 
+                src="/mascot/atli_.webp" 
                 alt="Atli Treasury Keeper" 
                 className="w-full h-full object-cover"
               />

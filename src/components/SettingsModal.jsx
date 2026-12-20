@@ -6,12 +6,10 @@ import {
 } from 'lucide-react';
 import { getTheme, setTheme as setGlobalTheme, subscribeTheme } from '../utils/themeService';
 import { testApiKey, fetchAvailableModels, POPULAR_GEMINI_MODELS } from '../services/geminiService';
-import { 
-  getStorageMetrics, 
+import { getStorageMetrics, 
   pruneVolatileData, 
   exportBackupData, 
-  importBackupData 
-} from '../utils/storageService';
+  importBackupData, safeSetRaw } from '../utils/storageService';
 import { 
   AI_PROVIDERS, 
   getAiProviderConfig, 
@@ -221,8 +219,8 @@ export default function SettingsModal({
     }
 
     try {
-      localStorage.setItem('ielts_auto_share_ai_content', JSON.stringify(autoShareAi));
-      localStorage.setItem('ielts_speaking_preferred_engine', speakingPreferredEngine);
+      safeSetRaw('ielts_auto_share_ai_content', JSON.stringify(autoShareAi));
+      safeSetRaw('ielts_speaking_preferred_engine', speakingPreferredEngine);
     } catch (e) {}
     onClose();
   };

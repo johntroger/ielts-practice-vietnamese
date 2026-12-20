@@ -33,6 +33,7 @@ import HeadingInfoTip from './common/HeadingInfoTip';
 import { applySmartFilterAndSort, recordAttempt } from '../services/ratingPopularityService';
 import { isOwnerUser, OWNER_MEDIA_RESTRICTION_MESSAGE, OWNER_EMAIL } from '../utils/userPermissions';
 import { useTranslation } from '../i18n';
+import { safeSetRaw } from '../utils/storageService.js';
 
 export default function TaskLibraryModal({
   isOpen,
@@ -209,7 +210,7 @@ export default function TaskLibraryModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_task_lib_open_tabs', JSON.stringify(openTabs));
+      safeSetRaw('ielts_task_lib_open_tabs', JSON.stringify(openTabs));
     } catch (e) {}
   }, [openTabs]);
 

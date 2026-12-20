@@ -26,6 +26,7 @@ import {
   ChevronDown,
   Plus
 } from 'lucide-react';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 export default function ReadingLibraryModal({
   isOpen,
@@ -431,7 +432,7 @@ export default function ReadingLibraryModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_reading_lib_open_tabs', JSON.stringify(openTabs));
+      safeSetRaw('ielts_reading_lib_open_tabs', JSON.stringify(openTabs));
     } catch (e) {}
   }, [openTabs]);
 
@@ -829,7 +830,7 @@ export default function ReadingLibraryModal({
                   onChange={(e) => {
                     setHideMastered(e.target.checked);
                     try {
-                      localStorage.setItem('ielts_reading_hide_mastered', JSON.stringify(e.target.checked));
+                      safeSetRaw('ielts_reading_hide_mastered', JSON.stringify(e.target.checked));
                     } catch (err) {}
                   }}
                   className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 w-3.5 h-3.5 cursor-pointer"

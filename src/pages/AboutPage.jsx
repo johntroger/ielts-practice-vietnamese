@@ -706,7 +706,7 @@ export default function AboutPage({
                 <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center space-x-3">
                     <img
-                      src="/mascot/atli_hero.jpg"
+                      src="/mascot/atli_.webp"
                       alt="Atli Mascot"
                       className="w-12 h-12 rounded-2xl object-cover border-2 border-indigo-200 dark:border-indigo-800 shadow-sm"
                     />
@@ -1663,7 +1663,7 @@ export default function AboutPage({
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-center space-x-4">
                 <img
-                  src="/mascot/atli_victory.jpg"
+                  src="/mascot/atli_.webp"
                   alt="Atli Arena Mascot"
                   className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-amber-400/60 shadow-lg shrink-0"
                 />

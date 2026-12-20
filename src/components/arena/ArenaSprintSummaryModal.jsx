@@ -68,7 +68,7 @@ export default function ArenaSprintSummaryModal({
           <div className="absolute inset-0 rounded-2xl blur-lg bg-gradient-to-tr from-amber-400 via-indigo-500 to-purple-600 opacity-60 animate-pulse" />
           <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-amber-400/80 shadow-xl ring-2 ring-indigo-500/40">
             <img 
-              src={summary.isDefeated ? "/mascot/atli_comfort.jpg" : (summary.mysteryLoot ? "/mascot/atli_treasure.jpg" : "/mascot/atli_victory.jpg")} 
+              src={summary.isDefeated ? "/mascot/atli_.webp" : (summary.mysteryLoot ? "/mascot/atli_.webp" : "/mascot/atli_.webp")} 
               alt="Atli Mascot" 
               className="w-full h-full object-cover"
             />

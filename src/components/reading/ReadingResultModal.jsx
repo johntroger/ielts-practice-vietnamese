@@ -24,6 +24,7 @@ import {
   Plus
 } from 'lucide-react';
 import { useTranslation } from '../../i18n';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 export default function ReadingResultModal({
   isOpen,
@@ -133,7 +134,7 @@ export default function ReadingResultModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_reading_result_open_tabs', JSON.stringify(openTabs));
+      safeSetRaw('ielts_reading_result_open_tabs', JSON.stringify(openTabs));
     } catch (e) {}
   }, [openTabs]);
 

@@ -118,16 +118,19 @@ CREATE POLICY "Anyone can view public tasks or their own tasks"
 -- Cho phép cột user_id có thể nhận NULL đối với các đề công khai do khách đóng góp
 ALTER TABLE public.user_custom_tasks ALTER COLUMN user_id DROP NOT NULL;
 
--- B. INSERT: Người dùng đăng nhập thêm đề cho chính mình HOẶC khách đóng góp đề công khai (is_public = true)
+-- B. INSERT: Người dùng đăng nhập thêm đề cho chính mình HOẶC khách đóng góp đề công khai (is_public = true, giới hạn kích thước <= 64KB chống spam)
 DROP POLICY IF EXISTS "Authenticated users can create custom tasks" ON public.user_custom_tasks;
 DROP POLICY IF EXISTS "Users and guests can insert custom tasks" ON public.user_custom_tasks;
 CREATE POLICY "Users and guests can insert custom tasks"
     ON public.user_custom_tasks FOR INSERT
     TO authenticated, anon
     WITH CHECK (
-        (auth.uid() IS NOT NULL AND auth.uid() = user_id)
-        OR
-        (is_public = true)
+        (
+            (auth.uid() IS NOT NULL AND auth.uid() = user_id)
+            OR
+            (is_public = true AND user_id IS NULL)
+        )
+        AND octet_length(task_data::text) <= 65536
     );
 
 -- C. UPDATE: Chỉ chính chủ mới có quyền sửa đề hoặc bật/tắt chia sẻ công khai

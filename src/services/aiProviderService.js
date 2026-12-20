@@ -1,3 +1,4 @@
+import { safeSetRaw } from '../utils/storageService.js';
 /**
  * Multi-Model AI Provider Adapter Service
  * Provides a unified abstraction layer over Google Gemini, OpenAI, DeepSeek,
@@ -102,7 +103,7 @@ export function saveAiProviderConfig(config) {
   try {
     const current = getAiProviderConfig();
     const updated = { ...current, ...config };
-    localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(updated));
+    safeSetRaw(CONFIG_STORAGE_KEY, JSON.stringify(updated));
     return updated;
   } catch (e) {
     console.error('Failed to save AI provider config:', e);

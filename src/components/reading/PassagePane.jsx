@@ -28,6 +28,7 @@ import ImageViewerModal from '../ImageViewerModal';
 import { lookupReadingWord } from '../../services/geminiService';
 import { speakText, stopSpeech } from '../../utils/speechAudio';
 import { useTranslation } from '../../i18n';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 function formatDifficulty(difficulty, isEn) {
   if (!difficulty) return isEn ? 'Moderate (Band 6.0 - 7.0)' : 'Trung bình (Band 6.0 - 7.0)';
@@ -95,14 +96,14 @@ export default function PassagePane({
   // Persist highlights
   useEffect(() => {
     try {
-      localStorage.setItem(`ielts_reading_highlights_${passage?.id || 'default'}`, JSON.stringify(highlights));
+      safeSetRaw(`ielts_reading_highlights_${passage?.id || 'default'}`, JSON.stringify(highlights));
     } catch (e) {}
   }, [highlights, passage?.id]);
 
   // Persist scratchpad
   useEffect(() => {
     try {
-      localStorage.setItem(`ielts_reading_scratchpad_${passage?.id || 'default'}`, scratchpadText);
+      safeSetRaw(`ielts_reading_scratchpad_${passage?.id || 'default'}`, scratchpadText);
     } catch (e) {}
   }, [scratchpadText, passage?.id]);
 

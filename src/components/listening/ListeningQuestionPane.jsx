@@ -23,6 +23,7 @@ import DistractorTrapExplainer from '../DistractorTrapExplainer';
 import HeadingInfoTip from '../common/HeadingInfoTip';
 import { getTheoryContext, openTheoryModalWithContext } from '../../services/theoryContextService';
 import { useTranslation } from '../../i18n';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 // Color definitions for highlighter
 const HIGHLIGHT_COLORS = [
@@ -144,13 +145,13 @@ export default function ListeningQuestionPane({
 
   useEffect(() => {
     try {
-      localStorage.setItem(`ielts_listening_highlights_${testId}`, JSON.stringify(highlights));
+      safeSetRaw(`ielts_listening_highlights_${testId}`, JSON.stringify(highlights));
     } catch (e) {}
   }, [highlights, testId]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(`ielts_listening_scratchpad_${testId}`, listeningScratchpadText);
+      safeSetRaw(`ielts_listening_scratchpad_${testId}`, listeningScratchpadText);
     } catch (e) {}
   }, [listeningScratchpadText, testId]);
 
@@ -265,7 +266,7 @@ export default function ListeningQuestionPane({
           try {
             const raw = localStorage.getItem('ielts_mistakes_log') || '[]';
             const list = JSON.parse(raw);
-            localStorage.setItem('ielts_mistakes_log', JSON.stringify([mistake, ...list]));
+            safeSetRaw('ielts_mistakes_log', JSON.stringify([mistake, ...list]));
           } catch (e) {
             console.warn('Failed to save mistake:', e);
           }

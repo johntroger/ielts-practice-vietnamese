@@ -53,6 +53,7 @@ import MarathonTRFScorecard from './MarathonTRFScorecard';
 import { INITIAL_READING_TESTS } from '../data/readingTasks';
 import { createRandomFullTest } from '../utils/readingTestAssembler';
 import { useTranslation } from '../context/LanguageContext';
+import { safeSetRaw } from '../utils/storageService.js';
 
 export default function MockTestModal({
   isOpen,
@@ -156,7 +157,7 @@ export default function MockTestModal({
   useEffect(() => {
     if (isTestStarted && !mockReport && timeRemaining > 0) {
       try {
-        localStorage.setItem('ielts_mock_writing_in_progress', JSON.stringify({
+        safeSetRaw('ielts_mock_writing_in_progress', JSON.stringify({
           t1Id,
           t2Id,
           t1Text,
@@ -484,7 +485,7 @@ export default function MockTestModal({
       setAllReadingTests(updated);
       try {
         const customOnly = updated.filter(t => t.id.startsWith('custom-test-'));
-        localStorage.setItem('ielts_reading_custom_tests', JSON.stringify(customOnly));
+        safeSetRaw('ielts_reading_custom_tests', JSON.stringify(customOnly));
       } catch (e) {}
 
       // Launch exam

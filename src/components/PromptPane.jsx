@@ -33,6 +33,7 @@ import StarRatingWidget from './common/StarRatingWidget';
 import { recordAttempt } from '../services/ratingPopularityService';
 import { getTheoryContext, openTheoryModalWithContext } from '../services/theoryContextService';
 import { useTranslation } from '../i18n/index.js';
+import { safeSetRaw } from '../utils/storageService.js';
 
 const ChartRenderer = React.lazy(() => import('./ChartRenderer'));
 const ProcessMapRenderer = React.lazy(() => import('./ProcessMapRenderer'));
@@ -255,7 +256,7 @@ export default function PromptPane({
     setHighlights(newHighlights);
     if (task?.id) {
       try {
-        localStorage.setItem(`ielts_highlights_${task.id}`, JSON.stringify(newHighlights));
+        safeSetRaw(`ielts_highlights_${task.id}`, JSON.stringify(newHighlights));
       } catch (e) {}
     }
   };

@@ -14,6 +14,7 @@ import {
 } from '../repositories/index.js';
 import { INITIAL_TASKS } from '../data/sampleTasks.js';
 import { isEnglish } from '../i18n/i18nService.js';
+import { safeSetRaw } from '../utils/storageService.js';
 
 /**
  * Skips running an effect on the initial mount so read-from-storage states
@@ -89,7 +90,7 @@ export function useStudyData(currentUser = null) {
   }, [communityTasks]);
 
   useAfterMountEffect(() => {
-    localStorage.setItem('ielts_current_task_id', currentTaskId);
+    safeSetRaw('ielts_current_task_id', currentTaskId);
   }, [currentTaskId]);
 
   useAfterMountEffect(() => {

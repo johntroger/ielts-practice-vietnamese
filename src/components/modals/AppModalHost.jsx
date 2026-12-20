@@ -65,7 +65,7 @@ const BeginnerGuideModal = React.lazy(() => import('../BeginnerGuideModal'));
  * Replaces ~550 lines of duplicate modal JSX and ~25 local useState flags in App.jsx.
  * Managed centrally via useModalStore Pub/Sub.
  */
-export default function AppModalHost({
+function AppModalHost({
   // Global / User props
   currentUser,
   setCurrentUser,
@@ -856,3 +856,5 @@ export default function AppModalHost({
     </React.Suspense>
   );
 }
+
+export default React.memo(AppModalHost);

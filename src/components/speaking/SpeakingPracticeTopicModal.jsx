@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { generateSpeakingPracticeTopic } from '../../services/geminiService';
 import { useTranslation } from '../../i18n';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 const TRENDING_SUGGESTIONS = [
   'Artificial Intelligence & Future Jobs',
@@ -550,7 +551,7 @@ export default function SpeakingPracticeTopicModal({
             onClick={() => {
               const next = !isPublic;
               setIsPublic(next);
-              try { localStorage.setItem('ielts_auto_share_ai_content', JSON.stringify(next)); } catch (e) {}
+              try { safeSetRaw('ielts_auto_share_ai_content', JSON.stringify(next)); } catch (e) {}
             }}
             className={`px-3 py-1.5 rounded-xl font-bold text-xs border transition-colors cursor-pointer shrink-0 ${
               isPublic

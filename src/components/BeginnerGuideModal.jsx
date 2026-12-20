@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '../i18n';
 import HeadingInfoTip from './common/HeadingInfoTip';
-import { safeSet } from '../utils/storageService';
+import { safeSet, safeSetRaw } from '../utils/storageService';
 
 export default function BeginnerGuideModal({
   isOpen,
@@ -85,7 +85,7 @@ export default function BeginnerGuideModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_beginner_open_tabs', JSON.stringify(openTabs));
+      safeSetRaw('ielts_beginner_open_tabs', JSON.stringify(openTabs));
     } catch (e) {}
   }, [openTabs]);
 

@@ -33,6 +33,7 @@ import SpeakingMockLibraryModal from './SpeakingMockLibraryModal';
 import SpeakingTopHeader from './SpeakingTopHeader';
 import SpeakingMockHero from './SpeakingMockHero';
 import { useTranslation } from '../../i18n/index.js';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 export default function SpeakingWorkspace({
   apiKey,
@@ -171,7 +172,7 @@ export default function SpeakingWorkspace({
 
   // Sync Examiner preference
   useEffect(() => {
-    localStorage.setItem('ielts_speaking_examiner', selectedExaminerId);
+    safeSetRaw('ielts_speaking_examiner', selectedExaminerId);
   }, [selectedExaminerId]);
 
   const activeExaminer = SPEAKING_EXAMINER_PROFILES.find(e => e.id === selectedExaminerId) || SPEAKING_EXAMINER_PROFILES[0];
@@ -613,7 +614,7 @@ export default function SpeakingWorkspace({
               savedAt: new Date().toISOString()
             };
             try {
-              localStorage.setItem('ielts_speaking_draft_backup', JSON.stringify(draftPayload));
+              safeSetRaw('ielts_speaking_draft_backup', JSON.stringify(draftPayload));
             } catch (e) {
               console.warn('Unable to persist speaking draft to localStorage:', e);
             }

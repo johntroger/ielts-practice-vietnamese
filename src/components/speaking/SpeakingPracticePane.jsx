@@ -16,6 +16,7 @@ import SpeakingPart1Room from './subrooms/SpeakingPart1Room';
 import SpeakingPart2Room from './subrooms/SpeakingPart2Room';
 import SpeakingPart3Room from './subrooms/SpeakingPart3Room';
 import { useTranslation } from '../../context/LanguageContext.jsx';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 export default function SpeakingPracticePane({
   practicePart = 1, setPracticePart,
@@ -43,7 +44,7 @@ export default function SpeakingPracticePane({
     setHideMastered(prev => {
       const next = !prev;
       try {
-        localStorage.setItem('ielts_speaking_hide_mastered', String(next));
+        safeSetRaw('ielts_speaking_hide_mastered', String(next));
       } catch {}
       return next;
     });

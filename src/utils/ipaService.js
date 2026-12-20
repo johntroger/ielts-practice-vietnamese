@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { safeSetRaw } from './storageService.js';
 
 const CACHE_KEY = 'ielts_ipa_cache_v1';
 
@@ -262,7 +263,7 @@ function saveCacheEntry(word, ipa) {
   const cache = loadCache();
   cache[word] = ipa;
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+    safeSetRaw(CACHE_KEY, JSON.stringify(cache));
   } catch {
     // quota full; memoryCache still works
   }

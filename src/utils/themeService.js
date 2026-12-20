@@ -1,3 +1,4 @@
+import { safeSetRaw } from './storageService.js';
 /**
  * themeService.js
  * 
@@ -44,7 +45,7 @@ export function setTheme(theme) {
 
   if (typeof window !== 'undefined') {
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, validTheme);
+      safeSetRaw(THEME_STORAGE_KEY, validTheme);
     } catch {}
 
     const root = document.documentElement;

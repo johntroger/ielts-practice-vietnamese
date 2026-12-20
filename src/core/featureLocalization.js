@@ -44,6 +44,18 @@ export const BADGE_LOCALIZATION_EN = {
 };
 
 export const FEATURE_LOCALIZATION_EN = {
+  'feat-dictation-studio': {
+    title: 'Active Listening Dictation Studio',
+    shortDesc: 'Sentence-by-sentence active listening dictation studio featuring word-level diff highlighting, instant segment replay, variable playback speed (0.7x–1.3x), and 1-click vocabulary saving for missed words.',
+    badge: 'New Release',
+    highlights: [
+      'Word-Level Diff Scoring: Instant visual feedback distinguishing exact matches, missed tokens, and spelling slips after every sentence.',
+      'Dictation-Optimized Audio Controls: Keyboard-driven segment replay and 0.7x–1.0x speed tuning to master connected speech and final consonants.',
+      'Vocab Vault Integration: Save newly discovered phrases or frequently misheard words in a single click.'
+    ],
+    usageGuide: 'Open Dictation Studio from the navigation bar or practice hub to sharpen acoustic accuracy sentence by sentence.',
+    actionLabel: 'Open Dictation Studio'
+  },
   'feat-book-review-studio': {
     title: 'Multi-Level Classic Book Review Studio (/book-review)',
     shortDesc: 'In-depth analytical reviews of 42 landmark books across Economics, Psychology, Philosophy, Science, Leadership, and Literature — featuring 6 CEFR levels (A1–C2), Side-by-Side Compare Mode, expressive Neural audio narration, 1-click vocabulary saving, evidence-linked MCQs, and AI essay grading.',

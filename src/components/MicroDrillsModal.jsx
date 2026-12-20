@@ -67,6 +67,7 @@ import {
 } from './drills';
 import MicroDrillPaginationBar from './drills/MicroDrillPaginationBar';
 import { getLocalizedDrillTitle, getLocalizedDrillCategory } from '../utils/drillLocalization';
+import { safeSetRaw } from '../utils/storageService.js';
 
 
 export default function MicroDrillsModal({ 
@@ -251,7 +252,7 @@ export default function MicroDrillsModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_micro_drills_open_rooms', JSON.stringify(openRooms));
+      safeSetRaw('ielts_micro_drills_open_rooms', JSON.stringify(openRooms));
     } catch (e) {}
   }, [openRooms]);
 
@@ -344,7 +345,7 @@ export default function MicroDrillsModal({
     setIsExpanded(prev => {
       const next = !prev;
       try {
-        localStorage.setItem('ielts_micro_drills_expanded', String(next));
+        safeSetRaw('ielts_micro_drills_expanded', String(next));
       } catch (e) {}
       return next;
     });
@@ -445,7 +446,7 @@ export default function MicroDrillsModal({
           const merged = Array.from(drillMap.values());
           try {
             const commOnly = merged.filter(d => d.isAiGenerated && d.isPublic);
-            localStorage.setItem('ielts_community_micro_drills', JSON.stringify(commOnly));
+            safeSetRaw('ielts_community_micro_drills', JSON.stringify(commOnly));
           } catch (e) {}
           return merged;
         });
@@ -546,9 +547,9 @@ export default function MicroDrillsModal({
       });
       try {
         const customOnly = updated.filter(d => d.isAiGenerated);
-        localStorage.setItem('ielts_custom_micro_drills', JSON.stringify(customOnly));
+        safeSetRaw('ielts_custom_micro_drills', JSON.stringify(customOnly));
         const commOnly = updated.filter(d => d.isAiGenerated && d.isPublic);
-        localStorage.setItem('ielts_community_micro_drills', JSON.stringify(commOnly));
+        safeSetRaw('ielts_community_micro_drills', JSON.stringify(commOnly));
       } catch (e) {}
 
       // Sync changes to Supabase Cloud & BroadcastChannel
@@ -589,7 +590,7 @@ export default function MicroDrillsModal({
   const handleToggleHideMastered = (val) => {
     setHideMasteredDrills(val);
     try {
-      localStorage.setItem('ielts_hide_mastered_drills', JSON.stringify(val));
+      safeSetRaw('ielts_hide_mastered_drills', JSON.stringify(val));
     } catch (e) {}
   };
 
@@ -723,7 +724,7 @@ export default function MicroDrillsModal({
       };
       // Keep latest 50 entries
       const updated = [newEntry, ...existing.slice(0, 49)];
-      localStorage.setItem(historyKey, JSON.stringify(updated));
+      safeSetRaw(historyKey, JSON.stringify(updated));
     } catch (e) {
       console.warn('Failed to save trap diary:', e);
     }
@@ -1145,7 +1146,7 @@ export default function MicroDrillsModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_micro_drills_open_tabs', JSON.stringify(openTabsByRoom));
+      safeSetRaw('ielts_micro_drills_open_tabs', JSON.stringify(openTabsByRoom));
     } catch (e) {}
   }, [openTabsByRoom]);
 
@@ -1382,10 +1383,10 @@ export default function MicroDrillsModal({
 
       try {
         const customOnly = updated.filter(d => d.isAiGenerated);
-        localStorage.setItem('ielts_custom_micro_drills', JSON.stringify(customOnly));
+        safeSetRaw('ielts_custom_micro_drills', JSON.stringify(customOnly));
         if (isPub) {
           const commOnly = updated.filter(d => d.isAiGenerated && d.isPublic);
-          localStorage.setItem('ielts_community_micro_drills', JSON.stringify(commOnly));
+          safeSetRaw('ielts_community_micro_drills', JSON.stringify(commOnly));
           // Save to Supabase Cloud for all visitors
           savePublicDrill(enrichedDrill);
           try {
@@ -1419,10 +1420,10 @@ export default function MicroDrillsModal({
     setAllDrills(updated);
     try {
       const customOnly = updated.filter(d => d.isCustom || d.isManual);
-      localStorage.setItem('ielts_custom_micro_drills', JSON.stringify(customOnly));
+      safeSetRaw('ielts_custom_micro_drills', JSON.stringify(customOnly));
       if (isPub) {
         const commOnly = updated.filter(d => (d.isCustom || d.isManual) && d.isPublic);
-        localStorage.setItem('ielts_community_micro_drills', JSON.stringify(commOnly));
+        safeSetRaw('ielts_community_micro_drills', JSON.stringify(commOnly));
         savePublicDrill(newDrill);
         try {
           if ('BroadcastChannel' in window) {
@@ -1905,7 +1906,7 @@ export default function MicroDrillsModal({
                   onClick={() => {
                     const next = !isAutoShare;
                     setIsAutoShare(next);
-                    try { localStorage.setItem('ielts_auto_share_ai_content', JSON.stringify(next)); } catch (e) {}
+                    try { safeSetRaw('ielts_auto_share_ai_content', JSON.stringify(next)); } catch (e) {}
                   }}
                   className="w-full flex items-center justify-between p-2 rounded-lg hover:bg-slate-50 transition-colors text-left cursor-pointer"
                 >
@@ -1986,7 +1987,7 @@ export default function MicroDrillsModal({
                 onClick={() => {
                   const next = !isAutoShare;
                   setIsAutoShare(next);
-                  try { localStorage.setItem('ielts_auto_share_ai_content', JSON.stringify(next)); } catch (e) {}
+                  try { safeSetRaw('ielts_auto_share_ai_content', JSON.stringify(next)); } catch (e) {}
                 }}
                 className={`px-2 py-1 rounded-lg text-[11px] font-bold flex items-center space-x-1 border transition-all cursor-pointer ${
                   isAutoShare 

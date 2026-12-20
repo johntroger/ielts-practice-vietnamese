@@ -8,6 +8,7 @@
     "build": "node scripts/sync_features_to_gitbook.js && vite build",
     "preview": "vite preview",
     "test": "node tests/run_all_tests.js",
+    "test:ci": "node tests/test_step1_reading_scorer.js && node tests/test_step2_speaking_algorithmic.js && node tests/test_step3_listening_scorer.js && node tests/test_step7_storage_resilience.js && node tests/test_step15_cambridge_hard_capping.js && node tests/test_step16_modal_store.js && node tests/test_step23_ai_adapter_and_mobile_viewport.js && node tests/test_step25_help_registry.js && node tests/test_step36_zen_mode_and_bottom_sheets.js && node tests/test_step114_google_analytics_virtual_pageviews_and_events.js && node tests/test_step137_about_page_and_dedicated_url_routing.js && node tests/test_step210_arena_mobile_ui_ergonomics.js",
     "test:simulation": "node tests/test_step78_testing_mock_engine_and_dom_simulation.js",
     "docs:sync": "node scripts/sync_features_to_gitbook.js",
     "banks:build": "node scripts/build-pronunciation-bank-shards.mjs",

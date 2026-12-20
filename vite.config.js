@@ -48,8 +48,22 @@ export default defineConfig({
           }
           // Dynamic Data Chunking for Cambridge Bank & Learning Assets
           if (id.includes('src/data/') || id.includes('src\\data\\')) {
-            if (id.includes('src/data/books/') || id.includes('src\\data\\books\\')) {
+            if (
+              id.includes('src/data/books/') ||
+              id.includes('src\\data\\books\\') ||
+              id.includes('src/data/movies/') ||
+              id.includes('src\\data\\movies\\')
+            ) {
               return undefined;
+            }
+            if (id.includes('speechOratory') || id.includes('speechBank')) {
+              return 'data-speech-oratory';
+            }
+            if (id.includes('musicListeningData') || id.includes('musicBank')) {
+              return 'data-music-listening';
+            }
+            if (id.includes('irregularVerbs')) {
+              return 'data-irregular-verbs';
             }
             if (id.includes('cambridgeWritingTasks') || id.includes('processAndMapTasks')) {
               return 'data-cambridge-writing';
@@ -91,11 +105,11 @@ export default defineConfig({
             ) {
               return 'data-conversation-shadowing';
             }
-            if (
-              id.includes('haroldLevine22000Data') ||
-              id.includes('collinsGrammarForIeltsData')
-            ) {
-              return 'data-vocab-grammar-books';
+            if (id.includes('haroldLevine22000Data')) {
+              return 'data-vocab-harold-levine';
+            }
+            if (id.includes('collinsGrammarForIeltsData')) {
+              return 'data-grammar-collins';
             }
             // Skill-specific Dynamic Chunks for Theory & Strategy Guides
             if (id.includes('writingTheoryData')) {
@@ -123,7 +137,13 @@ export default defineConfig({
             if (id.includes('arenaQuestionTranslations') || id.includes('arenaQuestions101Reading')) {
               return 'data-arena-translations';
             }
-            if (id.includes('arenaQuestionBank') || id.includes('arenaQuestionsBatch') || id.includes('arenaTitansData')) {
+            if (id.includes('arenaQuestionsBatch')) {
+              return 'data-arena-batch';
+            }
+            if (id.includes('arenaTitansData')) {
+              return 'data-arena-titans';
+            }
+            if (id.includes('arenaQuestionBank')) {
               return 'data-arena-bank';
             }
             return 'data-core-bank';

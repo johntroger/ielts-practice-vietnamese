@@ -38,7 +38,7 @@ import {
   ARENA_DIFFICULTY_CONFIG, 
   ARENA_IELTS_TOPICS 
 } from '../../utils/arenaStorageKeys.js';
-import { safeGet, safeSet } from '../../utils/storageService.js';
+import { safeGet, safeSet, safeSetRaw } from '../../utils/storageService.js';
 import { 
   getUnresolvedMistakeCount, 
   generateRevengeSprintQuestions 
@@ -761,7 +761,7 @@ export default function AtlasEnglishArenaModal({
     setIsSpeedrunMode(prev => {
       const next = !prev;
       try {
-        localStorage.setItem('ielts_arena_speedrun_mode', String(next));
+        safeSetRaw('ielts_arena_speedrun_mode', String(next));
       } catch {}
       return next;
     });
@@ -990,7 +990,7 @@ export default function AtlasEnglishArenaModal({
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                   <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden border border-amber-400/80 shadow-md shadow-amber-500/20 shrink-0 ring-1 ring-amber-400/30">
                     <img 
-                      src="/mascot/atli_hero.jpg" 
+                      src="/mascot/atli_.webp" 
                       alt="Atli" 
                       className="w-full h-full object-cover"
                     />
@@ -1223,7 +1223,7 @@ export default function AtlasEnglishArenaModal({
                   <div className="flex items-center gap-3 p-2.5 sm:p-3 arena-surface-gold rounded-2xl relative overflow-hidden group">
                     <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden shrink-0 border-2 border-amber-400/90 shadow-lg shadow-amber-500/20 ring-2 ring-amber-400/20 group-hover:scale-105 transition-transform duration-300">
                       <img 
-                        src={streakShieldState?.shieldsRemaining === 0 ? "/mascot/atli_comfort.jpg" : (streak >= 3 ? "/mascot/atli_victory.jpg" : "/mascot/atli_hero.jpg")} 
+                        src={streakShieldState?.shieldsRemaining === 0 ? "/mascot/atli_.webp" : (streak >= 3 ? "/mascot/atli_.webp" : "/mascot/atli_.webp")} 
                         alt="Atli" 
                         className="w-full h-full object-cover"
                       />
@@ -1693,7 +1693,7 @@ export default function AtlasEnglishArenaModal({
                 <div className="absolute inset-0 rounded-2xl blur-lg bg-rose-500/40 animate-pulse" />
                 <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-rose-400/80 shadow-xl ring-2 ring-amber-400/40">
                   <img 
-                    src="/mascot/atli_comfort.jpg" 
+                    src="/mascot/atli_.webp" 
                     alt="Atli Comfort" 
                     className="w-full h-full object-cover"
                   />

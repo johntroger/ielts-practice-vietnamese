@@ -1,4 +1,4 @@
-import { safeSet } from '../utils/storageService';
+import { safeSet, safeSetRaw } from '../utils/storageService';
 import {
   deleteSubmissionTwoTier,
   clearSubmissionsTwoTier
@@ -115,31 +115,31 @@ export function useSubmissionAndTaskActions({
     if (data.readingHistory) {
       setReadingHistory(data.readingHistory);
       try {
-        localStorage.setItem('ielts_reading_submissions_history', JSON.stringify(data.readingHistory));
+        safeSetRaw('ielts_reading_submissions_history', JSON.stringify(data.readingHistory));
       } catch (e) {}
     }
     if (data.listeningHistory) {
       setListeningHistory(data.listeningHistory);
       try {
-        localStorage.setItem('ielts_listening_submissions_history', JSON.stringify(data.listeningHistory));
+        safeSetRaw('ielts_listening_submissions_history', JSON.stringify(data.listeningHistory));
       } catch (e) {}
     }
     if (data.speakingHistory) {
       setSpeakingHistory(data.speakingHistory);
       try {
-        localStorage.setItem('ielts_speaking_submissions_history', JSON.stringify(data.speakingHistory));
+        safeSetRaw('ielts_speaking_submissions_history', JSON.stringify(data.speakingHistory));
       } catch (e) {}
     }
     if (data.vocabList) setVocabList(data.vocabList);
     if (data.mistakes) setMistakes(data.mistakes);
     if (data.personalNotes) setPersonalNotes(data.personalNotes);
     try {
-      if (data.conversationStats) localStorage.setItem('ielts_conversation_stats_v1', JSON.stringify(data.conversationStats));
-      if (data.conversationCustom) localStorage.setItem('ielts_conversation_custom_v1', JSON.stringify(data.conversationCustom));
-      if (data.shadowingStats) localStorage.setItem('ielts_shadowing_stats_v1', JSON.stringify(data.shadowingStats));
-      if (data.shadowingCustom) localStorage.setItem('ielts_shadowing_custom_v1', JSON.stringify(data.shadowingCustom));
-      if (data.pronunciationStats) localStorage.setItem('ielts_pronunciation_stats_v1', JSON.stringify(data.pronunciationStats));
-      if (data.pronunciationCustom) localStorage.setItem('ielts_pronunciation_custom_drills_v1', JSON.stringify(data.pronunciationCustom));
+      if (data.conversationStats) safeSetRaw('ielts_conversation_stats_v1', JSON.stringify(data.conversationStats));
+      if (data.conversationCustom) safeSetRaw('ielts_conversation_custom_v1', JSON.stringify(data.conversationCustom));
+      if (data.shadowingStats) safeSetRaw('ielts_shadowing_stats_v1', JSON.stringify(data.shadowingStats));
+      if (data.shadowingCustom) safeSetRaw('ielts_shadowing_custom_v1', JSON.stringify(data.shadowingCustom));
+      if (data.pronunciationStats) safeSetRaw('ielts_pronunciation_stats_v1', JSON.stringify(data.pronunciationStats));
+      if (data.pronunciationCustom) safeSetRaw('ielts_pronunciation_custom_drills_v1', JSON.stringify(data.pronunciationCustom));
     } catch (e) {}
     alert('Đã khôi phục dữ liệu thành công!');
   };

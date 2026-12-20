@@ -38,6 +38,7 @@ import {
 import { Radar } from 'react-chartjs-2';
 import { exportToWord, printFormattedReport } from '../services/exportService';
 import { scoreUserRewrite } from '../utils/rewriteScorer';
+import { safeSetRaw } from '../utils/storageService.js';
 
 ChartJS.register(
   RadialLinearScale,
@@ -145,7 +146,7 @@ export default function FeedbackModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_feedback_open_tabs', JSON.stringify(openTabs));
+      safeSetRaw('ielts_feedback_open_tabs', JSON.stringify(openTabs));
     } catch (e) {}
   }, [openTabs]);
 

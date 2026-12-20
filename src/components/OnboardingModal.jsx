@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { testApiKey } from '../services/geminiService';
 import { useTranslation } from '../i18n';
+import { safeSetRaw } from '../utils/storageService.js';
 
 const TARGET_BANDS = [
   {
@@ -135,7 +136,7 @@ export default function OnboardingModal({
 
   const handleDismiss = () => {
     try {
-      localStorage.setItem('ielts_user_onboarded', 'true');
+      safeSetRaw('ielts_user_onboarded', 'true');
     } catch (e) {}
     onClose();
   };
@@ -156,11 +157,11 @@ export default function OnboardingModal({
       targetBand: selectedBand,
       apiKey: inputKey.trim()
     });
-    localStorage.setItem('ielts_target_band', selectedBand);
+    safeSetRaw('ielts_target_band', selectedBand);
     if (inputKey.trim()) {
-      localStorage.setItem('ielts_gemini_api_key', inputKey.trim());
+      safeSetRaw('ielts_gemini_api_key', inputKey.trim());
     }
-    localStorage.setItem('ielts_user_onboarded', 'true');
+    safeSetRaw('ielts_user_onboarded', 'true');
     onClose();
   };
 

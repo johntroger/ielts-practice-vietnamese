@@ -1,3 +1,4 @@
+import { safeSetRaw } from '../utils/storageService.js';
 /**
  * Smart Discovery & Social Proof Engine: Rating & Popularity Service
  * 
@@ -70,7 +71,7 @@ function saveRatingsMap(ratingsMap) {
   inMemoryRatingsMap = { ...ratingsMap };
   try {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(STORAGE_KEY_RATINGS, JSON.stringify(ratingsMap));
+      safeSetRaw(STORAGE_KEY_RATINGS, JSON.stringify(ratingsMap));
     }
   } catch (e) {
     console.warn('Unable to persist content ratings:', e);
@@ -99,7 +100,7 @@ function saveAttemptsMap(attemptsMap) {
   inMemoryAttemptsMap = { ...attemptsMap };
   try {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(STORAGE_KEY_ATTEMPTS, JSON.stringify(attemptsMap));
+      safeSetRaw(STORAGE_KEY_ATTEMPTS, JSON.stringify(attemptsMap));
     }
   } catch (e) {
     console.warn('Unable to persist content attempts:', e);
@@ -412,7 +413,7 @@ export function saveFilterPreference(viewKey, prefs = {}) {
         ...prefs,
         updatedAt: new Date().toISOString()
       };
-      localStorage.setItem(STORAGE_KEY_PREFS, JSON.stringify(allPrefs));
+      safeSetRaw(STORAGE_KEY_PREFS, JSON.stringify(allPrefs));
     }
   } catch (e) {}
 }

@@ -8,16 +8,40 @@ import { idbSet, STORES } from './indexedDbStorage.js';
 // In-memory fallback if localStorage is disabled, full, or inaccessible
 const memoryStore = new Map();
 
+// Cached availability check bound to the current window.localStorage reference
+let cachedStorageRef = null;
+let cachedStorageAvailable = null;
+
+function getStorageObject() {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) return window.localStorage;
+    if (typeof globalThis !== 'undefined' && globalThis.localStorage) return globalThis.localStorage;
+  } catch (e) {
+    return null;
+  }
+  return null;
+}
+
 /**
  * Checks if localStorage is available and writable in the current browser environment.
+ * Caches result per localStorage instance to avoid synchronous probe writes on every read/write.
  */
 export function isLocalStorageAvailable() {
   try {
+    const storage = getStorageObject();
+    if (!storage) return false;
+    if (cachedStorageRef === storage && cachedStorageAvailable !== null) {
+      return cachedStorageAvailable;
+    }
     const testKey = '__ielts_storage_test__';
-    window.localStorage.setItem(testKey, testKey);
-    window.localStorage.removeItem(testKey);
+    storage.setItem(testKey, testKey);
+    storage.removeItem(testKey);
+    cachedStorageRef = storage;
+    cachedStorageAvailable = true;
     return true;
   } catch (e) {
+    cachedStorageRef = null;
+    cachedStorageAvailable = false;
     return false;
   }
 }
@@ -241,6 +265,45 @@ export function safeSet(key, value) {
       memoryStore.set(key, serialized);
       return false;
     }
+  }
+}
+
+/**
+ * Safely writes a raw string value to storage (drop-in quota-resilient replacement for localStorage.setItem).
+ * Preserves exact string format without double-JSON-encoding.
+ */
+export function safeSetRaw(key, rawValue) {
+  if (!key) return false;
+  const str = typeof rawValue === 'string' ? rawValue : String(rawValue ?? '');
+  const storage = getStorageObject();
+
+  if (!storage || !isLocalStorageAvailable()) {
+    memoryStore.set(key, str);
+    return true;
+  }
+
+  try {
+    storage.setItem(key, str);
+    return true;
+  } catch (e) {
+    const isQuotaError =
+      e.name === 'QuotaExceededError' ||
+      e.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+      e.code === 22 ||
+      e.code === 1014;
+
+    if (isQuotaError) {
+      pruneVolatileData();
+      try {
+        storage.setItem(key, str);
+        return true;
+      } catch (retryError) {
+        memoryStore.set(key, str);
+        return false;
+      }
+    }
+    memoryStore.set(key, str);
+    return false;
   }
 }
 

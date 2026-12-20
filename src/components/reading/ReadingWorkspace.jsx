@@ -46,6 +46,7 @@ import {
   getCdiTimerStatus 
 } from '../../utils/cdiExamSimulator';
 import { useTranslation } from '../../i18n';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 export default function ReadingWorkspace({
   apiKey,
@@ -99,7 +100,7 @@ export default function ReadingWorkspace({
   const handleThemeChange = (newTheme) => {
     setReadingTheme(newTheme);
     try {
-      localStorage.setItem('ielts_reading_theme', newTheme);
+      safeSetRaw('ielts_reading_theme', newTheme);
     } catch (e) {}
   };
 
@@ -227,7 +228,7 @@ export default function ReadingWorkspace({
       const updated = [newTest, ...prev];
       try {
         const customOnly = updated.filter(t => t.id.startsWith('custom-test-'));
-        localStorage.setItem('ielts_reading_custom_tests', JSON.stringify(customOnly));
+        safeSetRaw('ielts_reading_custom_tests', JSON.stringify(customOnly));
       } catch (e) {}
       return updated;
     });
@@ -246,7 +247,7 @@ export default function ReadingWorkspace({
       const updated = prev.filter(t => t.id !== testId);
       try {
         const customOnly = updated.filter(t => t.isCustom || t.id.startsWith('custom-test-'));
-        localStorage.setItem('ielts_reading_custom_tests', JSON.stringify(customOnly));
+        safeSetRaw('ielts_reading_custom_tests', JSON.stringify(customOnly));
       } catch (e) {}
       if (currentTestId === testId) {
         if (updated.length > 0) {
@@ -264,7 +265,7 @@ export default function ReadingWorkspace({
       const updated = [newFullTest, ...prev];
       try {
         const customOnly = updated.filter(t => t.id.startsWith('custom-test-'));
-        localStorage.setItem('ielts_reading_custom_tests', JSON.stringify(customOnly));
+        safeSetRaw('ielts_reading_custom_tests', JSON.stringify(customOnly));
       } catch (e) {}
       return updated;
     });
@@ -308,7 +309,7 @@ export default function ReadingWorkspace({
       });
       try {
         const customOnly = updated.filter(t => t.id.startsWith('custom-test-'));
-        localStorage.setItem('ielts_reading_custom_tests', JSON.stringify(customOnly));
+        safeSetRaw('ielts_reading_custom_tests', JSON.stringify(customOnly));
       } catch (e) {}
       return updated;
     });

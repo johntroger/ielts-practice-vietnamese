@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { generateListeningDiagnosticEvaluation } from '../../services/geminiService';
 import { useTranslation } from '../../i18n';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 export default function ListeningResultModal({
   isOpen,
@@ -118,7 +119,7 @@ export default function ListeningResultModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_listening_result_open_tabs', JSON.stringify(openTabs));
+      safeSetRaw('ielts_listening_result_open_tabs', JSON.stringify(openTabs));
     } catch (e) {}
   }, [openTabs]);
 

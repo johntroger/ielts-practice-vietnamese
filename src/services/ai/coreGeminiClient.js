@@ -4,50 +4,20 @@
  */
 import { getAiProviderConfig, callUniversalLlm } from '../aiProviderService.js';
 import { isEnglish } from '../../i18n/i18nService.js';
+import {
+  DEFAULT_MODEL,
+  DEPRECATED_GEMINI_MODELS,
+  POPULAR_GEMINI_MODELS,
+  VALID_GEMINI_MODEL_IDS
+} from '../../core/geminiModels.js';
 
-export const DEFAULT_MODEL = 'gemini-3.6-flash';
-
-export const DEPRECATED_GEMINI_MODELS = [
-  'gemini-2.5-pro',
-  'gemini-1.5-flash',
-  'gemini-1.5-flash-8b',
-  'gemini-1.5-pro',
-  'gemini-2.0-flash',
-  'gemini-2.0-flash-lite',
-  'gemini-1.0-pro',
-  'gemini-1.0-pro-001',
-  'gemini-pro',
-  'gemini-pro-vision'
-];
+export { DEFAULT_MODEL, DEPRECATED_GEMINI_MODELS, POPULAR_GEMINI_MODELS, VALID_GEMINI_MODEL_IDS };
 
 export function isCurrentUiEnglish(langOverride = null) {
   if (langOverride === 'en' || langOverride === true) return true;
   if (langOverride === 'vi' || langOverride === false) return false;
   return isEnglish();
 }
-
-export const POPULAR_GEMINI_MODELS = [
-  {
-    id: 'gemini-3.6-flash',
-    name: 'Gemini 3.6 Flash (Khuyên dùng - Thế hệ mới nhất GA, phản hồi siêu tốc & tối ưu token)',
-    nameEn: 'Gemini 3.6 Flash (Recommended - Latest GA generation, ultra-fast & token-optimized)'
-  },
-  {
-    id: 'gemini-2.5-flash',
-    name: 'Gemini 2.5 Flash (Tiêu chuẩn - Ổn định cao, chấm điểm Cambridge chuẩn xác)',
-    nameEn: 'Gemini 2.5 Flash (Standard - High stability, accurate Cambridge band scoring)'
-  },
-  {
-    id: 'gemini-2.5-flash-lite',
-    name: 'Gemini 2.5 Flash-Lite (Siêu nhẹ - Tiết kiệm tối đa hạn ngạch API 15 RPM)',
-    nameEn: 'Gemini 2.5 Flash-Lite (Ultra-light - Maximizes 15 RPM free API quota)'
-  },
-  {
-    id: 'gemini-3.1-pro-preview',
-    name: 'Gemini 3.1 Pro Preview (Chuyên sâu - Khảo thí nâng cao, lập luận Band 8.5+)',
-    nameEn: 'Gemini 3.1 Pro Preview (Advanced - Deep examiner reasoning for Band 8.5+)'
-  }
-];
 
 export function getLocalizedGeminiModels(isEn = isCurrentUiEnglish()) {
   return POPULAR_GEMINI_MODELS.map(m => ({
@@ -57,13 +27,12 @@ export function getLocalizedGeminiModels(isEn = isCurrentUiEnglish()) {
 }
 
 function cleanModelName(model) {
-  if (!model) return 'gemini-3.6-flash';
+  if (!model) return DEFAULT_MODEL;
   const cleaned = model.replace(/^models\//, '').trim();
-  const validSupported = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3.1-pro-preview'];
   if (DEPRECATED_GEMINI_MODELS.includes(cleaned) || cleaned.startsWith('gemini-1.') || cleaned.startsWith('gemini-2.0')) {
-    return 'gemini-3.6-flash';
+    return DEFAULT_MODEL;
   }
-  return validSupported.includes(cleaned) ? cleaned : 'gemini-3.6-flash';
+  return VALID_GEMINI_MODEL_IDS.includes(cleaned) ? cleaned : DEFAULT_MODEL;
 }
 
 /**

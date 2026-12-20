@@ -9,6 +9,7 @@
  */
 
 import { DEFAULT_IELTS_TRAPS } from './prescriptionService.js';
+import { safeSetRaw } from '../utils/storageService.js';
 
 export const SPRINT_STORAGE_KEY_PROGRESS = 'ielts_adaptive_sprint_today_progress';
 export const SPRINT_STORAGE_KEY_HISTORY = 'ielts_adaptive_sprint_history';
@@ -32,7 +33,7 @@ function safeStorageGet(key, fallback = null) {
 function safeStorageSet(key, value) {
   try {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(key, JSON.stringify(value));
+      safeSetRaw(key, JSON.stringify(value));
       return;
     }
   } catch {}

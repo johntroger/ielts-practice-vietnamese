@@ -8,14 +8,28 @@
  * - 1-Click "Zoom In" Lightbox Modal for detailed inspection
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { ZoomIn, ZoomOut, X, BarChart3, MapPin, Layers, RotateCcw } from 'lucide-react';
 import { useTranslation } from '../../i18n';
+
+/**
+ * Strips potentially unsafe tags/attributes from SVG strings before injection.
+ */
+function sanitizeSvgMarkup(rawSvg) {
+  if (!rawSvg || typeof rawSvg !== 'string') return '';
+  return rawSvg
+    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
+    .replace(/<foreignObject[\s\S]*?>[\s\S]*?<\/foreignObject>/gi, '')
+    .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/javascript\s*:/gi, '');
+}
 
 export default function ArenaMediaViewer({ media }) {
   const [isZoomed, setIsZoomed] = useState(false);
   const [zoomScale, setZoomScale] = useState(1);
   const { isEn } = useTranslation();
+  const safeSvg = useMemo(() => sanitizeSvgMarkup(media?.svg), [media?.svg]);
 
   // Close Lightbox on Escape key
   useEffect(() => {
@@ -65,10 +79,10 @@ export default function ArenaMediaViewer({ media }) {
           onClick={() => setIsZoomed(true)}
           className="w-full flex items-center justify-center cursor-pointer transition-transform group-hover:scale-[1.01]"
         >
-          {media.svg ? (
+          {safeSvg ? (
             <div 
               className="w-full max-h-48 sm:max-h-52 overflow-hidden flex items-center justify-center"
-              dangerouslySetInnerHTML={{ __html: media.svg }}
+              dangerouslySetInnerHTML={{ __html: safeSvg }}
             />
           ) : media.url ? (
             <img 
@@ -143,11 +157,11 @@ export default function ArenaMediaViewer({ media }) {
             </div>
 
             <div className="w-full flex items-center justify-center p-2 overflow-auto max-h-[65vh]">
-              {media.svg ? (
+              {safeSvg ? (
                 <div 
                   className="w-full max-h-[60vh] flex items-center justify-center transition-transform duration-200 my-4"
                   style={{ transform: `scale(${zoomScale})` }}
-                  dangerouslySetInnerHTML={{ __html: media.svg }}
+                  dangerouslySetInnerHTML={{ __html: safeSvg }}
                 />
               ) : media.url ? (
                 <img 

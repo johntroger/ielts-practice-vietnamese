@@ -9,6 +9,7 @@
 
 import { supabase } from './supabaseClient';
 import { FEATURE_CATALOG, GA_MEASUREMENT_ID } from './analyticsService';
+import { safeSetRaw } from '../utils/storageService.js';
 
 const LOOKER_EMBED_STORAGE_KEY = 'ielts_admin_looker_embed_url_v1';
 
@@ -129,7 +130,7 @@ export function saveLookerEmbedUrl(url) {
     if (!trimmed) {
       window.localStorage.removeItem(LOOKER_EMBED_STORAGE_KEY);
     } else {
-      window.localStorage.setItem(LOOKER_EMBED_STORAGE_KEY, trimmed);
+      safeSetRaw(LOOKER_EMBED_STORAGE_KEY, trimmed);
     }
   } catch (e) {}
 }

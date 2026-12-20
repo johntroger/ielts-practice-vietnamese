@@ -58,6 +58,7 @@ import {
   ListeningFullscreenMapModal,
   ListeningConfirmSubmitModal
 } from './ListeningExamOverlays';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 const SNAPSHOT_KEY_PREFIX = 'ielts_listening_snapshot_';
 const CUSTOM_TESTS_STORAGE_KEY = 'ielts_listening_custom_tests';
@@ -135,7 +136,7 @@ export default function ListeningWorkspace({
   // Persist open tabs whenever they change
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_listening_open_tabs', JSON.stringify(openListeningTabs));
+      safeSetRaw('ielts_listening_open_tabs', JSON.stringify(openListeningTabs));
     } catch (e) {}
   }, [openListeningTabs]);
 
@@ -415,7 +416,7 @@ export default function ListeningWorkspace({
   const handleScratchpadChange = (val) => {
     setScratchpadText(val);
     try {
-      localStorage.setItem('ielts_listening_scratchpad_' + currentTestId, val);
+      safeSetRaw('ielts_listening_scratchpad_' + currentTestId, val);
     } catch (e) {}
   };
 
@@ -448,7 +449,7 @@ export default function ListeningWorkspace({
       try {
         // Only persist non-ephemeral tests to localStorage (ephemeral tests are cleaned up after exam)
         const customOnly = updated.filter(t => t.isCustom && !t.isEphemeral);
-        localStorage.setItem(CUSTOM_TESTS_STORAGE_KEY, JSON.stringify(customOnly));
+        safeSetRaw(CUSTOM_TESTS_STORAGE_KEY, JSON.stringify(customOnly));
       } catch (e) {}
       return updated;
     });
@@ -469,7 +470,7 @@ export default function ListeningWorkspace({
       const updated = prev.filter(t => t.id !== testIdToDelete);
       try {
         const customOnly = updated.filter(t => t.isCustom || t.id?.startsWith('custom-'));
-        localStorage.setItem(CUSTOM_TESTS_STORAGE_KEY, JSON.stringify(customOnly));
+        safeSetRaw(CUSTOM_TESTS_STORAGE_KEY, JSON.stringify(customOnly));
       } catch (e) {}
       if (currentTestId === testIdToDelete) {
         setCurrentTestId(INITIAL_LISTENING_TESTS[0]?.id || 'lis-cam18-t1');
@@ -510,7 +511,7 @@ export default function ListeningWorkspace({
       });
       try {
         const customOnly = updated.filter(t => t.isCustom && !t.isEphemeral);
-        localStorage.setItem(CUSTOM_TESTS_STORAGE_KEY, JSON.stringify(customOnly));
+        safeSetRaw(CUSTOM_TESTS_STORAGE_KEY, JSON.stringify(customOnly));
       } catch (e) {}
       return updated;
     });
@@ -574,7 +575,7 @@ export default function ListeningWorkspace({
           timestamp: new Date().toISOString(),
           isCompleted: exam.isSubmitted
         };
-        localStorage.setItem(SNAPSHOT_KEY_PREFIX + currentTestId, JSON.stringify(snapshot));
+        safeSetRaw(SNAPSHOT_KEY_PREFIX + currentTestId, JSON.stringify(snapshot));
       } catch (e) {}
     }, 2000);
     return () => clearInterval(interval);
@@ -659,7 +660,7 @@ export default function ListeningWorkspace({
     setIsResultModalOpen(true);
 
     try {
-      localStorage.setItem('ielts_listening_last_result_' + currentTestId, JSON.stringify(scored));
+      safeSetRaw('ielts_listening_last_result_' + currentTestId, JSON.stringify(scored));
     } catch (e) {}
 
     if (onListeningSubmitted) {
@@ -688,7 +689,7 @@ export default function ListeningWorkspace({
         const updated = prev.filter(t => t.id !== currentTest.id);
         try {
           const customOnly = updated.filter(t => t.isCustom && !t.isEphemeral);
-          localStorage.setItem(CUSTOM_TESTS_STORAGE_KEY, JSON.stringify(customOnly));
+          safeSetRaw(CUSTOM_TESTS_STORAGE_KEY, JSON.stringify(customOnly));
         } catch (e) {}
         return updated;
       });

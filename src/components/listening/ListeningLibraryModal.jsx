@@ -33,6 +33,7 @@ import {
 } from '../../utils/listeningTestAssembler';
 import { useTranslation } from '../../i18n';
 import { formatTestTitle, formatTestDescription, getListeningTestDisplayInfo } from '../../utils/testLocalizationHelper';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 export default function ListeningLibraryModal({
   isOpen,
@@ -66,7 +67,7 @@ export default function ListeningLibraryModal({
     setHideMastered(prev => {
       const next = !prev;
       try {
-        localStorage.setItem('ielts_listening_hide_mastered', String(next));
+        safeSetRaw('ielts_listening_hide_mastered', String(next));
       } catch {}
       return next;
     });
@@ -345,7 +346,7 @@ export default function ListeningLibraryModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_listening_lib_open_tabs', JSON.stringify(openTabs));
+      safeSetRaw('ielts_listening_lib_open_tabs', JSON.stringify(openTabs));
     } catch (e) {}
   }, [openTabs]);
 

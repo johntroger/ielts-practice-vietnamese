@@ -36,6 +36,7 @@ import { trackSkillView, trackSessionStart, setAnalyticsUser, trackFeatureAction
 import { useTranslation } from './i18n';
 import { addVocabUnique } from './utils/vocabDuplicate';
 import { GITBOOK_FEATURES_BASE_URL } from './core/gitbookConfig';
+import { DEFAULT_MODEL, VALID_GEMINI_MODEL_IDS } from './core/geminiModels';
 
 export default function App() {
   const { t, language } = useTranslation();
@@ -46,8 +47,7 @@ export default function App() {
   const [targetBand, setTargetBand] = useState(() => safeGet('ielts_target_band', '6.5'));
   const [model, setModel] = useState(() => {
     const saved = safeGet('ielts_gemini_model', '');
-    const validModels = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3.1-pro-preview'];
-    return (saved && validModels.includes(saved)) ? saved : 'gemini-3.6-flash';
+    return (saved && VALID_GEMINI_MODEL_IDS.includes(saved)) ? saved : DEFAULT_MODEL;
   });
   
   // User state

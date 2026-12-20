@@ -29,6 +29,7 @@ import { useTranslation } from '../i18n/index.js';
 import { analyzeTask2Coherence } from '../utils/coherenceAnalyzer';
 import { analyzeSentenceStructures } from '../services/sentenceAnalyzer';
 import { findLexicalUpgrades } from '../data/academicThesaurus';
+import { safeSetRaw } from '../utils/storageService.js';
 
 const Task1DataCoverageModal = React.lazy(() => import('./Task1DataCoverageModal'));
 const Task2CoherenceModal = React.lazy(() => import('./Task2CoherenceModal'));
@@ -248,7 +249,7 @@ export default function EditorPane({
         const raw = localStorage.getItem('ielts_vocab_notebook') || '[]';
         const list = JSON.parse(raw);
         const updated = [vocabItem, ...list.filter(v => v.phrase !== vocabItem.phrase)];
-        localStorage.setItem('ielts_vocab_notebook', JSON.stringify(updated));
+        safeSetRaw('ielts_vocab_notebook', JSON.stringify(updated));
       } catch (err) {
         console.warn('Failed to save to localStorage:', err);
       }

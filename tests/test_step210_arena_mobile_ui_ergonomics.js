@@ -56,7 +56,7 @@ it('3. AtlasEnglishArenaModal replaces stacked mobile tabs with 4-tab Bottom Nav
   assert.ok(code.includes('pb-[max(0.4rem,env(safe-area-inset-bottom))]'), 'Bottom nav must respect safe-area-inset-bottom');
   assert.ok(code.includes('hidden lg:flex w-full items-center justify-center'), 'Top mode switcher must be desktop-only (hidden lg:flex)');
   assert.ok(!code.includes('Return to Battle Setup'), 'Obsolete Return to Battle Setup button should be removed');
-  assert.ok(code.includes('src="/mascot/atli_comfort.jpg"'), 'DEFEATED screen must show Atli comfort mascot');
+  assert.ok(code.includes('src="/mascot/atli_.webp"'), 'DEFEATED screen must show Atli comfort mascot');
 });
 
 it('4. ArenaHeaderBar fits narrow mobile screens with compact shield counter pill', () => {

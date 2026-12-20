@@ -1,3 +1,4 @@
+import { safeSetRaw } from '../utils/storageService.js';
 /**
  * Daily Error Prescription & Spaced Repetition Service (SRS)
  * 
@@ -337,7 +338,7 @@ export function recordPrescriptionCompletion(dateStr, score, total) {
         total,
         completedAt: new Date().toISOString()
       };
-      localStorage.setItem('ielts_prescription_history', JSON.stringify(history));
+      safeSetRaw('ielts_prescription_history', JSON.stringify(history));
     }
   } catch (e) {}
 }

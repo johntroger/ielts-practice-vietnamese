@@ -25,6 +25,7 @@ import GrammarArchitectureStage from './vocabStudio/GrammarArchitectureStage';
 import ThematicVocabStage from './vocabStudio/ThematicVocabStage';
 import CambridgeSynonymsStage from './vocabStudio/CambridgeSynonymsStage';
 import HeadingInfoTip from './common/HeadingInfoTip';
+import { safeSetRaw } from '../utils/storageService.js';
 
 export default function VocabGrammarSpellingModal({
   isOpen,
@@ -76,7 +77,7 @@ export default function VocabGrammarSpellingModal({
   const handleSelectTab = (tabId) => {
     setActiveTab(tabId);
     try {
-      localStorage.setItem('ielts_vocab_studio_active_tab', tabId);
+      safeSetRaw('ielts_vocab_studio_active_tab', tabId);
       if (typeof window !== 'undefined') {
         const pathname = window.location.pathname.toLowerCase();
         if (pathname.includes('vocab-studio') || pathname.includes('grammar-studio') || pathname.includes('spelling-studio')) {
@@ -105,7 +106,7 @@ export default function VocabGrammarSpellingModal({
     setIsExpanded(prev => {
       const next = !prev;
       try {
-        localStorage.setItem('ielts_vocab_grammar_expanded', String(next));
+        safeSetRaw('ielts_vocab_grammar_expanded', String(next));
       } catch (e) {}
       return next;
     });
@@ -146,7 +147,7 @@ export default function VocabGrammarSpellingModal({
   const handleToggleHideMastered = (val) => {
     setHideMastered(val);
     try {
-      localStorage.setItem('ielts_hide_mastered_vg', JSON.stringify(val));
+      safeSetRaw('ielts_hide_mastered_vg', JSON.stringify(val));
     } catch (e) {}
   };
 

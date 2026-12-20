@@ -118,7 +118,7 @@ export default function AIEvaluationProgressModal({ isOpen, taskNumber = 2, skil
             <div className="absolute inset-0 rounded-2xl bg-amber-400/40 blur-md animate-pulse" />
             <div className="relative w-16 h-16 rounded-2xl overflow-hidden border-2 border-amber-300 shadow-xl ring-2 ring-white/30">
               <img 
-                src="/mascot/atli_thinking.jpg" 
+                src="/mascot/atli_.webp" 
                 alt="Atli Scholar AI Examiner" 
                 className="w-full h-full object-cover"
               />

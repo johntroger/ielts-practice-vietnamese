@@ -1,3 +1,4 @@
+import { safeSetRaw } from '../utils/storageService.js';
 /**
  * IELTS Web - AI Content Deduplication & Anti-Redundancy Engine
  * 
@@ -277,7 +278,7 @@ export function auditAndCleanWebsiteContent(threshold = 0.75) {
         auditReport.writing.removedCount = res.removedCount;
         auditReport.writing.removedTitles = res.removedTasks.map(r => r.task.title || r.task.prompt);
         if (res.removedCount > 0) {
-          window.localStorage.setItem('ielts_all_tasks', JSON.stringify(res.cleanedTasks));
+          safeSetRaw('ielts_all_tasks', JSON.stringify(res.cleanedTasks));
         }
       }
     }
@@ -297,7 +298,7 @@ export function auditAndCleanWebsiteContent(threshold = 0.75) {
         auditReport.speakingP1.removedCount = res.removedCount;
         auditReport.speakingP1.removedTitles = res.removedTopics.map(r => r.topic.title);
         if (res.removedCount > 0) {
-          window.localStorage.setItem('ielts_speaking_custom_p1_topics', JSON.stringify(res.cleanedTopics));
+          safeSetRaw('ielts_speaking_custom_p1_topics', JSON.stringify(res.cleanedTopics));
         }
       }
     }
@@ -317,7 +318,7 @@ export function auditAndCleanWebsiteContent(threshold = 0.75) {
         auditReport.speakingP2.removedCount = res.removedCount;
         auditReport.speakingP2.removedTitles = res.removedCards.map(r => r.card.title || r.card.prompt);
         if (res.removedCount > 0) {
-          window.localStorage.setItem('ielts_speaking_custom_p2_cards', JSON.stringify(res.cleanedCards));
+          safeSetRaw('ielts_speaking_custom_p2_cards', JSON.stringify(res.cleanedCards));
         }
       }
     }
@@ -337,7 +338,7 @@ export function auditAndCleanWebsiteContent(threshold = 0.75) {
         auditReport.speakingP3.removedCount = res.removedCount;
         auditReport.speakingP3.removedTitles = res.removedSets.map(r => r.set.topic);
         if (res.removedCount > 0) {
-          window.localStorage.setItem('ielts_speaking_custom_p3_sets', JSON.stringify(res.cleanedSets));
+          safeSetRaw('ielts_speaking_custom_p3_sets', JSON.stringify(res.cleanedSets));
         }
       }
     }

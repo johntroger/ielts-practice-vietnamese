@@ -11,6 +11,7 @@
 
 import { vi } from './locales/vi.js';
 import { en } from './locales/en.js';
+import { safeSetRaw } from '../utils/storageService.js';
 
 export const LANGUAGE_STORAGE_KEY = 'ielts_language_preference';
 export const SUPPORTED_LANGUAGES = ['en', 'vi'];
@@ -51,7 +52,7 @@ export function setLanguage(lang) {
 
   if (typeof window !== 'undefined') {
     try {
-      localStorage.setItem(LANGUAGE_STORAGE_KEY, targetLang);
+      safeSetRaw(LANGUAGE_STORAGE_KEY, targetLang);
     } catch {
       // Non-blocking
     }

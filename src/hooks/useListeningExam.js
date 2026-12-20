@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { calculateListeningBandScore } from '../data/listeningTasks';
+import { safeSetRaw } from '../utils/storageService.js';
 
 const STORAGE_PREFIX = 'ielts_listening_session_';
 
@@ -59,7 +60,7 @@ export function useListeningExam({
         submittedAt,
         lastUpdated: new Date().toISOString()
       };
-      localStorage.setItem(storageKey, JSON.stringify(sessionData));
+      safeSetRaw(storageKey, JSON.stringify(sessionData));
     } catch (e) {
       console.error('Failed to save listening session', e);
     }

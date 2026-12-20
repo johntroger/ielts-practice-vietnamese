@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { exportToWord } from '../services/exportService';
 import { useTranslation } from '../i18n/LanguageContext';
+import { safeSetRaw } from '../utils/storageService.js';
 
 export default function HistoryModal({
   isOpen,
@@ -117,7 +118,7 @@ export default function HistoryModal({
 
   useEffect(() => {
     try {
-      localStorage.setItem('ielts_history_open_tabs', JSON.stringify(openTabs));
+      safeSetRaw('ielts_history_open_tabs', JSON.stringify(openTabs));
     } catch (e) {}
   }, [openTabs]);
 

@@ -76,6 +76,30 @@ export const FEATURE_CATEGORIES = [
 export const FEATURE_REGISTRY = [
   // --- NHÓM 1: CÁC TÍNH NĂNG MỚI NHẤT (PHASE 2026 RELEASES) ---
   {
+    id: 'feat-dictation-studio',
+    version: 'v4.0',
+    status: 'new',
+    badge: 'Mới Ra Mắt',
+    category: 'practice_tools',
+    targetSkills: ['listening', 'writing', 'speaking'],
+    title: 'Phòng Chép Chính Tả Chủ Động (Dictation Studio)',
+    shortDesc: 'Phòng luyện nghe chép chính tả từng câu chuyên sâu với chấm điểm đối chiếu từng từ (diff highlighter), phát lặp đoạn tức thì, điều chỉnh tốc độ 0.7x–1.3x và lưu từ nghe sót vào Sổ Tay Từ Vựng.',
+    icon: 'Headphones',
+    shortcut: null,
+    updatedAt: '2026-12-20',
+    highlights: [
+      'Đối Chiếu Chính Tả Từng Từ (Word-Level Diff): Tô màu trực quan từ đúng, từ thiếu và lỗi chính tả ngay sau khi gõ xong từng câu.',
+      'Điều Khiển Audio Tối Ưu Cho Luyện Chép: Lặp lại đoạn hiện tại bằng phím tắt, tua chậm 0.7x–1.0x để bắt nối âm và âm cuối.',
+      'Tích Hợp Sổ Tay Từ Vựng: Lưu nhanh các cụm từ mới hoặc từ thường xuyên nghe nhầm chỉ với 1 lần chạm.'
+    ],
+    usageGuide: 'Mở từ thanh điều hướng hoặc trung tâm luyện tập để vào Dictation Studio và luyện nghe chép từng câu.',
+    quickAction: {
+      type: 'open_modal',
+      target: 'dictation',
+      label: 'Mở Phòng Chép Chính Tả'
+    }
+  },
+  {
     id: 'feat-book-review-studio',
     version: 'v4.0',
     status: 'new',

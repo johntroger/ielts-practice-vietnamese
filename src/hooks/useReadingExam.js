@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { calculateReadingBandScore } from '../data/readingTasks';
 import { scoreReadingExam } from '../utils/readingScorer';
+import { safeSetRaw } from '../utils/storageService.js';
 
 const STORAGE_PREFIX = 'ielts_reading_session_';
 
@@ -85,7 +86,7 @@ export function useReadingExam({
         submittedAt,
         lastUpdated: new Date().toISOString()
       };
-      localStorage.setItem(storageKey, JSON.stringify(sessionData));
+      safeSetRaw(storageKey, JSON.stringify(sessionData));
     } catch (e) {
       console.error('Failed to save reading session', e);
     }

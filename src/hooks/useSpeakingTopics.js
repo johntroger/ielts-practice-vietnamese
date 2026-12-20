@@ -13,6 +13,7 @@ import {
   deduplicateSpeakingP2Cards,
   deduplicateSpeakingP3Sets
 } from '../services/deduplicationService';
+import { safeSetRaw } from '../utils/storageService.js';
 
 export function useSpeakingTopics({ isEn = false } = {}) {
   // 1. Mock packs state (preloaded + user generated with AI)
@@ -44,7 +45,7 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       const rawList = Array.from(map.values());
       const { cleanedTopics, removedCount } = deduplicateSpeakingP1Topics(rawList, 0.75);
       if (removedCount > 0) {
-        localStorage.setItem('ielts_speaking_custom_p1_topics', JSON.stringify(cleanedTopics));
+        safeSetRaw('ielts_speaking_custom_p1_topics', JSON.stringify(cleanedTopics));
       }
       return cleanedTopics;
     } catch (e) { return []; }
@@ -61,7 +62,7 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       const rawList = Array.from(map.values());
       const { cleanedCards, removedCount } = deduplicateSpeakingP2Cards(rawList, 0.75);
       if (removedCount > 0) {
-        localStorage.setItem('ielts_speaking_custom_p2_cards', JSON.stringify(cleanedCards));
+        safeSetRaw('ielts_speaking_custom_p2_cards', JSON.stringify(cleanedCards));
       }
       return cleanedCards;
     } catch (e) { return []; }
@@ -78,7 +79,7 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       const rawList = Array.from(map.values());
       const { cleanedSets, removedCount } = deduplicateSpeakingP3Sets(rawList, 0.75);
       if (removedCount > 0) {
-        localStorage.setItem('ielts_speaking_custom_p3_sets', JSON.stringify(cleanedSets));
+        safeSetRaw('ielts_speaking_custom_p3_sets', JSON.stringify(cleanedSets));
       }
       return cleanedSets;
     } catch (e) { return []; }
@@ -151,10 +152,10 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       const combined = [newTopic, ...prev];
       const { cleanedTopics } = deduplicateSpeakingP1Topics(combined, 0.75);
       try { 
-        localStorage.setItem('ielts_speaking_custom_p1_topics', JSON.stringify(cleanedTopics)); 
+        safeSetRaw('ielts_speaking_custom_p1_topics', JSON.stringify(cleanedTopics)); 
         if (newTopic.isPublic) {
           const commOnly = cleanedTopics.filter(t => t.isPublic);
-          localStorage.setItem('ielts_speaking_community_p1_topics', JSON.stringify(commOnly));
+          safeSetRaw('ielts_speaking_community_p1_topics', JSON.stringify(commOnly));
         }
       } catch (e) {}
       return cleanedTopics;
@@ -167,9 +168,9 @@ export function useSpeakingTopics({ isEn = false } = {}) {
     setCustomP1Topics(prev => {
       const updated = prev.filter(t => t.id !== topicId);
       try { 
-        localStorage.setItem('ielts_speaking_custom_p1_topics', JSON.stringify(updated));
+        safeSetRaw('ielts_speaking_custom_p1_topics', JSON.stringify(updated));
         const commOnly = updated.filter(t => t.isPublic);
-        localStorage.setItem('ielts_speaking_community_p1_topics', JSON.stringify(commOnly));
+        safeSetRaw('ielts_speaking_community_p1_topics', JSON.stringify(commOnly));
       } catch (e) {}
       return updated;
     });
@@ -193,7 +194,7 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       };
       const updated = [updatedTopic, ...prev.filter(t => t.id !== topicId)];
       try {
-        localStorage.setItem('ielts_speaking_custom_p1_topics', JSON.stringify(updated));
+        safeSetRaw('ielts_speaking_custom_p1_topics', JSON.stringify(updated));
       } catch (e) {}
       return updated;
     });
@@ -210,7 +211,7 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       };
       const updated = [updatedTopic, ...prev.filter(t => t.id !== topicId)];
       try {
-        localStorage.setItem('ielts_speaking_custom_p1_topics', JSON.stringify(updated));
+        safeSetRaw('ielts_speaking_custom_p1_topics', JSON.stringify(updated));
       } catch (e) {}
       return updated;
     });
@@ -222,10 +223,10 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       const combined = [newCard, ...prev];
       const { cleanedCards } = deduplicateSpeakingP2Cards(combined, 0.75);
       try { 
-        localStorage.setItem('ielts_speaking_custom_p2_cards', JSON.stringify(cleanedCards)); 
+        safeSetRaw('ielts_speaking_custom_p2_cards', JSON.stringify(cleanedCards)); 
         if (newCard.isPublic) {
           const commOnly = cleanedCards.filter(c => c.isPublic);
-          localStorage.setItem('ielts_speaking_community_p2_cards', JSON.stringify(commOnly));
+          safeSetRaw('ielts_speaking_community_p2_cards', JSON.stringify(commOnly));
         }
       } catch (e) {}
       return cleanedCards;
@@ -237,9 +238,9 @@ export function useSpeakingTopics({ isEn = false } = {}) {
     setCustomP2Cards(prev => {
       const updated = prev.filter(c => c.id !== cardId);
       try { 
-        localStorage.setItem('ielts_speaking_custom_p2_cards', JSON.stringify(updated));
+        safeSetRaw('ielts_speaking_custom_p2_cards', JSON.stringify(updated));
         const commOnly = updated.filter(c => c.isPublic);
-        localStorage.setItem('ielts_speaking_community_p2_cards', JSON.stringify(commOnly));
+        safeSetRaw('ielts_speaking_community_p2_cards', JSON.stringify(commOnly));
       } catch (e) {}
       return updated;
     });
@@ -257,10 +258,10 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       const combined = [newSet, ...prev];
       const { cleanedSets } = deduplicateSpeakingP3Sets(combined, 0.75);
       try { 
-        localStorage.setItem('ielts_speaking_custom_p3_sets', JSON.stringify(cleanedSets)); 
+        safeSetRaw('ielts_speaking_custom_p3_sets', JSON.stringify(cleanedSets)); 
         if (newSet.isPublic) {
           const commOnly = cleanedSets.filter(s => s.isPublic);
-          localStorage.setItem('ielts_speaking_community_p3_sets', JSON.stringify(commOnly));
+          safeSetRaw('ielts_speaking_community_p3_sets', JSON.stringify(commOnly));
         }
       } catch (e) {}
       return cleanedSets;
@@ -272,9 +273,9 @@ export function useSpeakingTopics({ isEn = false } = {}) {
     setCustomP3Sets(prev => {
       const updated = prev.filter(s => (s.linkedPart2Id || s.id) !== setId);
       try { 
-        localStorage.setItem('ielts_speaking_custom_p3_sets', JSON.stringify(updated));
+        safeSetRaw('ielts_speaking_custom_p3_sets', JSON.stringify(updated));
         const commOnly = updated.filter(s => s.isPublic);
-        localStorage.setItem('ielts_speaking_community_p3_sets', JSON.stringify(commOnly));
+        safeSetRaw('ielts_speaking_community_p3_sets', JSON.stringify(commOnly));
       } catch (e) {}
       return updated;
     });
@@ -297,7 +298,7 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       };
       const updated = [updatedSet, ...prev.filter(s => (s.linkedPart2Id || s.id) !== setId)];
       try {
-        localStorage.setItem('ielts_speaking_custom_p3_sets', JSON.stringify(updated));
+        safeSetRaw('ielts_speaking_custom_p3_sets', JSON.stringify(updated));
       } catch (e) {}
       return updated;
     });
@@ -314,7 +315,7 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       };
       const updated = [updatedSet, ...prev.filter(s => (s.linkedPart2Id || s.id) !== setId)];
       try {
-        localStorage.setItem('ielts_speaking_custom_p3_sets', JSON.stringify(updated));
+        safeSetRaw('ielts_speaking_custom_p3_sets', JSON.stringify(updated));
       } catch (e) {}
       return updated;
     });
@@ -326,7 +327,7 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       const updated = [newPack, ...prev];
       try {
         const customOnly = updated.filter(p => p.isCustom);
-        localStorage.setItem('ielts_speaking_custom_packs', JSON.stringify(customOnly));
+        safeSetRaw('ielts_speaking_custom_packs', JSON.stringify(customOnly));
       } catch (e) {}
       return updated;
     });
@@ -340,7 +341,7 @@ export function useSpeakingTopics({ isEn = false } = {}) {
       const updated = prev.filter(p => p.id !== packId);
       try {
         const customOnly = updated.filter(p => p.isCustom);
-        localStorage.setItem('ielts_speaking_custom_packs', JSON.stringify(customOnly));
+        safeSetRaw('ielts_speaking_custom_packs', JSON.stringify(customOnly));
       } catch (err) {}
       return updated;
     });

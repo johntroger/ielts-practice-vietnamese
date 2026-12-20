@@ -5,7 +5,8 @@
  * and real-time product telemetry for the Admin Analytics Dashboard.
  */
 
-import { supabase } from './supabaseClient';
+import { supabase } from './supabaseClient.js';
+import { safeSetRaw } from '../utils/storageService.js';
 
 export const GA_MEASUREMENT_ID =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GA_MEASUREMENT_ID) || 'G-H2Z67KN0ZX';
@@ -91,7 +92,7 @@ export function getVisitorSessionId() {
     let id = window.localStorage.getItem(VISITOR_ID_KEY);
     if (!id) {
       id = generateVisitorId();
-      window.localStorage.setItem(VISITOR_ID_KEY, id);
+      safeSetRaw(VISITOR_ID_KEY, id);
     }
     return id;
   } catch (e) {
@@ -113,12 +114,12 @@ function detectCurrentLanguage() {
     const saved = window.localStorage.getItem('ielts_language_preference');
     if (saved === 'vi' || saved === 'en') return saved;
   } catch (e) {}
-  return document?.documentElement?.lang === 'vi' ? 'vi' : 'en';
+  return typeof document !== 'undefined' && document?.documentElement?.lang === 'vi' ? 'vi' : 'en';
 }
 
 function isAdminRoute() {
   if (typeof window === 'undefined') return false;
-  const p = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const p = String(window.location?.pathname || '').toLowerCase().replace(/\/+$/, '');
   return p === '/admin' || p.endsWith('/admin');
 }
 
@@ -148,13 +149,17 @@ export function getGA4Status() {
 function bindLifecycleFlush() {
   if (lifecycleBound || typeof window === 'undefined') return;
   lifecycleBound = true;
-  const flushOnHide = () => {
-    if (document.visibilityState === 'hidden') {
-      flushTelemetryQueue();
-    }
-  };
-  document.addEventListener('visibilitychange', flushOnHide);
-  window.addEventListener('pagehide', () => flushTelemetryQueue());
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    const flushOnHide = () => {
+      if (document.visibilityState === 'hidden') {
+        flushTelemetryQueue();
+      }
+    };
+    document.addEventListener('visibilitychange', flushOnHide);
+  }
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('pagehide', () => flushTelemetryQueue());
+  }
 }
 
 export async function flushTelemetryQueue() {

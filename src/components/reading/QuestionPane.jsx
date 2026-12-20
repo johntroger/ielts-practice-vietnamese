@@ -25,6 +25,7 @@ import DistractorTrapExplainer from '../DistractorTrapExplainer';
 import { evaluateQuestionAnswer } from '../../services/answerEvaluationService';
 import { getTheoryContext, openTheoryModalWithContext } from '../../services/theoryContextService';
 import { useTranslation } from '../../i18n';
+import { safeSetRaw } from '../../utils/storageService.js';
 
 export default function QuestionPane({
   passageTitle = '',
@@ -731,7 +732,7 @@ export default function QuestionPane({
                   try {
                     const raw = localStorage.getItem('ielts_mistakes_log') || '[]';
                     const list = JSON.parse(raw);
-                    localStorage.setItem('ielts_mistakes_log', JSON.stringify([mistake, ...list]));
+                    safeSetRaw('ielts_mistakes_log', JSON.stringify([mistake, ...list]));
                   } catch (e) {
                     console.warn('Failed to save mistake:', e);
                   }
