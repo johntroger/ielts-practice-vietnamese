@@ -140,8 +140,8 @@ export default function IdiomsPanel({ vocabList = [], isEn, onAddVocab }) {
         .map(getSavePhrase);
       const prompt =
         item.type === 'en-to-vi'
-          ? (isEn ? item.meaningEn : item.meaningVi)
-          : `${item.proverbVi}${isEn ? ` (${item.meaningEn})` : ''}`;
+          ? (isEn ? `${item.meaningVi}\n(${item.meaningEn})` : item.meaningVi)
+          : `${item.proverbVi}${isEn ? `\n(${item.meaningEn})` : ''}`;
       return {
         item,
         prompt,
@@ -481,14 +481,15 @@ export default function IdiomsPanel({ vocabList = [], isEn, onAddVocab }) {
 
                       {/* Main Content */}
                       {isEnToVi ? (
-                        <div className="space-y-1">
+                        <div className="space-y-1.5">
                           <div className="text-sm font-black text-slate-900">{item.idiomEn}</div>
-                          <div className="text-xs font-semibold text-indigo-700">
-                            {isEn ? item.meaningEn : item.meaningVi}
+                          <div className="p-2 rounded-lg bg-indigo-50/70 border border-indigo-100 space-y-0.5">
+                            <div className="text-[10px] font-bold uppercase text-indigo-400">
+                              {isEn ? 'Vietnamese Meaning' : 'Nghĩa tiếng Việt'}
+                            </div>
+                            <div className="text-xs font-bold text-indigo-800">{item.meaningVi}</div>
                           </div>
-                          {!isEn && (
-                            <div className="text-[11px] text-slate-500">{item.meaningEn}</div>
-                          )}
+                          <div className="text-[11px] text-slate-500">{item.meaningEn}</div>
                         </div>
                       ) : (
                         <div className="space-y-1.5">
@@ -505,9 +506,10 @@ export default function IdiomsPanel({ vocabList = [], isEn, onAddVocab }) {
                               </div>
                             )}
                           </div>
-                          <div className="text-xs text-slate-700">
-                            {isEn ? item.meaningEn : item.meaningVi}
-                          </div>
+                          <div className="text-xs font-medium text-slate-700">{item.meaningVi}</div>
+                          {isEn && (
+                            <div className="text-[11px] text-slate-500">{item.meaningEn}</div>
+                          )}
                         </div>
                       )}
 
@@ -721,7 +723,7 @@ export default function IdiomsPanel({ vocabList = [], isEn, onAddVocab }) {
                     ? (isEn ? 'English Idiom' : 'Thành ngữ Anh → Việt')
                     : (isEn ? 'Vietnamese Proverb → English' : 'Tục ngữ Việt → Anh')}
                 </span>
-                <div className="text-lg lg:text-2xl font-bold leading-relaxed">{currentQ.prompt}</div>
+                <div className="text-lg lg:text-2xl font-bold leading-relaxed whitespace-pre-line">{currentQ.prompt}</div>
               </div>
 
               <div className="space-y-4 lg:flex lg:flex-col lg:justify-center">
