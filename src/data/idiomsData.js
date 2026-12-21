@@ -6,6 +6,67 @@
  */
 
 import { EXTENDED_ENGLISH_IDIOMS, EXTENDED_VIETNAMESE_PROVERBS_EN } from './idiomsExtendedData.js';
+import { EN_IDIOMS_BATCH_1 } from './idioms/enIdiomsBatch1.js';
+import { EN_IDIOMS_BATCH_2 } from './idioms/enIdiomsBatch2.js';
+import { EN_IDIOMS_BATCH_3 } from './idioms/enIdiomsBatch3.js';
+import { VI_PROVERBS_BATCH_1 } from './idioms/viProverbsBatch1.js';
+import { VI_PROVERBS_BATCH_2 } from './idioms/viProverbsBatch2.js';
+
+const defaultEnNoteVi = (ielts) =>
+  ielts
+    ? 'Thành ngữ phổ biến, dùng tự nhiên trong IELTS Speaking và giao tiếp hằng ngày; tránh lạm dụng trong Writing học thuật.'
+    : 'Thành ngữ thân mật (informal) thường gặp trong hội thoại bản xứ và phim ảnh.';
+
+const defaultEnNoteEn = (ielts) =>
+  ielts
+    ? 'Popular native idiom; natural for IELTS Speaking and everyday conversation. Avoid overusing in formal Writing Task 2.'
+    : 'Informal spoken idiom commonly heard in native conversation and media.';
+
+const defaultViNoteVi =
+  'Tục ngữ / thành ngữ Việt Nam chuyển ngữ sang tiếng Anh tự nhiên kèm nghĩa gốc để chia sẻ văn hóa trong IELTS Speaking.';
+
+const defaultViNoteEn =
+  'Vietnamese proverb/idiom rendered into natural English alongside its literal imagery for cultural storytelling in Speaking.';
+
+function expandEnTuples(tuples, prefix) {
+  return tuples.map((t, i) => {
+    const [idiomEn, meaningVi, meaningEn, example, category, ielts, noteVi, noteEn] = t;
+    const isIelts = Boolean(ielts);
+    return {
+      id: `${prefix}-${i + 1}`,
+      type: 'en-to-vi',
+      category,
+      ielts: isIelts,
+      idiomEn,
+      meaningVi,
+      meaningEn,
+      noteVi: noteVi || defaultEnNoteVi(isIelts),
+      noteEn: noteEn || defaultEnNoteEn(isIelts),
+      example
+    };
+  });
+}
+
+function expandViTuples(tuples, prefix) {
+  return tuples.map((t, i) => {
+    const [proverbVi, englishTranslation, literalEn, meaningVi, meaningEn, example, category, ielts, noteVi, noteEn] = t;
+    const isIelts = Boolean(ielts);
+    return {
+      id: `${prefix}-${i + 1}`,
+      type: 'vi-to-en',
+      category,
+      ielts: isIelts,
+      proverbVi,
+      englishTranslation,
+      literalEn,
+      meaningVi,
+      meaningEn,
+      noteVi: noteVi || defaultViNoteVi,
+      noteEn: noteEn || defaultViNoteEn,
+      example
+    };
+  });
+}
 
 export const IDIOM_CATEGORIES = [
   { id: 'all', en: 'All topics', vi: 'Tất cả chủ đề' },
@@ -619,7 +680,13 @@ const CORE_ENGLISH_IDIOMS = [
 ];
 
 const seenEn = new Set();
-export const ENGLISH_IDIOMS = [...CORE_ENGLISH_IDIOMS, ...EXTENDED_ENGLISH_IDIOMS].filter(item => {
+export const ENGLISH_IDIOMS = [
+  ...CORE_ENGLISH_IDIOMS,
+  ...EXTENDED_ENGLISH_IDIOMS,
+  ...expandEnTuples(EN_IDIOMS_BATCH_1, 'en-b1'),
+  ...expandEnTuples(EN_IDIOMS_BATCH_2, 'en-b2'),
+  ...expandEnTuples(EN_IDIOMS_BATCH_3, 'en-b3')
+].filter(item => {
   const k = item.idiomEn.trim().toLowerCase();
   if (seenEn.has(k)) return false;
   seenEn.add(k);
@@ -1190,7 +1257,12 @@ const CORE_VIETNAMESE_PROVERBS_EN = [
 ];
 
 const seenVi = new Set();
-export const VIETNAMESE_PROVERBS_EN = [...CORE_VIETNAMESE_PROVERBS_EN, ...EXTENDED_VIETNAMESE_PROVERBS_EN].filter(item => {
+export const VIETNAMESE_PROVERBS_EN = [
+  ...CORE_VIETNAMESE_PROVERBS_EN,
+  ...EXTENDED_VIETNAMESE_PROVERBS_EN,
+  ...expandViTuples(VI_PROVERBS_BATCH_1, 'vi-b1'),
+  ...expandViTuples(VI_PROVERBS_BATCH_2, 'vi-b2')
+].filter(item => {
   const k = item.proverbVi.trim().toLowerCase();
   if (seenVi.has(k)) return false;
   seenVi.add(k);
