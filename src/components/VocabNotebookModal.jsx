@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import VocabPracticePanel from './VocabPracticePanel';
 import IrregularVerbsPanel from './IrregularVerbsPanel';
+import IdiomsPanel from './IdiomsPanel';
 import { PhrasePronunciationBar, ExampleWithAudio } from './VocabPronunciationParts';
 import { useIpaLookup } from '../utils/ipaService';
 import { getMasteryLevel } from '../utils/vocabPractice';
@@ -154,9 +155,13 @@ export default function VocabNotebookModal({
     if (typeof window !== 'undefined') {
       try {
         const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
-        if (nextTab === 'irregular' && pathname !== '/irregular-verbs' && pathname !== '/dong-tu-bat-quy-tac') {
+        const isIrregularPath = pathname === '/irregular-verbs' || pathname === '/dong-tu-bat-quy-tac';
+        const isIdiomPath = pathname === '/idiom' || pathname === '/idioms' || pathname === '/thanh-ngu';
+        if (nextTab === 'irregular' && !isIrregularPath) {
           window.history.replaceState({ modal: 'notebook', tab: 'irregular' }, '', '/irregular-verbs');
-        } else if (nextTab !== 'irregular' && (pathname === '/irregular-verbs' || pathname === '/dong-tu-bat-quy-tac')) {
+        } else if (nextTab === 'idioms' && !isIdiomPath) {
+          window.history.replaceState({ modal: 'notebook', tab: 'idioms' }, '', '/idiom');
+        } else if (nextTab !== 'irregular' && nextTab !== 'idioms' && (isIrregularPath || isIdiomPath)) {
           window.history.replaceState({ modal: 'notebook' }, '', '/vocab-vault');
         }
       } catch (e) {}
@@ -354,6 +359,18 @@ export default function VocabNotebookModal({
             <Layers className="w-3.5 h-3.5 text-indigo-600" />
             <span>{isEn ? 'Irregular Verbs' : 'Động Từ Bất Quy Tắc'}</span>
           </button>
+
+          <button
+            onClick={() => switchTab('idioms')}
+            className={`flex items-center space-x-1.5 px-4 py-2.5 rounded-t-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
+              activeTab === 'idioms'
+                ? 'bg-white text-rose-700 border-t-2 border-rose-500 shadow-2xs'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5 text-rose-500" />
+            <span>{isEn ? 'Idioms & Proverbs' : 'Thành Ngữ'}</span>
+          </button>
         </div>
 
         {/* TAB 3: ACTIVE RECALL PRACTICE */}
@@ -364,6 +381,11 @@ export default function VocabNotebookModal({
         {/* TAB 4: IRREGULAR VERBS (OPEN TO ALL USERS) */}
         {activeTab === 'irregular' && (
           <IrregularVerbsPanel vocabList={vocabList} isEn={isEn} onAddVocab={onAddVocab} />
+        )}
+
+        {/* TAB 5: IDIOMS & PROVERBS (OPEN TO ALL USERS, /idiom) */}
+        {activeTab === 'idioms' && (
+          <IdiomsPanel vocabList={vocabList} isEn={isEn} onAddVocab={onAddVocab} />
         )}
 
         {/* TAB 1: TRUYỀN THỐNG (LIST VIEW) */}

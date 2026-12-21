@@ -116,15 +116,25 @@ export function useUrlDeepLinking({
     }
   }, [modals.atlasArena]);
 
-  // 2. Vocab Vault (/vocab-vault, /so-tay-tu-vung) & Irregular Verbs (/irregular-verbs, /dong-tu-bat-quy-tac)
+  // 2. Vocab Vault (/vocab-vault, /so-tay-tu-vung), Irregular Verbs (/irregular-verbs) & Idioms (/idiom)
   useRouteListener(
     () => {
       const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
       const hash = window.location.hash.toLowerCase();
       return (
-        ['/vocab-vault', '/so-tay-tu-vung', '/irregular-verbs', '/dong-tu-bat-quy-tac'].includes(pathname) ||
+        [
+          '/vocab-vault',
+          '/so-tay-tu-vung',
+          '/irregular-verbs',
+          '/dong-tu-bat-quy-tac',
+          '/idiom',
+          '/idioms',
+          '/thanh-ngu'
+        ].includes(pathname) ||
         hash === '#vocab-vault' ||
-        hash === '#irregular-verbs'
+        hash === '#irregular-verbs' ||
+        hash === '#idiom' ||
+        hash === '#idioms'
       );
     },
     () => {
@@ -134,12 +144,21 @@ export function useUrlDeepLinking({
         pathname === '/irregular-verbs' ||
         pathname === '/dong-tu-bat-quy-tac' ||
         hash === '#irregular-verbs';
-      openModal('notebook', isIrregular ? { tab: 'irregular' } : true);
-      trackModalView(
-        'notebook',
-        isIrregular ? '/irregular-verbs' : '/vocab-vault',
-        isIrregular ? 'Irregular Verbs Mastery | IELTS Studio' : 'C1-C2 Vocabulary Vault | IELTS Studio'
-      );
+      const isIdiom =
+        pathname === '/idiom' ||
+        pathname === '/idioms' ||
+        pathname === '/thanh-ngu' ||
+        hash === '#idiom' ||
+        hash === '#idioms';
+      const payload = isIrregular ? { tab: 'irregular' } : isIdiom ? { tab: 'idioms' } : true;
+      const trackPath = isIrregular ? '/irregular-verbs' : isIdiom ? '/idiom' : '/vocab-vault';
+      const trackTitle = isIrregular
+        ? 'Irregular Verbs Mastery | IELTS Studio'
+        : isIdiom
+          ? 'Idioms & Proverbs | IELTS Studio'
+          : 'C1-C2 Vocabulary Vault | IELTS Studio';
+      openModal('notebook', payload);
+      trackModalView('notebook', trackPath, trackTitle);
     },
     () => closeModal('notebook'),
     [openModal, closeModal]
@@ -155,16 +174,18 @@ export function useUrlDeepLinking({
     const isOpen = Boolean(modals.notebook);
     const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
     const onIrregularUrl = pathname === '/irregular-verbs' || pathname === '/dong-tu-bat-quy-tac';
-    const onVaultUrl = pathname === '/vocab-vault' || pathname === '/so-tay-tu-vung' || onIrregularUrl;
+    const onIdiomUrl = pathname === '/idiom' || pathname === '/idioms' || pathname === '/thanh-ngu';
+    const onVaultUrl = pathname === '/vocab-vault' || pathname === '/so-tay-tu-vung' || onIrregularUrl || onIdiomUrl;
+    const modalTab = modals.notebook && typeof modals.notebook === 'object' ? modals.notebook.tab : null;
     const targetUrl =
-      modals.notebook && typeof modals.notebook === 'object' && modals.notebook.tab === 'irregular'
-        ? '/irregular-verbs'
-        : '/vocab-vault';
+      modalTab === 'irregular' ? '/irregular-verbs' : modalTab === 'idioms' ? '/idiom' : '/vocab-vault';
 
-    const isIrregular = targetUrl === '/irregular-verbs';
-    const vaultTitle = isIrregular
-      ? 'Irregular Verbs Mastery | IELTS Studio'
-      : 'C1-C2 Vocabulary Vault | IELTS Studio';
+    const vaultTitle =
+      targetUrl === '/irregular-verbs'
+        ? 'Irregular Verbs Mastery | IELTS Studio'
+        : targetUrl === '/idiom'
+          ? 'Idioms & Proverbs | IELTS Studio'
+          : 'C1-C2 Vocabulary Vault | IELTS Studio';
 
     try {
       if (isOpen && !onVaultUrl) {
