@@ -5,6 +5,8 @@
  *  2. 'vi-to-en': Vietnamese idioms & proverbs rendered into natural English (+ literal context)
  */
 
+import { EXTENDED_ENGLISH_IDIOMS, EXTENDED_VIETNAMESE_PROVERBS_EN } from './idiomsExtendedData.js';
+
 export const IDIOM_CATEGORIES = [
   { id: 'all', en: 'All topics', vi: 'Tất cả chủ đề' },
   { id: 'work', en: 'Work & Study', vi: 'Học tập & Công việc' },
@@ -13,7 +15,7 @@ export const IDIOM_CATEGORIES = [
   { id: 'emotion', en: 'Emotions & Mindset', vi: 'Cảm xúc & Tâm lý' }
 ];
 
-export const ENGLISH_IDIOMS = [
+const CORE_ENGLISH_IDIOMS = [
   {
     id: 'en-1',
     type: 'en-to-vi',
@@ -616,7 +618,15 @@ export const ENGLISH_IDIOMS = [
   }
 ];
 
-export const VIETNAMESE_PROVERBS_EN = [
+const seenEn = new Set();
+export const ENGLISH_IDIOMS = [...CORE_ENGLISH_IDIOMS, ...EXTENDED_ENGLISH_IDIOMS].filter(item => {
+  const k = item.idiomEn.trim().toLowerCase();
+  if (seenEn.has(k)) return false;
+  seenEn.add(k);
+  return true;
+});
+
+const CORE_VIETNAMESE_PROVERBS_EN = [
   {
     id: 'vi-1',
     type: 'vi-to-en',
@@ -1178,5 +1188,13 @@ export const VIETNAMESE_PROVERBS_EN = [
     example: 'We are a close-knit family—when one member goes through a tough time, everyone feels it and steps in to help.'
   }
 ];
+
+const seenVi = new Set();
+export const VIETNAMESE_PROVERBS_EN = [...CORE_VIETNAMESE_PROVERBS_EN, ...EXTENDED_VIETNAMESE_PROVERBS_EN].filter(item => {
+  const k = item.proverbVi.trim().toLowerCase();
+  if (seenVi.has(k)) return false;
+  seenVi.add(k);
+  return true;
+});
 
 export const ALL_IDIOMS = [...ENGLISH_IDIOMS, ...VIETNAMESE_PROVERBS_EN];
