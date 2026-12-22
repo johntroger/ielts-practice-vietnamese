@@ -470,7 +470,7 @@ export default function ArenaQuestionCard({
           <div className="flex items-start gap-2.5 my-2 p-2.5 rounded-xl bg-slate-900/70 border border-slate-700/60 shadow-inner">
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shrink-0 border border-amber-400/80 shadow-md ring-1 ring-amber-500/40">
               <img 
-                src={isCorrect ? "/mascot/atli_.webp" : isSkipped ? "/mascot/atli_.webp" : "/mascot/atli_.webp"} 
+                src={isCorrect ? "/mascot/atli_victory.webp" : isSkipped ? "/mascot/atli_thinking.webp" : "/mascot/atli_comfort.webp"} 
                 alt="Atli Tutor" 
                 className="w-full h-full object-cover" 
               />
