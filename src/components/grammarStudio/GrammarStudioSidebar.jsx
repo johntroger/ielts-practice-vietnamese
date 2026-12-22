@@ -48,9 +48,10 @@ export default function GrammarStudioSidebar({
   ];
 
   const sourceFilters = [
-    { id: 'all', label: isEn ? 'All Modules' : 'Tất cả' },
-    { id: 'core', label: isEn ? 'Core Band GRA' : 'Trọng tâm Band' },
-    { id: 'collins', label: isEn ? 'Collins 20 Units' : 'Collins 20 Units' }
+    { id: 'all', label: isEn ? 'All (40)' : 'Tất cả' },
+    { id: 'core', label: isEn ? 'Core' : 'Cốt lõi' },
+    { id: 'collins', label: 'Collins 20' },
+    { id: 'expansion', label: isEn ? 'Cambridge +' : 'Mở rộng +' }
   ];
 
   return (
@@ -139,7 +140,7 @@ export default function GrammarStudioSidebar({
           </div>
 
           {/* Source / Track Filter */}
-          <div className="grid grid-cols-3 gap-1">
+          <div className="grid grid-cols-4 gap-1">
             {sourceFilters.map((sf) => (
               <button
                 key={sf.id}
@@ -183,6 +184,7 @@ export default function GrammarStudioSidebar({
               }
 
               const isCollins = item.id?.startsWith('gr-col-');
+              const isExpansion = item.id?.startsWith('gr-exp-');
               const subText = item.bandTarget || (item.bandLevel ? `Band ${item.bandLevel}` : '');
 
               return (
@@ -221,6 +223,11 @@ export default function GrammarStudioSidebar({
                         {isCollins && (
                           <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
                             Collins U{item.unit}
+                          </span>
+                        )}
+                        {isExpansion && (
+                          <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-teal-50 text-teal-800 border border-teal-200 shrink-0">
+                            Pro U{item.unit}
                           </span>
                         )}
                       </div>

@@ -17,6 +17,7 @@ import path from 'path';
 import assert from 'assert';
 import { openModal, closeModal, isModalOpen } from '../src/core/modalStore.js';
 import { GRAMMAR_CLINIC_CASES, GRAMMAR_CLINIC_CATEGORIES } from '../src/data/grammarClinicData.js';
+import { IELTS_GRAMMAR_PACK, IELTS_GRAMMAR_EXPANSION_PACK } from '../src/data/vocabGrammarSpellingData.js';
 import { scoreUserRewrite } from '../src/utils/rewriteScorer.js';
 
 console.log('--- Full-Screen 4-Pillar /grammar Studio Audit ---');
@@ -41,7 +42,8 @@ assert(grammarModalSrc.includes('GrammarDiagnosticView'), 'GrammarStudioModal mu
 assert(grammarModalSrc.includes('GrammarHandbookView'), 'GrammarStudioModal must render GrammarHandbookView');
 assert(grammarModalSrc.includes("const VALID_VIEWS = ['curriculum', 'clinic', 'diagnostic', 'handbook']"), 'GrammarStudioModal must define all 4 pillar views');
 assert(grammarModalSrc.includes('/grammar'), 'GrammarStudioModal must reference /grammar URL');
-assert(grammarSidebarSrc.includes('Collins 20 Units'), 'GrammarStudioSidebar must expose Collins 20 Units filter');
+assert(grammarSidebarSrc.includes('Collins 20'), 'GrammarStudioSidebar must expose Collins 20 filter');
+assert(grammarSidebarSrc.includes("'expansion'"), 'GrammarStudioSidebar must expose expansion module filter');
 console.log('  ✓ 2. Full-screen 4-pillar GrammarStudioModal and sidebar verified');
 
 // 3. VocabGrammarSpellingModal separation
@@ -63,8 +65,15 @@ assert(routingSrc.includes("window.history.pushState({ modal: 'grammarStudio' },
 assert(routingSrc.includes("search.get('tab') === 'grammar'"), 'useUrlDeepLinking must redirect legacy /vocab-studio?tab=grammar to /grammar');
 console.log('  ✓ 4. Two-way URL routing for /grammar verified');
 
-// 5. GRAMMAR_CLINIC_CASES integrity
-assert(GRAMMAR_CLINIC_CASES.length >= 15, 'Should have at least 15 error clinic cases');
+// 5. GRAMMAR_CLINIC_CASES & 40-Unit Curriculum integrity
+assert(IELTS_GRAMMAR_PACK.length >= 40, `Expected >= 40 grammar curriculum units, got ${IELTS_GRAMMAR_PACK.length}`);
+assert(IELTS_GRAMMAR_EXPANSION_PACK.length === 10, 'Expected 10 Cambridge expansion grammar units');
+for (const u of IELTS_GRAMMAR_EXPANSION_PACK) {
+  assert(u.id && u.title && u.titleEn && u.formula && u.formulaEn, `Missing bilingual fields on ${u.id}`);
+  assert(u.rationale && u.rationaleEn && u.basicSentence && u.band8Sentence, `Missing content fields on ${u.id}`);
+  assert(u.drills?.[0]?.options?.length === 4, `Expected 4 MCQ options on ${u.id}`);
+}
+assert(GRAMMAR_CLINIC_CASES.length >= 26, `Should have at least 26 error clinic cases, got ${GRAMMAR_CLINIC_CASES.length}`);
 const validCatIds = new Set(GRAMMAR_CLINIC_CATEGORIES.map(c => c.id));
 for (const c of GRAMMAR_CLINIC_CASES) {
   assert(c.id && validCatIds.has(c.category), `Invalid category on ${c.id}`);

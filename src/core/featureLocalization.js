@@ -46,12 +46,12 @@ export const BADGE_LOCALIZATION_EN = {
 export const FEATURE_LOCALIZATION_EN = {
   'feat-grammar-studio': {
     title: 'Full-Screen 4-Pillar Grammar Studio (/grammar)',
-    shortDesc: 'Edge-to-edge IELTS Grammar Mastery Platform at /grammar featuring 4 integrated pillars: 3-Phase Curriculum (30 units + Active Upgrade Lab), Error Clinic (18 high-frequency traps), 10-Question GRA Diagnostic, and A1–A7 Cambridge Handbook.',
+    shortDesc: 'Edge-to-edge IELTS Grammar Mastery Platform at /grammar featuring 4 integrated pillars: 3-Phase Curriculum (40 Cambridge-aligned units + Active Upgrade Lab), Error Clinic (26 high-frequency traps), 10-Question GRA Diagnostic, and A1–A7 Cambridge Handbook.',
     badge: 'New Release',
     highlights: [
       'True Full-Screen Workspace (100vw × 100dvh): Includes Focus Mode sidebar toggle (Alt + Z) and shareable deep-links (?view=clinic|diagnostic|handbook and ?rule=...).',
-      '3-Phase Curriculum (30 Units): Mathematical Blueprint & Band 6.0 vs 8.0+ comparison (01), Examiner MCQ Drills (02), and Active Sentence Upgrade Lab with instant offline scoring (03).',
-      'Error Clinic (18 Traps): Covers Comma Splices, Subject–Verb Agreement, Tenses, Articles & Plurals, Clauses & Voice, and L1 Interference with Spot & Fix MCQ and Surgery Rewrite modes.',
+      '3-Phase Curriculum (40 Units): 10 Core Band GRA + 20 Collins Units + 10 Expansion Units (Gerunds/Infinitives, Data Prepositions, Parallelism, Word Forms, Reduced Participles, Subjunctive, Noun Clauses, Ellipsis, Causatives & Punctuation).',
+      'Error Clinic (26 Traps): Covers Comma Splices, Subject–Verb Agreement, Tenses, Articles & Plurals, Clauses & Voice, and L1 Interference with Spot & Fix MCQ and Surgery Rewrite modes.',
       'GRA Band Diagnostic & Handbook (A1–A7): 10-question assessment estimating GRA readiness with 1-click jumps to weak units, alongside an integrated bilingual editorial grammar reader.'
     ],
     usageGuide: 'Open the "Tools" menu on the Navbar and select "Grammar Studio (/grammar)" or navigate directly to /grammar.',

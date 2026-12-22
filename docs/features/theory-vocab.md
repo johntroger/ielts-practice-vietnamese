@@ -14,12 +14,12 @@
 > **Phiên bản**: `v4.2` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Writing** • **Speaking** • **Reading** | **Phím tắt**: `Alt + Z`
 
 ### 📝 Mô Tả Tính Năng
-Nền tảng làm chủ ngữ pháp IELTS toàn màn hình tại /grammar với 4 phân hệ tích hợp: Giáo trình 30 bài (3 giai đoạn + Lab viết nâng Band), Phòng khám 18 lỗi kinh điển, Kiểm tra Band GRA 10 câu và Cẩm nang A1–A7.
+Nền tảng làm chủ ngữ pháp IELTS toàn màn hình tại /grammar với 4 phân hệ tích hợp: Giáo trình 40 bài chuẩn Cambridge (3 giai đoạn + Lab viết nâng Band), Phòng khám 26 lỗi kinh điển, Kiểm tra Band GRA 10 câu và Cẩm nang A1–A7.
 
 ### 💎 Điểm Nổi Bật & Giá Trị Học Thuật
 - Giao diện toàn màn hình 100vw × 100dvh: Hỗ trợ chế độ Focus ẩn thanh danh mục (Alt + Z), deep-linking theo từng phân hệ (?view=clinic|diagnostic|handbook) và từng chuyên đề (?rule=...).
-- Giáo trình 3 giai đoạn (30 bài): Công thức toán học & so sánh Band 6.0 vs 8.0+ (01), Bài tập trắc nghiệm giám khảo (02), và Phòng Lab tự viết nâng Band chấm điểm offline tức thì (03).
-- Phòng khám Lỗi sai (18 ca bệnh): Phân loại 6 nhóm lỗi chí mạng (Phẩy ghép câu, Hòa hợp C–V, Thì, Mạo từ, Mệnh đề, Bẫy dịch từ tiếng Việt) với 2 chế độ Trắc nghiệm & Tự phẫu thuật câu.
+- Giáo trình 3 giai đoạn (40 bài chuẩn Cambridge): Phủ trọn 10 Core GRA, 20 Collins Units và 10 bài Mở rộng (Gerund/Infinitive, Giới từ số liệu, Parallelism, Word Forms, Rút gọn V3/ed, Subjunctive, Noun Clauses, Ellipsis, Causative & Punctuation).
+- Phòng khám Lỗi sai (26 ca bệnh): Phân loại 6 nhóm lỗi chí mạng (Phẩy ghép câu, Hòa hợp C–V, Thì, Mạo từ, Mệnh đề, Bẫy dịch từ tiếng Việt) với 2 chế độ Trắc nghiệm & Tự phẫu thuật câu.
 - Kiểm tra nhanh Band GRA & Cẩm nang A1–A7: Đánh giá năng lực 10 câu tự sinh lộ trình ôn tập yếu nhất kèm 1 chạm nhảy thẳng tới bài học gốc, cùng trình đọc Cẩm nang chuẩn Cambridge.
 
 ### 🎯 Hướng Dẫn Thao Tác Từng Bước

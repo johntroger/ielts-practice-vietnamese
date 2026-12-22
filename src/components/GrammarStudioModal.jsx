@@ -116,7 +116,7 @@ export default function GrammarStudioModal({
 
   const [selectedSource, setSelectedSource] = useState(() => {
     const src = initialOptions?.source;
-    if (['all', 'core', 'collins'].includes(src)) return src;
+    if (['all', 'core', 'collins', 'expansion'].includes(src)) return src;
     return 'all';
   });
 
@@ -176,8 +176,10 @@ export default function GrammarStudioModal({
 
     if (selectedSource === 'collins') {
       list = list.filter(item => item.id?.startsWith('gr-col-'));
+    } else if (selectedSource === 'expansion') {
+      list = list.filter(item => item.id?.startsWith('gr-exp-'));
     } else if (selectedSource === 'core') {
-      list = list.filter(item => !item.id?.startsWith('gr-col-'));
+      list = list.filter(item => !item.id?.startsWith('gr-col-') && !item.id?.startsWith('gr-exp-'));
     }
 
     if (selectedBandTier === 'band-5.5') {

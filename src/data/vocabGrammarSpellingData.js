@@ -1,5 +1,6 @@
 // IELTS Academic Spelling, Grammar, and Thematic Decks (Categorized: Band 5.5 - 6.0, Band 6.0 - 6.5 & Band 7.0 - 7.5)
 import { COLLINS_GRAMMAR_FOR_IELTS_PACK } from './collinsGrammarForIeltsData.js';
+import { IELTS_GRAMMAR_EXPANSION_PACK } from './ieltsGrammarExpansionData.js';
 
 export const IELTS_SPELLING_TRAPS = [
   {
@@ -1577,10 +1578,11 @@ export const IELTS_GRAMMAR_PACK = [
       }
     ]
   },
-  ...(COLLINS_GRAMMAR_FOR_IELTS_PACK || [])
+  ...(COLLINS_GRAMMAR_FOR_IELTS_PACK || []),
+  ...(IELTS_GRAMMAR_EXPANSION_PACK || [])
 ];
 
-export { COLLINS_GRAMMAR_FOR_IELTS_PACK };
+export { COLLINS_GRAMMAR_FOR_IELTS_PACK, IELTS_GRAMMAR_EXPANSION_PACK };
 
 export const IELTS_THEMATIC_VOCAB_DECKS = [
   {
