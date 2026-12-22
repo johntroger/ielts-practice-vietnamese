@@ -31,6 +31,7 @@ function useRouteListener(checkRoute, onEnter, onExit, deps = []) {
 
 /**
  * Dedicated Two-Way URL Routing & Deep-Linking for all Studio Modals & Pages:
+ * - 4 Core IELTS Skills (/reading, /writing, /listening, /speaking)
  * - Atlas Arena (/atlas-arena, /arena)
  * - Vocab Vault (/vocab-vault, /so-tay-tu-vung)
  * - About Page (/about, /gioi-thieu)
@@ -51,11 +52,83 @@ export function useUrlDeepLinking({
   setIsFounderViewOpen,
   isAdminViewOpen,
   setIsAdminViewOpen,
-  activeSkill = 'writing'
+  activeSkill = 'writing',
+  setActiveSkill
 }) {
   const restoreSkillTitle = () => {
     setDocumentTitle(SKILL_TITLES[activeSkill] || SKILL_TITLES.writing);
   };
+
+  // 0. 4 Core IELTS Skills Two-Way Dedicated URLs (/reading, /writing, /listening, /speaking)
+  const SKILL_ROUTE_LIST = ['reading', 'writing', 'listening', 'speaking'];
+  const getSkillFromLocation = () => {
+    if (typeof window === 'undefined') return null;
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const hash = window.location.hash.toLowerCase();
+    for (const s of SKILL_ROUTE_LIST) {
+      if (pathname === `/${s}` || pathname.endsWith(`/${s}`) || hash === `#${s}`) {
+        return s;
+      }
+    }
+    return null;
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !setActiveSkill) return;
+    const handleSkillPop = () => {
+      const matched = getSkillFromLocation();
+      if (matched) {
+        setActiveSkill(matched);
+      }
+    };
+    window.addEventListener('popstate', handleSkillPop);
+    window.addEventListener('hashchange', handleSkillPop);
+    return () => {
+      window.removeEventListener('popstate', handleSkillPop);
+      window.removeEventListener('hashchange', handleSkillPop);
+    };
+  }, [setActiveSkill]);
+
+  const anyDedicatedModalOpen = Boolean(
+    modals.atlasArena ||
+    modals.notebook ||
+    modals.drills ||
+    modals.vocabGrammar ||
+    modals.grammarStudio ||
+    modals.pronunciation ||
+    modals.conversation ||
+    modals.musicListening ||
+    modals.dictation ||
+    modals.speechOratory ||
+    modals.bookReview ||
+    modals.movieReview
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (isAboutViewOpen || isFounderViewOpen || isAdminViewOpen || anyDedicatedModalOpen) return;
+
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const matchedSkill = getSkillFromLocation();
+    const isRoot = pathname === '' || pathname === '/';
+    if (!isRoot && !matchedSkill) return;
+
+    const targetPath = `/${activeSkill}`;
+    if (pathname === targetPath) return;
+
+    setDocumentTitle(SKILL_TITLES[activeSkill] || SKILL_TITLES.writing);
+    try {
+      if (isRoot) {
+        window.history.replaceState({ skill: activeSkill }, '', targetPath);
+      } else {
+        window.history.pushState({ skill: activeSkill }, '', targetPath);
+      }
+    } catch (e) {
+      try {
+        window.location.hash = activeSkill;
+      } catch (_) {}
+    }
+  }, [activeSkill, isAboutViewOpen, isFounderViewOpen, isAdminViewOpen, anyDedicatedModalOpen]);
   // 1. Atlas Arena (/atlas-arena & /arena)
   useRouteListener(
     () => {

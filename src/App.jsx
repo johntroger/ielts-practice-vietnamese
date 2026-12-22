@@ -72,8 +72,17 @@ export default function App() {
     masteredIds, setMasteredIds
   } = useStudyData(currentUser);
 
-  // 2. UI & Mode State
-  const [activeSkill, setActiveSkill] = useState(() => safeGet('ielts_active_skill', 'writing'));
+  // 2. UI & Mode State (URL pathname takes priority so /reading, /writing, /listening, /speaking open directly)
+  const [activeSkill, setActiveSkill] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const p = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+      if (p === '/reading' || p.endsWith('/reading')) return 'reading';
+      if (p === '/writing' || p.endsWith('/writing')) return 'writing';
+      if (p === '/listening' || p.endsWith('/listening')) return 'listening';
+      if (p === '/speaking' || p.endsWith('/speaking')) return 'speaking';
+    }
+    return safeGet('ielts_active_skill', 'writing');
+  });
   const [mode, setMode] = useState('exam'); // 'exam' | 'practice'
   const [isApiKeyBannerDismissed, setIsApiKeyBannerDismissed] = useState(() => safeGet('ielts_dismiss_api_banner', false));
   const [isBeginnerBannerDismissed, setIsBeginnerBannerDismissed] = useState(() => safeGet('ielts_dismiss_beginner_banner', false));
@@ -531,7 +540,8 @@ export default function App() {
     setIsFounderViewOpen,
     isAdminViewOpen,
     setIsAdminViewOpen,
-    activeSkill
+    activeSkill,
+    setActiveSkill
   });
 
   // 5. Automated Content Deduplication & Sanitization & Theme init on startup
