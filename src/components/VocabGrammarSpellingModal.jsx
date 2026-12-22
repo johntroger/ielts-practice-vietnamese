@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { recordAttempt, applySmartFilterAndSort } from '../services/ratingPopularityService';
 import {
   IELTS_SPELLING_TRAPS,
-  IELTS_GRAMMAR_PACK,
   IELTS_THEMATIC_VOCAB_DECKS,
   CAMBRIDGE_SYNONYM_PAIRS,
   loadHaroldLevineDecks
@@ -12,7 +11,6 @@ import {
 } from '../services/dataSyncService';
 import { useTranslation } from '../i18n';
 import {
-  getLocalizedGrammarItem,
   getLocalizedSpellingTrap,
   getLocalizedDeckTopicName
 } from '../utils/vocabLocalization';
@@ -21,7 +19,6 @@ import {
 import VocabStudioHeader from './vocabStudio/VocabStudioHeader';
 import VocabStudioSidebar from './vocabStudio/VocabStudioSidebar';
 import SpellingDemonStage from './vocabStudio/SpellingDemonStage';
-import GrammarArchitectureStage from './vocabStudio/GrammarArchitectureStage';
 import ThematicVocabStage from './vocabStudio/ThematicVocabStage';
 import CambridgeSynonymsStage from './vocabStudio/CambridgeSynonymsStage';
 import HeadingInfoTip from './common/HeadingInfoTip';
@@ -37,13 +34,14 @@ export default function VocabGrammarSpellingModal({
   masteredIds = [],
   onToggleMastered,
   onOpenAuth,
+  onOpenGrammarStudio,
   initialOptions
 }) {
   const { t, isEn } = useTranslation();
 
-  const validTabs = ['spelling', 'grammar', 'vocab', 'synonyms'];
+  const validTabs = ['spelling', 'vocab', 'synonyms'];
 
-  // Active Track: 'spelling' | 'grammar' | 'vocab' | 'synonyms'
+  // Active Track: 'spelling' | 'vocab' | 'synonyms' (Grammar moved to dedicated /grammar studio)
   const [activeTab, setActiveTab] = useState(() => {
     if (initialOptions?.tab && validTabs.includes(initialOptions.tab)) {
       return initialOptions.tab;
@@ -55,13 +53,13 @@ export default function VocabGrammarSpellingModal({
         return tabParam;
       }
       const pathname = window.location.pathname.toLowerCase();
-      if (pathname.includes('/grammar-studio') || pathname.endsWith('/grammar')) return 'grammar';
       if (pathname.includes('/spelling-studio') || pathname.endsWith('/spelling')) return 'spelling';
       if (pathname.includes('/thematic-vocab') || pathname.endsWith('/vocab')) return 'vocab';
       if (pathname.endsWith('/synonyms')) return 'synonyms';
     }
     try {
-      return localStorage.getItem('ielts_vocab_studio_active_tab') || 'spelling';
+      const saved = localStorage.getItem('ielts_vocab_studio_active_tab');
+      return saved && validTabs.includes(saved) ? saved : 'spelling';
     } catch (e) {
       return 'spelling';
     }
@@ -80,7 +78,7 @@ export default function VocabGrammarSpellingModal({
       safeSetRaw('ielts_vocab_studio_active_tab', tabId);
       if (typeof window !== 'undefined') {
         const pathname = window.location.pathname.toLowerCase();
-        if (pathname.includes('vocab-studio') || pathname.includes('grammar-studio') || pathname.includes('spelling-studio')) {
+        if (pathname.includes('vocab-studio') || pathname.includes('spelling-studio')) {
           const currentUrl = new URL(window.location.href);
           if (tabId === 'spelling') {
             currentUrl.searchParams.delete('tab');
@@ -204,63 +202,7 @@ export default function VocabGrammarSpellingModal({
   }, [selectedBandTier, selectedSpellingCategory, searchQuery]);
 
   // ==========================================
-  // TRACK 2: GRAMMAR LAB STATE
-  // ==========================================
-  const [rawGrammarList, setRawGrammarList] = useState(() => {
-    try {
-      const saved = localStorage.getItem('ielts_custom_grammar_drills_v2');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const builtInIds = new Set(IELTS_GRAMMAR_PACK.map(g => g.id));
-          const customItems = parsed.filter(g => !builtInIds.has(g.id));
-          return [...IELTS_GRAMMAR_PACK, ...customItems];
-        }
-      }
-    } catch (e) {}
-    return IELTS_GRAMMAR_PACK;
-  });
-
-  // Self-healing: if rawGrammarList lacks Collins grammar units from an earlier session
-  useEffect(() => {
-    if (rawGrammarList.length < IELTS_GRAMMAR_PACK.length) {
-      const existingIds = new Set(rawGrammarList.map(g => g.id));
-      const missing = IELTS_GRAMMAR_PACK.filter(g => !existingIds.has(g.id));
-      if (missing.length > 0) {
-        setRawGrammarList(prev => [...prev, ...missing]);
-      }
-    }
-  }, [rawGrammarList.length]);
-
-  const filteredGrammarList = useMemo(() => {
-    let list = rawGrammarList;
-    if (selectedBandTier === 'band-5.5') {
-      list = list.filter(item => item.bandLevel === '5.5' || item.bandLevel === '6.0' || item.bandTarget?.includes('5.5'));
-    } else if (selectedBandTier === 'band-6') {
-      list = list.filter(item => item.bandLevel === '6.0' || item.bandLevel === '6.5' || item.bandTarget?.includes('6.'));
-    } else if (selectedBandTier === 'band-7') {
-      list = list.filter(item => item.bandLevel === '7.0' || item.bandLevel === '7.5' || item.bandTarget?.includes('7.'));
-    }
-    return applySmartFilterAndSort(list, {
-      searchQuery,
-      masteredIds,
-      hideMastered: hideMastered && currentUser
-    });
-  }, [rawGrammarList, selectedBandTier, searchQuery, hideMastered, currentUser, masteredIds]);
-
-  const localizedGrammarList = useMemo(() => {
-    if (!isEn) return filteredGrammarList;
-    return filteredGrammarList.map(item => getLocalizedGrammarItem(item, true));
-  }, [filteredGrammarList, isEn]);
-
-  const [currentGrammarIdx, setCurrentGrammarIdx] = useState(0);
-
-  useEffect(() => {
-    setCurrentGrammarIdx(0);
-  }, [selectedBandTier, searchQuery]);
-
-  // ==========================================
-  // TRACK 3: THEMATIC VOCAB DECKS STATE
+  // TRACK 2: THEMATIC VOCAB DECKS STATE
   // ==========================================
   const [thematicDecks, setThematicDecks] = useState(() => {
     try {
@@ -372,22 +314,12 @@ export default function VocabGrammarSpellingModal({
       const cloudItems = await fetchPublicVocabGrammarItems();
       if (cloudItems && cloudItems.length > 0) {
         const cloudSpelling = cloudItems.filter(item => item.id?.startsWith('ai-sp-'));
-        const cloudGrammar = cloudItems.filter(item => item.id?.startsWith('ai-gr-'));
 
         if (cloudSpelling.length > 0) {
           setRawSpellingList(prev => {
             const map = new Map();
             prev.forEach(item => map.set(item.id, item));
             cloudSpelling.forEach(item => map.set(item.id, { ...item, isPublic: true, isCommunity: true }));
-            return Array.from(map.values());
-          });
-        }
-
-        if (cloudGrammar.length > 0) {
-          setRawGrammarList(prev => {
-            const map = new Map();
-            prev.forEach(item => map.set(item.id, item));
-            cloudGrammar.forEach(item => map.set(item.id, { ...item, isPublic: true, isCommunity: true }));
             return Array.from(map.values());
           });
         }
@@ -417,8 +349,6 @@ export default function VocabGrammarSpellingModal({
   const handleNextItem = () => {
     if (activeTab === 'spelling') {
       setCurrentSpellingIdx(prev => (prev < filteredSpellingList.length - 1 ? prev + 1 : 0));
-    } else if (activeTab === 'grammar') {
-      setCurrentGrammarIdx(prev => (prev < filteredGrammarList.length - 1 ? prev + 1 : 0));
     } else if (activeTab === 'vocab') {
       setCurrentCardIdx(prev => (prev < filteredCards.length - 1 ? prev + 1 : 0));
     } else if (activeTab === 'synonyms') {
@@ -429,8 +359,6 @@ export default function VocabGrammarSpellingModal({
   const handlePrevItem = () => {
     if (activeTab === 'spelling') {
       setCurrentSpellingIdx(prev => Math.max(0, prev - 1));
-    } else if (activeTab === 'grammar') {
-      setCurrentGrammarIdx(prev => Math.max(0, prev - 1));
     } else if (activeTab === 'vocab') {
       setCurrentCardIdx(prev => Math.max(0, prev - 1));
     } else if (activeTab === 'synonyms') {
@@ -443,21 +371,18 @@ export default function VocabGrammarSpellingModal({
     if (activeTab === 'spelling') {
       return { items: localizedSpellingList, index: currentSpellingIdx, setIndex: setCurrentSpellingIdx };
     }
-    if (activeTab === 'grammar') {
-      return { items: localizedGrammarList, index: currentGrammarIdx, setIndex: setCurrentGrammarIdx };
-    }
     if (activeTab === 'vocab') {
       return { items: filteredCards, index: currentCardIdx, setIndex: setCurrentCardIdx };
     }
     return { items: filteredSynonymsList, index: currentSynonymIdx, setIndex: setCurrentSynonymIdx };
-  }, [activeTab, localizedSpellingList, currentSpellingIdx, localizedGrammarList, currentGrammarIdx, filteredCards, currentCardIdx, filteredSynonymsList, currentSynonymIdx]);
+  }, [activeTab, localizedSpellingList, currentSpellingIdx, filteredCards, currentCardIdx, filteredSynonymsList, currentSynonymIdx]);
 
   const totalVocabCardsCount = useMemo(() => {
     return thematicDecks.reduce((sum, d) => sum + (d.cards?.length || 0), 0);
   }, [thematicDecks]);
 
   const totalAllStudioItems = useMemo(() => {
-    return IELTS_SPELLING_TRAPS.length + IELTS_GRAMMAR_PACK.length + totalVocabCardsCount + CAMBRIDGE_SYNONYM_PAIRS.length;
+    return IELTS_SPELLING_TRAPS.length + totalVocabCardsCount + CAMBRIDGE_SYNONYM_PAIRS.length;
   }, [totalVocabCardsCount]);
 
   const allMasteredCount = useMemo(() => {
@@ -477,17 +402,6 @@ export default function VocabGrammarSpellingModal({
       description: isEn
         ? 'High-frequency distractor traps, silent letters & double consonants in Cambridge Section 1 & 4.'
         : 'Khắc phục các lỗi sai chính tả kinh điển thường làm mất điểm oan trong Listening Section 1 & 4.'
-    },
-    {
-      id: 'grammar',
-      icon: '🏛️',
-      label: isEn ? 'Grammar' : 'Ngữ pháp',
-      shortLabel: isEn ? 'Grammar' : 'Ngữ pháp',
-      kicker: isEn ? '• GRAMMAR ARCHITECTURE & SCAFFOLDING' : '• LỘ TRÌNH NGỮ PHÁP ĐIỂM TỰA',
-      title: isEn ? 'Grammar Architecture' : 'Ngữ Pháp Điểm Tựa Band 7.5+',
-      description: isEn
-        ? 'Mathematical sentence formulas and inversions to push Grammatical Range & Accuracy in Writing Task 2.'
-        : 'Công thức câu phức & đảo ngữ toán học giúp bứt phá tiêu chí GRA trong Writing Task 2.'
     },
     {
       id: 'vocab',
@@ -518,7 +432,6 @@ export default function VocabGrammarSpellingModal({
   if (!isOpen) return null;
 
   const currentSpellingItem = localizedSpellingList[currentSpellingIdx] || localizedSpellingList[0];
-  const currentGrammarItem = localizedGrammarList[currentGrammarIdx] || localizedGrammarList[0];
   const currentVocabCard = filteredCards[currentCardIdx] || filteredCards[0];
   const currentSynonymPair = filteredSynonymsList[currentSynonymIdx] || filteredSynonymsList[0];
 
@@ -550,6 +463,7 @@ export default function VocabGrammarSpellingModal({
           totalItems={totalAllStudioItems}
           streak={streak}
           activeTab={activeTab}
+          onOpenGrammarStudio={onOpenGrammarStudio}
         />
 
         {/* 2-COLUMN BODY */}
@@ -608,8 +522,8 @@ export default function VocabGrammarSpellingModal({
                 </h1>
               </div>
 
-              {/* SEGMENTED TRACK SWITCHER (Equal 4-col grid on mobile, row on tablet/desktop) */}
-              <div className="w-full sm:w-auto grid grid-cols-4 sm:flex items-center gap-1 bg-white p-1 rounded-2xl border border-[#d9e3e4] shadow-2xs shrink-0">
+              {/* SEGMENTED TRACK SWITCHER (Equal 3-col grid on mobile, row on tablet/desktop) */}
+              <div className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 bg-white p-1 rounded-2xl border border-[#d9e3e4] shadow-2xs shrink-0">
                 {tracksCatalog.map(trk => {
                   const isActive = activeTab === trk.id;
                   return (
@@ -647,24 +561,6 @@ export default function VocabGrammarSpellingModal({
                 onPrev={handlePrevItem}
                 onNext={handleNextItem}
                 isMastered={currentSpellingItem ? masteredIds.includes(currentSpellingItem.id) : false}
-                onToggleMastered={handleToggleMasteredItem}
-                onSaveToNotebook={onSaveToNotebook}
-                onRecordAttempt={handleRecordAttempt}
-              />
-            )}
-
-            {activeTab === 'grammar' && (
-              <GrammarArchitectureStage
-                isEn={isEn}
-                grammarItem={currentGrammarItem}
-                currentIndex={currentGrammarIdx}
-                totalItems={localizedGrammarList.length}
-                allItems={localizedGrammarList}
-                onSelectIndex={setCurrentGrammarIdx}
-                masteredIds={masteredIds}
-                onPrev={handlePrevItem}
-                onNext={handleNextItem}
-                isMastered={currentGrammarItem ? masteredIds.includes(currentGrammarItem.id) : false}
                 onToggleMastered={handleToggleMasteredItem}
                 onSaveToNotebook={onSaveToNotebook}
                 onRecordAttempt={handleRecordAttempt}

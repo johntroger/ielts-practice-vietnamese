@@ -177,6 +177,7 @@ export function buildProductInsights(summary, isEn = false) {
     'atlasArena',
     'drills',
     'vocabGrammar',
+    'grammarStudio',
     'pronunciation',
     'conversation',
     'musicListening',

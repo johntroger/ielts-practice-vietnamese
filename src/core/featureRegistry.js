@@ -76,6 +76,31 @@ export const FEATURE_CATEGORIES = [
 export const FEATURE_REGISTRY = [
   // --- NHÓM 1: CÁC TÍNH NĂNG MỚI NHẤT (PHASE 2026 RELEASES) ---
   {
+    id: 'feat-grammar-studio',
+    version: 'v4.1',
+    status: 'new',
+    badge: 'Mới Ra Mắt',
+    category: 'theory_vocab',
+    targetSkills: ['writing', 'speaking', 'reading'],
+    title: 'Phòng Ngữ Pháp Chuyên Sâu (/grammar)',
+    shortDesc: 'Phòng luyện ngữ pháp IELTS độc lập tại URL /grammar — tách riêng khỏi Vocab Studio để phát triển chuyên sâu với bộ lọc dải điểm Band 5.5–8.0+, hệ thống 20 bài Collins Grammar for IELTS, công thức kiến trúc câu và bài tập chuyển câu nâng Band GRA.',
+    icon: 'BookOpen',
+    shortcut: null,
+    updatedAt: '2026-12-22',
+    highlights: [
+      'Đường dẫn độc lập (/grammar): Hỗ trợ deep-linking trực tiếp tới từng chủ điểm ngữ pháp (/grammar?rule=...) và tự động chuyển hướng các liên kết cũ (/vocab-studio?tab=grammar).',
+      'Bộ lọc chuyên sâu theo Band & Giáo trình: Lọc nhanh theo dải điểm (Band 5.5–6.0, 6.0–6.5, 7.0+) và tách biệt nhóm Core Band GRA với bộ 20 chuyên đề Collins Grammar for IELTS.',
+      '2 Giai đoạn Thực chiến: Giai đoạn 1 (Công thức kiến trúc & so sánh câu Band 6.0 vs 8.0+) và Giai đoạn 2 (Bài tập chuyển câu & phản biện của giám khảo).',
+      'Đồng bộ tiến trình & Sổ tay: Đánh dấu chuyên đề đã thuần thục, lưu quy tắc vào Sổ Tay Từ Vựng và chuyển nhanh sang Phòng Từ Vựng (/vocab-studio) chỉ với 1 chạm.'
+    ],
+    usageGuide: 'Mở menu "Công cụ" trên thanh điều hướng và chọn "Phòng Ngữ Pháp Chuyên Sâu (/grammar)" hoặc truy cập trực tiếp /grammar.',
+    quickAction: {
+      type: 'open_modal',
+      target: 'grammarStudio',
+      label: 'Mở Phòng Ngữ Pháp (/grammar)'
+    }
+  },
+  {
     id: 'feat-dictation-studio',
     version: 'v4.0',
     status: 'new',

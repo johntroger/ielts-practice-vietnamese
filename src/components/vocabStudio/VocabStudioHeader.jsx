@@ -9,7 +9,8 @@ import {
   Flame,
   CheckCircle2,
   Share2,
-  Check
+  Check,
+  ArrowUpRight
 } from 'lucide-react';
 
 export default function VocabStudioHeader({
@@ -25,7 +26,8 @@ export default function VocabStudioHeader({
   masteredCount = 0,
   totalItems = 0,
   streak = 0,
-  activeTab = 'spelling'
+  activeTab = 'spelling',
+  onOpenGrammarStudio
 }) {
   const percentage = totalItems > 0 ? Math.round((masteredCount / totalItems) * 100) : 0;
   const [isCopiedUrl, setIsCopiedUrl] = useState(false);
@@ -81,7 +83,7 @@ export default function VocabStudioHeader({
               </span>
             </div>
             <p className="text-[11px] text-slate-500 hidden md:block truncate">
-              {isEn ? 'Spelling Traps, Grammar Scaffolding & Active Recall' : 'Bẫy chính tả, Ngữ pháp điểm tựa & Phản xạ từ vựng'}
+              {isEn ? 'Spelling Traps, Thematic Vocabulary & Paraphrase Recall' : 'Bẫy chính tả, Từ vựng chủ đề & Phản xạ Paraphrase'}
             </p>
           </div>
         </div>
@@ -107,6 +109,19 @@ export default function VocabStudioHeader({
             {percentage}%
           </span>
         </div>
+
+        {/* Dedicated Grammar Studio Shortcut (/grammar) */}
+        {onOpenGrammarStudio && (
+          <button
+            type="button"
+            onClick={onOpenGrammarStudio}
+            className="hidden sm:flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#e6f5f3] text-[#004646] font-bold text-xs border border-[#d9e3e4] hover:border-[#27c4b5] transition-all cursor-pointer shadow-2xs"
+            title={isEn ? 'Open dedicated Grammar Studio (/grammar)' : 'Mở Phòng Ngữ Pháp chuyên sâu (/grammar)'}
+          >
+            <span>🏛️ {isEn ? 'Grammar' : 'Ngữ pháp'}</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#27c4b5]" />
+          </button>
+        )}
 
         {/* Cloud Sync - Hidden on small mobile to save space, synced automatically */}
         <button

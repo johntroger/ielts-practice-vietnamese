@@ -35,7 +35,8 @@ function useRouteListener(checkRoute, onEnter, onExit, deps = []) {
  * - Vocab Vault (/vocab-vault, /so-tay-tu-vung)
  * - About Page (/about, /gioi-thieu)
  * - Micro-Drills (/micro-drills, /drills, /luyen-phan-xa)
- * - Vocab/Grammar/Spelling Studio (/vocab-studio, /grammar-studio, /spelling-studio)
+ * - Vocab & Spelling Studio (/vocab-studio, /spelling-studio, /thematic-vocab)
+ * - Grammar Architecture Studio (/grammar, /grammar-studio, /cambridge-grammar, /ngu-phap)
  * - Pronunciation Studio (/pronunciation, /luyen-phat-am)
  * - Conversation & Shadowing Studio (/conversation, /shadowing, /luyen-hoi-thoai)
  * - Music & Lyrics Dictation Studio (/music-listening, /music-dictation, /luyen-nghe-nhac)
@@ -450,15 +451,14 @@ export function useUrlDeepLinking({
     }
   }, [modals.drills]);
 
-  // 5. Vocab, Grammar & Spelling Studio (/vocab-studio & /grammar-studio)
+  // 5. Vocab & Spelling Studio (/vocab-studio, /spelling-studio, /thematic-vocab)
   const extractVocabStudioParams = () => {
     const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
     const search = new URLSearchParams(window.location.search);
     let tab = search.get('tab');
+    if (tab === 'grammar') tab = null;
     if (!tab) {
-      if (pathname.includes('/grammar-studio') || pathname.endsWith('/grammar') || pathname.includes('/cambridge-grammar')) {
-        tab = 'grammar';
-      } else if (pathname.includes('/spelling-studio') || pathname.endsWith('/spelling')) {
+      if (pathname.includes('/spelling-studio') || pathname.endsWith('/spelling')) {
         tab = 'spelling';
       } else if (pathname.includes('/thematic-vocab') || pathname.endsWith('/vocab')) {
         tab = 'vocab';
@@ -474,25 +474,25 @@ export function useUrlDeepLinking({
       const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
       const hash = window.location.hash.toLowerCase();
       const search = new URLSearchParams(window.location.search);
+      // Legacy /vocab-studio?tab=grammar is handled by dedicated /grammar studio
+      if (search.get('tab') === 'grammar') return false;
       const isPathMatch =
         pathname === '/vocab-studio' || pathname.endsWith('/vocab-studio') || pathname.startsWith('/vocab-studio/') ||
-        pathname === '/grammar-studio' || pathname.endsWith('/grammar-studio') || pathname.startsWith('/grammar-studio/') ||
         pathname === '/spelling-studio' || pathname.endsWith('/spelling-studio') ||
         pathname === '/studio' || pathname.endsWith('/studio') ||
-        pathname === '/thematic-vocab' || pathname.endsWith('/thematic-vocab') ||
-        pathname === '/cambridge-grammar' || pathname.endsWith('/cambridge-grammar');
+        pathname === '/thematic-vocab' || pathname.endsWith('/thematic-vocab');
       const isHashMatch =
-        hash === '#vocab-studio' || hash === '#grammar-studio' || hash === '#spelling-studio' ||
-        hash === '#studio' || hash.startsWith('#vocab-studio') || hash.startsWith('#grammar-studio');
+        hash === '#vocab-studio' || hash === '#spelling-studio' ||
+        hash === '#studio' || hash.startsWith('#vocab-studio');
       const modal = search.get('modal');
       const mode = search.get('mode');
       const view = search.get('view');
       const page = search.get('page');
       const isSearchMatch =
-        ['vocab-studio', 'vocabGrammar', 'vocab', 'grammar', 'grammar-studio'].includes(modal) ||
-        ['vocab-studio', 'vocab', 'grammar', 'grammar-studio'].includes(mode) ||
-        ['vocab-studio', 'grammar-studio'].includes(view) ||
-        ['vocab-studio', 'grammar-studio'].includes(page);
+        ['vocab-studio', 'vocabGrammar', 'vocab'].includes(modal) ||
+        ['vocab-studio', 'vocab'].includes(mode) ||
+        ['vocab-studio'].includes(view) ||
+        ['vocab-studio'].includes(page);
       return isPathMatch || isHashMatch || isSearchMatch;
     },
     () => {
@@ -501,7 +501,7 @@ export function useUrlDeepLinking({
       trackModalView(
         'vocabGrammar',
         tab && tab !== 'spelling' ? `/vocab-studio?tab=${tab}` : '/vocab-studio',
-        tab === 'grammar' ? 'Cambridge Grammar Architecture Studio | IELTS Studio' : 'Vocab, Grammar & Spelling Studio | IELTS Studio'
+        'Vocab & Spelling Studio | IELTS Studio'
       );
     },
     () => closeModal('vocabGrammar'),
@@ -513,25 +513,24 @@ export function useUrlDeepLinking({
     const isVocabOpen = Boolean(modals.vocabGrammar);
     const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
     const hash = window.location.hash.toLowerCase();
+    const search = new URLSearchParams(window.location.search);
     const isCurrentlyOnVocabStudioUrl =
-      pathname === '/vocab-studio' || pathname.endsWith('/vocab-studio') || pathname.startsWith('/vocab-studio/') ||
-      pathname === '/grammar-studio' || pathname.endsWith('/grammar-studio') || pathname.startsWith('/grammar-studio/') ||
-      pathname === '/spelling-studio' || pathname.endsWith('/spelling-studio') ||
-      pathname === '/studio' || pathname.endsWith('/studio') ||
-      pathname === '/thematic-vocab' || pathname.endsWith('/thematic-vocab') ||
-      pathname === '/cambridge-grammar' || pathname.endsWith('/cambridge-grammar') ||
-      hash === '#vocab-studio' || hash === '#grammar-studio' || hash === '#spelling-studio' ||
-      hash === '#studio' || hash.startsWith('#vocab-studio') || hash.startsWith('#grammar-studio');
+      (
+        pathname === '/vocab-studio' || pathname.endsWith('/vocab-studio') || pathname.startsWith('/vocab-studio/') ||
+        pathname === '/spelling-studio' || pathname.endsWith('/spelling-studio') ||
+        pathname === '/studio' || pathname.endsWith('/studio') ||
+        pathname === '/thematic-vocab' || pathname.endsWith('/thematic-vocab') ||
+        hash === '#vocab-studio' || hash === '#spelling-studio' ||
+        hash === '#studio' || hash.startsWith('#vocab-studio')
+      ) && search.get('tab') !== 'grammar';
 
     if (isVocabOpen && !isCurrentlyOnVocabStudioUrl) {
       const payloadTab = typeof modals.vocabGrammar === 'object' && modals.vocabGrammar !== null ? modals.vocabGrammar.tab : null;
       let targetUrl = '/vocab-studio';
-      if (payloadTab && payloadTab !== 'spelling') {
+      if (payloadTab && payloadTab !== 'spelling' && payloadTab !== 'grammar') {
         targetUrl = `/vocab-studio?tab=${payloadTab}`;
       }
-      const vocabTitle = payloadTab === 'grammar'
-        ? 'Cambridge Grammar Architecture Studio | IELTS Studio'
-        : 'Vocab, Grammar & Spelling Studio | IELTS Studio';
+      const vocabTitle = 'Vocab & Spelling Studio | IELTS Studio';
       setDocumentTitle(vocabTitle);
       try {
         window.history.pushState({ modal: 'vocabGrammar' }, '', targetUrl);
@@ -542,7 +541,7 @@ export function useUrlDeepLinking({
     } else if (!isVocabOpen && isCurrentlyOnVocabStudioUrl) {
       restoreSkillTitle();
       try {
-        if (hash.startsWith('#vocab-studio') || hash.startsWith('#grammar-studio') || hash === '#studio') {
+        if (hash.startsWith('#vocab-studio') || hash === '#studio') {
           window.history.pushState(null, '', window.location.pathname + window.location.search);
         } else {
           window.history.pushState(null, '', '/');
@@ -552,6 +551,106 @@ export function useUrlDeepLinking({
       }
     }
   }, [modals.vocabGrammar]);
+
+  // 5b. Dedicated Grammar Architecture Studio (/grammar, /grammar-studio, /cambridge-grammar, /ngu-phap)
+  const extractGrammarStudioParams = () => {
+    const search = new URLSearchParams(window.location.search);
+    const rule = search.get('rule') || search.get('id') || undefined;
+    const band = search.get('band') || undefined;
+    const source = search.get('source') || undefined;
+    return (rule || band || source) ? { rule, band, source } : true;
+  };
+
+  const isGrammarStudioRoute = () => {
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const hash = window.location.hash.toLowerCase();
+    const search = new URLSearchParams(window.location.search);
+    const isPathMatch =
+      pathname === '/grammar' || pathname.endsWith('/grammar') || pathname.startsWith('/grammar/') ||
+      pathname === '/grammar-studio' || pathname.endsWith('/grammar-studio') || pathname.startsWith('/grammar-studio/') ||
+      pathname === '/cambridge-grammar' || pathname.endsWith('/cambridge-grammar') ||
+      pathname === '/ngu-phap' || pathname.endsWith('/ngu-phap') ||
+      ((pathname === '/vocab-studio' || pathname.endsWith('/vocab-studio')) && search.get('tab') === 'grammar');
+    const isHashMatch =
+      hash === '#grammar' || hash === '#grammar-studio' || hash === '#ngu-phap' ||
+      hash.startsWith('#grammar?') || hash.startsWith('#grammar-studio');
+    const modal = search.get('modal');
+    const mode = search.get('mode');
+    const view = search.get('view');
+    const page = search.get('page');
+    const isSearchMatch =
+      ['grammar', 'grammarStudio', 'grammar-studio'].includes(modal) ||
+      ['grammar', 'grammar-studio'].includes(mode) ||
+      ['grammar', 'grammar-studio'].includes(view) ||
+      ['grammar', 'grammar-studio'].includes(page);
+    return isPathMatch || isHashMatch || isSearchMatch;
+  };
+
+  useRouteListener(
+    isGrammarStudioRoute,
+    () => {
+      const params = extractGrammarStudioParams();
+      openModal('grammarStudio', params);
+      const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+      const search = new URLSearchParams(window.location.search);
+      // Normalize legacy /vocab-studio?tab=grammar to canonical /grammar
+      if ((pathname === '/vocab-studio' || pathname.endsWith('/vocab-studio')) && search.get('tab') === 'grammar') {
+        try {
+          window.history.replaceState({ modal: 'grammarStudio' }, '', '/grammar');
+        } catch (e) {}
+      }
+      trackModalView(
+        'grammarStudio',
+        params && typeof params === 'object' && params.rule ? `/grammar?rule=${encodeURIComponent(params.rule)}` : '/grammar',
+        'IELTS Grammar Architecture Studio | IELTS Studio'
+      );
+    },
+    () => closeModal('grammarStudio'),
+    [openModal, closeModal]
+  );
+
+  const grammarMountedRef = useRef(false);
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!grammarMountedRef.current) {
+      grammarMountedRef.current = true;
+      return;
+    }
+    const isGrammarOpen = Boolean(modals.grammarStudio);
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+    const hash = window.location.hash.toLowerCase();
+    const isCurrentlyOnGrammarUrl =
+      pathname === '/grammar' || pathname.endsWith('/grammar') || pathname.startsWith('/grammar/') ||
+      pathname === '/grammar-studio' || pathname.endsWith('/grammar-studio') || pathname.startsWith('/grammar-studio/') ||
+      pathname === '/cambridge-grammar' || pathname.endsWith('/cambridge-grammar') ||
+      pathname === '/ngu-phap' || pathname.endsWith('/ngu-phap') ||
+      hash === '#grammar' || hash === '#grammar-studio' || hash === '#ngu-phap' ||
+      hash.startsWith('#grammar?') || hash.startsWith('#grammar-studio');
+
+    if (isGrammarOpen && !isCurrentlyOnGrammarUrl) {
+      const payload = typeof modals.grammarStudio === 'object' && modals.grammarStudio !== null ? modals.grammarStudio : null;
+      const targetUrl = payload?.rule ? `/grammar?rule=${encodeURIComponent(payload.rule)}` : '/grammar';
+      const grammarTitle = 'IELTS Grammar Architecture Studio | IELTS Studio';
+      setDocumentTitle(grammarTitle);
+      try {
+        window.history.pushState({ modal: 'grammarStudio' }, '', targetUrl);
+      } catch (e) {
+        window.location.hash = 'grammar';
+      }
+      trackModalView('grammarStudio', targetUrl, grammarTitle);
+    } else if (!isGrammarOpen && isCurrentlyOnGrammarUrl) {
+      restoreSkillTitle();
+      try {
+        if (hash.startsWith('#grammar') || hash === '#ngu-phap') {
+          window.history.pushState(null, '', window.location.pathname + window.location.search);
+        } else {
+          window.history.pushState(null, '', '/');
+        }
+      } catch (e) {
+        window.history.replaceState(null, '', '/');
+      }
+    }
+  }, [modals.grammarStudio]);
 
   // 6. Pronunciation Studio (/pronunciation & /luyen-phat-am)
   const extractPronunciationParams = () => {

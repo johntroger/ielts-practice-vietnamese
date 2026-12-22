@@ -12,6 +12,7 @@ let state = {
   auth: false,
   drills: false,
   vocabGrammar: false,
+  grammarStudio: false,
   weeklyReport: false,
   feedback: false,
   generator: false,

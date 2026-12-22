@@ -25,6 +25,7 @@ const HistoryModal = React.lazy(() => import('../HistoryModal'));
 const TheoryHandbookModal = React.lazy(() => import('../TheoryHandbookModal'));
 const MicroDrillsModal = React.lazy(() => import('../MicroDrillsModal'));
 const VocabGrammarSpellingModal = React.lazy(() => import('../VocabGrammarSpellingModal'));
+const GrammarStudioModal = React.lazy(() => import('../GrammarStudioModal'));
 const DailyErrorPrescriptionModal = React.lazy(() => import('../DailyErrorPrescriptionModal'));
 const GrowthAnalyticsModal = React.lazy(() => import('../GrowthAnalyticsModal'));
 const WeeklyReportModal = React.lazy(() => import('../WeeklyReportModal'));
@@ -226,9 +227,9 @@ function AppModalHost({
       {/* CLUSTER 2: LEARNING & PRACTICE CLUSTER                    */}
       {/* ========================================================= */}
 
-      {/* 2.1 Vocab, Grammar & Spelling (GRA & LR Practice) */}
+      {/* 2.1 Vocab & Spelling Studio (/vocab-studio) */}
       {Boolean(modals.vocabGrammar) && (
-        <WorkspaceErrorBoundary skillName="IELTS Vocab, Grammar & Spelling">
+        <WorkspaceErrorBoundary skillName="IELTS Vocab & Spelling Studio">
           <VocabGrammarSpellingModal
             isOpen={Boolean(modals.vocabGrammar)}
             initialOptions={typeof modals.vocabGrammar === 'object' && modals.vocabGrammar !== null ? modals.vocabGrammar : null}
@@ -243,10 +244,37 @@ function AppModalHost({
             masteredIds={resolvedMasteredIds}
             onToggleMastered={resolvedToggleMastered}
             onOpenAuth={() => openModal('auth')}
+            onOpenGrammarStudio={() => {
+              closeModal('vocabGrammar');
+              openModal('grammarStudio');
+            }}
             onOpenVocabNotebook={() => openModal('notebook', { openAdd: true })}
             onOpenConversation={() => {
               closeModal('pronunciation');
               openModal('conversation');
+            }}
+          />
+        </WorkspaceErrorBoundary>
+      )}
+
+      {/* 2.1.a Dedicated Grammar Architecture Studio (/grammar) */}
+      {Boolean(modals.grammarStudio) && (
+        <WorkspaceErrorBoundary skillName="IELTS Grammar Architecture Studio">
+          <GrammarStudioModal
+            isOpen={Boolean(modals.grammarStudio)}
+            initialOptions={typeof modals.grammarStudio === 'object' && modals.grammarStudio !== null ? modals.grammarStudio : null}
+            onClose={() => closeModal('grammarStudio')}
+            onSaveToNotebook={(v) => {
+              if (!addVocabUnique(vocabList, v, setVocabList)) return;
+              if (onSaveUserVocab) onSaveUserVocab(v);
+            }}
+            currentUser={currentUser}
+            masteredIds={resolvedMasteredIds}
+            onToggleMastered={resolvedToggleMastered}
+            onOpenAuth={() => openModal('auth')}
+            onOpenVocabStudio={() => {
+              closeModal('grammarStudio');
+              openModal('vocabGrammar');
             }}
           />
         </WorkspaceErrorBoundary>

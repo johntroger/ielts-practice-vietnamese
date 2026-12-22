@@ -43,6 +43,7 @@ import {
   MessageSquare,
   Music,
   PenLine,
+  Landmark,
   Film,
   Coffee
 } from 'lucide-react';
@@ -97,6 +98,7 @@ function Navbar({
   const doOpenOnboarding = onOpenOnboarding || (() => openModal('onboarding'));
   const doOpenDiagnostic = onOpenDiagnostic || (() => openModal('diagnostic'));
   const doOpenVocabGrammar = onOpenVocabGrammar || (() => openModal('vocabGrammar'));
+  const doOpenGrammarStudio = () => openModal('grammarStudio');
   const doOpenPronunciation = onOpenPronunciation || (() => openModal('pronunciation'));
   const doOpenConversation = onOpenConversation || (() => openModal('conversation'));
   const doOpenMusicListening = onOpenMusicListening || (() => openModal('musicListening'));
@@ -954,8 +956,25 @@ function Navbar({
                         <SpellCheck2 className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="font-bold">{isEn ? 'Vocab, Grammar & Spelling' : 'Vocab, Grammar & Chính Tả'}</div>
-                        <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Academic vocabulary & grammar flashcards' : 'Flashcards trau dồi từ vựng học thuật'}</div>
+                        <div className="font-bold">{isEn ? 'Vocab & Spelling Studio' : 'Phòng Từ Vựng & Chính Tả'}</div>
+                        <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Spelling traps, thematic vocab & paraphrase (/vocab-studio)' : 'Bẫy chính tả, từ vựng chủ đề & paraphrase (/vocab-studio)'}</div>
+                      </div>
+                    </button>
+                    <button
+                      onClick={() => { doOpenGrammarStudio(); setIsToolsMenuOpen(false); }}
+                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-teal-50/70 text-left text-xs font-semibold text-slate-700 hover:text-teal-900 transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center space-x-2.5">
+                        <div className="p-1.5 rounded-lg bg-teal-100 text-teal-800">
+                          <Landmark className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div className="font-bold flex items-center space-x-1.5">
+                            <span>{isEn ? 'Grammar Studio' : 'Phòng Ngữ Pháp Chuyên Sâu'}</span>
+                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-teal-100 text-teal-800">/grammar</span>
+                          </div>
+                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Band 5.5–8.0+ GRA formulas & Collins 20 Units (/grammar)' : 'Công thức câu phức GRA & 20 bài Collins Grammar (/grammar)'}</div>
+                        </div>
                       </div>
                     </button>
                     <button
@@ -1702,15 +1721,28 @@ function Navbar({
                     )}
                   </button>
 
-                  {/* Vocab, Grammar & Spelling */}
+                  {/* Vocab & Spelling Studio (/vocab-studio) */}
                   <button
                     onClick={() => { doOpenVocabGrammar(); setIsMobileDrawerOpen(false); }}
                     className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 border border-slate-100 min-h-[44px] cursor-pointer"
                   >
-                    <div className="flex items-center space-x-2.5">
-                      <SpellCheck2 className="w-4 h-4 text-emerald-600" />
-                      <span>{isEn ? 'Vocab, Grammar & Spelling' : 'Vocab, Grammar & Chính Tả'}</span>
+                    <div className="flex items-center space-x-2.5 min-w-0">
+                      <SpellCheck2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span className="truncate whitespace-nowrap">{isEn ? 'Vocab & Spelling Studio' : 'Phòng Từ Vựng & Chính Tả'}</span>
                     </div>
+                    <span className="text-[10px] text-emerald-700 font-extrabold bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-full shrink-0">/vocab-studio</span>
+                  </button>
+
+                  {/* Grammar Architecture Studio (/grammar) */}
+                  <button
+                    onClick={() => { doOpenGrammarStudio(); setIsMobileDrawerOpen(false); }}
+                    className="w-full flex items-center justify-between p-2.5 rounded-xl bg-teal-50/70 hover:bg-teal-100 text-left text-xs font-bold text-teal-900 border border-teal-200/70 min-h-[44px] cursor-pointer"
+                  >
+                    <div className="flex items-center space-x-2.5 min-w-0">
+                      <Landmark className="w-4 h-4 text-teal-700 shrink-0" />
+                      <span className="truncate whitespace-nowrap">{isEn ? 'Grammar Studio' : 'Phòng Ngữ Pháp Chuyên Sâu'}</span>
+                    </div>
+                    <span className="text-[10px] text-teal-800 font-extrabold bg-white border border-teal-200 px-1.5 py-0.5 rounded-full shrink-0">/grammar</span>
                   </button>
 
                   {/* Pronunciation & Intonation Studio (/pronunciation) */}
