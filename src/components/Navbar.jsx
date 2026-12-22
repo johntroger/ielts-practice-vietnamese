@@ -913,184 +913,191 @@ function Navbar({
                 </button>
 
                 {isToolsMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-72 max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-1">
-                    <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      {isEn ? 'Support Tools' : 'Bộ Công Cụ Bổ Trợ'}
+                  <div className="absolute right-0 mt-2 w-[min(860px,calc(100vw-24px))] max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      {/* Column 1: Vocabulary, Mistakes & Grammar */}
+                      <div className="space-y-1">
+                        <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                          {isEn ? 'Vocab & Grammar' : 'Từ Vựng & Ngữ Pháp'}
+                        </div>
+                        <button
+                          onClick={() => { doOpenNotebook(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700 shrink-0">
+                            <Bookmark className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="font-bold truncate">{isEn ? 'Vocabulary Notebook' : 'Sổ Tay Từ Vựng'}</div>
+                            <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'Save C1-C2 vocabulary & collocations' : 'Lưu từ vựng C1-C2 & Collocations'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenMistakeLog(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                        >
+                          <div className="flex items-center space-x-2.5 min-w-0">
+                            <div className="p-1.5 rounded-lg bg-rose-100 text-rose-700 shrink-0">
+                              <ShieldAlert className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="font-bold truncate">{isEn ? 'Common Mistake Log' : 'Sổ Tay Lỗi Sai'}</div>
+                              <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'Grammar traps & expression errors' : 'Bẫy ngữ pháp & lỗi diễn đạt'}</div>
+                            </div>
+                          </div>
+                          {mistakesCount > 0 && (
+                            <span className="text-[10px] bg-rose-100 text-rose-700 font-black px-1.5 py-0.5 rounded-full shrink-0 ml-1">
+                              {mistakesCount}
+                            </span>
+                          )}
+                        </button>
+                        <button
+                          onClick={() => { doOpenVocabGrammar(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-emerald-100 text-emerald-700 shrink-0">
+                            <SpellCheck2 className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <div className="font-bold truncate">{isEn ? 'Vocab & Spelling Studio' : 'Từ Vựng & Chính Tả'}</div>
+                            <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'Spelling traps, thematic vocab & paraphrase' : 'Bẫy chính tả, từ vựng & paraphrase'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenGrammarStudio(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-teal-50/70 text-left text-xs font-semibold text-slate-700 hover:text-teal-900 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-teal-100 text-teal-800 shrink-0">
+                            <Landmark className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-bold flex items-center space-x-1.5">
+                              <span className="truncate">{isEn ? 'Grammar Studio' : 'Ngữ Pháp Chuyên Sâu'}</span>
+                              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-teal-100 text-teal-800 shrink-0">/grammar</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'GRA formulas & Collins 20 Units' : 'Công thức GRA & 20 bài Collins'}</div>
+                          </div>
+                        </button>
+                      </div>
+
+                      {/* Column 2: Audio & Speaking Studios */}
+                      <div className="space-y-1 md:border-l md:border-slate-100 md:pl-3">
+                        <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                          {isEn ? 'Audio & Speaking' : 'Nghe & Nói'}
+                        </div>
+                        <button
+                          onClick={() => { doOpenPronunciation(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-indigo-50/70 text-left text-xs font-semibold text-slate-700 hover:text-indigo-900 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-indigo-100 text-indigo-700 shrink-0">
+                            <Mic className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-bold flex items-center space-x-1.5">
+                              <span className="truncate">{isEn ? 'Pronunciation Studio' : 'Phát Âm & Ngữ Điệu'}</span>
+                              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-indigo-100 text-indigo-700 shrink-0">+XP</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'Words, linked phrases & sentences' : 'Từ đơn, nối âm & cả câu'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenConversation(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-cyan-50/70 text-left text-xs font-semibold text-slate-700 hover:text-cyan-900 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-cyan-100 text-cyan-700 shrink-0">
+                            <MessageSquare className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-bold flex items-center space-x-1.5">
+                              <span className="truncate">{isEn ? 'Conversation Studio' : 'Hội Thoại Đối Đáp'}</span>
+                              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-cyan-100 text-cyan-700 shrink-0">NEW</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'Turn-gated roleplay & AI check' : 'Hội thoại thay phiên & chấm phát âm'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenMusicListening(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-rose-50/70 text-left text-xs font-semibold text-slate-700 hover:text-rose-900 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-rose-100 text-rose-700 shrink-0">
+                            <Music className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-bold flex items-center space-x-1.5">
+                              <span className="truncate">{isEn ? 'Music & Lyrics Dictation' : 'Nghe Nhạc & Chép Lời'}</span>
+                              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-rose-100 text-rose-700 shrink-0">R2</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? '6 genres, full song & gap-fill' : '6 thể loại, chép nguyên bài & điền từ'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenSpeechOratory(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-amber-50/70 text-left text-xs font-semibold text-slate-700 hover:text-amber-900 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700 shrink-0">
+                            <Mic className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-bold flex items-center space-x-1.5">
+                              <span className="truncate">{isEn ? 'Speech Teleprompter' : 'Diễn Thuyết YouTube'}</span>
+                              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-amber-100 text-amber-700 shrink-0">NEW</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'Transcript teleprompter with pauses & pitch' : 'Teleprompter ngắt nghỉ & ngữ điệu'}</div>
+                          </div>
+                        </button>
+                      </div>
+
+                      {/* Column 3: Review Studios & Display */}
+                      <div className="space-y-1 md:border-l md:border-slate-100 md:pl-3 flex flex-col">
+                        <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                          {isEn ? 'Review & Display' : 'Review & Hiển Thị'}
+                        </div>
+                        <button
+                          onClick={() => { doOpenBookReview(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-violet-50/70 text-left text-xs font-semibold text-slate-700 hover:text-violet-900 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-violet-100 text-violet-700 shrink-0">
+                            <BookOpen className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-bold flex items-center space-x-1.5">
+                              <span className="truncate">{isEn ? 'Book Review Studio' : 'Tóm Tắt Sách AI'}</span>
+                              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-violet-100 text-violet-700 shrink-0">NEW</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'Iconic books, synced AI audio & quiz' : 'Sách kinh điển, audio AI & trắc nghiệm'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenMovieReview(); setIsToolsMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-rose-50/70 text-left text-xs font-semibold text-slate-700 hover:text-rose-900 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-rose-100 text-rose-700 shrink-0">
+                            <Film className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-bold flex items-center space-x-1.5">
+                              <span className="truncate">{isEn ? 'Movie Review Studio' : 'Review Phim Quốc Tế'}</span>
+                              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-rose-100 text-rose-700 shrink-0">NEW</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'Oscar, Cannes, Venice & Berlinale films' : 'Phim Oscar, Cannes, Venice & Berlin'}</div>
+                          </div>
+                        </button>
+                        <div className="mt-auto pt-2 border-t border-slate-100">
+                          <button
+                            onClick={() => { doOpenCDIDisplay(); setIsToolsMenuOpen(false); }}
+                            className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-blue-50 text-left text-xs font-semibold text-blue-900 transition-colors cursor-pointer"
+                          >
+                            <div className="p-1.5 rounded-lg bg-blue-100 text-blue-700 shrink-0">
+                              <SlidersHorizontal className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <div className="font-bold truncate">{isEn ? 'CDI Display Accessibility' : 'Trợ Năng Hiển Thị CDI'}</div>
+                              <div className="text-[10px] text-slate-400 font-normal leading-snug">{isEn ? 'IDP/BC font size & high contrast' : 'Cỡ chữ & tương phản IDP/BC'}</div>
+                            </div>
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                    <button
-                      onClick={() => { doOpenNotebook(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                    >
-                      <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700">
-                        <Bookmark className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold">{isEn ? 'Vocabulary Notebook' : 'Sổ Tay Từ Vựng'}</div>
-                        <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Save C1-C2 vocabulary & collocations' : 'Lưu từ vựng C1-C2 & Collocations'}</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenMistakeLog(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center space-x-2.5">
-                        <div className="p-1.5 rounded-lg bg-rose-100 text-rose-700">
-                          <ShieldAlert className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="font-bold">{isEn ? 'Common Mistake Log' : 'Sổ Tay Lỗi Sai Thường Gặp'}</div>
-                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Grammar traps & expression errors' : 'Bẫy ngữ pháp & lỗi diễn đạt'}</div>
-                        </div>
-                      </div>
-                      {mistakesCount > 0 && (
-                        <span className="text-[10px] bg-rose-100 text-rose-700 font-black px-1.5 py-0.5 rounded-full">
-                          {mistakesCount}
-                        </span>
-                      )}
-                    </button>
-                    <button
-                      onClick={() => { doOpenVocabGrammar(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                    >
-                      <div className="p-1.5 rounded-lg bg-emerald-100 text-emerald-700">
-                        <SpellCheck2 className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold">{isEn ? 'Vocab & Spelling Studio' : 'Phòng Từ Vựng & Chính Tả'}</div>
-                        <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Spelling traps, thematic vocab & paraphrase (/vocab-studio)' : 'Bẫy chính tả, từ vựng chủ đề & paraphrase (/vocab-studio)'}</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenGrammarStudio(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-teal-50/70 text-left text-xs font-semibold text-slate-700 hover:text-teal-900 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center space-x-2.5">
-                        <div className="p-1.5 rounded-lg bg-teal-100 text-teal-800">
-                          <Landmark className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="font-bold flex items-center space-x-1.5">
-                            <span>{isEn ? 'Grammar Studio' : 'Phòng Ngữ Pháp Chuyên Sâu'}</span>
-                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-teal-100 text-teal-800">/grammar</span>
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Band 5.5–8.0+ GRA formulas & Collins 20 Units (/grammar)' : 'Công thức câu phức GRA & 20 bài Collins Grammar (/grammar)'}</div>
-                        </div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenPronunciation(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-indigo-50/70 text-left text-xs font-semibold text-slate-700 hover:text-indigo-900 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center space-x-2.5">
-                        <div className="p-1.5 rounded-lg bg-indigo-100 text-indigo-700">
-                          <Mic className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="font-bold flex items-center space-x-1.5">
-                            <span>{isEn ? 'Pronunciation Studio' : 'Luyện Phát Âm & Ngữ Điệu'}</span>
-                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-indigo-100 text-indigo-700">+XP</span>
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Words, linked phrases & full sentences (/pronunciation)' : 'Phát âm từ đơn, cụm từ nối âm & cả câu (/pronunciation)'}</div>
-                        </div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenConversation(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-cyan-50/70 text-left text-xs font-semibold text-slate-700 hover:text-cyan-900 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center space-x-2.5">
-                        <div className="p-1.5 rounded-lg bg-cyan-100 text-cyan-700">
-                          <MessageSquare className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="font-bold flex items-center space-x-1.5">
-                            <span>{isEn ? 'Conversation Studio' : 'Luyện Hội Thoại Đối Đáp'}</span>
-                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-cyan-100 text-cyan-700">NEW</span>
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Turn-gated roleplay & pronunciation check (/conversation)' : 'Hội thoại thay phiên & chấm phát âm qua câu (/conversation)'}</div>
-                        </div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenMusicListening(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-rose-50/70 text-left text-xs font-semibold text-slate-700 hover:text-rose-900 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center space-x-2.5">
-                        <div className="p-1.5 rounded-lg bg-rose-100 text-rose-700">
-                          <Music className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="font-bold flex items-center space-x-1.5">
-                            <span>{isEn ? 'Music & Lyrics Dictation' : 'Luyện Nghe Nhạc & Chép Lời'}</span>
-                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-rose-100 text-rose-700">R2</span>
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? '6 genres, full song, sentence & word gap-fill (/music-listening)' : '6 thể loại, chép nguyên bài, điền câu & từ (/music-listening)'}</div>
-                        </div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenSpeechOratory(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-amber-50/70 text-left text-xs font-semibold text-slate-700 hover:text-amber-900 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center space-x-2.5">
-                        <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700">
-                          <Mic className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="font-bold flex items-center space-x-1.5">
-                            <span>{isEn ? 'Speech & Oratory Teleprompter' : 'Luyện Diễn Thuyết YouTube'}</span>
-                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-amber-100 text-amber-700">NEW</span>
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Full-transcript teleprompter with pauses & pitch (/speech)' : 'Teleprompter ngắt nghỉ, lên xuống giọng theo YouTube (/speech)'}</div>
-                        </div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenBookReview(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-violet-50/70 text-left text-xs font-semibold text-slate-700 hover:text-violet-900 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center space-x-2.5">
-                        <div className="p-1.5 rounded-lg bg-violet-100 text-violet-700">
-                          <BookOpen className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="font-bold flex items-center space-x-1.5">
-                            <span>{isEn ? 'Book Review Studio' : 'Tóm Tắt Sách & Giọng Đọc AI'}</span>
-                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-violet-100 text-violet-700">NEW</span>
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? '12-min iconic books, synced AI audio, MCQ & essay (/book-review)' : 'Sách kinh điển, chữ chạy theo giọng AI, trắc nghiệm & tự luận (/book-review)'}</div>
-                        </div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenMovieReview(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-rose-50/70 text-left text-xs font-semibold text-slate-700 hover:text-rose-900 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center space-x-2.5">
-                        <div className="p-1.5 rounded-lg bg-rose-100 text-rose-700">
-                          <Film className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <div className="font-bold flex items-center space-x-1.5">
-                            <span>{isEn ? 'Movie Review Studio' : 'Review Phim Đạt Giải Quốc Tế'}</span>
-                            <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-rose-100 text-rose-700">NEW</span>
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'Oscar, Cannes, Venice & Berlinale films, C1–C2 quiz (/movie-review)' : 'Phim đạt giải Oscar, Cannes, Venice & Berlin, trắc nghiệm & tự luận (/movie-review)'}</div>
-                        </div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenCDIDisplay(); setIsToolsMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-blue-50 text-left text-xs font-semibold text-blue-900 transition-colors cursor-pointer border-t border-slate-100 mt-1 pt-1.5"
-                    >
-                      <div className="p-1.5 rounded-lg bg-blue-100 text-blue-700">
-                        <SlidersHorizontal className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <div className="font-bold">{isEn ? 'CDI Display Accessibility' : 'Trợ Năng Hiển Thị CDI'}</div>
-                        <div className="text-[10px] text-slate-400 font-normal">{isEn ? 'IDP/BC font size & high contrast mode' : 'Cỡ chữ & màu tương phản IDP/BC'}</div>
-                      </div>
-                    </button>
                   </div>
                 )}
               </div>
