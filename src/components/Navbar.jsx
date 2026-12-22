@@ -913,7 +913,7 @@ function Navbar({
                 </button>
 
                 {isToolsMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-[min(860px,calc(100vw-24px))] max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="fixed inset-x-0 mx-auto top-[58px] sm:top-[66px] w-[min(860px,calc(100vw-24px))] max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       {/* Column 1: Vocabulary, Mistakes & Grammar */}
                       <div className="space-y-1">
