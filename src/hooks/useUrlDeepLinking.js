@@ -555,10 +555,11 @@ export function useUrlDeepLinking({
   // 5b. Dedicated Grammar Architecture Studio (/grammar, /grammar-studio, /cambridge-grammar, /ngu-phap)
   const extractGrammarStudioParams = () => {
     const search = new URLSearchParams(window.location.search);
+    const view = search.get('view') || undefined;
     const rule = search.get('rule') || search.get('id') || undefined;
     const band = search.get('band') || undefined;
     const source = search.get('source') || undefined;
-    return (rule || band || source) ? { rule, band, source } : true;
+    return (view || rule || band || source) ? { view, rule, band, source } : true;
   };
 
   const isGrammarStudioRoute = () => {

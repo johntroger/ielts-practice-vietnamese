@@ -29,6 +29,7 @@ Hệ thống tích hợp toàn bộ các phím tắt tiêu chuẩn quốc tế g
 
 | Phím Tắt | Chức Năng | Tính Năng Liên Kết |
 | :--- | :--- | :--- |
+| `Alt + Z` | Phòng Ngữ Pháp Toàn Màn Hình 4 Trụ Cột (/grammar) | [Chi tiết ↗](theory-vocab.md#feat-grammar-studio) |
 | `Alt + S` | Hệ Thống Chấm Điểm Speaking Kép (⚡ Chấm Máy & 🤖 Chấm AI) | [Chi tiết ↗](ai-evaluation.md#feat-speaking-dual-engine) |
 | `Ctrl + V` | Tải Lên & Dán Trực Tiếp Ảnh Biểu Đồ Writing Task 1 (Ctrl + V) | [Chi tiết ↗](practice-tools.md#feat-task1-image-upload) |
 | `Alt + F` | Phòng Viết Chuẩn Cambridge CDI & Chế Độ Tập Trung (Focus Mode) | [Chi tiết ↗](exam-simulation.md#feat-writing-cdi-workspace) |
@@ -43,9 +44,9 @@ Hệ thống tích hợp toàn bộ các phím tắt tiêu chuẩn quốc tế g
 
 Dưới đây là các tính năng học thuật mới nhất được nâng cấp trên hệ thống:
 
-### ✦ [Phòng Ngữ Pháp Chuyên Sâu (/grammar)](theory-vocab.md#feat-grammar-studio)
-- **Phiên bản**: `v4.1` | **Kỹ năng**: **Writing** • **Speaking** • **Reading**
-- **Tóm tắt**: Phòng luyện ngữ pháp IELTS độc lập tại URL /grammar — tách riêng khỏi Vocab Studio để phát triển chuyên sâu với bộ lọc dải điểm Band 5.5–8.0+, hệ thống 20 bài Collins Grammar for IELTS, công thức kiến trúc câu và bài tập chuyển câu nâng Band GRA.
+### ✦ [Phòng Ngữ Pháp Toàn Màn Hình 4 Trụ Cột (/grammar)](theory-vocab.md#feat-grammar-studio)
+- **Phiên bản**: `v4.2` | **Kỹ năng**: **Writing** • **Speaking** • **Reading**
+- **Tóm tắt**: Nền tảng làm chủ ngữ pháp IELTS toàn màn hình tại /grammar với 4 phân hệ tích hợp: Giáo trình 30 bài (3 giai đoạn + Lab viết nâng Band), Phòng khám 18 lỗi kinh điển, Kiểm tra Band GRA 10 câu và Cẩm nang A1–A7.
 - **Cách dùng nhanh**: Mở menu "Công cụ" trên thanh điều hướng và chọn "Phòng Ngữ Pháp Chuyên Sâu (/grammar)" hoặc truy cập trực tiếp /grammar.
 
 ### ✦ [Phòng Chép Chính Tả Chủ Động (Dictation Studio)](practice-tools.md#feat-dictation-studio)

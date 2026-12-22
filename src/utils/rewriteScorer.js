@@ -26,9 +26,10 @@ function normalize(text) {
  * @param {string} userText - The candidate's rewritten sentence
  * @param {string} originalText - The original sentence with errors
  * @param {string} correctedText - The examiner's corrected recommendation
- * @returns {Object} { status, score, similarity, message, details }
+ * @param {boolean} [isEn=false] - Whether to return feedback messages in English
+ * @returns {Object} { status, score, similarity, message, color }
  */
-export function scoreUserRewrite(userText = '', originalText = '', correctedText = '') {
+export function scoreUserRewrite(userText = '', originalText = '', correctedText = '', isEn = false) {
   const user = (userText || '').trim();
   const original = (originalText || '').trim();
   const corrected = (correctedText || '').trim();
@@ -39,7 +40,9 @@ export function scoreUserRewrite(userText = '', originalText = '', correctedText
       status: 'warning',
       score: 0,
       similarity: 0,
-      message: 'Vui lòng nhập câu bạn muốn viết lại.',
+      message: isEn
+        ? 'Please enter your rewritten sentence before checking.'
+        : 'Vui lòng nhập câu bạn muốn viết lại.',
       color: 'amber'
     };
   }
@@ -50,7 +53,9 @@ export function scoreUserRewrite(userText = '', originalText = '', correctedText
       status: 'warning',
       score: 0,
       similarity: 0,
-      message: 'Câu quá ngắn. Vui lòng viết trọn vẹn cả câu (ít nhất 4 từ) để hệ thống đánh giá chính xác.',
+      message: isEn
+        ? 'Your sentence is too short. Please write a complete sentence (at least 4 words) for accurate evaluation.'
+        : 'Câu quá ngắn. Vui lòng viết trọn vẹn cả câu (ít nhất 4 từ) để hệ thống đánh giá chính xác.',
       color: 'amber'
     };
   }
@@ -65,7 +70,9 @@ export function scoreUserRewrite(userText = '', originalText = '', correctedText
       status: 'error',
       score: 0,
       similarity: 0,
-      message: 'Bạn chưa thay đổi gì so với câu gốc bị lỗi. Hãy sửa lỗi ngữ pháp hoặc dùng từ vựng thay thế.',
+      message: isEn
+        ? 'No changes detected compared to the original sentence. Fix the grammar error or upgrade the sentence structure.'
+        : 'Bạn chưa thay đổi gì so với câu gốc bị lỗi. Hãy sửa lỗi ngữ pháp hoặc dùng từ vựng thay thế.',
       color: 'red'
     };
   }
@@ -76,7 +83,9 @@ export function scoreUserRewrite(userText = '', originalText = '', correctedText
       status: 'perfect',
       score: 10,
       similarity: 100,
-      message: 'Xuất sắc! Bạn đã viết lại chuẩn xác 100% theo gợi ý của Giám khảo Cambridge.',
+      message: isEn
+        ? 'Outstanding! Your rewrite matches the Cambridge examiner model 100%.'
+        : 'Xuất sắc! Bạn đã viết lại chuẩn xác 100% theo gợi ý của Giám khảo Cambridge.',
       color: 'emerald'
     };
   }
@@ -104,7 +113,9 @@ export function scoreUserRewrite(userText = '', originalText = '', correctedText
       status: 'excellent',
       score: 9,
       similarity,
-      message: 'Rất tốt! Cấu trúc câu tự nhiên, đã khắc phục hoàn toàn lỗi sai và sát với chuẩn Cambridge.',
+      message: isEn
+        ? 'Excellent work! Your sentence flows naturally, eliminates the error completely, and closely aligns with the Cambridge standard.'
+        : 'Rất tốt! Cấu trúc câu tự nhiên, đã khắc phục hoàn toàn lỗi sai và sát với chuẩn Cambridge.',
       color: 'emerald'
     };
   }
@@ -114,7 +125,9 @@ export function scoreUserRewrite(userText = '', originalText = '', correctedText
       status: 'good',
       score: 7,
       similarity,
-      message: 'Khá tốt! Bạn đã cải thiện đáng kể cấu trúc câu. Hãy đối chiếu thêm với gợi ý để tối ưu văn phong học thuật.',
+      message: isEn
+        ? 'Good progress! You substantially improved the sentence. Compare with the Band 8.0+ model to refine academic register.'
+        : 'Khá tốt! Bạn đã cải thiện đáng kể cấu trúc câu. Hãy đối chiếu thêm với gợi ý để tối ưu văn phong học thuật.',
       color: 'blue'
     };
   }
@@ -124,7 +137,9 @@ export function scoreUserRewrite(userText = '', originalText = '', correctedText
       status: 'needs-work',
       score: 5,
       similarity,
-      message: 'Chú ý: Câu viết lại vẫn còn chứa từ/cụm từ sai trong câu gốc. Hãy tham khảo gợi ý để sửa dứt điểm.',
+      message: isEn
+        ? 'Heads up: your rewrite still retains error words or patterns from the original sentence. Review the model to fix them completely.'
+        : 'Chú ý: Câu viết lại vẫn còn chứa từ/cụm từ sai trong câu gốc. Hãy tham khảo gợi ý để sửa dứt điểm.',
       color: 'amber'
     };
   }
@@ -133,7 +148,9 @@ export function scoreUserRewrite(userText = '', originalText = '', correctedText
     status: 'needs-work',
     score: 6,
     similarity,
-    message: 'Cần hoàn thiện thêm: Cấu trúc câu chưa thật sự tự nhiên. Hãy đọc kỹ phần giải thích của giám khảo.',
+    message: isEn
+      ? 'Almost there: refine the clause structure and academic phrasing, then compare against the examiner rationale.'
+      : 'Cần hoàn thiện thêm: Cấu trúc câu chưa thật sự tự nhiên. Hãy đọc kỹ phần giải thích của giám khảo.',
     color: 'amber'
   };
 }

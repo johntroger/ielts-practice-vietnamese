@@ -45,14 +45,14 @@ export const BADGE_LOCALIZATION_EN = {
 
 export const FEATURE_LOCALIZATION_EN = {
   'feat-grammar-studio': {
-    title: 'Dedicated Grammar Architecture Studio (/grammar)',
-    shortDesc: 'Standalone IELTS Grammar Studio at /grammar — separated from Vocab Studio for deep Grammatical Range & Accuracy (GRA) development with Band 5.5–8.0+ filters, Collins Grammar 20 Units, mathematical sentence formulas, and transformation drills.',
+    title: 'Full-Screen 4-Pillar Grammar Studio (/grammar)',
+    shortDesc: 'Edge-to-edge IELTS Grammar Mastery Platform at /grammar featuring 4 integrated pillars: 3-Phase Curriculum (30 units + Active Upgrade Lab), Error Clinic (18 high-frequency traps), 10-Question GRA Diagnostic, and A1–A7 Cambridge Handbook.',
     badge: 'New Release',
     highlights: [
-      'Dedicated URL & Rule Deep-Linking (/grammar): Direct shareable links to individual grammar rules (/grammar?rule=...) with automatic normalization for legacy /vocab-studio?tab=grammar bookmarks.',
-      'Band & Curriculum Filters: Filter effortlessly by target band tier (Band 5.5–6.0, 6.0–6.5, 7.0+) and switch between Core Band GRA traps and the 20-unit Collins Grammar for IELTS curriculum.',
-      'Two-Phase Mastery Stage: Phase 1 (Mathematical Blueprint & Band 6.0 vs 8.0+ Academic Upgrades) and Phase 2 (Interactive Sentence Transformation Drills with Examiner Rationale).',
-      'Progress Sync & Cross-Studio Navigation: Track mastered grammar architectures, save formulas to your Vocabulary Vault, and jump to /vocab-studio in one click.'
+      'True Full-Screen Workspace (100vw × 100dvh): Includes Focus Mode sidebar toggle (Alt + Z) and shareable deep-links (?view=clinic|diagnostic|handbook and ?rule=...).',
+      '3-Phase Curriculum (30 Units): Mathematical Blueprint & Band 6.0 vs 8.0+ comparison (01), Examiner MCQ Drills (02), and Active Sentence Upgrade Lab with instant offline scoring (03).',
+      'Error Clinic (18 Traps): Covers Comma Splices, Subject–Verb Agreement, Tenses, Articles & Plurals, Clauses & Voice, and L1 Interference with Spot & Fix MCQ and Surgery Rewrite modes.',
+      'GRA Band Diagnostic & Handbook (A1–A7): 10-question assessment estimating GRA readiness with 1-click jumps to weak units, alongside an integrated bilingual editorial grammar reader.'
     ],
     usageGuide: 'Open the "Tools" menu on the Navbar and select "Grammar Studio (/grammar)" or navigate directly to /grammar.',
     quickActionLabel: 'Open Grammar Studio (/grammar)'

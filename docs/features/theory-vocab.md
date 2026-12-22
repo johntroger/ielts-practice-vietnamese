@@ -9,18 +9,18 @@
 
 <a id="feat-grammar-studio"></a>
 
-## 1. Phòng Ngữ Pháp Chuyên Sâu (/grammar)
+## 1. Phòng Ngữ Pháp Toàn Màn Hình 4 Trụ Cột (/grammar)
 
-> **Phiên bản**: `v4.1` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Writing** • **Speaking** • **Reading** | **Phím tắt**: _Không có_
+> **Phiên bản**: `v4.2` | **Huy hiệu**: `Mới Ra Mắt` | **Kỹ năng**: **Writing** • **Speaking** • **Reading** | **Phím tắt**: `Alt + Z`
 
 ### 📝 Mô Tả Tính Năng
-Phòng luyện ngữ pháp IELTS độc lập tại URL /grammar — tách riêng khỏi Vocab Studio để phát triển chuyên sâu với bộ lọc dải điểm Band 5.5–8.0+, hệ thống 20 bài Collins Grammar for IELTS, công thức kiến trúc câu và bài tập chuyển câu nâng Band GRA.
+Nền tảng làm chủ ngữ pháp IELTS toàn màn hình tại /grammar với 4 phân hệ tích hợp: Giáo trình 30 bài (3 giai đoạn + Lab viết nâng Band), Phòng khám 18 lỗi kinh điển, Kiểm tra Band GRA 10 câu và Cẩm nang A1–A7.
 
 ### 💎 Điểm Nổi Bật & Giá Trị Học Thuật
-- Đường dẫn độc lập (/grammar): Hỗ trợ deep-linking trực tiếp tới từng chủ điểm ngữ pháp (/grammar?rule=...) và tự động chuyển hướng các liên kết cũ (/vocab-studio?tab=grammar).
-- Bộ lọc chuyên sâu theo Band & Giáo trình: Lọc nhanh theo dải điểm (Band 5.5–6.0, 6.0–6.5, 7.0+) và tách biệt nhóm Core Band GRA với bộ 20 chuyên đề Collins Grammar for IELTS.
-- 2 Giai đoạn Thực chiến: Giai đoạn 1 (Công thức kiến trúc & so sánh câu Band 6.0 vs 8.0+) và Giai đoạn 2 (Bài tập chuyển câu & phản biện của giám khảo).
-- Đồng bộ tiến trình & Sổ tay: Đánh dấu chuyên đề đã thuần thục, lưu quy tắc vào Sổ Tay Từ Vựng và chuyển nhanh sang Phòng Từ Vựng (/vocab-studio) chỉ với 1 chạm.
+- Giao diện toàn màn hình 100vw × 100dvh: Hỗ trợ chế độ Focus ẩn thanh danh mục (Alt + Z), deep-linking theo từng phân hệ (?view=clinic|diagnostic|handbook) và từng chuyên đề (?rule=...).
+- Giáo trình 3 giai đoạn (30 bài): Công thức toán học & so sánh Band 6.0 vs 8.0+ (01), Bài tập trắc nghiệm giám khảo (02), và Phòng Lab tự viết nâng Band chấm điểm offline tức thì (03).
+- Phòng khám Lỗi sai (18 ca bệnh): Phân loại 6 nhóm lỗi chí mạng (Phẩy ghép câu, Hòa hợp C–V, Thì, Mạo từ, Mệnh đề, Bẫy dịch từ tiếng Việt) với 2 chế độ Trắc nghiệm & Tự phẫu thuật câu.
+- Kiểm tra nhanh Band GRA & Cẩm nang A1–A7: Đánh giá năng lực 10 câu tự sinh lộ trình ôn tập yếu nhất kèm 1 chạm nhảy thẳng tới bài học gốc, cùng trình đọc Cẩm nang chuẩn Cambridge.
 
 ### 🎯 Hướng Dẫn Thao Tác Từng Bước
 ```text

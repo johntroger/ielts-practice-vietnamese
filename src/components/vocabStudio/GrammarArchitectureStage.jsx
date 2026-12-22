@@ -7,9 +7,15 @@ import {
   XCircle,
   ArrowRight,
   ArrowLeft,
-  ChevronDown
+  ChevronDown,
+  PenLine,
+  Eye,
+  EyeOff,
+  RotateCcw,
+  Sparkles
 } from 'lucide-react';
 import { getLocalizedGrammarItem, getLocalizedGrammarPrompt } from '../../utils/vocabLocalization';
+import { scoreUserRewrite } from '../../utils/rewriteScorer';
 import QuickJumpDropdown from './QuickJumpDropdown';
 
 export default function GrammarArchitectureStage({
@@ -41,10 +47,51 @@ export default function GrammarArchitectureStage({
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [isQuickJumpOpen, setIsQuickJumpOpen] = useState(false);
 
+  // Phase 3: Active Sentence Upgrade Lab state
+  const [userSentence, setUserSentence] = useState('');
+  const [labResult, setLabResult] = useState(null);
+  const [showLabModel, setShowLabModel] = useState(false);
+
+  const labBaseSentence = currentDrill?.origin || grammarItem.testInput || loc.basicSentence || '';
+  const labModelAnswer = currentDrill?.correctPattern || loc.band8Sentence || loc.modelAnswer || '';
+
   useEffect(() => {
     setSelectedDrillChoice(null);
     setIsDrillChecked(false);
+    setUserSentence('');
+    setLabResult(null);
+    setShowLabModel(false);
   }, [grammarItem.id]);
+
+  const handleCheckLab = () => {
+    const result = scoreUserRewrite(userSentence, labBaseSentence, labModelAnswer, isEn);
+    setLabResult(result);
+    if (result.score > 0 && onRecordAttempt) {
+      onRecordAttempt(grammarItem.id, result.score >= 7);
+    }
+  };
+
+  const handleResetLab = () => {
+    setUserSentence('');
+    setLabResult(null);
+    setShowLabModel(false);
+  };
+
+  // Derive high-yield IELTS context tags for Phase 1
+  const contextTags = (() => {
+    const raw = `${loc.title || ''} ${loc.topic || ''} ${loc.rationale || ''}`.toLowerCase();
+    const tags = [];
+    if (/task 1|chart|trend|proportion|future|narrative|process|comparative/.test(raw)) {
+      tags.push({ id: 't1', label: 'Writing Task 1', cls: 'bg-sky-50 text-sky-700 border-sky-200' });
+    }
+    if (/task 2|argument|essay|nominal|inversion|cleft|hedging|cohesion|paragraph|concession|passive/.test(raw) || tags.length === 0) {
+      tags.push({ id: 't2', label: 'Writing Task 2', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' });
+    }
+    if (/speaking|used to|would|narrative|conditional|modal|part 1|part 2|part 3|continuous/.test(raw)) {
+      tags.push({ id: 'sp', label: 'Speaking Part 2–3', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' });
+    }
+    return tags;
+  })();
 
   const handlePlayAudio = () => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -172,12 +219,12 @@ export default function GrammarArchitectureStage({
           )}
         </div>
 
-        {/* TWO-PHASE SELECTOR (Bulletproof Grid Layout for all screen widths) */}
-        <div className="grid grid-cols-2 gap-1 bg-white p-1 rounded-2xl border border-[#e5e9ea] shadow-2xs">
+        {/* THREE-PHASE SELECTOR */}
+        <div className="grid grid-cols-3 gap-1 bg-white p-1 rounded-2xl border border-[#e5e9ea] shadow-2xs">
           <button
             type="button"
             onClick={() => setActivePhase('blueprint')}
-            className={`py-2 px-2 sm:px-3 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center space-x-1.5 min-h-[40px] ${
+            className={`py-2 px-1.5 sm:px-3 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center space-x-1 sm:space-x-1.5 min-h-[40px] ${
               activePhase === 'blueprint'
                 ? 'bg-[#004646] text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
@@ -185,12 +232,12 @@ export default function GrammarArchitectureStage({
           >
             <span className="font-black text-[10px] sm:text-xs px-1.5 py-0.5 rounded bg-black/10">01</span>
             <span className="truncate">{isEn ? 'Blueprint' : 'Công thức'}</span>
-            <span className="hidden sm:inline">{isEn ? ' Architecture' : ' kiến trúc'}</span>
+            <span className="hidden md:inline">{isEn ? ' Architecture' : ' kiến trúc'}</span>
           </button>
           <button
             type="button"
             onClick={() => setActivePhase('drill')}
-            className={`py-2 px-2 sm:px-3 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center space-x-1.5 min-h-[40px] ${
+            className={`py-2 px-1.5 sm:px-3 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center space-x-1 sm:space-x-1.5 min-h-[40px] ${
               activePhase === 'drill'
                 ? 'bg-[#004646] text-white shadow-xs'
                 : 'text-slate-600 hover:bg-slate-100'
@@ -198,13 +245,42 @@ export default function GrammarArchitectureStage({
           >
             <span className="font-black text-[10px] sm:text-xs px-1.5 py-0.5 rounded bg-black/10">02</span>
             <span className="truncate">{isEn ? 'Practice Drill' : 'Bài tập'}</span>
-            <span className="hidden sm:inline">{isEn ? ' Transformation' : ' chuyển câu'}</span>
+            <span className="hidden md:inline">{isEn ? ' MCQ' : ' trắc nghiệm'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActivePhase('lab')}
+            className={`py-2 px-1.5 sm:px-3 rounded-xl text-xs font-bold transition cursor-pointer flex items-center justify-center space-x-1 sm:space-x-1.5 min-h-[40px] ${
+              activePhase === 'lab'
+                ? 'bg-[#004646] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100'
+            }`}
+          >
+            <span className="font-black text-[10px] sm:text-xs px-1.5 py-0.5 rounded bg-black/10">03</span>
+            <span className="truncate">{isEn ? 'Upgrade Lab' : 'Viết nâng Band'}</span>
           </button>
         </div>
 
         {/* PHASE 1: BLUEPRINT */}
         {activePhase === 'blueprint' && (
           <div className="space-y-3.5 sm:space-y-4">
+            {/* Examiner Context Tag Strip */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                {isEn ? 'High-Yield For:' : 'Ứng dụng trọng tâm:'}
+              </span>
+              {contextTags.map(tag => (
+                <span key={tag.id} className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${tag.cls}`}>
+                  {tag.label}
+                </span>
+              ))}
+              {loc.topic && (
+                <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                  {loc.topic}
+                </span>
+              )}
+            </div>
+
             <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#e5e9ea] p-4 sm:p-7 shadow-xs space-y-3">
               <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600">
                 {isEn ? 'MATHEMATICAL GRAMMAR FORMULA' : 'CÔNG THỨC KIẾN TRÚC TOÁN HỌC'}
@@ -212,29 +288,40 @@ export default function GrammarArchitectureStage({
               <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-indigo-50/70 border border-indigo-200/80 font-mono text-xs sm:text-base font-bold text-indigo-950 overflow-x-auto leading-relaxed">
                 {loc.formula}
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed pt-1">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
                 {loc.rationale}
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              <div className="p-4 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-1.5">
                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
                   {isEn ? 'Band 6.0 Basic Sentence' : 'Câu cơ bản Band 6.0'}
                 </span>
-                <p className="text-xs text-slate-700 font-serif leading-relaxed pt-1">
+                <p className="text-xs sm:text-sm text-slate-700 font-serif leading-relaxed pt-1">
                   "{loc.basicSentence}"
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#e6f5f3] border border-[#27c4b5] shadow-2xs space-y-1.5">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#e6f5f3] border border-[#27c4b5] shadow-2xs space-y-1.5">
                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-[#004646] text-white">
                   {isEn ? 'Band 8.0+ Academic Upgrade' : 'Nâng cấp Band 8.0+'}
                 </span>
-                <p className="text-xs text-[#003838] font-serif font-bold leading-relaxed pt-1">
+                <p className="text-xs sm:text-sm text-[#003838] font-serif font-bold leading-relaxed pt-1">
                   "{loc.band8Sentence || loc.modelAnswer}"
                 </p>
               </div>
+            </div>
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setActivePhase('lab')}
+                className="flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-white hover:bg-[#e6f5f3] border border-[#d9e3e4] hover:border-[#27c4b5] text-xs font-extrabold text-[#004646] transition cursor-pointer shadow-2xs"
+              >
+                <PenLine className="w-3.5 h-3.5 text-[#27c4b5]" />
+                <span>{isEn ? 'Try Active Upgrade Lab →' : 'Thử viết nâng Band ngay →'}</span>
+              </button>
             </div>
           </div>
         )}
@@ -333,6 +420,148 @@ export default function GrammarArchitectureStage({
               <div className="p-6 rounded-2xl bg-[#f7f5ef] border border-slate-200 text-center text-xs text-slate-600 space-y-2">
                 <p className="font-bold">{loc.modelAnswer}</p>
                 <p>{isEn ? 'Apply this sentence structure to your next Writing Task 2 essay.' : 'Áp dụng mẫu câu này vào bài viết Task 2 tiếp theo của bạn.'}</p>
+              </div>
+            )}
+          </div>
+        )}
+        {/* PHASE 3: ACTIVE SENTENCE UPGRADE LAB */}
+        {activePhase === 'lab' && (
+          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#e5e9ea] p-4 sm:p-7 shadow-xs space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-[#004646] flex items-center space-x-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#27c4b5]" />
+                <span>{isEn ? 'ACTIVE SENTENCE UPGRADE LAB' : 'PHÒNG LAB VIẾT CÂU NÂNG BAND'}</span>
+              </span>
+              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+                {isEn ? 'Instant Offline Scoring' : 'Chấm điểm tự động tức thì'}
+              </span>
+            </div>
+
+            {/* Target Formula Reminder Chip */}
+            <div className="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200/80 text-xs font-mono font-bold text-indigo-950 overflow-x-auto">
+              <span className="text-[10px] font-sans uppercase tracking-wider text-indigo-600 block mb-0.5">
+                {isEn ? 'Target Formula Reminder' : 'Công thức cần áp dụng'}
+              </span>
+              {loc.formula}
+            </div>
+
+            {/* Source Sentence to Upgrade */}
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1">
+              <span className="text-[10px] font-black uppercase text-amber-800">
+                {isEn ? 'ORIGINAL SENTENCE TO UPGRADE' : 'CÂU GỐC CẦN SỬA / NÂNG CẤP'}
+              </span>
+              <p className="text-xs sm:text-sm font-serif italic text-slate-800 leading-relaxed">
+                "{labBaseSentence}"
+              </p>
+            </div>
+
+            {/* User Rewrite Input */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-bold text-slate-700 block">
+                {isEn
+                  ? 'Rewrite this sentence using the target grammar architecture:'
+                  : 'Viết lại câu hoàn chỉnh áp dụng đúng cấu trúc ngữ pháp mục tiêu:'}
+              </label>
+              <textarea
+                rows={3}
+                value={userSentence}
+                onChange={(e) => setUserSentence(e.target.value)}
+                placeholder={
+                  isEn
+                    ? 'Type your upgraded Band 7.5–8.0 sentence here...'
+                    : 'Nhập câu đã sửa / nâng cấp chuẩn Band 7.5–8.0 của bạn tại đây...'
+                }
+                className="w-full p-3.5 rounded-2xl border border-[#d9e3e4] bg-[#fffdfa] text-sm font-serif text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#27c4b5] focus:ring-2 focus:ring-[#27c4b5]/20 resize-none transition"
+              />
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCheckLab}
+                className="px-5 py-2.5 rounded-2xl bg-[#004646] hover:bg-[#003838] text-white font-extrabold text-xs transition cursor-pointer shadow-sm flex items-center space-x-1.5"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[#27c4b5]" />
+                <span>{isEn ? 'Check My Upgrade' : 'Chấm câu viết'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowLabModel(prev => !prev)}
+                className="px-4 py-2.5 rounded-2xl bg-white hover:bg-slate-50 border border-[#d9e3e4] text-slate-700 font-bold text-xs transition cursor-pointer flex items-center space-x-1.5"
+              >
+                {showLabModel ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                <span>
+                  {showLabModel
+                    ? (isEn ? 'Hide Band 8.0+ Model' : 'Ẩn câu mẫu')
+                    : (isEn ? 'Show Band 8.0+ Model' : 'Xem câu mẫu Band 8.0+')}
+                </span>
+              </button>
+
+              {(userSentence || labResult) && (
+                <button
+                  type="button"
+                  onClick={handleResetLab}
+                  className="px-3 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs transition cursor-pointer flex items-center space-x-1"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Reset' : 'Làm lại'}</span>
+                </button>
+              )}
+            </div>
+
+            {/* Instant Score Result */}
+            {labResult && (
+              <div
+                className={`p-4 rounded-2xl border space-y-2 ${
+                  labResult.color === 'emerald'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                    : labResult.color === 'blue'
+                    ? 'bg-sky-50 border-sky-300 text-sky-950'
+                    : labResult.color === 'red'
+                    ? 'bg-rose-50 border-rose-300 text-rose-950'
+                    : 'bg-amber-50 border-amber-300 text-amber-950'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center space-x-2">
+                    <span className="text-sm font-black px-2.5 py-0.5 rounded-lg bg-white/90 border border-current/20">
+                      {labResult.score}/10
+                    </span>
+                    <span className="text-xs font-extrabold uppercase tracking-wide">
+                      {isEn ? 'Rewrite Score' : 'Điểm câu viết lại'}
+                    </span>
+                  </div>
+                  <span className="text-xs font-bold opacity-80">
+                    {isEn ? `Model Alignment: ${labResult.similarity}%` : `Độ sát câu mẫu: ${labResult.similarity}%`}
+                  </span>
+                </div>
+                <p className="text-xs sm:text-sm leading-relaxed font-medium">{labResult.message}</p>
+              </div>
+            )}
+
+            {/* Side-by-Side Comparison when Model toggled or after scoring */}
+            {(showLabModel || labResult) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                {userSentence.trim() && (
+                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                    <span className="text-[10px] font-black uppercase text-slate-500">
+                      {isEn ? 'YOUR SENTENCE' : 'CÂU CỦA BẠN'}
+                    </span>
+                    <p className="text-xs sm:text-sm font-serif text-slate-800 leading-relaxed">
+                      "{userSentence.trim()}"
+                    </p>
+                  </div>
+                )}
+                <div className={`p-3.5 rounded-2xl bg-[#e6f5f3] border border-[#27c4b5] space-y-1 ${!userSentence.trim() ? 'md:col-span-2' : ''}`}>
+                  <span className="text-[10px] font-black uppercase text-[#004646]">
+                    {isEn ? 'BAND 8.0+ EXAMINER MODEL' : 'CÂU MẪU BAND 8.0+ CHUẨN GIÁM KHẢO'}
+                  </span>
+                  <p className="text-xs sm:text-sm font-serif font-bold text-[#003838] leading-relaxed">
+                    "{labModelAnswer}"
+                  </p>
+                </div>
               </div>
             )}
           </div>
