@@ -720,171 +720,183 @@ function Navbar({
                 </button>
 
                 {isPracticeMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-[min(420px,calc(100vw-24px))] sm:w-[460px] max-w-[calc(100vw-24px)] max-h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-1">
-                    <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      {isEn ? 'Tests & Practice Modes' : 'Đề Thi & Chế Độ Luyện'}
-                    </div>
-                    {/* 60m Mock Test in Practice Menu */}
-                    <button
-                      onClick={() => { doOpenMockTest(); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-gradient-to-r from-red-50 to-rose-50 hover:from-red-100 hover:to-rose-100 text-left text-xs font-bold text-red-950 transition-colors cursor-pointer border border-red-200/70"
-                    >
-                      <div className="p-1.5 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-2xs shrink-0">
-                        <ShieldAlert className="w-4 h-4 text-amber-300" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                          <span className="truncate">{isEn ? '60-Min Mock Exam' : 'Thi Thử 60 Phút (Full Room)'}</span>
-                          <span className="px-1.5 py-0.2 rounded bg-red-600 text-[9px] text-white font-black shrink-0">{isEn ? 'EXAM' : 'THI THỬ'}</span>
+                  <div className="fixed inset-x-0 mx-auto top-[58px] sm:top-[66px] w-[min(780px,calc(100vw-24px))] max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl border border-slate-200 p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {/* Column 1: Exams & Guided Programs */}
+                      <div className="space-y-1.5">
+                        <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                          {isEn ? 'Exams & Guided Programs' : 'Phòng Thi & Lộ Trình'}
                         </div>
-                        <div className="text-[10px] text-red-700/80 font-normal truncate whitespace-nowrap">{isEn ? 'Official CDI timed exam simulation' : 'Mô phỏng áp lực phòng thi máy chuẩn IDP/BC'}</div>
-                      </div>
-                    </button>
+                        {/* 60m Mock Test in Practice Menu */}
+                        <button
+                          onClick={() => { doOpenMockTest(); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-gradient-to-r from-red-50 to-rose-50 hover:from-red-100 hover:to-rose-100 text-left text-xs font-bold text-red-950 transition-colors cursor-pointer border border-red-200/70"
+                        >
+                          <div className="p-1.5 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 text-white shadow-2xs shrink-0">
+                            <ShieldAlert className="w-4 h-4 text-amber-300" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+                              <span className="truncate">{isEn ? '60-Min Mock Exam' : 'Thi Thử 60 Phút (Full Room)'}</span>
+                              <span className="px-1.5 py-0.2 rounded bg-red-600 text-[9px] text-white font-black shrink-0">{isEn ? 'EXAM' : 'THI THỬ'}</span>
+                            </div>
+                            <div className="text-[10px] text-red-700/80 font-normal truncate whitespace-nowrap">{isEn ? 'Official CDI timed exam simulation' : 'Mô phỏng áp lực phòng thi máy chuẩn IDP/BC'}</div>
+                          </div>
+                        </button>
 
-                    {/* Beginner Foundation Hub */}
-                    <button
-                      onClick={() => { openModal('beginnerGuide'); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/80 text-left text-xs font-bold text-emerald-950 transition-colors cursor-pointer border border-emerald-200/60"
-                    >
-                      <div className="p-1.5 rounded-lg bg-emerald-600 text-white shadow-2xs shrink-0">
-                        <span className="text-sm leading-none">🌱</span>
+                        {/* Beginner Foundation Hub */}
+                        <button
+                          onClick={() => { openModal('beginnerGuide'); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/80 text-left text-xs font-bold text-emerald-950 transition-colors cursor-pointer border border-emerald-200/60"
+                        >
+                          <div className="p-1.5 rounded-lg bg-emerald-600 text-white shadow-2xs shrink-0">
+                            <span className="text-sm leading-none">🌱</span>
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+                              <span className="truncate">{isEn ? 'Beginner Foundation Hub' : 'Hướng Dẫn Cho Người Mới'}</span>
+                              <span className="px-1.5 py-0.2 rounded bg-emerald-600 text-[9px] text-white font-black shrink-0">{isEn ? 'START' : 'KHỞI ĐỘNG'}</span>
+                            </div>
+                            <div className="text-[10px] text-emerald-800 font-normal truncate whitespace-nowrap">{isEn ? 'Zero-overwhelm 4-step path & jargon decoder' : 'Lộ trình 4 bước không áp lực cho người mất gốc'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenDiagnostic(); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-indigo-50/70 hover:bg-indigo-100/80 text-left text-xs font-bold text-indigo-900 transition-colors cursor-pointer border border-indigo-200/60"
+                        >
+                          <div className="p-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs shrink-0">
+                            <Award className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+                              <span className="truncate">{isEn ? 'Band Diagnostic & Roadmap' : 'Định Vị Band & Lộ Trình'}</span>
+                              <span className="px-1.5 py-0.2 rounded bg-indigo-600 text-[9px] text-white font-black shrink-0">{isEn ? '15m' : '15p'}</span>
+                            </div>
+                            <div className="text-[10px] text-indigo-700/80 font-normal truncate whitespace-nowrap">{isEn ? '16-question placement test & 30-day plan' : 'Test 16 câu định vị Band & tạo kế hoạch 30 ngày'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { openModal('adaptiveSprint'); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-amber-50/70 hover:bg-amber-100/80 text-left text-xs font-bold text-amber-900 transition-colors cursor-pointer border border-amber-200/60"
+                        >
+                          <div className="p-1.5 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-500 text-white shadow-2xs shrink-0">
+                            <Zap className="w-4 h-4 fill-current" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+                              <span className="truncate">{isEn ? '30-Min Sprint Coach' : 'Huấn Luyện Viên 30P'}</span>
+                              <span className="px-1.5 py-0.2 rounded bg-amber-500 text-[9px] text-white font-black shrink-0">{isEn ? 'NEW' : 'MỚI'}</span>
+                            </div>
+                            <div className="text-[10px] text-amber-700/80 font-normal truncate whitespace-nowrap">{isEn ? 'Adaptive 3-stage sprint targeting weak spots' : 'Sprint 3 chặng nước rút cá nhân hóa theo điểm yếu'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { openModal('atlasArena'); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-purple-50/70 hover:bg-purple-100/80 text-left text-xs font-bold text-purple-900 transition-colors cursor-pointer border border-purple-200/60"
+                        >
+                          <div className="p-1.5 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-2xs shrink-0">
+                            <Swords className="w-4 h-4 fill-current" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+                              <span className="truncate">{isEn ? 'Atlas English Arena' : 'Đấu Trường Atlas'}</span>
+                              <span className="px-1.5 py-0.2 rounded bg-purple-600 text-[9px] text-white font-black shrink-0">{isEn ? 'eSPORTS' : 'ĐẤU TRƯỜNG'}</span>
+                            </div>
+                            <div className="text-[10px] text-purple-700/80 font-normal truncate whitespace-nowrap">{isEn ? '90s fast-paced micro-sprint & relative leagues' : 'Đấu trường phản xạ 90s nhịp độ cao & BXH tuần'}</div>
+                          </div>
+                        </button>
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                          <span className="truncate">{isEn ? 'Beginner Foundation Hub' : 'Hướng Dẫn Cho Người Mới'}</span>
-                          <span className="px-1.5 py-0.2 rounded bg-emerald-600 text-[9px] text-white font-black shrink-0">{isEn ? 'START' : 'KHỞI ĐỘNG'}</span>
+
+                      {/* Column 2: Practice Labs & Resources */}
+                      <div className="space-y-1.5 md:border-l md:border-slate-100 md:pl-3">
+                        <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                          {isEn ? 'Practice Labs & Library' : 'Kho Đề & Phòng Luyện'}
                         </div>
-                        <div className="text-[10px] text-emerald-800 font-normal truncate whitespace-nowrap">{isEn ? 'Zero-overwhelm 4-step path & jargon decoder' : 'Lộ trình 4 bước không áp lực cho người mất gốc'}</div>
+                        <button
+                          onClick={() => { doOpenLibrary(); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-blue-100 text-blue-700 shrink-0">
+                            <BookOpen className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-bold truncate whitespace-nowrap">{isEn ? 'Test Library' : 'Thư Viện Đề Thi'}</div>
+                            <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'Writing, Reading, Listening IELTS tests' : 'Đề Writing, Reading, Listening chuẩn IELTS'}</div>
+                          </div>
+                        </button>
+                        {SHOW_AI_GENERATOR_BUTTONS && (
+                          <button
+                            onClick={() => { doOpenGenerator(); setIsPracticeMenuOpen(false); }}
+                            className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                          >
+                            <div className="p-1.5 rounded-lg bg-red-100 text-red-700 shrink-0">
+                              <Sparkles className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="font-bold truncate whitespace-nowrap">{isEn ? 'AI Prompt Generator' : 'Sinh Đề Mới Bằng AI'}</div>
+                              <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'Create new prompts following real exam trends' : 'Tạo đề thi mới bám sát xu hướng đề thật'}</div>
+                            </div>
+                          </button>
+                        )}
+                        <button
+                          onClick={() => { doOpenDictation(); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-indigo-50/70 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-indigo-100 text-indigo-700 shrink-0">
+                            <PenLine className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-bold truncate whitespace-nowrap">{isEn ? 'IELTS Dictation Studio' : 'Chép Chính Tả (Dictation)'}</span>
+                              <span className="text-[10px] text-indigo-700 font-extrabold bg-indigo-50 border border-indigo-200 px-1.5 py-0.2 rounded-full shrink-0">/dictation</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'IELTS R2 audio, Part 1 spelling, TED talks & music' : 'Audio IELTS gốc, phản xạ số/tên, TED Talks & nhạc'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenDrills(); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700 shrink-0">
+                            <Puzzle className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-bold truncate whitespace-nowrap">{isEn ? 'Micro-Drills Studio' : 'Micro-Drills (Luyện Vi Mô)'}</span>
+                              <span className="text-[10px] text-amber-700 font-extrabold bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded-full shrink-0">/micro-drills</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'Sentence structures, dictation, scanning & idea linking' : 'Luyện câu đơn, ghép ý, dictation, scanning'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenIngest(); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-purple-100 text-purple-700 shrink-0">
+                            <FileUp className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="font-bold truncate whitespace-nowrap">{isEn ? 'Import Prompts & Raw Samples' : 'Nạp Đề & Bài Mẫu Thô'}</div>
+                            <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'Import external prompts or custom sample essays' : 'Nhập văn bản đề bài hoặc bài mẫu bên ngoài'}</div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => { doOpenTheory(); setIsPracticeMenuOpen(false); }}
+                          className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
+                        >
+                          <div className="p-1.5 rounded-lg bg-emerald-100 text-emerald-700 shrink-0">
+                            <BookMarked className="w-4 h-4" />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2 whitespace-nowrap">
+                              <span className="font-bold truncate">{isEn ? 'Strategy Handbook' : 'Cẩm Nang Chiến Thuật'}</span>
+                              <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-sky-100 text-sky-700 shrink-0">{isEn ? 'Web Edition' : 'Bản Web'}</span>
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? '4-skill strategies & interactive reading' : 'Chiến lược 4 kỹ năng & đọc trực tuyến'}</div>
+                          </div>
+                        </button>
                       </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenDiagnostic(); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-indigo-50/70 hover:bg-indigo-100/80 text-left text-xs font-bold text-indigo-900 transition-colors cursor-pointer border border-indigo-200/60"
-                    >
-                      <div className="p-1.5 rounded-lg bg-indigo-600 text-white shadow-2xs shrink-0">
-                        <Award className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                          <span className="truncate">{isEn ? 'Band Diagnostic & Roadmap' : 'Định Vị Band & Lộ Trình'}</span>
-                          <span className="px-1.5 py-0.2 rounded bg-indigo-600 text-[9px] text-white font-black shrink-0">{isEn ? '15m' : '15p'}</span>
-                        </div>
-                        <div className="text-[10px] text-indigo-700/80 font-normal truncate whitespace-nowrap">{isEn ? '16-question placement test & 30-day plan' : 'Test 16 câu định vị Band & tạo kế hoạch 30 ngày'}</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { openModal('adaptiveSprint'); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-amber-50/70 hover:bg-amber-100/80 text-left text-xs font-bold text-amber-900 transition-colors cursor-pointer border border-amber-200/60"
-                    >
-                      <div className="p-1.5 rounded-lg bg-gradient-to-tr from-amber-500 to-rose-500 text-white shadow-2xs shrink-0">
-                        <Zap className="w-4 h-4 fill-current" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                          <span className="truncate">{isEn ? '30-Min Sprint Coach' : 'Huấn Luyện Viên 30P'}</span>
-                          <span className="px-1.5 py-0.2 rounded bg-amber-500 text-[9px] text-white font-black shrink-0">{isEn ? 'NEW' : 'MỚI'}</span>
-                        </div>
-                        <div className="text-[10px] text-amber-700/80 font-normal truncate whitespace-nowrap">{isEn ? 'Adaptive 3-stage sprint targeting weak spots' : 'Sprint 3 chặng nước rút cá nhân hóa theo điểm yếu'}</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { openModal('atlasArena'); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl bg-purple-50/70 hover:bg-purple-100/80 text-left text-xs font-bold text-purple-900 transition-colors cursor-pointer border border-purple-200/60"
-                    >
-                      <div className="p-1.5 rounded-lg bg-gradient-to-tr from-purple-600 to-indigo-600 text-white shadow-2xs shrink-0">
-                        <Swords className="w-4 h-4 fill-current" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                          <span className="truncate">{isEn ? 'Atlas English Arena' : 'Đấu Trường Atlas'}</span>
-                          <span className="px-1.5 py-0.2 rounded bg-purple-600 text-[9px] text-white font-black shrink-0">{isEn ? 'eSPORTS' : 'ĐẤU TRƯỜNG'}</span>
-                        </div>
-                        <div className="text-[10px] text-purple-700/80 font-normal truncate whitespace-nowrap">{isEn ? '90s fast-paced micro-sprint & relative leagues' : 'Đấu trường phản xạ 90s nhịp độ cao & BXH tuần'}</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenLibrary(); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                    >
-                      <div className="p-1.5 rounded-lg bg-blue-100 text-blue-700 shrink-0">
-                        <BookOpen className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="font-bold truncate whitespace-nowrap">{isEn ? 'Test Library' : 'Thư Viện Đề Thi'}</div>
-                        <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'Writing, Reading, Listening IELTS tests' : 'Đề Writing, Reading, Listening chuẩn IELTS'}</div>
-                      </div>
-                    </button>
-                    {SHOW_AI_GENERATOR_BUTTONS && (
-                      <button
-                        onClick={() => { doOpenGenerator(); setIsPracticeMenuOpen(false); }}
-                        className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                      >
-                        <div className="p-1.5 rounded-lg bg-red-100 text-red-700 shrink-0">
-                          <Sparkles className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="font-bold truncate whitespace-nowrap">{isEn ? 'AI Prompt Generator' : 'Sinh Đề Mới Bằng AI'}</div>
-                          <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'Create new prompts following real exam trends' : 'Tạo đề thi mới bám sát xu hướng đề thật'}</div>
-                        </div>
-                      </button>
-                    )}
-                    <button
-                      onClick={() => { doOpenDictation(); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-indigo-50/70 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                    >
-                      <div className="p-1.5 rounded-lg bg-indigo-100 text-indigo-700 shrink-0">
-                        <PenLine className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold truncate whitespace-nowrap">{isEn ? 'IELTS Dictation Studio' : 'Chép Chính Tả (Dictation)'}</span>
-                          <span className="text-[10px] text-indigo-700 font-extrabold bg-indigo-50 border border-indigo-200 px-1.5 py-0.2 rounded-full shrink-0">/dictation</span>
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'IELTS R2 audio, Part 1 spelling, TED talks & music' : 'Audio IELTS gốc, phản xạ số/tên, TED Talks & nhạc'}</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenDrills(); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                    >
-                      <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700 shrink-0">
-                        <Puzzle className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between">
-                          <span className="font-bold truncate whitespace-nowrap">{isEn ? 'Micro-Drills (Deliberate Practice)' : 'Micro-Drills (Luyện Vi Mô)'}</span>
-                          <span className="text-[10px] text-amber-700 font-extrabold bg-amber-50 border border-amber-200 px-1.5 py-0.2 rounded-full shrink-0">/micro-drills</span>
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'Sentence structures, dictation, scanning & idea linking' : 'Luyện câu đơn, ghép ý, dictation, scanning'}</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenIngest(); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                    >
-                      <div className="p-1.5 rounded-lg bg-purple-100 text-purple-700 shrink-0">
-                        <FileUp className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="font-bold truncate whitespace-nowrap">{isEn ? 'Import Prompts & Raw Samples' : 'Nạp Đề & Bài Mẫu Thô'}</div>
-                        <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? 'Import external prompts or custom sample essays' : 'Nhập văn bản đề bài hoặc bài mẫu bên ngoài'}</div>
-                      </div>
-                    </button>
-                    <button
-                      onClick={() => { doOpenTheory(); setIsPracticeMenuOpen(false); }}
-                      className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-slate-50 text-left text-xs font-semibold text-slate-700 transition-colors cursor-pointer"
-                    >
-                      <div className="p-1.5 rounded-lg bg-emerald-100 text-emerald-700 shrink-0">
-                        <BookMarked className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                          <span className="font-bold truncate">{isEn ? 'Strategy Handbook' : 'Cẩm Nang Chiến Thuật'}</span>
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-sky-100 text-sky-700 shrink-0">{isEn ? 'Web Edition' : 'Bản Web'}</span>
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-normal truncate whitespace-nowrap">{isEn ? '4-skill strategies & interactive reading' : 'Chiến lược 4 kỹ năng & đọc trực tuyến'}</div>
-                      </div>
-                    </button>
+                    </div>
                   </div>
                 )}
               </div>
