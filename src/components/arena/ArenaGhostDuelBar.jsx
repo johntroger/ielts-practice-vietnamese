@@ -43,7 +43,7 @@ export default function ArenaGhostDuelBar({
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto mb-2 px-2.5 sm:px-3 py-1.5 arena-surface rounded-xl flex items-center justify-between gap-1.5 sm:gap-3 text-xs">
+    <div className="w-full mb-2 px-2.5 sm:px-4 py-1.5 arena-surface rounded-xl flex items-center justify-between gap-1.5 sm:gap-3 text-xs">
       {/* You Column */}
       <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
         <div className="hidden sm:flex w-6 h-6 rounded-full bg-amber-500/20 border border-amber-400/50 items-center justify-center text-[10px] font-black text-amber-300 shrink-0">

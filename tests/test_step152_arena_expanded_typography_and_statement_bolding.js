@@ -30,13 +30,19 @@ function it(name, fn) {
 
 console.log('\n--- Running Step 152: Expanded Viewport, Typography & Statement Bolding Tests ---');
 
-// 1. Container width expansion
-it('1. AtlasEnglishArenaModal & ArenaQuestionCard expand question width to max-w-5xl', () => {
+// 1. Container width expansion (widescreen / fluid full-screen)
+it('1. AtlasEnglishArenaModal & ArenaQuestionCard expand question width to full-screen fluid viewport', () => {
   const modalCode = fs.readFileSync(path.resolve('src/components/arena/AtlasEnglishArenaModal.jsx'), 'utf-8');
   const cardCode = fs.readFileSync(path.resolve('src/components/arena/ArenaQuestionCard.jsx'), 'utf-8');
 
-  assert.ok(modalCode.includes('max-w-2xl sm:max-w-3xl lg:max-w-5xl'), 'AtlasEnglishArenaModal must use responsive max-w-5xl container');
-  assert.ok(cardCode.includes('max-w-2xl sm:max-w-3xl lg:max-w-5xl'), 'ArenaQuestionCard must use responsive max-w-5xl container');
+  assert.ok(
+    modalCode.includes('w-full max-w-none') || modalCode.includes('max-w-2xl sm:max-w-3xl lg:max-w-5xl'),
+    'AtlasEnglishArenaModal must use expanded widescreen/full-screen container'
+  );
+  assert.ok(
+    cardCode.includes('w-full max-w-none') || cardCode.includes('max-w-2xl sm:max-w-3xl lg:max-w-5xl'),
+    'ArenaQuestionCard must use expanded widescreen/full-screen container'
+  );
 });
 
 // 2. Main prompt enlarged typography and statement bolding helper

@@ -65,7 +65,7 @@ export default function ArenaSkillRealmsHub({
   };
 
   return (
-    <div className="w-full flex-1 flex flex-col max-w-5xl mx-auto p-1 sm:p-4 lg:overflow-hidden gap-2 sm:gap-3 animate-fade-in select-none">
+    <div className="w-full flex-1 flex flex-col p-1 sm:p-2 lg:p-0 lg:overflow-hidden gap-2 sm:gap-3 animate-fade-in select-none">
       {/* Ultra-Compact Header Bar: Title + (i) + Global Stars Pill */}
       <div className="w-full flex items-center justify-between gap-2 px-1 sm:px-3.5 py-1 sm:py-2.5 sm:bg-slate-900/90 sm:border sm:border-indigo-900/40 sm:rounded-2xl shrink-0">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -131,7 +131,7 @@ export default function ArenaSkillRealmsHub({
 
       {/* Progression Path of Gates (Vertical Journey Connector on Mobile, Grid on Desktop) + Guardian Boss */}
       <div className="w-full lg:flex-1 lg:overflow-y-auto lg:pr-1 flex flex-col gap-2 sm:gap-2.5 pb-2">
-        <div className="relative flex flex-col md:grid md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5 pl-5 md:pl-0">
+        <div className="relative flex flex-col md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-3 pl-5 md:pl-0">
           {/* Vertical Progression Rail (Mobile Journey Path) */}
           <div className="md:hidden absolute left-[9px] top-4 bottom-4 w-0.5 bg-gradient-to-b from-amber-500/50 via-slate-700/70 to-amber-500/30 rounded-full pointer-events-none" />
 

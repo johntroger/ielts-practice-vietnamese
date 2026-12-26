@@ -25,7 +25,7 @@ export default function ArenaTowerBossFightCard({
   const isEnraged = hpPercent <= 35;
 
   return (
-    <div className={`w-full max-w-2xl sm:max-w-3xl lg:max-w-5xl mx-auto rounded-2xl p-3 sm:p-4 bg-gradient-to-r from-rose-950/40 via-slate-900/80 to-purple-950/40 border-2 ${
+    <div className={`w-full rounded-2xl p-3 sm:p-4 bg-gradient-to-r from-rose-950/40 via-slate-900/80 to-purple-950/40 border-2 ${
       isEnraged ? 'border-red-500 shadow-xl shadow-red-950/50 animate-pulse' : 'border-amber-500/50 shadow-lg'
     } flex flex-col gap-2 relative overflow-hidden select-none`}>
       {/* Boss Identity Header */}

@@ -44,7 +44,7 @@ export default function ArenaHeaderBar({
 
   return (
     <header className="w-full bg-[#0b101c]/92 backdrop-blur-xl border-b border-amber-500/15 text-white select-none shrink-0 relative">
-      <div className="max-w-6xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-6 py-2 sm:py-3">
+      <div className="w-full flex items-center justify-between gap-1.5 sm:gap-3 px-2.5 sm:px-6 lg:px-8 xl:px-10 py-2 sm:py-3">
         {/* Left: Progress & Combo Burst */}
         <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
           <div className="flex items-center gap-1 bg-slate-900/90 px-2 sm:px-2.5 py-1 rounded-xl text-[11px] sm:text-xs font-bold font-tabular text-amber-200 border border-amber-500/25 shadow-inner shrink-0">
@@ -185,7 +185,7 @@ export default function ArenaHeaderBar({
 
       {/* Segmented Question Stepper (Shows answered history & Boss slot) */}
       {totalQuestions > 0 && (
-        <div className="max-w-6xl mx-auto px-2.5 sm:px-6 pb-1.5 flex items-center gap-1" aria-label={isEn ? 'Question progress' : 'Tiến độ câu hỏi'}>
+        <div className="w-full px-2.5 sm:px-6 lg:px-8 xl:px-10 pb-1.5 flex items-center gap-1" aria-label={isEn ? 'Question progress' : 'Tiến độ câu hỏi'}>
           {Array.from({ length: totalQuestions }).map((_, idx) => {
             const hist = questionHistory[idx];
             const isActive = idx === currentIndex;

@@ -60,7 +60,7 @@ export default function ArenaTowerMapView({
   };
 
   return (
-    <div className="w-full flex-1 flex flex-col max-w-4xl mx-auto p-1 sm:p-4 lg:overflow-hidden gap-2 sm:gap-2.5 animate-fade-in select-none">
+    <div className="w-full flex-1 flex flex-col p-1 sm:p-2 lg:p-0 lg:overflow-hidden gap-2 sm:gap-2.5 animate-fade-in select-none">
       {/* Compact Single-Row Expedition HUD: Gold, Shields, Timer & Actions */}
       <div className="w-full bg-slate-900/90 border border-indigo-900/40 rounded-2xl px-2.5 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2 shadow-xl backdrop-blur-md shrink-0">
         <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">

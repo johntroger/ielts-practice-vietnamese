@@ -1013,7 +1013,7 @@ export default function AtlasEnglishArenaModal({
             <div className="flex-1 overflow-y-auto min-h-0 flex flex-col">
             {/* Unified Sticky Header (Obsidian Glass HUD) */}
             <div className="sticky top-0 z-30 w-full shrink-0 shadow-[0_6px_24px_rgba(2,6,23,0.65)]">
-              <header className="w-full bg-[#0b101c]/90 backdrop-blur-xl border-b border-amber-500/15 px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2">
+              <header className="w-full bg-[#0b101c]/90 backdrop-blur-xl border-b border-amber-500/15 px-3 sm:px-6 lg:px-8 xl:px-10 py-2 sm:py-2.5 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 sm:gap-3 min-w-0">
                   <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl overflow-hidden border border-amber-400/80 shadow-md shadow-amber-500/20 shrink-0 ring-1 ring-amber-400/30">
                     <img 
@@ -1122,10 +1122,10 @@ export default function AtlasEnglishArenaModal({
             </div>
 
             {/* Main Fullscreen Lobby Body */}
-            <main className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 pt-2.5 sm:pt-3 pb-4 sm:pb-6 flex flex-col justify-start min-h-0">
+            <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 xl:px-10 pt-2.5 sm:pt-3 pb-4 sm:pb-6 flex flex-col justify-start min-h-0">
               {/* Desktop Game Mode Switcher Tab Bar (Mobile uses Bottom Tab Bar) */}
               <div className="hidden lg:flex w-full items-center justify-center gap-2 mt-0.5 mb-3 shrink-0">
-                <div className="flex items-center p-1 bg-slate-900/90 rounded-2xl border border-slate-800/90 shadow-inner max-w-xl w-full">
+                <div className="flex items-center p-1 bg-slate-900/90 rounded-2xl border border-slate-800/90 shadow-inner max-w-2xl w-full">
                   <button
                     type="button"
                     onClick={() => {
@@ -1186,7 +1186,7 @@ export default function AtlasEnglishArenaModal({
                     onRestartRun={handleStartNewTowerExpedition}
                   />
                 ) : (
-                  <div className="w-full max-w-2xl mx-auto flex flex-col items-center justify-center text-center p-5 sm:p-7 arena-surface-gold rounded-3xl gap-3.5 animate-fade-in my-auto">
+                  <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center p-5 sm:p-8 lg:p-10 arena-surface-gold rounded-3xl gap-4 animate-fade-in my-auto">
                     <div className="p-3.5 rounded-2xl bg-amber-500/15 text-amber-300 border border-amber-400/40 text-3xl shadow-inner">
                       🏰
                     </div>
@@ -1241,7 +1241,7 @@ export default function AtlasEnglishArenaModal({
                   onChallengeGuardian={handleChallengeGuardian}
                 />
               ) : (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-6 items-start pb-1 sm:pb-2">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 lg:gap-6 xl:gap-8 items-start lg:items-stretch pb-1 sm:pb-2">
                 {/* Left: Hero Banner, Difficulty & Action Controls */}
                 <div className={`lg:col-span-6 xl:col-span-7 flex flex-col gap-2.5 sm:gap-3 arena-surface rounded-2xl p-3 sm:p-5 backdrop-blur-md ${
                   activeMobileTab === 'match' ? 'flex' : 'hidden lg:flex'
@@ -1659,7 +1659,7 @@ export default function AtlasEnglishArenaModal({
                 setIsExitConfirmOpen(true);
               }}
             />
-            <div className="relative px-3 sm:px-6 py-1.5 sm:py-2.5 flex-1 min-h-0 flex flex-col items-center justify-start overflow-y-auto">
+            <div className="relative px-3 sm:px-6 lg:px-10 xl:px-14 py-1.5 sm:py-2.5 flex-1 min-h-0 flex flex-col items-center justify-start overflow-y-auto">
               {/* Floating +XP / Combo Popup */}
               {floatingXpPop && (
                 <div
@@ -1676,7 +1676,7 @@ export default function AtlasEnglishArenaModal({
                   )}
                 </div>
               )}
-              <div className={`w-full max-w-2xl sm:max-w-3xl lg:max-w-5xl pb-2 sm:pb-3 transition-all duration-300 ${
+              <div className={`w-full max-w-none pb-2 sm:pb-3 transition-all duration-300 ${
                 isScreenShaking ? 'animate-arena-shake ring-2 ring-rose-500/50 rounded-2xl' : ''
               }`}>
                 {sprint.activeGhostDuel && (

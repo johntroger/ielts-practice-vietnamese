@@ -219,7 +219,7 @@ export default function ArenaQuestionCard({
   const perkInfo = getPerkById(equippedPerk);
 
   return (
-    <div className={`animate-arena-q-enter w-full max-w-2xl sm:max-w-3xl lg:max-w-5xl mx-auto flex flex-col gap-2 sm:gap-2.5 py-0.5 transition-all duration-300 ${
+    <div className={`animate-arena-q-enter w-full max-w-none flex flex-col gap-2 sm:gap-2.5 py-0.5 transition-all duration-300 ${
       question.isBossQuestion ? 'rounded-2xl p-2 sm:p-2.5 bg-gradient-to-b from-amber-950/20 via-slate-900/40 to-rose-950/20 border-2 border-amber-500/40 shadow-xl shadow-amber-950/30 ring-1 ring-amber-400/30' : ''
     }`}>
       {/* Category Pill, Topic, Difficulty & Audio Button (Single scrollable row on mobile) */}
@@ -369,13 +369,13 @@ export default function ArenaQuestionCard({
           showInlineActions={false}
         />
       ) : (
-        /* Option Cards: Adaptive Grid (3-column for TFNG / 3 options, 1-column or 2-column for others) */
-        <div className={`grid gap-2 sm:gap-2.5 ${
+        /* Option Cards: Adaptive Grid (3-column for TFNG / 3 options, 2-column on desktop for 4+ options) */
+        <div className={`grid gap-2 sm:gap-2.5 lg:gap-3 ${
           question.options.length === 3 || (localizedQ?.options && localizedQ.options.length === 3)
             ? 'grid-cols-1 sm:grid-cols-3' 
             : (question.options.length === 2 || (localizedQ?.options && localizedQ.options.length === 2))
               ? 'grid-cols-1 sm:grid-cols-2' 
-              : 'grid-cols-1'
+              : 'grid-cols-1 lg:grid-cols-2'
         }`}>
           {(localizedQ?.options || question.optionsEn || question.options || []).map((rawOptText, idx) => {
             let optText = rawOptText;

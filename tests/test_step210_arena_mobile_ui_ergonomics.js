@@ -110,7 +110,7 @@ it('8. P1 mobile fixes: Treasury tabs, Difficulty labels, Daily Quest descriptio
   assert.ok(treasury.includes('flex-col sm:flex-row'), 'Treasury tabs must stack icon + label visibly on mobile');
   assert.ok(diff.includes("medium: isEn ? 'Medium' : 'T.Bình'") && diff.includes("nightmare: isEn ? 'Master' : 'Siêu Khó'"), 'Difficulty mobile labels must not truncate to Trung or Nightm.');
   assert.ok(!daily.includes('hidden sm:block'), 'Daily Sprint quest descriptions must remain visible on mobile');
-  assert.ok(lb.includes('max-h-[55dvh] lg:max-h-[340px]'), 'Leaderboard must use comfortable height on mobile tab');
+  assert.ok(lb.includes('max-h-[55dvh] lg:max-h-[calc(100dvh-290px)]'), 'Leaderboard must use comfortable height on mobile and full-height viewport on desktop');
   assert.ok(summary.includes('max-h-[92dvh]') && summary.includes('rounded-2xl text-[11px]'), 'Sprint summary must use 92dvh and rounded-2xl voice bubble');
 });
 
