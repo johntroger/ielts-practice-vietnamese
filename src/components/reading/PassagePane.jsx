@@ -57,7 +57,8 @@ export default function PassagePane({
   onOpenSettings,
   onSaveToVocabNotebook,
   examMode = 'practice',
-  theme = 'standard'
+  theme = 'standard',
+  isSingleColumn = false
 }) {
   const { isEn } = useTranslation();
   const [activeColor, setActiveColor] = useState('yellow');
@@ -566,7 +567,7 @@ export default function PassagePane({
   const ts = themeStyles[theme] || themeStyles.standard;
 
   return (
-    <div ref={paneRef} className={`h-full flex flex-col overflow-hidden select-text relative transition-colors duration-150 ${ts.container}`}>
+    <div ref={paneRef} className={`${isSingleColumn ? 'flex flex-col' : 'h-full flex flex-col overflow-hidden'} select-text relative transition-colors duration-150 ${ts.container}`}>
       {/* Passage Top Control Bar */}
       <div className={`px-4 py-2.5 flex items-center justify-between gap-3 text-xs shrink-0 transition-colors duration-150 ${ts.topBar}`}>
         {/* Highlighter Tool Palette */}
@@ -811,7 +812,7 @@ export default function PassagePane({
       )}
 
       {/* Passage Content Body */}
-      <div className="flex-1 overflow-y-auto px-4 sm:px-8 pt-4 pb-28 sm:pb-32 space-y-6">
+      <div className={`${isSingleColumn ? 'px-4 sm:px-8 pt-4 pb-8 space-y-6' : 'flex-1 overflow-y-auto px-4 sm:px-8 pt-4 pb-28 sm:pb-32 space-y-6'}`}>
         {/* Title Header */}
         <div className={`${ts.titleBorder} pb-4 space-y-2`}>
           <div className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md border ${ts.badge}`}>

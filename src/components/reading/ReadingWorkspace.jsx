@@ -23,6 +23,7 @@ import {
   Globe,
   Lock,
   ChevronDown,
+  ChevronUp,
   SlidersHorizontal,
   Shield,
   GraduationCap,
@@ -39,6 +40,8 @@ import ReadingResultModal from './ReadingResultModal';
 import ReadingGeneratorModal from './ReadingGeneratorModal';
 import ReadingIngestModal from './ReadingIngestModal';
 import ReadingLibraryModal from './ReadingLibraryModal';
+import WorkspaceLayoutToggle from '../common/WorkspaceLayoutToggle';
+import { useAppStore } from '../../core/appStore';
 import { 
   clampSplitWidth, 
   CDI_CONTRAST_THEMES, 
@@ -454,6 +457,10 @@ export default function ReadingWorkspace({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [cdiFullscreen]);
+
+  const workspaceLayout = useAppStore((s) => s.workspaceLayout);
+  const effectiveLayout = cdiFullscreen ? 'split' : workspaceLayout;
+  const [isPassageCollapsed, setIsPassageCollapsed] = useState(false);
 
   // Dedicated Custom Hook for Paragraph Evidence Locating & Question Jumping (Clean Architecture)
   const {
@@ -1155,6 +1162,11 @@ export default function ReadingWorkspace({
               </button>
             )}
 
+            {/* 1-Column / 2-Column Workspace Layout Switcher (hidden in strict CDI fullscreen) */}
+            {!cdiFullscreen && (
+              <WorkspaceLayoutToggle className="hidden lg:inline-flex" />
+            )}
+
             {/* Mode Selector Button */}
             <button
               type="button"
@@ -1186,7 +1198,125 @@ export default function ReadingWorkspace({
         </div>
       </div>
 
-      {/* 2. Main Interactive Workspace (Split Pane on Desktop, Tabbed on Mobile) */}
+      {/* 2. Main Interactive Workspace (Single-Column Practice, Split Pane on Desktop, Tabbed on Mobile) */}
+      {effectiveLayout === 'single' && isDesktopOrLandscape ? (
+        <div
+          ref={containerRef}
+          className="flex-1 overflow-y-auto bg-slate-50/70"
+        >
+          {/* Sticky quick-jump & collapse bar for single-column reading */}
+          <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 py-2">
+            <div className="max-w-4xl mx-auto flex items-center justify-between gap-2">
+              <div className="flex items-center space-x-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (isPassageCollapsed) setIsPassageCollapsed(false);
+                    setTimeout(() => {
+                      document.getElementById('reading-single-passage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 30);
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  {isEn ? 'Reading Passage' : 'Bài Đọc'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.getElementById('reading-single-questions')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  {isEn ? 'Questions' : 'Câu Hỏi'}
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPassageCollapsed((prev) => !prev)}
+                className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+              >
+                {isPassageCollapsed ? (
+                  <>
+                    <ChevronDown className="w-3.5 h-3.5" />
+                    <span>{isEn ? 'Show Passage' : 'Hiện Bài Đọc'}</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronUp className="w-3.5 h-3.5" />
+                    <span>{isEn ? 'Collapse Passage' : 'Thu Gọn Bài Đọc'}</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-6 pb-16">
+            <section
+              id="reading-single-passage"
+              className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden scroll-mt-14"
+            >
+              {isPassageCollapsed ? (
+                <div className="px-5 py-3 flex items-center justify-between text-xs text-slate-600 bg-slate-50">
+                  <span className="font-bold truncate">
+                    {isEn ? `Passage ${selectedPassageNum}: ` : `Bài đọc ${selectedPassageNum}: `}
+                    {activePassage?.title || ''}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setIsPassageCollapsed(false)}
+                    className="text-blue-600 hover:underline font-bold shrink-0 ml-3 cursor-pointer"
+                  >
+                    {isEn ? 'Expand' : 'Mở rộng'}
+                  </button>
+                </div>
+              ) : (
+                <PassagePane
+                  passage={activePassage}
+                  activeEvidencePara={activeEvidencePara}
+                  fontSize={fontSize}
+                  onFontSizeChange={setFontSize}
+                  apiKey={apiKey}
+                  model={model}
+                  onOpenSettings={onOpenSettings}
+                  onSaveToVocabNotebook={onSaveToVocabNotebook}
+                  examMode={examMode}
+                  theme={readingTheme}
+                  isSingleColumn={true}
+                />
+              )}
+            </section>
+
+            <section
+              id="reading-single-questions"
+              className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden scroll-mt-14"
+            >
+              <QuestionPane
+                passageTitle={activePassage?.title || ''}
+                passageParagraphs={activePassage?.paragraphs || []}
+                questionGroups={activePassage?.questionGroups || []}
+                userAnswers={userAnswers}
+                flaggedQuestions={flaggedQuestions}
+                onToggleFlag={handleToggleFlag}
+                onAnswerChange={handleAnswerChange}
+                isSubmitted={isSubmitted}
+                showExplanationFor={showExplanationFor}
+                onToggleExplanation={(qOrder) => setShowExplanationFor(prev => prev === qOrder ? null : qOrder)}
+                onLocateEvidence={(paraId) => {
+                  if (isPassageCollapsed) setIsPassageCollapsed(false);
+                  handleLocateEvidence(paraId);
+                }}
+                fontSize={fontSize}
+                apiKey={apiKey}
+                model={model}
+                onOpenSettings={onOpenSettings}
+                onSaveToVocabNotebook={onSaveToVocabNotebook}
+                theme={readingTheme}
+                isSingleColumn={true}
+              />
+            </section>
+          </div>
+        </div>
+      ) : (
       <div 
         ref={containerRef}
         className={`flex-1 flex overflow-hidden relative ${isDragging ? 'select-none cursor-col-resize' : ''}`}
@@ -1251,6 +1381,7 @@ export default function ReadingWorkspace({
           />
         </div>
       </div>
+      )}
 
       {/* 3. Bottom Question Palette Bar */}
       <QuestionPaletteBar

@@ -8,6 +8,7 @@ import SlideOverToolPanel from '../SlideOverToolPanel';
 import SmartRecommendationBanner from '../SmartRecommendationBanner';
 import { countWords } from '../../utils/textAnalytics';
 import { safeGet, safeSet } from '../../utils/storageService';
+import { useAppStore } from '../../core/appStore';
 import { useTranslation } from '../../i18n';
 
 /**
@@ -68,6 +69,7 @@ export default function WritingWorkspace({
   onOpenModal
 }) {
   const { isEn } = useTranslation();
+  const workspaceLayout = useAppStore((s) => s.workspaceLayout);
 
   // Isolated 1-second Writing Timer (prevents App.jsx root re-renders every second)
   const defaultDurationSec = (currentTask?.timeLimit || 40) * 60;
@@ -225,6 +227,7 @@ export default function WritingWorkspace({
 
       {/* 3. Writing SplitPane Workspace (Prompt + Editor) */}
       <SplitPane
+        layout={workspaceLayout}
         defaultSplit={46}
         leftPane={
           <PromptPane

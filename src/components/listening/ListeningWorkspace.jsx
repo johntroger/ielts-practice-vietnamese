@@ -28,9 +28,12 @@ import {
   Search,
   Lock,
   ChevronDown,
+  ChevronUp,
   Sliders
 } from 'lucide-react';
 import AudioPlayerBar from './AudioPlayerBar';
+import WorkspaceLayoutToggle from '../common/WorkspaceLayoutToggle';
+import { useAppStore } from '../../core/appStore';
 import ListeningQuestionPane from './ListeningQuestionPane';
 import ListeningPaletteBar from './ListeningPaletteBar';
 import ListeningResultModal from './ListeningResultModal';
@@ -100,6 +103,8 @@ export default function ListeningWorkspace({
   const [currentTestId, setCurrentTestId] = useState(initialTestId);
   const [examMode, setExamMode] = useState(initialExamMode); // 'strict' | 'practice'
   const [activePart, setActivePart] = useState(1);
+  const workspaceLayout = useAppStore((s) => s.workspaceLayout);
+  const [isSingleContextOpen, setIsSingleContextOpen] = useState(true);
   const [hasStartedExam, setHasStartedExam] = useState(true);
   const [isSoundcheckOpen, setIsSoundcheckOpen] = useState(false);
   const [isConfirmSubmitOpen, setIsConfirmSubmitOpen] = useState(false);
@@ -1002,6 +1007,9 @@ export default function ListeningWorkspace({
               )}
             </div>
 
+            {/* 1-Column / 2-Column Workspace Layout Switcher */}
+            <WorkspaceLayoutToggle className="hidden lg:inline-flex" />
+
             {/* Desktop Mode Switcher */}
             <div className="hidden lg:flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-xs font-semibold shrink-0">
               <button
@@ -1255,6 +1263,269 @@ export default function ListeningWorkspace({
           setIsSoundcheckOpen={setIsSoundcheckOpen}
           handleStartExam={handleStartExam}
         />
+      ) : workspaceLayout === 'single' && isDesktopOrLandscape ? (
+          /* Normal Single-Column Practice Layout (Top Audio Bar + Vertical Scroll Stack) */
+          <div
+            ref={containerRef}
+            className="flex-1 flex flex-col overflow-hidden bg-slate-50/60"
+          >
+            {/* Full-width Audio Player Bar */}
+            <AudioPlayerBar
+              audioEngine={audioEngine}
+              examMode={examMode}
+              activePart={activePart}
+              onSelectPart={handleSelectPart}
+              parts={currentTest.parts || []}
+              inSplitPane={false}
+            />
+
+            {/* Single-Column Scrollable Content */}
+            <div className="flex-1 overflow-y-auto">
+              <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 space-y-4 pb-16">
+                {/* Collapsible Context / Map / Scratchpad / Transcript Card */}
+                <section className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                  <div className="bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between gap-2">
+                    <div className="flex items-center space-x-1">
+                      <button
+                        type="button"
+                        onClick={() => { setLeftPaneTab('overview'); setIsSingleContextOpen(true); }}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 cursor-pointer ${
+                          leftPaneTab === 'overview' && isSingleContextOpen
+                            ? 'bg-red-50 text-red-700 border border-red-200 shadow-2xs'
+                            : 'text-slate-600 hover:bg-slate-100'
+                        }`}
+                      >
+                        <MapPin className="w-3.5 h-3.5" />
+                        <span>{mapGroup ? (isEn ? 'Map & Context' : 'Bản Đồ & Bối Cảnh') : (isEn ? 'Overview' : 'Bối Cảnh')}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => { setLeftPaneTab('scratchpad'); setIsSingleContextOpen(true); }}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 cursor-pointer ${
+                          leftPaneTab === 'scratchpad' && isSingleContextOpen
+                            ? 'bg-amber-50 text-amber-800 border border-amber-200 shadow-2xs'
+                            : 'text-slate-600 hover:bg-slate-100'
+                        }`}
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>{isEn ? 'Scratchpad' : 'Bản Nháp'}</span>
+                        {scratchpadText.trim() && <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => { setLeftPaneTab('transcript'); setIsSingleContextOpen(true); }}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center space-x-1 cursor-pointer ${
+                          leftPaneTab === 'transcript' && isSingleContextOpen
+                            ? 'bg-purple-50 text-purple-700 border border-purple-200 shadow-2xs'
+                            : 'text-slate-600 hover:bg-slate-100'
+                        }`}
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>{isEn ? 'Transcript' : 'Lời Thoại'}</span>
+                        {examMode === 'strict' && !exam.isSubmitted && <Lock className="w-3 h-3 text-slate-400 ml-0.5" />}
+                      </button>
+                    </div>
+
+                    <div className="flex items-center space-x-2">
+                      <span className="px-1.5 py-0.5 rounded bg-slate-100 font-mono font-bold text-[10px] uppercase text-slate-700">
+                        Part {activePart}/4
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setIsSingleContextOpen((prev) => !prev)}
+                        className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        {isSingleContextOpen ? (
+                          <>
+                            <ChevronUp className="w-3.5 h-3.5" />
+                            <span>{isEn ? 'Hide' : 'Thu gọn'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <ChevronDown className="w-3.5 h-3.5" />
+                            <span>{isEn ? 'Show' : 'Mở rộng'}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  {isSingleContextOpen && (
+                    <div className="p-4 sm:p-5">
+                      {leftPaneTab === 'overview' && (
+                        <div className="space-y-4 text-left">
+                          <div className="rounded-2xl border border-slate-200 bg-slate-50/40 p-4 sm:p-5 space-y-3">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-black uppercase tracking-wider">
+                                Part {currentPartData.partNumber} / 4
+                              </span>
+                              <span className="text-xs text-slate-500 font-mono">
+                                {isEn ? 'Audio' : 'Khung phát'}: {Math.floor((currentPartData.audioTimestampStart || 0) / 60)}:{String((currentPartData.audioTimestampStart || 0) % 60).padStart(2, '0')} – {Math.floor((currentPartData.audioTimestampEnd || 0) / 60)}:{String((currentPartData.audioTimestampEnd || 0) % 60).padStart(2, '0')}
+                              </span>
+                            </div>
+                            <div>
+                              <h3 className="font-bold text-slate-900 text-base sm:text-lg mb-1">
+                                {currentPartData.title}
+                              </h3>
+                              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                {currentPartData.context}
+                              </p>
+                            </div>
+                            {currentPartData.speakers && currentPartData.speakers.length > 0 && (
+                              <div className="pt-2.5 border-t border-slate-200/70">
+                                <span className="text-slate-400 font-medium text-xs mr-2">{isEn ? 'Speakers:' : 'Nhân vật:'}</span>
+                                <div className="inline-flex flex-wrap gap-1.5 mt-1">
+                                  {currentPartData.speakers.map((s, idx) => (
+                                    <span
+                                      key={idx}
+                                      className="px-2 py-0.5 rounded-md font-medium text-[11px] bg-white text-slate-700 border border-slate-200"
+                                    >
+                                      {s.name} ({s.accent} {s.gender})
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+
+                          {mapGroup && (
+                            <div className="rounded-2xl border border-indigo-200 bg-white p-4 shadow-xs space-y-3">
+                              <div className="flex items-center justify-between">
+                                <div className="flex items-center space-x-2 text-indigo-900 font-bold text-xs sm:text-sm">
+                                  <MapPin className="w-4 h-4 text-indigo-600" />
+                                  <span>{isEn ? 'Map / Diagram Reference' : 'Bản Đồ / Sơ Đồ Tham Chiếu'}</span>
+                                </div>
+                                <div className="flex items-center space-x-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => setMapZoom(prev => Math.max(0.7, prev - 0.15))}
+                                    className="p-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs cursor-pointer"
+                                    title={isEn ? "Zoom Out" : "Thu nhỏ"}
+                                  >
+                                    <ZoomOut className="w-3.5 h-3.5" />
+                                  </button>
+                                  <span className="text-[10px] font-mono font-bold px-1 text-slate-600">{Math.round(mapZoom * 100)}%</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setMapZoom(prev => Math.min(2.5, prev + 0.15))}
+                                    className="p-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs cursor-pointer"
+                                    title={isEn ? "Zoom In" : "Phóng to"}
+                                  >
+                                    <ZoomIn className="w-3.5 h-3.5" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setIsMapModalOpen(true)}
+                                    className="px-2 py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer flex items-center space-x-1 shadow-2xs"
+                                    title={isEn ? "Enlarge map" : "Mở toàn màn hình"}
+                                  >
+                                    <Maximize2 className="w-3 h-3" />
+                                    <span className="hidden sm:inline">{isEn ? 'Full' : 'Toàn cảnh'}</span>
+                                  </button>
+                                </div>
+                              </div>
+                              <div className="overflow-auto max-h-[460px] rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center p-2">
+                                <img
+                                  src={mapGroup.mapImageUrl}
+                                  alt="IELTS Listening Map"
+                                  style={{ transform: `scale(${mapZoom})`, transformOrigin: 'top center' }}
+                                  className="transition-transform duration-150 max-w-full rounded-lg shadow-xs"
+                                />
+                              </div>
+                            </div>
+                          )}
+
+                          <ListeningPartTipsCard activePart={activePart} isEn={isEn} />
+                        </div>
+                      )}
+
+                      {leftPaneTab === 'scratchpad' && (
+                        <ListeningScratchpadPane
+                          scratchpadText={scratchpadText}
+                          handleScratchpadChange={handleScratchpadChange}
+                          isEn={isEn}
+                        />
+                      )}
+
+                      {leftPaneTab === 'transcript' && (
+                        <ListeningInlineTranscriptPane
+                          examMode={examMode}
+                          isSubmitted={exam.isSubmitted}
+                          setExamMode={setExamMode}
+                          transcriptSearch={transcriptSearch}
+                          setTranscriptSearch={setTranscriptSearch}
+                          setIsTranscriptOpen={setIsTranscriptOpen}
+                          currentPartData={currentPartData}
+                          audioEngine={audioEngine}
+                          isEn={isEn}
+                        />
+                      )}
+                    </div>
+                  )}
+                </section>
+
+                {/* Review Result Banner */}
+                {exam.isSubmitted && (
+                  <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-2xs">
+                    <div className="flex items-center space-x-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span className="text-xs font-bold text-emerald-950">
+                        {isEn
+                          ? `You are reviewing test results ${bandResult ? `• Band ${bandResult.band.toFixed(1)} (${bandResult.correctCount}/${bandResult.totalQuestions} correct)` : ''}`
+                          : `Bạn đang xem lại bài chấm ${bandResult ? `• Band ${bandResult.band.toFixed(1)} (${bandResult.correctCount}/${bandResult.totalQuestions} câu đúng)` : ''}`}
+                      </span>
+                    </div>
+                    <div className="flex items-center space-x-2 shrink-0">
+                      <button
+                        onClick={() => setIsResultModalOpen(true)}
+                        className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        {isEn ? 'Score Report' : 'Bảng Điểm Chi Tiết'}
+                      </button>
+                      <button
+                        onClick={() => {
+                          exam.resetExam();
+                          audioEngine.seek(0);
+                          setBandResult(null);
+                          try {
+                            localStorage.removeItem('ielts_listening_last_result_' + currentTestId);
+                          } catch (e) {}
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition-colors cursor-pointer flex items-center space-x-1"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>{isEn ? 'Retake Test' : 'Làm Lại Đề Này'}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Questions Card */}
+                <section className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                  <ListeningQuestionPane
+                    testId={currentTestId}
+                    partData={currentPartData}
+                    userAnswers={exam.userAnswers}
+                    onAnswerChange={exam.setAnswer}
+                    flaggedQuestions={exam.flaggedQuestions}
+                    onToggleFlag={exam.toggleFlag}
+                    activeQuestionOrder={exam.activeQuestionOrder}
+                    onSelectQuestion={exam.setActiveQuestionOrder}
+                    isSubmitted={exam.isSubmitted}
+                    fontSizeMode={fontSizeMode}
+                    contrastTheme={contrastTheme}
+                    onSeekAudio={(timestamp) => {
+                      audioEngine.seek(timestamp);
+                      audioEngine.play();
+                    }}
+                    hidePartHeader={true}
+                  />
+                </section>
+              </div>
+            </div>
+          </div>
       ) : (
           /* Two-Column Split Screen Interactive Workspace */
           <div 

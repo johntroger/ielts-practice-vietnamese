@@ -44,7 +44,8 @@ export default function QuestionPane({
   model,
   onOpenSettings,
   onSaveToVocabNotebook,
-  theme = 'standard'
+  theme = 'standard',
+  isSingleColumn = false
 }) {
   const { isEn } = useTranslation();
   const [aiExplanations, setAiExplanations] = useState({}); // { [order]: data }
@@ -910,7 +911,7 @@ export default function QuestionPane({
   };
 
   return (
-    <div className={`h-full flex flex-col overflow-y-auto px-3 sm:px-6 pt-4 pb-28 sm:pb-32 space-y-6 sm:space-y-8 transition-colors duration-150 ${ts.container} ${questionFontSizeClasses[fontSize] || questionFontSizeClasses.base}`}>
+    <div className={`${isSingleColumn ? 'flex flex-col px-4 sm:px-6 pt-4 pb-10 space-y-6 sm:space-y-8' : 'h-full flex flex-col overflow-y-auto px-3 sm:px-6 pt-4 pb-28 sm:pb-32 space-y-6 sm:space-y-8'} transition-colors duration-150 ${ts.container} ${questionFontSizeClasses[fontSize] || questionFontSizeClasses.base}`}>
       {questionGroups.map((group, idx) => (
         <div key={group.id || idx} className="space-y-4">
           {/* Group Header Card */}

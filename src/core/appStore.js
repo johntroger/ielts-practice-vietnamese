@@ -17,7 +17,8 @@ let state = {
   masteredItemIds: safeGet('ielts_mastered_items', []),
   activeSkill: safeGet('ielts_active_skill', 'writing'),
   isFocusMode: safeGet('ielts_focus_mode', false),
-  isSlimHeader: safeGet('ielts_slim_header', false)
+  isSlimHeader: safeGet('ielts_slim_header', false),
+  workspaceLayout: safeGet('ielts_workspace_layout', 'split')
 };
 
 const listeners = new Set();
@@ -49,6 +50,7 @@ export function setAppState(partial) {
   if ('activeSkill' in partial) safeSet('ielts_active_skill', partial.activeSkill);
   if ('isFocusMode' in partial) safeSet('ielts_focus_mode', partial.isFocusMode);
   if ('isSlimHeader' in partial) safeSet('ielts_slim_header', partial.isSlimHeader);
+  if ('workspaceLayout' in partial) safeSet('ielts_workspace_layout', partial.workspaceLayout);
 
   emitChange();
 }
@@ -71,6 +73,16 @@ export function toggleFocusMode() {
 
 export function toggleSlimHeader() {
   setAppState({ isSlimHeader: !state.isSlimHeader });
+}
+
+export function setWorkspaceLayout(layout) {
+  if (layout === 'split' || layout === 'single') {
+    setAppState({ workspaceLayout: layout });
+  }
+}
+
+export function toggleWorkspaceLayout() {
+  setAppState({ workspaceLayout: state.workspaceLayout === 'single' ? 'split' : 'single' });
 }
 
 export function isItemMastered(id) {

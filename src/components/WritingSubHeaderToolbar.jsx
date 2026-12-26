@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import StarRatingWidget from './common/StarRatingWidget';
+import WorkspaceLayoutToggle from './common/WorkspaceLayoutToggle';
 import { 
   ChevronDown, 
   ChevronUp,
@@ -214,6 +215,9 @@ export default function WritingSubHeaderToolbar({
       <div className="flex items-center justify-end space-x-1 sm:space-x-1.5 text-xs shrink-0 py-0.5">
         <div className="flex items-center space-x-1 sm:space-x-1.5">
           
+          {/* 1-Column / 2-Column Workspace Layout Switcher */}
+          <WorkspaceLayoutToggle className="hidden md:inline-flex" />
+
           {/* Minimal Focus View vs Pro Studio View Mode Switcher (Visible on tablet & desktop, managed in Tools on phone) */}
           <div className="hidden sm:inline-flex items-center p-0.5 rounded-xl bg-slate-100 border border-slate-200/90 text-xs shrink-0 shadow-2xs">
             <button
