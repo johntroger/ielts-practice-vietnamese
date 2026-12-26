@@ -437,9 +437,9 @@ export const vi = {
   arena: {
     title: 'Đấu Trường Anh Ngữ Atlas',
     subtitle: 'Phản xạ triệt tiêu bẫy Cambridge',
-    modeBlitz: '⚡ Đấu Nhanh',
-    modeRealms: '🏛️ 4 Kỹ Năng',
-    modeTower: '🏰 Tháp Babel',
+    modeBlitz: 'Đấu Nhanh',
+    modeRealms: '4 Kỹ Năng',
+    modeTower: 'Tháp Babel',
     towerSubtitle: 'Chiến dịch leo 10 tầng tháp cổ: tích lũy cổ vật, kiếm vàng và diệt Trùm Khảo Thí',
     league: 'Bảng Đấu',
     bronze: 'Tân Binh Bronze',

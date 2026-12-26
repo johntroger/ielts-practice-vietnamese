@@ -437,9 +437,9 @@ export const en = {
   arena: {
     title: 'Atlas English Arena',
     subtitle: 'Cambridge Trap Elimination',
-    modeBlitz: '⚡ Blitz Sprint',
-    modeRealms: '🏛️ Skill Realms',
-    modeTower: '🏰 Tower of Babel',
+    modeBlitz: 'Blitz Sprint',
+    modeRealms: 'Skill Realms',
+    modeTower: 'Tower of Babel',
     towerSubtitle: 'Procedural 10-floor roguelite ascension with artifacts, merchant shop and boss battles',
     league: 'League',
     bronze: 'Bronze Cadet',
