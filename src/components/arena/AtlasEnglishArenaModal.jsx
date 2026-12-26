@@ -54,6 +54,7 @@ import {
   getWallet, 
   addGold, 
   addDiamonds, 
+  spendCurrency,
   getInventoryItemQuantity,
   consumeInventoryItem,
   checkAndApplyRetroactiveBackfill 
@@ -70,6 +71,15 @@ import ArenaTowerCampfireModal from './tower/ArenaTowerCampfireModal.jsx';
 import ArenaTowerBossFightCard from './tower/ArenaTowerBossFightCard.jsx';
 import ArenaSkillRealmsHub from './realms/ArenaSkillRealmsHub.jsx';
 import ArenaGateSummaryModal from './realms/ArenaGateSummaryModal.jsx';
+import ArenaColosseumHub from './colosseum/ArenaColosseumHub.jsx';
+import ArenaColosseumBattleView from './colosseum/ArenaColosseumBattleView.jsx';
+import ArenaColosseumSummaryModal from './colosseum/ArenaColosseumSummaryModal.jsx';
+import {
+  COLOSSEUM_WAGER_TIERS,
+  recordColosseumMatchResult,
+  getColosseumProfile
+} from '../../services/gamification/colosseumEngine.js';
+import { syncColosseumMatchToSupabase } from '../../services/gamification/colosseumRealtimeService.js';
 import {
   SKILL_REALMS,
   SKILL_REALM_IDS,
@@ -394,6 +404,134 @@ export default function AtlasEnglishArenaModal({
   const [activeGate, setActiveGate] = useState(null);
   const [gateSummaryResult, setGateSummaryResult] = useState(null);
 
+  // Colosseum 1v1 PvP State
+  const [activeColosseumMatch, setActiveColosseumMatch] = useState(null);
+  const [colosseumSummary, setColosseumSummary] = useState(null);
+  const [initialColosseumCode, setInitialColosseumCode] = useState('');
+  const colosseumChannelRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('colosseum');
+      if (code && code.trim().length >= 4) {
+        setInitialColosseumCode(code.trim().toUpperCase());
+        setGameMode('colosseum');
+        safeSet('ielts_arena_game_mode', 'colosseum');
+      }
+    } catch {
+      // ignore invalid URL params
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (colosseumChannelRef.current) {
+        colosseumChannelRef.current.disconnect();
+        colosseumChannelRef.current = null;
+      }
+    };
+  }, []);
+
+  const handleStartColosseumMatch = useCallback((matchConfig) => {
+    if (!matchConfig) return;
+    const wagerTier = COLOSSEUM_WAGER_TIERS[matchConfig.wagerId] || COLOSSEUM_WAGER_TIERS.friendly;
+    if (wagerTier.stake > 0) {
+      spendCurrency('gold', wagerTier.stake, `colosseum_stake_${matchConfig.wagerId}`, `Colosseum ${wagerTier.labelEn} Stake`, 1);
+      setWalletBalance(getWallet());
+    }
+    colosseumChannelRef.current = matchConfig.channel || null;
+    setColosseumSummary(null);
+    setActiveColosseumMatch(matchConfig);
+    playSfx('battleStart');
+  }, [playSfx]);
+
+  const handleFinishColosseumMatch = useCallback(({ myScore, opponentScore, roundHistory, forfeitWin }) => {
+    const match = activeColosseumMatch;
+    if (colosseumChannelRef.current) {
+      colosseumChannelRef.current.disconnect();
+      colosseumChannelRef.current = null;
+    }
+    setActiveColosseumMatch(null);
+    if (!match) return;
+
+    const wagerTier = COLOSSEUM_WAGER_TIERS[match.wagerId] || COLOSSEUM_WAGER_TIERS.friendly;
+    const result = recordColosseumMatchResult({
+      opponentName: match.opponent?.displayName || 'Gladiator',
+      opponentElo: match.opponent?.elo || 1200,
+      myScore,
+      opponentScore,
+      difficulty: match.difficulty || selectedDifficulty,
+      wagerId: match.wagerId || 'friendly',
+      isShadow: Boolean(match.isShadow),
+      forfeitWin: Boolean(forfeitWin)
+    });
+
+    let payout = 0;
+    if (result.outcome === 'win') {
+      payout = wagerTier.winGold;
+      addGold(payout, `Colosseum 1v1 Victory (${wagerTier.labelEn})`, false);
+      playSfx('victory');
+    } else if (result.outcome === 'draw' && wagerTier.drawGold > 0) {
+      payout = wagerTier.drawGold;
+      addGold(payout, `Colosseum 1v1 Draw (${wagerTier.labelEn})`, false);
+      playChime();
+    } else {
+      playSfx('wrong');
+    }
+
+    setWalletBalance(getWallet());
+
+    // Background Phase 2 Postgres sync (graceful circuit-breaker fallback)
+    const syncUserId = currentUser?.id;
+    if (syncUserId) {
+      syncColosseumMatchToSupabase({
+        userId: syncUserId,
+        displayName:
+          currentUser?.user_metadata?.full_name ||
+          currentUser?.user_metadata?.display_name ||
+          currentUser?.email?.split('@')[0] ||
+          'Gladiator',
+        avatarUrl: currentUser?.user_metadata?.avatar_url || null,
+        opponentName: match.opponent?.displayName || 'Gladiator',
+        opponentElo: match.opponent?.elo || 1200,
+        myScore,
+        opponentScore,
+        outcome: result.outcome,
+        eloAfter: result.eloAfter,
+        eloDelta: result.eloDelta,
+        difficulty: match.difficulty || selectedDifficulty,
+        wagerId: match.wagerId || 'friendly',
+        roomCode: match.roomCode || null,
+        isShadow: Boolean(match.isShadow)
+      }).catch(() => {});
+    }
+
+    setColosseumSummary({
+      outcome: result.outcome,
+      forfeitWin: Boolean(forfeitWin),
+      myScore,
+      opponentScore,
+      opponentName: match.opponent?.displayName || 'Gladiator',
+      eloBefore: result.eloBefore,
+      eloAfter: result.eloAfter,
+      eloDelta: result.eloDelta,
+      stake: wagerTier.stake,
+      goldNet: payout - wagerTier.stake,
+      roundHistory: roundHistory || []
+    });
+  }, [activeColosseumMatch, currentUser, playChime, playSfx, selectedDifficulty]);
+
+  const handleExitColosseumMatch = useCallback(() => {
+    if (colosseumChannelRef.current) {
+      colosseumChannelRef.current.disconnect();
+      colosseumChannelRef.current = null;
+    }
+    stopAudio();
+    setActiveColosseumMatch(null);
+  }, [stopAudio]);
+
   // Tower Actions (Declared after sprint is initialized)
   const handleStartNewTowerExpedition = useCallback(() => {
     const newRun = startNewTowerRun(selectedDifficulty);
@@ -580,6 +718,11 @@ export default function AtlasEnglishArenaModal({
 
   const handleClose = useCallback(() => {
     stopAudio();
+    if (colosseumChannelRef.current) {
+      colosseumChannelRef.current.disconnect();
+      colosseumChannelRef.current = null;
+    }
+    setActiveColosseumMatch(null);
     if (typeof document !== 'undefined' && document.fullscreenElement) {
       document.exitFullscreen?.().catch(() => {});
     }
@@ -1007,8 +1150,30 @@ export default function AtlasEnglishArenaModal({
       onClick={unlockAudio}
     >
       <div className="w-full h-full flex flex-col overflow-hidden">
-        {/* State 1: IDLE / Full-Screen Lobby Screen */}
-        {sprint.phase === ARENA_SPRINT_PHASES.IDLE && (
+        {/* State 0: Active Colosseum 1v1 Live PvP Duel */}
+        {activeColosseumMatch ? (
+          <ArenaColosseumBattleView
+            matchConfig={activeColosseumMatch}
+            currentPlayer={{
+              id: currentUser?.id || 'local_player',
+              displayName:
+                currentUser?.user_metadata?.full_name ||
+                currentUser?.user_metadata?.display_name ||
+                (currentUser?.email ? currentUser.email.split('@')[0] : (isEn ? 'You' : 'Bạn')),
+              avatarUrl:
+                currentUser?.user_metadata?.avatar_url ||
+                `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(currentUser?.email || 'AtlasPlayer')}`,
+              elo: getColosseumProfile().elo
+            }}
+            onFinishMatch={handleFinishColosseumMatch}
+            onExitMatch={handleExitColosseumMatch}
+            playSfx={playSfx}
+            speak={speak}
+            stopAudio={stopAudio}
+            isMuted={isMuted}
+            onToggleMute={toggleMute}
+          />
+        ) : sprint.phase === ARENA_SPRINT_PHASES.IDLE && (
           <div className="flex flex-col flex-1 h-full min-h-0 overflow-hidden">
             <div className="flex-1 overflow-y-auto min-h-0 flex flex-col">
             {/* Unified Sticky Header (Obsidian Glass HUD) */}
@@ -1125,7 +1290,7 @@ export default function AtlasEnglishArenaModal({
             <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 xl:px-10 pt-2.5 sm:pt-3 pb-4 sm:pb-6 flex flex-col justify-start min-h-0">
               {/* Desktop Game Mode Switcher Tab Bar (Mobile uses Bottom Tab Bar) */}
               <div className="hidden lg:flex w-full items-center justify-center gap-2 mt-0.5 mb-3 shrink-0">
-                <div className="flex items-center p-1 bg-slate-900/90 rounded-2xl border border-slate-800/90 shadow-inner max-w-2xl w-full">
+                <div className="flex items-center p-1 bg-slate-900/90 rounded-2xl border border-slate-800/90 shadow-inner max-w-3xl w-full">
                   <button
                     type="button"
                     onClick={() => {
@@ -1174,10 +1339,35 @@ export default function AtlasEnglishArenaModal({
                     <Castle className="w-4 h-4" />
                     <span>{t('arena.modeTower')}</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGameMode('colosseum');
+                      safeSet('ielts_arena_game_mode', 'colosseum');
+                      triggerHaptic('chipTap');
+                    }}
+                    className={`flex-1 py-2 px-3 rounded-xl text-sm font-black transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                      gameMode === 'colosseum'
+                        ? 'bg-gradient-to-r from-rose-600 via-red-500 to-amber-500 text-white shadow-md shadow-rose-600/30'
+                        : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    <Swords className="w-4 h-4" />
+                    <span>{t('arena.modeColosseum')}</span>
+                  </button>
                 </div>
               </div>
 
-              {gameMode === 'tower' ? (
+              {gameMode === 'colosseum' ? (
+                <ArenaColosseumHub
+                  currentUser={currentUser}
+                  walletBalance={walletBalance}
+                  selectedDifficulty={selectedDifficulty}
+                  onSelectDifficulty={handleDifficultyChange}
+                  initialRoomCode={initialColosseumCode}
+                  onStartMatch={handleStartColosseumMatch}
+                />
+              ) : gameMode === 'tower' ? (
                 towerRun && !towerRun.isCompleted && !towerRun.isDefeated ? (
                   <ArenaTowerMapView
                     runState={towerRun}
@@ -1538,7 +1728,7 @@ export default function AtlasEnglishArenaModal({
               className="lg:hidden shrink-0 w-full bg-[#0b101c]/95 backdrop-blur-xl border-t border-amber-500/15 px-2 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))] z-30 shadow-[0_-8px_28px_rgba(2,6,23,0.75)]"
               aria-label={isEn ? 'Arena Navigation' : 'Điều hướng Đấu Trường'}
             >
-              <div className="grid grid-cols-4 gap-1.5 max-w-md mx-auto">
+              <div className="grid grid-cols-5 gap-1 max-w-md mx-auto">
                 <button
                   type="button"
                   onClick={() => {
@@ -1608,6 +1798,26 @@ export default function AtlasEnglishArenaModal({
                 <button
                   type="button"
                   onClick={() => {
+                    setGameMode('colosseum');
+                    safeSet('ielts_arena_game_mode', 'colosseum');
+                    triggerHaptic('chipTap');
+                  }}
+                  className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-bold transition-all cursor-pointer active:scale-95 ${
+                    gameMode === 'colosseum'
+                      ? 'bg-rose-600/20 text-rose-200 border border-rose-400/50 shadow-inner'
+                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  }`}
+                >
+                  {gameMode === 'colosseum' && (
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.9)]" />
+                  )}
+                  <Swords className={`w-4 h-4 mb-0.5 ${gameMode === 'colosseum' ? 'text-rose-400' : ''}`} />
+                  <span className="truncate w-full text-center">{isEn ? '1v1' : '1v1 PvP'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
                     setGameMode('blitz');
                     safeSet('ielts_arena_game_mode', 'blitz');
                     setActiveMobileTab('leaderboard');
@@ -1637,7 +1847,7 @@ export default function AtlasEnglishArenaModal({
         )}
 
         {/* State 2 & 3: ACTIVE & REVIEWING_ANSWER Screens */}
-        {(sprint.phase === ARENA_SPRINT_PHASES.ACTIVE || sprint.phase === ARENA_SPRINT_PHASES.REVIEWING_ANSWER) && (
+        {!activeColosseumMatch && (sprint.phase === ARENA_SPRINT_PHASES.ACTIVE || sprint.phase === ARENA_SPRINT_PHASES.REVIEWING_ANSWER) && (
           <div className="flex flex-col flex-1 h-full min-h-0 overflow-hidden">
             <ArenaHeaderBar
               timeRemaining={sprint.timeRemaining}
@@ -1974,6 +2184,19 @@ export default function AtlasEnglishArenaModal({
           unresolvedMistakeCount={getUnresolvedMistakeCount()}
           onChooseRest={handleTowerChooseRest}
           onChoosePurge={handleTowerChoosePurge}
+        />
+
+        {/* Colosseum 1v1 PvP Summary Modal */}
+        <ArenaColosseumSummaryModal
+          summary={colosseumSummary}
+          onPlayAgain={() => {
+            setColosseumSummary(null);
+            setGameMode('colosseum');
+            safeSet('ielts_arena_game_mode', 'colosseum');
+          }}
+          onBackToHub={() => {
+            setColosseumSummary(null);
+          }}
         />
       </div>
     </div>

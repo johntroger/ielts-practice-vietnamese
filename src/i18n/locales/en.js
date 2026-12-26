@@ -440,6 +440,7 @@ export const en = {
     modeBlitz: 'Blitz Sprint',
     modeRealms: 'Skill Realms',
     modeTower: 'Tower of Babel',
+    modeColosseum: 'Colosseum 1v1',
     towerSubtitle: 'Procedural 10-floor roguelite ascension with artifacts, merchant shop and boss battles',
     league: 'League',
     bronze: 'Bronze Cadet',

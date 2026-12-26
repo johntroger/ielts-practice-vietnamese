@@ -440,6 +440,7 @@ export const vi = {
     modeBlitz: 'Đấu Nhanh',
     modeRealms: '4 Kỹ Năng',
     modeTower: 'Tháp Babel',
+    modeColosseum: 'Đấu Trường 1v1',
     towerSubtitle: 'Chiến dịch leo 10 tầng tháp cổ: tích lũy cổ vật, kiếm vàng và diệt Trùm Khảo Thí',
     league: 'Bảng Đấu',
     bronze: 'Tân Binh Bronze',
