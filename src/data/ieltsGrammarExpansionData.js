@@ -336,5 +336,235 @@ export const IELTS_GRAMMAR_EXPANSION_PACK = [
         explanationEn: 'A colon properly follows a complete independent clause ("The policy achieved its primary goal:"). Never place a colon immediately after a preposition ("on:"), never put a semicolon before "because", and check plural apostrophes.'
       }
     ]
+  },
+  {
+    id: 'gr-exp-11',
+    unit: 31,
+    title: 'Confusing Determiners (Từ hạn định dễ nhầm: Another/Other/The other, Each/Every, Both/Neither/Either)',
+    titleEn: 'Confusing Determiners (Another/Other/The other, Each/Every, Both/Neither/Either)',
+    topic: 'Reading Precision & Task 1 Comparisons',
+    bandTarget: 'Band 6.0 - 6.5',
+    bandLevel: '6.0',
+    formula: 'Another + Singular N | Other + Plural/Uncountable N | Each/Every + Singular N + Singular V | Neither of + Plural N + Singular V (formal)',
+    formulaEn: 'Another + Singular N | Other + Plural/Uncountable N | Each/Every + Singular N + Singular V | Neither of + Plural N + Singular V (formal)',
+    rationale: 'Nhầm lẫn giữa "another" (1 cái nữa, số ít) với "other" (những cái khác, số nhiều) và "others" (đại từ đứng một mình) là lỗi cực phổ biến ở Band 6.0. Ngoài ra, "each/every + danh từ số ít" luôn chia động từ số ít, và "neither of / either of" trong văn viết học thuật ưu tiên động từ số ít.',
+    rationaleEn: 'Confusing "another" (+ singular noun), "other" (+ plural/uncountable noun), and "others" (standalone pronoun) is a persistent Band 6.0 error. Likewise, "each/every + singular noun" always takes a singular verb, and formal IELTS writing prefers singular verbs with "neither of".',
+    basicSentence: 'Another reasons exist why students fail, and every universities have their own rules.',
+    band8Sentence: 'Several other reasons explain why candidates underperform, as each university enforces its own academic standards.',
+    prompt: 'Chọn câu áp dụng chính xác từ hạn định (another, other, each, neither):',
+    promptEn: 'Select the sentence that uses determiners (another, other, each, neither) accurately:',
+    modelAnswer: 'While one proposal focuses on carbon taxation, another emphasizes green subsidies, and neither approach alone is sufficient.',
+    drills: [
+      {
+        question: 'Which sentence uses "another", "other", and "others" accurately?',
+        questionVi: 'Câu nào sử dụng chính xác "another", "other" và "others"?',
+        options: [
+          'Some commuters prefer cycling, whereas other prefer taking the metro to avoid another delays.',
+          'Some commuters prefer cycling, whereas others prefer taking the metro to avoid other delays.',
+          'Some commuters prefer cycling, whereas another prefer taking the metro to avoid others delays.',
+          'Some commuters prefer cycling, whereas the others commuters prefer taking the metro.'
+        ],
+        correctIndex: 1,
+        explanation: '"Others" đứng một mình làm đại từ (= other commuters), còn "other + danh từ số nhiều" ("other delays"). Không viết "another + số nhiều".',
+        explanationEn: '"Others" stands alone as a pronoun (= other commuters), while "other" modifies the plural noun "delays". Never write "another + plural noun".'
+      },
+      {
+        question: 'Choose the accurate sentence using "each", "every", or "neither of":',
+        questionVi: 'Chọn câu sử dụng đúng "each", "every" hoặc "neither of":',
+        options: [
+          'Every municipalities has to submit an annual emission report.',
+          'Each municipality is required to submit an annual emission report.',
+          'Neither of the two proposed highways are environmentally viable in formal writing.',
+          'All the whole city benefited from the new underground metro line.'
+        ],
+        correctIndex: 1,
+        explanation: '"Each + danh từ số ít + động từ số ít" ("Each municipality is required..."). Không dùng "Every + số nhiều" hay lặp "All the whole".',
+        explanationEn: '"Each" is followed by a singular countable noun and singular verb ("Each municipality is required..."). Avoid "every + plural" or redundant "all the whole".'
+      }
+    ]
+  },
+  {
+    id: 'gr-exp-12',
+    unit: 32,
+    title: 'Result & Degree Structures (Cấu trúc mức độ & kết quả: So... that, Such... that, Too... to, Enough)',
+    titleEn: 'Result & Degree Structures (So... that, Such... that, Too... to, Enough)',
+    topic: 'Writing Task 2 Emphasis & Speaking Fluency',
+    bandTarget: 'Band 6.0 - 6.5',
+    bandLevel: '6.0',
+    formula: 'So + Adj/Adv + that + Clause   |   Such + (a/an) + Adj + Noun + that + Clause   |   Adj + enough + to V   |   Enough + Noun',
+    formulaEn: 'So + Adj/Adv + that + Clause   |   Such + (a/an) + Adj + Noun + that + Clause   |   Adj + enough + to V   |   Enough + Noun',
+    rationale: 'Phân biệt rạch ròi "so + tính từ" với "such + cụm danh từ" giúp bạn viết câu phức chỉ mức độ – kết quả mượt mà ở Band 6.5–7.5. Đồng thời tránh lỗi đặt sai vị trí "enough" (phải là "affordable enough", KHÔNG viết "enough affordable").',
+    rationaleEn: 'Distinguishing "so + adjective/adverb" from "such + noun phrase" unlocks crisp result clauses for Band 6.5–7.5. Also remember word order with "enough": adjective + enough ("affordable enough"), but enough + noun ("enough funding").',
+    basicSentence: 'Housing is such expensive that young people do not have money enough to buy a flat.',
+    band8Sentence: 'Urban housing has become so prohibitively expensive that young professionals rarely accumulate enough savings to purchase an apartment.',
+    prompt: 'Chọn câu áp dụng chính xác cấu trúc "so... that", "such... that" hoặc "enough":',
+    promptEn: 'Select the sentence using "so... that", "such... that", or "enough" accurately:',
+    modelAnswer: 'Traffic congestion reached such a critical level that municipal officials introduced peak-hour road pricing.',
+    drills: [
+      {
+        question: 'Which sentence uses "so... that" or "such... that" with 100% accuracy?',
+        questionVi: 'Câu nào sử dụng "so... that" hoặc "such... that" chuẩn xác 100%?',
+        options: [
+          'The drought was such severe that crop yields fell by 40%.',
+          'It was so a severe drought that crop yields fell by 40%.',
+          'It was such a severe drought that crop yields fell by 40%.',
+          'The drought was too severe that crop yields fell by 40%.'
+        ],
+        correctIndex: 2,
+        explanation: 'Đi với cụm danh từ số ít đếm được ("a severe drought") bắt buộc dùng "such": "such a severe drought that...". Còn "so" đi trực tiếp với tính từ ("so severe that...").',
+        explanationEn: 'Use "such + a/an + adj + singular noun + that" ("such a severe drought that..."), whereas "so" precedes a bare adjective ("so severe that...").'
+      },
+      {
+        question: 'Choose the sentence with accurate "enough" word order:',
+        questionVi: 'Chọn câu đặt đúng vị trí từ "enough":',
+        options: [
+          'Public buses are not enough punctual to replace private cars.',
+          'Public buses are not punctual enough to convince commuters to give up private cars.',
+          'Many rural clinics lack doctors enough to handle seasonal flu outbreaks.',
+          'The policy is too weak enough to deter illegal waste dumping.'
+        ],
+        correctIndex: 1,
+        explanation: '"Enough" đứng SAU tính từ/trạng từ ("punctual enough") và đứng TRƯỚC danh từ ("enough doctors"). Không ghép "too... enough".',
+        explanationEn: '"Enough" comes AFTER adjectives/adverbs ("punctual enough") and BEFORE nouns ("enough doctors"). Never combine "too" and "enough".'
+      }
+    ]
+  },
+  {
+    id: 'gr-exp-13',
+    unit: 33,
+    title: 'Indirect & Embedded Questions (Câu hỏi gián tiếp & Trật tự từ mệnh đề hỏi)',
+    titleEn: 'Indirect & Embedded Questions (Polite & Academic Word Order)',
+    topic: 'Speaking Naturalness & Listening Section 1',
+    bandTarget: 'Band 6.0 - 6.5',
+    bandLevel: '6.0',
+    formula: 'Could you tell me / I wonder / It is unclear + [wh-word / whether / if] + S + V (KHÔNG đảo trợ động từ!)',
+    formulaEn: 'Could you tell me / I wonder / It is unclear + [wh-word / whether / if] + S + V (Declarative order — NO inversion!)',
+    rationale: 'Lỗi đảo trợ động từ trong câu hỏi gián tiếp ("Could you tell me where is the library?" hoặc "Experts debate why do wages stagnate") xuất hiện rất nhiều trong Speaking và Task 2. Mệnh đề hỏi nhúng trong câu lớn luôn dùng trật tự câu khẳng định: S + V.',
+    rationaleEn: 'Inverting the auxiliary inside an embedded question ("Could you tell me where is the library?" or "Experts debate why do wages stagnate") is a very common error. Embedded questions strictly follow declarative S + V word order.',
+    basicSentence: 'Many voters wonder why did the council cancel the tram project and when will it resume.',
+    band8Sentence: 'Many voters wonder why the council cancelled the tram project and when construction will eventually resume.',
+    prompt: 'Chọn câu áp dụng chính xác trật tự từ của câu hỏi gián tiếp (Embedded Question):',
+    promptEn: 'Select the sentence using accurate embedded-question word order:',
+    modelAnswer: 'It remains unclear whether strict age verification laws can effectively protect minors online.',
+    drills: [
+      {
+        question: 'Which sentence uses correct word order in an embedded/indirect question?',
+        questionVi: 'Câu nào dùng đúng trật tự từ trong câu hỏi gián tiếp / mệnh đề hỏi nhúng?',
+        options: [
+          'Could you tell me what time does the university library close on Sundays?',
+          'Could you tell me what time the university library closes on Sundays?',
+          'Researchers are investigating why is childhood myopia increasing so rapidly.',
+          'I am not sure how long will the new subway extension take to build.'
+        ],
+        correctIndex: 1,
+        explanation: 'Sau "Could you tell me what time", dùng trật tự câu khẳng định S + V ("the university library closes"), không mượn trợ động từ "does".',
+        explanationEn: 'After "Could you tell me what time", keep standard Subject + Verb order ("the university library closes") without "does".'
+      },
+      {
+        question: 'Choose the accurate academic sentence embedding a yes/no question:',
+        questionVi: 'Chọn câu học thuật nhúng câu hỏi Có/Không chuẩn xác nhất:',
+        options: [
+          'Economists are still debating whether will automation widen income inequality.',
+          'Economists are still debating whether automation will widen income inequality.',
+          'Economists are still debating that will automation widen income inequality.',
+          'Economists are still debating do automation widen income inequality.'
+        ],
+        correctIndex: 1,
+        explanation: 'Nhúng câu hỏi Yes/No dùng "whether / if + S + V" ("whether automation will widen..."), không đảo "will" lên trước chủ ngữ.',
+        explanationEn: 'Embedded yes/no questions use "whether/if + S + V" ("whether automation will widen..."), never inverting "will" before the subject.'
+      }
+    ]
+  },
+  {
+    id: 'gr-exp-14',
+    unit: 34,
+    title: 'Prepositions of Time & Duration (Giới từ thời gian: In/On/At, During/While/For, Until/By)',
+    titleEn: 'Prepositions of Time & Duration (In/On/At, During/While/For, Until/By)',
+    topic: 'Foundation Band 5.5–6.0 & Task 1 Accuracy',
+    bandTarget: 'Band 5.5 - 6.0',
+    bandLevel: '5.5',
+    formula: 'In [year/month/decade] | On [day/date] | At [exact time/percentage] | During + Noun | While + Clause | By [deadline] vs Until [continuous up to]',
+    formulaEn: 'In [year/month/decade] | On [day/date] | At [exact time/figure] | During + Noun | While + Clause | By [deadline] vs Until [continuous up to]',
+    rationale: 'Nhầm lẫn "during + mệnh đề" (sai), "while + danh từ" (sai), hoặc nhầm "by 2030" (muộn nhất trước mốc 2030) với "until 2030" (kéo dài liên tục cho tới 2030) khiến thí sinh Band 5.5–6.0 mất điểm đáng tiếc trong cả Task 1 và Speaking.',
+    rationaleEn: 'Confusing "during" (+ noun) with "while" (+ clause), or mixing up "by" (deadline/milestone) and "until" (continuous duration up to a point), causes avoidable GRA slips in Task 1 and Speaking.',
+    basicSentence: 'During I was studying in London, I worked part-time until Friday when my report was due.',
+    band8Sentence: 'While I was studying in London, I worked part-time during the summer break and submitted every assignment by Friday.',
+    prompt: 'Chọn câu phân biệt chuẩn xác giới từ thời gian (during/while, by/until, in/on/at):',
+    promptEn: 'Choose the sentence that distinguishes time prepositions (during/while, by/until, in/on/at) accurately:',
+    modelAnswer: 'Coal consumption remained stable until 2005, but by 2020 it had fallen to half its former level.',
+    drills: [
+      {
+        question: 'Which sentence correctly distinguishes "during", "while", and "for"?',
+        questionVi: 'Câu nào phân biệt chính xác "during", "while" và "for"?',
+        options: [
+          'Sales plummeted during the factory was undergoing renovations for 2021.',
+          'Sales plummeted while the recession, staying low during three months.',
+          'Sales plummeted during the recession and remained depressed for three consecutive quarters.',
+          'Sales plummeted for the recession while three consecutive quarters.'
+        ],
+        correctIndex: 2,
+        explanation: '"During + cụm danh từ" ("during the recession"), "for + khoảng thời lượng" ("for three consecutive quarters"), còn "while" đi với mệnh đề (S + V).',
+        explanationEn: 'Use "during + noun phrase" ("during the recession"), "for + length of time" ("for three consecutive quarters"), and "while + clause".'
+      },
+      {
+        question: 'Choose the accurate contrast between "until" and "by" in Task 1:',
+        questionVi: 'Chọn câu phân biệt đúng "until" và "by" trong mô tả biểu đồ Task 1:',
+        options: [
+          'Passenger numbers grew steadily until 2015, and by 2020 they had reached 10 million.',
+          'Passenger numbers grew steadily by 2015, and until 2020 they had reached 10 million.',
+          'The report must be submitted until next Monday at the latest.',
+          'Solar power is expected to double until 2035.'
+        ],
+        correctIndex: 0,
+        explanation: '"Until 2015" diễn tả xu hướng tăng liên tục cho đến năm 2015; "by 2020" chỉ kết quả hoàn tất trước mốc 2020 (đi với Past/Future Perfect).',
+        explanationEn: '"Until 2015" describes a continuous trend up to 2015, while "by 2020" marks a completed milestone paired with a perfect tense.'
+      }
+    ]
+  },
+  {
+    id: 'gr-exp-15',
+    unit: 35,
+    title: 'Pronouns, Reflexives & Academic Register (Đại từ phản thân, Tương hỗ & Tránh ngôi "You" trong Task 2)',
+    titleEn: 'Pronouns, Reflexives & Academic Register (Itself/Themselves, Each Other & Avoiding Informal "You")',
+    topic: 'Writing Task 2 Formality & Cohesion',
+    bandTarget: 'Band 6.0 - 6.5',
+    bandLevel: '6.0',
+    formula: 'Reflexive (itself/themselves): S = O | Reciprocal (each other / one another): tác động qua lại | Thay "you" → individuals / citizens / consumers / one',
+    formulaEn: 'Reflexive (itself/themselves): S = O | Reciprocal (each other / one another): mutual action | Replace informal "you" → individuals / citizens / one',
+    rationale: 'Trong IELTS Writing Task 2, dùng đại từ "you" ("If you eat too much sugar, you get sick") làm giảm tính trang trọng học thuật. Ngoài ra, nhiều thí sinh nhầm "themselves" (tự làm cho chính mình) với "each other" (làm cho nhau).',
+    rationaleEn: 'Addressing the reader directly with informal "you" lowers academic tone in Task 2. Candidates also frequently confuse reflexive pronouns ("themselves") with reciprocal pronouns ("each other / one another").',
+    basicSentence: 'When you live in a big city, people rarely talk to themselves in apartment buildings.',
+    band8Sentence: 'When individuals reside in densely populated cities, neighbours rarely interact with one another in high-rise apartment blocks.',
+    prompt: 'Chọn câu sử dụng đại từ phản thân/tương hỗ và văn phong học thuật chuẩn xác:',
+    promptEn: 'Select the sentence using reflexive/reciprocal pronouns and formal academic register accurately:',
+    modelAnswer: 'Remote teams rely on cloud platforms to coordinate with one another while allowing employees to manage their schedules themselves.',
+    drills: [
+      {
+        question: 'Which sentence correctly distinguishes "themselves" from "each other / one another"?',
+        questionVi: 'Câu nào phân biệt đúng "themselves" và "each other / one another"?',
+        options: [
+          'In online forums, strangers from different continents can debate ideas with themselves.',
+          'In online forums, strangers from different continents can debate ideas with one another.',
+          'Automation itself cannot solve unemployment, so workers must retrain each other.',
+          'Students who live alone quickly learn to cook and budget for one another.'
+        ],
+        correctIndex: 1,
+        explanation: 'Tranh luận qua lại giữa nhiều người dùng đại từ tương hỗ "one another / each other" (không dùng "themselves" vì sẽ mang nghĩa tự nói chuyện một mình).',
+        explanationEn: 'Mutual interaction between multiple people requires reciprocal "one another / each other", whereas "themselves" means acting on oneself.'
+      },
+      {
+        question: 'Which rewrite best upgrades informal "you" to Band 7.0+ academic Task 2 register?',
+        questionVi: 'Câu nào nâng cấp đại từ "you" thân mật sang văn phong học thuật Task 2 tốt nhất?',
+        options: [
+          'If you exercise daily, you will lower your risk of heart disease.',
+          'When you exercise daily, one will lower your risk of heart disease.',
+          'When individuals exercise regularly, they significantly reduce their risk of cardiovascular disease.',
+          'If people exercise daily, he or she will lower your risk of heart disease.'
+        ],
+        correctIndex: 2,
+        explanation: 'Thay "you" bằng danh từ học thuật số nhiều "individuals... they... their" giữ nhất quán đại từ và sắc thái trang trọng suốt cả câu.',
+        explanationEn: 'Replacing informal "you" with plural "individuals... they... their" maintains formal academic register and consistent pronoun agreement.'
+      }
+    ]
   }
 ];

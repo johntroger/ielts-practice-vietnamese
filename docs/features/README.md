@@ -46,7 +46,7 @@ Dưới đây là các tính năng học thuật mới nhất được nâng c�
 
 ### ✦ [Phòng Ngữ Pháp Toàn Màn Hình 4 Trụ Cột (/grammar)](theory-vocab.md#feat-grammar-studio)
 - **Phiên bản**: `v4.2` | **Kỹ năng**: **Writing** • **Speaking** • **Reading**
-- **Tóm tắt**: Nền tảng làm chủ ngữ pháp IELTS toàn màn hình tại /grammar với 4 phân hệ tích hợp: Giáo trình 40 bài chuẩn Cambridge (3 giai đoạn + Lab viết nâng Band), Phòng khám 26 lỗi kinh điển, Kiểm tra Band GRA 10 câu và Cẩm nang A1–A7.
+- **Tóm tắt**: Nền tảng làm chủ ngữ pháp IELTS toàn màn hình tại /grammar với 4 phân hệ tích hợp: Giáo trình 45 bài chuẩn Cambridge (100% có MCQ + Lab chấm dấu hiệu công thức), Phòng khám 26 lỗi kinh điển, Kiểm tra Band GRA 10 câu, Hàng đợi Ôn bài sai và Cẩm nang A1–A7 liên kết 2 chiều.
 - **Cách dùng nhanh**: Mở menu "Công cụ" trên thanh điều hướng và chọn "Phòng Ngữ Pháp Chuyên Sâu (/grammar)" hoặc truy cập trực tiếp /grammar.
 
 ### ✦ [Phòng Chép Chính Tả Chủ Động (Dictation Studio)](practice-tools.md#feat-dictation-studio)

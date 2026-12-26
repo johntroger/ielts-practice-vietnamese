@@ -19,6 +19,7 @@ import { openModal, closeModal, isModalOpen } from '../src/core/modalStore.js';
 import { GRAMMAR_CLINIC_CASES, GRAMMAR_CLINIC_CATEGORIES } from '../src/data/grammarClinicData.js';
 import { IELTS_GRAMMAR_PACK, IELTS_GRAMMAR_EXPANSION_PACK } from '../src/data/vocabGrammarSpellingData.js';
 import { scoreUserRewrite } from '../src/utils/rewriteScorer.js';
+import { analyzeGrammarSignals } from '../src/utils/grammarFormulaChecker.js';
 
 console.log('--- Full-Screen 4-Pillar /grammar Studio Audit ---');
 
@@ -65,9 +66,11 @@ assert(routingSrc.includes("window.history.pushState({ modal: 'grammarStudio' },
 assert(routingSrc.includes("search.get('tab') === 'grammar'"), 'useUrlDeepLinking must redirect legacy /vocab-studio?tab=grammar to /grammar');
 console.log('  ✓ 4. Two-way URL routing for /grammar verified');
 
-// 5. GRAMMAR_CLINIC_CASES & 40-Unit Curriculum integrity
-assert(IELTS_GRAMMAR_PACK.length >= 40, `Expected >= 40 grammar curriculum units, got ${IELTS_GRAMMAR_PACK.length}`);
-assert(IELTS_GRAMMAR_EXPANSION_PACK.length === 10, 'Expected 10 Cambridge expansion grammar units');
+// 5. GRAMMAR_CLINIC_CASES & 45-Unit Curriculum integrity (100% MCQ coverage)
+assert(IELTS_GRAMMAR_PACK.length >= 45, `Expected >= 45 grammar curriculum units, got ${IELTS_GRAMMAR_PACK.length}`);
+assert(IELTS_GRAMMAR_EXPANSION_PACK.length === 15, 'Expected 15 Cambridge expansion grammar units');
+const unitsWithoutMcq = IELTS_GRAMMAR_PACK.filter(u => !(u.drills?.[0]?.options?.length >= 2));
+assert.strictEqual(unitsWithoutMcq.length, 0, `All 45 units must have MCQ drills, missing: ${unitsWithoutMcq.map(u => u.id).join(', ')}`);
 for (const u of IELTS_GRAMMAR_EXPANSION_PACK) {
   assert(u.id && u.title && u.titleEn && u.formula && u.formulaEn, `Missing bilingual fields on ${u.id}`);
   assert(u.rationale && u.rationaleEn && u.basicSentence && u.band8Sentence, `Missing content fields on ${u.id}`);
@@ -99,13 +102,22 @@ for (const res of samples) {
 }
 console.log('  ✓ 6. scoreUserRewrite bilingual English mode returns 0 Vietnamese chars');
 
-// 7. 3-phase GrammarArchitectureStage
+// 7. 3-phase GrammarArchitectureStage + Formula Checker + Band Progress + Weak Queue + Handbook Links
 const stageSrc = fs.readFileSync(path.resolve('src/components/vocabStudio/GrammarArchitectureStage.jsx'), 'utf-8');
+const handbookSrc = fs.readFileSync(path.resolve('src/components/grammarStudio/GrammarHandbookView.jsx'), 'utf-8');
 assert(stageSrc.includes("activePhase === 'blueprint'"), 'Stage must have blueprint phase');
 assert(stageSrc.includes("activePhase === 'drill'"), 'Stage must have drill phase');
 assert(stageSrc.includes("activePhase === 'lab'"), 'Stage must have upgrade lab phase');
 assert(stageSrc.includes('scoreUserRewrite('), 'Stage upgrade lab must invoke scoreUserRewrite');
-console.log('  ✓ 7. GrammarArchitectureStage 3-phase upgrade verified');
+assert(stageSrc.includes('analyzeGrammarSignals('), 'Stage upgrade lab must invoke analyzeGrammarSignals');
+assert(stageSrc.includes('activeDrillIdx'), 'Stage must support multi-drill stepper');
+assert(grammarSidebarSrc.includes('bandProgress'), 'Sidebar must display per-Band progress bars');
+assert(grammarSidebarSrc.includes('onlyWeak'), 'Sidebar must support Weak Queue filter');
+assert(handbookSrc.includes('HANDBOOK_RELATED_UNITS'), 'Handbook must provide 2-way links to related practice units');
+
+const sigEn = analyzeGrammarSignals({ id: 'gr-b7-3', titleEn: 'Negative Inversion' }, 'Not only does exercise reduce stress, but it also improves sleep.', true);
+assert(sigEn.length >= 3 && sigEn.every(s => s.passed && !viCharRegex.test(s.label)), 'Formula signal checker must pass inversion check with 0 Vietnamese chars in EN mode');
+console.log('  ✓ 7. 3-phase Stage, Multi-Drill, Formula Checker, Band Progress, Weak Queue & Handbook links verified');
 
 // 8. AppModalHost, Navbar & Analytics
 const modalHostSrc = fs.readFileSync(path.resolve('src/components/modals/AppModalHost.jsx'), 'utf-8');

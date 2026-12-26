@@ -121,6 +121,18 @@ export default function GrammarStudioModal({
   });
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [onlyWeak, setOnlyWeak] = useState(false);
+
+  // Persistent Weak Queue: tracks recently missed grammar units/cases until answered correctly
+  const [weakIds, setWeakIds] = useState(() => {
+    try {
+      const saved = localStorage.getItem('ielts_grammar_weak_queue_v1');
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  });
 
   // Mastered Items Visibility Toggle
   const [hideMastered, setHideMastered] = useState(() => {
@@ -190,12 +202,17 @@ export default function GrammarStudioModal({
       list = list.filter(item => item.bandLevel === '7.0' || item.bandLevel === '7.5' || item.bandTarget?.includes('7.'));
     }
 
+    if (onlyWeak) {
+      const weakSet = new Set(weakIds);
+      list = list.filter(item => weakSet.has(item.id));
+    }
+
     return applySmartFilterAndSort(list, {
       searchQuery,
       masteredIds,
-      hideMastered: hideMastered && currentUser
+      hideMastered: hideMastered && currentUser && !onlyWeak
     });
-  }, [rawGrammarList, selectedSource, selectedBandTier, searchQuery, hideMastered, currentUser, masteredIds]);
+  }, [rawGrammarList, selectedSource, selectedBandTier, onlyWeak, weakIds, searchQuery, hideMastered, currentUser, masteredIds]);
 
   const localizedGrammarList = useMemo(() => {
     if (!isEn) return filteredGrammarList;
@@ -228,7 +245,7 @@ export default function GrammarStudioModal({
     if (!pendingJumpUnitId) {
       setCurrentGrammarIdx(0);
     }
-  }, [selectedBandTier, selectedSource, searchQuery]);
+  }, [selectedBandTier, selectedSource, onlyWeak, searchQuery]);
 
   const currentGrammarItem = localizedGrammarList[currentGrammarIdx] || localizedGrammarList[0];
 
@@ -298,7 +315,18 @@ export default function GrammarStudioModal({
   };
 
   const handleRecordAttempt = (itemId, isCorrect) => {
-    if (itemId) recordAttempt(itemId);
+    if (itemId) {
+      recordAttempt(itemId);
+      setWeakIds(prev => {
+        const next = isCorrect
+          ? prev.filter(id => id !== itemId)
+          : (prev.includes(itemId) ? prev : [itemId, ...prev]);
+        try {
+          safeSetRaw('ielts_grammar_weak_queue_v1', JSON.stringify(next));
+        } catch (e) {}
+        return next;
+      });
+    }
     if (isCorrect) setStreak(prev => prev + 1);
     else setStreak(0);
   };
@@ -308,6 +336,7 @@ export default function GrammarStudioModal({
     setActiveView('curriculum');
     setSelectedBandTier('all');
     setSelectedSource('all');
+    setOnlyWeak(false);
     setSearchQuery('');
     setPendingJumpUnitId(unitId);
   };
@@ -581,9 +610,13 @@ export default function GrammarStudioModal({
               selectedSource={selectedSource}
               onSelectSource={setSelectedSource}
               items={localizedGrammarList}
+              allGrammarItems={rawGrammarList}
               currentIndex={currentGrammarIdx}
               onSelectIndex={setCurrentGrammarIdx}
               masteredIds={masteredIds}
+              weakIds={weakIds}
+              onlyWeak={onlyWeak}
+              onToggleOnlyWeak={setOnlyWeak}
               hideMastered={hideMastered}
               onToggleHideMastered={handleToggleHideMastered}
               isMobileOpen={isMobileSidebarOpen}
@@ -602,9 +635,13 @@ export default function GrammarStudioModal({
               selectedSource={selectedSource}
               onSelectSource={setSelectedSource}
               items={localizedGrammarList}
+              allGrammarItems={rawGrammarList}
               currentIndex={currentGrammarIdx}
               onSelectIndex={setCurrentGrammarIdx}
               masteredIds={masteredIds}
+              weakIds={weakIds}
+              onlyWeak={onlyWeak}
+              onToggleOnlyWeak={setOnlyWeak}
               hideMastered={hideMastered}
               onToggleHideMastered={handleToggleHideMastered}
               isMobileOpen={isMobileSidebarOpen}
@@ -678,6 +715,7 @@ export default function GrammarStudioModal({
                     setSearchQuery('');
                     setSelectedBandTier('all');
                     setSelectedSource('all');
+                    setOnlyWeak(false);
                     handleToggleHideMastered(false);
                   }}
                   className="px-4 py-2 rounded-xl bg-[#004646] text-white text-xs font-bold cursor-pointer hover:bg-[#003838] transition-colors"
@@ -714,7 +752,11 @@ export default function GrammarStudioModal({
 
       {/* PILLAR 4: CAMBRIDGE GRA HANDBOOK (A1–A7) */}
       {activeView === 'handbook' && (
-        <GrammarHandbookView isEn={isEn} />
+        <GrammarHandbookView
+          isEn={isEn}
+          onJumpToUnit={handleJumpToUnit}
+          onOpenClinic={() => setActiveView('clinic')}
+        />
       )}
     </div>
   );

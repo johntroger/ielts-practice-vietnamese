@@ -1,7 +1,49 @@
 import React, { useState, useMemo } from 'react';
-import { BookOpen, ChevronDown, ChevronRight } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronRight, Search, X, ArrowRight, Stethoscope } from 'lucide-react';
 import { GRAMMAR_VOCAB_THEORY_ARTICLES } from '../../data/theoryHandbook/grammarVocabTheoryData';
 import { GRAMMAR_VOCAB_THEORY_ARTICLES_EN } from '../../data/theoryHandbook/grammarVocabTheoryDataEn';
+
+const HANDBOOK_RELATED_UNITS = {
+  'grammar-sentence-structures': [
+    { id: 'gr-b5-2', labelEn: 'Compound & Comma Splices', labelVi: 'Câu ghép & Phẩy ghép câu' },
+    { id: 'gr-b6-1', labelEn: 'Contrast & Concession', labelVi: 'Mệnh đề nhượng bộ' },
+    { id: 'gr-b6-2', labelEn: 'Relative Clauses', labelVi: 'Mệnh đề quan hệ' },
+    { id: 'gr-exp-3', labelEn: 'Parallelism', labelVi: 'Cấu trúc song song' }
+  ],
+  'grammar-tenses-by-task': [
+    { id: 'gr-col-u1', labelEn: 'Simple Tenses', labelVi: 'Các thì đơn' },
+    { id: 'gr-col-u2', labelEn: 'Continuous Tenses', labelVi: 'Các thì tiếp diễn' },
+    { id: 'gr-col-u3', labelEn: 'Narrative Past', labelVi: 'Quá khứ tường thuật' },
+    { id: 'gr-col-u5', labelEn: 'Future Projections', labelVi: 'Dự báo tương lai Task 1' }
+  ],
+  'grammar-passive-voice': [
+    { id: 'gr-b6-3', labelEn: 'Academic Passive', labelVi: 'Bị động học thuật' },
+    { id: 'gr-col-u18', labelEn: 'Impersonal Passive & Process', labelVi: 'Bị động khách quan & Process' },
+    { id: 'gr-exp-9', labelEn: 'Causative (Have sth done)', labelVi: 'Cấu trúc nhờ vả' }
+  ],
+  'grammar-conditionals': [
+    { id: 'gr-col-u14', labelEn: 'Conditionals & Inversion', labelVi: 'Điều kiện & Đảo ngữ' },
+    { id: 'gr-exp-6', labelEn: 'Subjunctive & Wish', labelVi: 'Thức giả định & Câu ước' }
+  ],
+  'grammar-comparison-structures': [
+    { id: 'gr-col-u11', labelEn: 'Advanced Comparatives', labelVi: 'So sánh đa tầng' },
+    { id: 'gr-exp-8', labelEn: 'That of / Those of', labelVi: 'Phép thay thế That of' },
+    { id: 'gr-exp-4', labelEn: 'Word Forms & Modifiers', labelVi: 'Loại từ & Bổ nghĩa' }
+  ],
+  'grammar-advanced-structures': [
+    { id: 'gr-b7-1', labelEn: 'Participle Clauses', labelVi: 'Mệnh đề phân từ V-ing' },
+    { id: 'gr-exp-5', labelEn: 'Past Participles & Dangling', labelVi: 'Rút gọn V3/ed & Phân từ treo' },
+    { id: 'gr-b7-2', labelEn: 'Cleft Sentences', labelVi: 'Câu chẻ nhấn mạnh' },
+    { id: 'gr-b7-3', labelEn: 'Not Only Inversion', labelVi: 'Đảo ngữ Not only' },
+    { id: 'gr-b7-4', labelEn: 'Nominalization', labelVi: 'Danh từ hóa' }
+  ],
+  'grammar-common-errors-vietnamese': [
+    { id: 'gr-b5-1', labelEn: 'Subject–Verb Agreement', labelVi: 'Hòa hợp Chủ – Vị' },
+    { id: 'gr-b5-3', labelEn: 'Cause & Effect', labelVi: 'Tránh Because... so' },
+    { id: 'gr-exp-1', labelEn: 'Gerunds vs Infinitives', labelVi: 'V-ing vs To-V' },
+    { id: 'gr-exp-2', labelEn: 'Academic Prepositions', labelVi: 'Giới từ số liệu & Task 2' }
+  ]
+};
 
 function renderInline(text) {
   if (!text) return null;
@@ -223,9 +265,11 @@ function MarkdownReader({ content, isEn }) {
   );
 }
 
-export default function GrammarHandbookView({ isEn }) {
+export default function GrammarHandbookView({ isEn, onJumpToUnit, onOpenClinic }) {
+  const [searchQuery, setSearchQuery] = useState('');
+
   const articles = useMemo(() => {
-    return GRAMMAR_VOCAB_THEORY_ARTICLES
+    const all = GRAMMAR_VOCAB_THEORY_ARTICLES
       .filter(a => a.id === 'README' || a.id.startsWith('grammar-'))
       .map(a => {
         const enEntry = GRAMMAR_VOCAB_THEORY_ARTICLES_EN[a.id];
@@ -237,18 +281,45 @@ export default function GrammarHandbookView({ isEn }) {
           badge: a.id === 'README' ? (isEn ? 'Roadmap' : 'Tổng quan') : a.title.split('.')[0]
         };
       });
-  }, [isEn]);
+    if (!searchQuery.trim()) return all;
+    const q = searchQuery.trim().toLowerCase();
+    return all.filter(a =>
+      a.title.toLowerCase().includes(q) ||
+      a.summary.toLowerCase().includes(q) ||
+      a.content.toLowerCase().includes(q)
+    );
+  }, [isEn, searchQuery]);
 
-  const [activeArticleId, setActiveArticleId] = useState(articles[0]?.id || 'README');
+  const [activeArticleId, setActiveArticleId] = useState('README');
   const activeArticle = articles.find(a => a.id === activeArticleId) || articles[0];
+  const relatedUnits = activeArticle ? (HANDBOOK_RELATED_UNITS[activeArticle.id] || []) : [];
 
   return (
     <div className="flex-1 flex flex-col lg:flex-row overflow-hidden bg-[#f7f5ef]">
       {/* Article Rail */}
       <aside className="lg:w-[300px] shrink-0 bg-[#fffdfa] border-b lg:border-b-0 lg:border-r border-[#e5e9ea] flex flex-col max-h-[180px] lg:max-h-none overflow-y-auto p-3 sm:p-4 space-y-1.5">
-        <div className="px-2 pb-1.5 flex items-center space-x-2 text-[10px] font-black uppercase tracking-widest text-[#004646]">
+        <div className="px-2 pb-1 flex items-center space-x-2 text-[10px] font-black uppercase tracking-widest text-[#004646]">
           <BookOpen className="w-3.5 h-3.5 text-[#27c4b5]" />
           <span>{isEn ? 'CAMBRIDGE GRA HANDBOOK (A1–A7)' : 'CẨM NANG NGỮ PHÁP A1–A7'}</span>
+        </div>
+        <div className="relative px-1 pb-1">
+          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={isEn ? 'Search handbook topics...' : 'Tìm trong cẩm nang...'}
+            className="w-full pl-8 pr-7 py-1.5 text-xs bg-white rounded-xl border border-[#d9e3e4] text-[#0f172a] placeholder:text-slate-400 focus:outline-none focus:border-[#27c4b5]"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+            >
+              <X className="w-3 h-3" />
+            </button>
+          )}
         </div>
         <div className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible pb-1 lg:pb-0">
           {articles.map((art, idx) => {
@@ -295,6 +366,38 @@ export default function GrammarHandbookView({ isEn }) {
             </div>
 
             <MarkdownReader content={activeArticle.content} isEn={isEn} />
+
+            {/* 2-Way Practice Bridge: Jump straight from Handbook Theory to Interactive Units */}
+            {(relatedUnits.length > 0 || activeArticle.id === 'grammar-common-errors-vietnamese') && onJumpToUnit && (
+              <div className="pt-5 mt-6 border-t border-[#e5e9ea] space-y-3">
+                <span className="text-[10px] font-black uppercase tracking-widest text-[#004646] block">
+                  {isEn ? 'PRACTICE RELATED INTERACTIVE UNITS' : 'LUYỆN NGAY CÁC BÀI THỰC HÀNH LIÊN QUAN'}
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {relatedUnits.map(u => (
+                    <button
+                      key={u.id}
+                      type="button"
+                      onClick={() => onJumpToUnit(u.id)}
+                      className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-[#e6f5f3] hover:bg-[#004646] text-[#004646] hover:text-white border border-[#27c4b5] text-xs font-extrabold transition cursor-pointer shadow-2xs"
+                    >
+                      <span>{isEn ? u.labelEn : u.labelVi}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  ))}
+                  {activeArticle.id === 'grammar-common-errors-vietnamese' && onOpenClinic && (
+                    <button
+                      type="button"
+                      onClick={onOpenClinic}
+                      className="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-800 hover:text-white border border-rose-200 text-xs font-extrabold transition cursor-pointer shadow-2xs"
+                    >
+                      <Stethoscope className="w-3.5 h-3.5" />
+                      <span>{isEn ? 'Open Error Clinic (26 Traps) →' : 'Mở Phòng khám 26 Lỗi sai →'}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </article>

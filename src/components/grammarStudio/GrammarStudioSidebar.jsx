@@ -5,7 +5,8 @@ import {
   Check,
   ChevronRight,
   X,
-  BookOpen
+  BookOpen,
+  AlertCircle
 } from 'lucide-react';
 import { getLocalizedGrammarTitle } from '../../utils/vocabLocalization';
 
@@ -18,9 +19,13 @@ export default function GrammarStudioSidebar({
   selectedSource,
   onSelectSource,
   items = [],
+  allGrammarItems = [],
   currentIndex = 0,
   onSelectIndex,
   masteredIds = [],
+  weakIds = [],
+  onlyWeak = false,
+  onToggleOnlyWeak,
   hideMastered,
   onToggleHideMastered,
   isMobileOpen = false,
@@ -40,6 +45,39 @@ export default function GrammarStudioSidebar({
     return items.filter(item => masteredIds.includes(item.id)).length;
   }, [items, masteredIds]);
 
+  const bandProgress = useMemo(() => {
+    const base = allGrammarItems.length > 0 ? allGrammarItems : items;
+    const tiers = [
+      {
+        id: 'band-5.5',
+        label: '5.5–6.0',
+        match: (g) => g.bandLevel === '5.5' || g.bandLevel === '6.0' || g.bandTarget?.includes('5.5')
+      },
+      {
+        id: 'band-6',
+        label: '6.0–6.5',
+        match: (g) => g.bandLevel === '6.0' || g.bandLevel === '6.5' || g.bandTarget?.includes('6.')
+      },
+      {
+        id: 'band-7',
+        label: '7.0+',
+        match: (g) => g.bandLevel === '7.0' || g.bandLevel === '7.5' || g.bandTarget?.includes('7.')
+      }
+    ];
+    return tiers.map(t => {
+      const list = base.filter(t.match);
+      const done = list.filter(g => masteredIds.includes(g.id)).length;
+      const pct = list.length > 0 ? Math.round((done / list.length) * 100) : 0;
+      return { id: t.id, label: t.label, done, total: list.length, pct };
+    });
+  }, [allGrammarItems, items, masteredIds]);
+
+  const weakUnitCount = useMemo(() => {
+    const base = allGrammarItems.length > 0 ? allGrammarItems : items;
+    const idSet = new Set(base.map(g => g.id));
+    return weakIds.filter(id => idSet.has(id)).length;
+  }, [allGrammarItems, items, weakIds]);
+
   const bandFilters = [
     { id: 'all', label: isEn ? 'All Bands' : 'Tất cả' },
     { id: 'band-5.5', label: '5.5–6.0' },
@@ -48,7 +86,7 @@ export default function GrammarStudioSidebar({
   ];
 
   const sourceFilters = [
-    { id: 'all', label: isEn ? 'All (40)' : 'Tất cả' },
+    { id: 'all', label: isEn ? `All (${allGrammarItems.length || items.length})` : 'Tất cả' },
     { id: 'core', label: isEn ? 'Core' : 'Cốt lõi' },
     { id: 'collins', label: 'Collins 20' },
     { id: 'expansion', label: isEn ? 'Cambridge +' : 'Mở rộng +' }
@@ -95,6 +133,32 @@ export default function GrammarStudioSidebar({
             <p className="relative z-10 text-[11px] text-teal-100/75 mt-0.5">
               {items.length} {isEn ? 'grammar units & drills' : 'chuyên đề & bài tập thực hành'}
             </p>
+
+            {/* Band Tier Progress Mini Bars */}
+            <div className="relative z-10 grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-white/10">
+              {bandProgress.map(bp => {
+                const isSelectedBand = selectedBandTier === bp.id;
+                return (
+                  <button
+                    key={bp.id}
+                    type="button"
+                    onClick={() => onSelectBandTier(isSelectedBand ? 'all' : bp.id)}
+                    className={`text-left p-1.5 rounded-lg transition cursor-pointer ${
+                      isSelectedBand ? 'bg-white/20 ring-1 ring-[#27c4b5]' : 'bg-white/5 hover:bg-white/15'
+                    }`}
+                    title={isEn ? `Filter Band ${bp.label} (${bp.done}/${bp.total} mastered)` : `Lọc Band ${bp.label} (${bp.done}/${bp.total} đã thuộc)`}
+                  >
+                    <div className="flex items-center justify-between text-[9px] font-black text-teal-100">
+                      <span>{bp.label}</span>
+                      <span className="text-[#27c4b5]">{bp.pct}%</span>
+                    </div>
+                    <div className="w-full h-1 rounded-full bg-white/15 mt-1 overflow-hidden">
+                      <div className="h-full bg-[#27c4b5]" style={{ width: `${bp.pct}%` }} />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -156,6 +220,29 @@ export default function GrammarStudioSidebar({
               </button>
             ))}
           </div>
+
+          {/* Weak Queue Review Toggle */}
+          {(weakUnitCount > 0 || onlyWeak) && onToggleOnlyWeak && (
+            <button
+              type="button"
+              onClick={() => onToggleOnlyWeak(!onlyWeak)}
+              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border transition cursor-pointer ${
+                onlyWeak
+                  ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+                  : 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'
+              }`}
+            >
+              <span className="flex items-center space-x-1.5 truncate">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <span>{isEn ? 'Review Weak Queue' : 'Ôn lại bài làm sai'}</span>
+              </span>
+              <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
+                onlyWeak ? 'bg-white/20 text-white' : 'bg-white text-rose-700 border border-rose-200'
+              }`}>
+                {weakUnitCount}
+              </span>
+            </button>
+          )}
         </div>
 
         {/* UNIT LIST */}
@@ -168,6 +255,7 @@ export default function GrammarStudioSidebar({
             items.map((item, idx) => {
               const isSelected = currentIndex === idx;
               const isMastered = masteredIds.includes(item.id);
+              const isWeak = weakIds.includes(item.id);
               const badgeColor = getIndexBadgeColor(idx, isSelected, isMastered);
 
               let itemTitle = isEn
@@ -228,6 +316,11 @@ export default function GrammarStudioSidebar({
                         {isExpansion && (
                           <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-teal-50 text-teal-800 border border-teal-200 shrink-0">
                             Pro U{item.unit}
+                          </span>
+                        )}
+                        {isWeak && (
+                          <span className="text-[9px] font-extrabold px-1.5 py-0.2 rounded bg-rose-50 text-rose-700 border border-rose-200 shrink-0">
+                            {isEn ? 'Review' : 'Ôn lại'}
                           </span>
                         )}
                       </div>

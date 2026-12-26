@@ -1381,200 +1381,470 @@ export const IELTS_GRAMMAR_PACK = [
   {
     "id": "gr-b5-1",
     "title": "Subject-Verb Agreement with Complex Subjects (Hòa hợp chủ - vị: khắc phục lỗi chí mạng mất điểm Band 5.5)",
+    "titleEn": "Subject-Verb Agreement with Complex Subjects (Band 5.5–6.0 Core)",
     "bandTarget": "Band 5.5 - 6.0",
     "bandLevel": "5.5",
     "formula": "The number of + Noun số nhiều + Động từ số ít (is / has / V-s) | A number of + Noun số nhiều + Động từ số nhiều (are / have / V)",
+    "formulaEn": "The number of + Plural Noun + Singular Verb (is / has / V-s) | A number of + Plural Noun + Plural Verb (are / have / V)",
     "rationale": "Hơn 60% học viên ở mức 5.0 - 5.5 bị trừ điểm GRA nặng nề vì chia động từ theo danh từ nằm trong cụm giới từ xen giữa (ví dụ: The consumption of fast foods IS chứ không phải ARE). Khắc phục lỗi này là bước đầu tiên để chạm mốc Band 6.0.",
+    "rationaleEn": "Over 60% of Band 5.0–5.5 candidates lose GRA marks by matching the verb to a plural noun inside a prepositional phrase (e.g., 'The consumption of fast foods IS', not 'ARE'). Mastering head-noun agreement is the first step to Band 6.0+.",
     "basicSentence": "The number of students in the university are increasing every year.",
     "band8Sentence": "The number of students enrolled in higher education institutions has increased steadily over the past decade.",
     "prompt": "Sửa lỗi chia động từ trong câu sau để đạt chuẩn ngữ pháp chính xác:",
+    "promptEn": "Correct the subject–verb agreement error in the sentence below:",
     "testInput": "The development of new technologies have changed the way people communicate.",
     "modelAnswer": "The development of new technologies has changed the way people communicate.",
     "drills": [
       {
-        "question": "Chia đúng động từ hòa hợp với chủ ngữ số ít 'The consumption of processed foods':",
+        "question": "Which sentence applies subject–verb agreement accurately with a complex subject?",
+        "questionVi": "Câu nào chia đúng động từ hòa hợp với chủ ngữ phức 'The consumption of processed foods'?",
         "origin": "The consumption of processed foods and sugary drinks lead to obesity.",
-        "correctPattern": "The consumption of processed foods and sugary drinks leads directly to obesity."
+        "correctPattern": "The consumption of processed foods and sugary drinks leads directly to obesity.",
+        "options": [
+          "The consumption of processed foods and sugary drinks lead directly to obesity.",
+          "The consumption of processed foods and sugary drinks leads directly to obesity.",
+          "The consumption of processed foods and sugary drinks are leading directly to obesity.",
+          "The consumption of processed foods and sugary drinks have led directly to obesity."
+        ],
+        "correctIndex": 1,
+        "explanation": "Danh từ chính của chủ ngữ là 'consumption' (số ít không đếm được), không phải 'foods and drinks', nên động từ phải chia số ít 'leads'.",
+        "explanationEn": "The head noun is singular 'consumption', not the plural objects inside 'of processed foods and sugary drinks', so the verb must be singular 'leads'."
+      },
+      {
+        "question": "Choose the accurate sentence contrasting 'The number of' and 'A number of':",
+        "questionVi": "Chọn câu phân biệt chính xác 'The number of' và 'A number of':",
+        "options": [
+          "The number of electric vehicles on city roads have risen dramatically since 2020.",
+          "A number of municipal councils has introduced congestion charges this year.",
+          "The number of electric vehicles on city roads has risen dramatically since 2020.",
+          "The number of electric vehicles on city roads are rising dramatically since 2020."
+        ],
+        "correctIndex": 2,
+        "explanation": "'The number of + N(s)' luôn chia động từ số ít ('has risen'), trong khi 'A number of + N(s)' chia số nhiều.",
+        "explanationEn": "'The number of + plural noun' always takes a singular verb ('has risen'), whereas 'A number of + plural noun' takes a plural verb."
       }
     ]
   },
   {
     "id": "gr-b5-2",
     "title": "Compound Sentences & Eliminating Comma Splices (Câu ghép chuẩn mực - Chấm dứt lỗi phẩy ghép câu run-on)",
+    "titleEn": "Compound Sentences & Eliminating Comma Splices",
     "bandTarget": "Band 5.5 - 6.0",
     "bandLevel": "5.5",
     "formula": "Clause 1, and/but/so + Clause 2 HOẶC Clause 1; however, Clause 2",
+    "formulaEn": "Clause 1, and/but/so + Clause 2   OR   Clause 1; however, Clause 2",
     "rationale": "Lỗi Comma Splice (dùng dấu phẩy nối 2 câu đơn độc lập không có liên từ) là nguyên nhân hàng đầu khiến giám khảo hạ điểm xuống Band 5.0 - 5.5. Viết đúng câu ghép với liên từ là điều kiện tiên quyết để chạm mốc Band 6.0.",
+    "rationaleEn": "Comma splices (joining two independent clauses with only a comma) are a leading cause of Band 5.0–5.5 GRA caps. Linking clauses with FANBOYS or semicolons is mandatory for Band 6.0+.",
     "basicSentence": "Public transport is very cheap, people do not like using it.",
     "band8Sentence": "Public transport is highly affordable, but many commuters still prefer using private vehicles.",
     "prompt": "Sửa lỗi phẩy ghép câu (Comma Splice) bằng cách thêm liên từ nối thích hợp:",
+    "promptEn": "Eliminate the comma splice by adding an appropriate coordinator or semicolon:",
     "testInput": "Online learning saves travel time, students often feel isolated at home.",
     "modelAnswer": "Online learning saves travel time, but students often feel isolated when studying at home.",
     "drills": [
       {
-        "question": "Dùng '; however,' để nối 2 mệnh đề tương phản độc lập thay vì dấu phẩy thông thường:",
+        "question": "Which sentence fixes the comma splice accurately using '; however,'?",
+        "questionVi": "Câu nào dùng '; however,' chuẩn xác để nối 2 mệnh đề tương phản độc lập?",
         "origin": "Electric cars are environmentally friendly, they are still too expensive for average families.",
-        "correctPattern": "Electric cars are environmentally friendly; however, they remain prohibitively expensive for average families."
+        "correctPattern": "Electric cars are environmentally friendly; however, they remain prohibitively expensive for average families.",
+        "options": [
+          "Electric cars are environmentally friendly, however, they remain prohibitively expensive for average families.",
+          "Electric cars are environmentally friendly; however, they remain prohibitively expensive for average families.",
+          "Electric cars are environmentally friendly however they remain prohibitively expensive for average families.",
+          "Electric cars are environmentally friendly, they remain prohibitively expensive for average families."
+        ],
+        "correctIndex": 1,
+        "explanation": "'However' là trạng từ liên kết: bắt buộc có dấu chấm phẩy (;) phía trước và dấu phẩy (,) phía sau khi nối 2 mệnh đề độc lập.",
+        "explanationEn": "'However' is a conjunctive adverb requiring a semicolon before it and a comma after it when joining two independent clauses."
+      },
+      {
+        "question": "Select the compound sentence with error-free FANBOYS punctuation:",
+        "questionVi": "Chọn câu ghép dùng liên từ FANBOYS chuẩn dấu câu nhất:",
+        "options": [
+          "Remote work lowers office overheads, it also widens the hiring pool.",
+          "Remote work lowers office overheads, and it also widens the hiring pool.",
+          "Remote work lowers office overheads; and it also widens the hiring pool.",
+          "Remote work lowers office overheads and, it also widens the hiring pool."
+        ],
+        "correctIndex": 1,
+        "explanation": "Nối 2 mệnh đề độc lập bằng FANBOYS dùng dấu phẩy đứng TRƯỚC liên từ: 'Clause 1, and Clause 2'.",
+        "explanationEn": "Place a comma directly before a FANBOYS coordinator ('and', 'but', 'so', 'yet') joining two independent clauses."
       }
     ]
   },
   {
     "id": "gr-b5-3",
     "title": "Logical Cause & Effect (Mối quan hệ nguyên nhân - kết quả, tránh bẫy lặp 'Because... so...')",
+    "titleEn": "Logical Cause & Effect (Eliminating 'Because... so...')",
     "bandTarget": "Band 5.5 - 6.0",
     "bandLevel": "5.5",
     "formula": "Because + Clause 1, Clause 2 HOẶC S + V. As a result, S + V HOẶC S + leads to / results in + Noun phrase",
+    "formulaEn": "Because + Clause 1, Clause 2   OR   S + V. As a result, S + V   OR   S + leads to / results in + Noun Phrase",
     "rationale": "Người học Việt Nam hay mắc thói quen nói 'Vì... nên...' dẫn đến viết sai 'Because... so...' trong cùng một câu tiếng Anh. Sử dụng linh hoạt 'As a result' hoặc 'leads to' giúp bài viết đạt chuẩn ngữ pháp Band 6.0 vững chắc.",
+    "rationaleEn": "Avoid transferring the double conjunction 'Because... so...' from L1. Using a single subordinator ('Because'), a transition ('As a result,'), or a causal verb ('leads to + noun phrase') secures Band 6.0+ clarity.",
     "basicSentence": "Because air pollution is getting worse, so the government should plant more trees.",
     "band8Sentence": "Because atmospheric pollution is worsening rapidly, municipal authorities should implement extensive tree-planting programs.",
     "prompt": "Chuyển đổi câu nguyên nhân - kết quả sau sang dạng dùng 'leads to' + Cụm danh từ:",
+    "promptEn": "Rewrite the cause-and-effect sentence cleanly using 'leads to' + Noun Phrase:",
     "testInput": "People eat too much junk food, so they suffer from health problems.",
     "modelAnswer": "Excessive consumption of junk food leads directly to severe health problems.",
     "drills": [
       {
-        "question": "Dùng 'As a result,' ở đầu câu thứ hai để liên kết kết quả logic:",
+        "question": "Which sentence expresses cause and effect without a double-conjunction error?",
+        "questionVi": "Câu nào diễn đạt nguyên nhân – kết quả chuẩn xác, không mắc lỗi lặp liên từ?",
         "origin": "Many graduates lack practical workplace skills because they only study theory in university.",
-        "correctPattern": "Many graduates focus excessively on theoretical knowledge at university. As a result, they lack essential practical workplace skills."
+        "correctPattern": "Many graduates focus excessively on theoretical knowledge at university. As a result, they lack essential practical workplace skills.",
+        "options": [
+          "Because many graduates focus excessively on theory, so they lack essential practical skills.",
+          "Many graduates focus excessively on theoretical knowledge at university. As a result, they lack essential practical workplace skills.",
+          "Because of many graduates focus on theory, they lack essential practical skills.",
+          "Many graduates focus excessively on theory, as a result they lack practical skills."
+        ],
+        "correctIndex": 1,
+        "explanation": "Dùng dấu chấm tách câu rồi mở đầu câu 2 bằng 'As a result,' hoàn toàn chuẩn ngữ pháp. Câu A lặp 'Because... so', câu C sai 'Because of + Clause', câu D mắc lỗi Comma Splice.",
+        "explanationEn": "Starting a new sentence with 'As a result,' avoids both comma splices and double conjunctions ('Because... so')."
+      },
+      {
+        "question": "Select the sentence using 'results in' accurately with a noun phrase:",
+        "questionVi": "Chọn câu dùng 'results in' chuẩn xác với cụm danh từ:",
+        "options": [
+          "Chronic sleep deprivation results in students cannot concentrate in class.",
+          "Chronic sleep deprivation results from poor academic performance.",
+          "Chronic sleep deprivation results in diminished academic concentration.",
+          "Because chronic sleep deprivation results in fatigue, so exam scores fall."
+        ],
+        "correctIndex": 2,
+        "explanation": "'Results in + Cụm danh từ' chỉ hệ quả ('diminished academic concentration'), còn 'results from' chỉ nguyên nhân ngược lại.",
+        "explanationEn": "'Results in' introduces an effect and must be followed by a noun phrase or gerund ('diminished academic concentration')."
       }
     ]
   },
   {
     "id": "gr-b6-1",
     "title": "Complex Contrast & Concession (Mệnh đề nhượng bộ: Although / While / Whereas)",
+    "titleEn": "Complex Contrast & Concession (Although / While / Whereas)",
     "bandTarget": "Band 6.0 - 6.5",
     "bandLevel": "6.0",
     "formula": "While / Whereas / Although + Clause 1 (S + V), Clause 2 (S + V)",
+    "formulaEn": "While / Whereas / Although + Clause 1 (S + V), Clause 2 (S + V)",
     "rationale": "Tiêu chuẩn cơ bản của Band 6.0 là viết được câu phức đúng ngữ pháp, tránh việc viết các câu đơn ngắn cụt lủn hoặc lạm dụng 'But'.",
+    "rationaleEn": "Band 6.0–6.5 requires accurate complex sentences using subordinators like 'Although', 'While', and 'Whereas' instead of short fragmented sentences or repetitive 'But'.",
     "basicSentence": "Some people prefer online learning. Other people still like classroom study.",
     "band8Sentence": "While online education provides tremendous schedule flexibility, traditional classrooms offer superior face-to-face interaction.",
     "prompt": "Ghép 2 câu sau thành 1 câu phức tương phản dùng 'While' hoặc 'Whereas':",
+    "promptEn": "Combine the two sentences into a complex contrast sentence using 'While' or 'Whereas':",
     "testInput": "Renewable energy produces minimal pollution. Fossil fuels emit massive amounts of carbon dioxide.",
     "modelAnswer": "While renewable energy produces minimal pollution, fossil fuels emit massive amounts of greenhouse gases.",
     "drills": [
       {
-        "question": "Dùng 'Although' để ghép 2 ý nhượng bộ:",
+        "question": "Which sentence constructs a grammatically accurate concession clause with 'Although'?",
+        "questionVi": "Câu nào dùng mệnh đề nhượng bộ 'Although' chuẩn xác nhất?",
         "origin": "Public transport is affordable. Many commuters still prefer using private cars.",
-        "correctPattern": "Although public transport is highly affordable, many commuters still prefer using private vehicles."
+        "correctPattern": "Although public transport is highly affordable, many commuters still prefer using private vehicles.",
+        "options": [
+          "Although public transport is highly affordable, but many commuters still prefer private vehicles.",
+          "Although public transport is highly affordable, many commuters still prefer using private vehicles.",
+          "Despite public transport is highly affordable, many commuters still prefer private vehicles.",
+          "Although affordable public transport, many commuters still prefer using private vehicles."
+        ],
+        "correctIndex": 1,
+        "explanation": "'Although' đi với mệnh đề đầy đủ (S + V) và KHÔNG bao giờ đi kèm 'but' ở mệnh đề sau.",
+        "explanationEn": "'Although' introduces a full clause (S + V) and must never be paired with 'but' in the main clause."
+      },
+      {
+        "question": "Choose the cleanest Task 1 contrast sentence using 'whereas':",
+        "questionVi": "Chọn câu đối chiếu số liệu Task 1 dùng 'whereas' chuẩn xác nhất:",
+        "options": [
+          "Solar output rose sharply, whereas coal consumption declined steadily.",
+          "Solar output rose sharply. Whereas coal consumption declined steadily.",
+          "Whereas solar output rose sharply, but coal consumption declined steadily.",
+          "Solar output rose sharply whereas, coal consumption declined steadily."
+        ],
+        "correctIndex": 0,
+        "explanation": "'Whereas' nối 2 mệnh đề đối lập trong cùng 1 câu phức (có dấu phẩy trước 'whereas'), không đứng lẻ thành 1 câu cụt (fragment).",
+        "explanationEn": "'Whereas' joins two contrasting clauses inside a single complex sentence; standing alone after a period creates a sentence fragment."
       }
     ]
   },
   {
     "id": "gr-b6-2",
     "title": "Defining & Non-defining Relative Clauses (Mệnh đề quan hệ chính xác)",
+    "titleEn": "Defining & Non-defining Relative Clauses",
     "bandTarget": "Band 6.0 - 6.5",
     "bandLevel": "6.5",
     "formula": "S + [who / which / whose + V / S + V] + Main Verb + O",
+    "formulaEn": "S + [who / which / whose + Clause] + Main Verb + O   |   Main Clause, which + Singular Verb",
     "rationale": "Band 6.5 đòi hỏi sử dụng mệnh đề quan hệ để bổ nghĩa tự nhiên mà không mắc lỗi dấu phẩy hay nhầm lẫn giữa 'which' và 'that'.",
+    "rationaleEn": "Band 6.5 demands accurate defining and non-defining relative clauses—including sentential ', which' clauses—without misusing commas or writing ', that'.",
     "basicSentence": "Children watch too much television. They often lack physical exercise.",
     "band8Sentence": "Children who spend excessive hours in front of screens often suffer from a lack of physical exercise.",
     "prompt": "Nối 2 câu thành 1 câu có mệnh đề quan hệ 'which' hoặc 'who':",
+    "promptEn": "Join the two sentences using an accurate relative clause with 'which' or 'who':",
     "testInput": "Governments should invest in recycling facilities. These facilities help reduce landfill waste.",
     "modelAnswer": "Governments should invest in recycling facilities which play a crucial role in reducing landfill waste.",
     "drills": [
       {
-        "question": "Dùng 'which' bổ nghĩa cho cả mệnh đề phía trước (dấu phẩy):",
+        "question": "Which sentence uses a sentential relative clause (', which') accurately?",
+        "questionVi": "Câu nào dùng mệnh đề quan hệ ', which' bổ nghĩa cho cả mệnh đề phía trước chuẩn xác?",
         "origin": "Many young people leave rural areas for cities. This leads to labor shortages in agriculture.",
-        "correctPattern": "Many young people migrate to metropolitan areas, which leads to a severe shortage of agricultural workers."
+        "correctPattern": "Many young people migrate to metropolitan areas, which leads to a severe shortage of agricultural workers.",
+        "options": [
+          "Many young people migrate to metropolitan areas, that leads to a severe shortage of agricultural workers.",
+          "Many young people migrate to metropolitan areas, which lead to a severe shortage of agricultural workers.",
+          "Many young people migrate to metropolitan areas, which leads to a severe shortage of agricultural workers.",
+          "Many young people migrate to metropolitan areas which leads to a severe shortage of agricultural workers."
+        ],
+        "correctIndex": 2,
+        "explanation": "Bổ nghĩa cho cả mệnh đề trước bắt buộc có dấu phẩy + 'which' + động từ SỐ ÍT ('leads'). Tuyệt đối không dùng 'that' sau dấu phẩy.",
+        "explanationEn": "A sentential relative clause commenting on the entire preceding clause requires a comma, 'which' (never 'that'), and a singular verb ('leads')."
+      },
+      {
+        "question": "Select the sentence using 'whose' accurately in an academic context:",
+        "questionVi": "Chọn câu sử dụng đại từ sở hữu 'whose' chuẩn xác trong văn học thuật:",
+        "options": [
+          "Cities which public transport is unreliable often experience severe gridlock.",
+          "Cities whose public transport is unreliable often experience severe gridlock.",
+          "Cities who public transport is unreliable often experience severe gridlock.",
+          "Cities whose their public transport is unreliable often experience severe gridlock."
+        ],
+        "correctIndex": 1,
+        "explanation": "'Whose' thay cho tính từ sở hữu cho cả người lẫn vật ('Cities whose public transport...') và không lặp thêm 'their'.",
+        "explanationEn": "'Whose' indicates possession for both people and things ('Cities whose public transport...') and replaces 'their'."
       }
     ]
   },
   {
     "id": "gr-b6-3",
     "title": "Passive Voice in Academic Arguments (Câu bị động học thuật)",
+    "titleEn": "Passive Voice & Impersonal Register in Academic Arguments",
     "bandTarget": "Band 6.0 - 6.5",
     "bandLevel": "6.5",
     "formula": "It is widely argued/believed that + S + V... HOẶC S + should/must be + V3/ed",
+    "formulaEn": "It is widely argued/believed that + S + V   OR   S + should/must be + V3/ed",
     "rationale": "Tránh dùng ngôi 'I think' hay 'People think'. Câu bị động tạo sự trang trọng và khách quan theo chuẩn IELTS Writing.",
+    "rationaleEn": "Impersonal passive structures replace informal openings like 'People think' with objective academic distancing expected at Band 6.5–7.5.",
     "basicSentence": "I think the government must ban single-use plastic bags immediately.",
     "band8Sentence": "It is strongly argued that single-use plastic packaging should be prohibited by municipal authorities.",
     "prompt": "Chuyển câu chủ động mang tính cá nhân sang dạng bị động khách quan:",
+    "promptEn": "Convert the personal active sentence into an objective academic passive structure:",
     "testInput": "We must encourage young people to choose vocational training.",
     "modelAnswer": "Young people should be actively encouraged to pursue vocational training careers.",
     "drills": [
       {
-        "question": "Bắt đầu câu bằng cấu trúc bị động 'It is widely acknowledged that':",
+        "question": "Which sentence applies the impersonal passive structure accurately?",
+        "questionVi": "Câu nào áp dụng cấu trúc bị động khách quan 'It is widely acknowledged that' chuẩn xác?",
         "origin": "People acknowledge that reading books improves memory and concentration.",
-        "correctPattern": "It is widely acknowledged that regular reading significantly enhances cognitive focus and memory."
+        "correctPattern": "It is widely acknowledged that regular reading significantly enhances cognitive focus and memory.",
+        "options": [
+          "It is widely acknowledging that regular reading significantly enhances cognitive focus and memory.",
+          "It is widely acknowledged that regular reading significantly enhances cognitive focus and memory.",
+          "It widely acknowledged that regular reading significantly enhances cognitive focus and memory.",
+          "Regular reading is widely acknowledged enhancing cognitive focus and memory."
+        ],
+        "correctIndex": 1,
+        "explanation": "Cấu trúc bị động khách quan chuẩn là 'It is + trạng từ + V3/ed + that + S + V' ('It is widely acknowledged that...').",
+        "explanationEn": "The impersonal passive requires 'be + past participle' ('It is widely acknowledged that...'), or 'Subject + is acknowledged to + V'."
+      },
+      {
+        "question": "Choose the accurate modal passive sentence for a Task 2 recommendation:",
+        "questionVi": "Chọn câu bị động với động từ khuyết thiếu chuẩn xác cho câu đề xuất Task 2:",
+        "options": [
+          "Single-use plastics should be ban in all commercial supermarkets.",
+          "Single-use plastics should banned in all commercial supermarkets.",
+          "Single-use plastics should be banned in all commercial supermarkets.",
+          "Single-use plastics should being banned in all commercial supermarkets."
+        ],
+        "correctIndex": 2,
+        "explanation": "Bị động với modal verb luôn có dạng 'modal + be + V3/ed' ('should be banned').",
+        "explanationEn": "Modal passive voice strictly follows 'modal + be + past participle' ('should be banned')."
       }
     ]
   },
   {
     "id": "gr-b7-1",
     "title": "Participle Clauses for Cause & Effect (Mệnh đề phân từ V-ing chỉ hệ quả)",
+    "titleEn": "Participle Clauses for Cause & Effect (, thereby V-ing)",
     "bandTarget": "Band 7.0 - 7.5",
     "bandLevel": "7.0",
     "formula": "Main Clause (S + V + O), thereby / thus + V-ing + O",
+    "formulaEn": "Main Clause (S + V + O), thereby / thus + V-ing + O",
     "rationale": "Điểm đặc trưng rõ nhất giúp bài viết vươn từ Band 6 lên Band 7 là dùng V-ing ở cuối câu để chỉ kết quả một cách mượt mà.",
+    "rationaleEn": "Using a trailing present-participle clause (', thereby V-ing' or ', leading to') seamlessly links cause and consequence, elevating GRA from Band 6 to Band 7+.",
     "basicSentence": "Heavy traffic causes severe delays and this frustrates daily commuters.",
     "band8Sentence": "Heavy vehicular traffic causes severe daily delays, thereby frustrating commuters and lowering workplace productivity.",
     "prompt": "Nối vế chỉ kết quả thành cụm phân từ ', thereby V-ing':",
+    "promptEn": "Convert the result clause into a trailing participle phrase (', thereby V-ing'):",
     "testInput": "Schools integrate coding into the curriculum and this prepares students for future tech jobs.",
     "modelAnswer": "Schools integrate programming into the core curriculum, thereby preparing students for future digital careers.",
     "drills": [
       {
-        "question": "Dùng ', leading to / resulting in' để thay thế cho 'and this causes':",
+        "question": "Which sentence replaces 'and this causes' with a fluent participle result clause?",
+        "questionVi": "Câu nào thay thế 'and this causes' bằng mệnh đề phân từ chỉ hệ quả chuẩn Band 7.5?",
         "origin": "Fast food consumption is rising rapidly among teens, and this causes obesity rates to jump.",
-        "correctPattern": "Fast food consumption is rising rapidly among adolescents, leading to a notable increase in obesity rates."
+        "correctPattern": "Fast food consumption is rising rapidly among adolescents, leading to a notable increase in obesity rates.",
+        "options": [
+          "Fast food consumption is rising rapidly among adolescents, led to a notable increase in obesity rates.",
+          "Fast food consumption is rising rapidly among adolescents, leading to a notable increase in obesity rates.",
+          "Fast food consumption is rising rapidly among adolescents, thereby leads to higher obesity rates.",
+          "Fast food consumption is rising rapidly among adolescents, to lead to higher obesity rates."
+        ],
+        "correctIndex": 1,
+        "explanation": "Mệnh đề phân từ chủ động chỉ kết quả dùng V-ing sau dấu phẩy (', leading to...'). Không dùng V chia thì ('leads') sau 'thereby' trong cụm phân từ.",
+        "explanationEn": "Resulting participle clauses use the present participle (', leading to...' / ', thereby causing...'), never a finite verb after 'thereby'."
+      },
+      {
+        "question": "Select the accurate sentence using ', thereby + V-ing':",
+        "questionVi": "Chọn câu áp dụng chính xác cấu trúc ', thereby + V-ing':",
+        "options": [
+          "Subsidizing solar panels lowers household bills, thereby encourages wider adoption.",
+          "Subsidizing solar panels lowers household bills, thereby encouraging wider adoption.",
+          "Subsidizing solar panels lowers household bills, thereby to encourage wider adoption.",
+          "Subsidizing solar panels lowers household bills thereby encouraging wider adoption."
+        ],
+        "correctIndex": 1,
+        "explanation": "Đặt dấu phẩy trước 'thereby' và dùng V-ing ('encouraging') để diễn tả hệ quả trực tiếp của mệnh đề chính.",
+        "explanationEn": "Place a comma before 'thereby' followed immediately by a V-ing participle ('thereby encouraging')."
       }
     ]
   },
   {
     "id": "gr-b7-2",
     "title": "Cleft Sentences for Emphasis (Câu chẻ nhấn mạnh: It is... that)",
+    "titleEn": "Cleft Sentences for Emphasis (It is... that / What... is)",
     "bandTarget": "Band 7.0 - 7.5",
     "bandLevel": "7.0",
     "formula": "It is + [Yếu tố muốn nhấn mạnh: Danh từ / Cụm giới từ] + that + S + V...",
+    "formulaEn": "It is + [Focused Element] + that + Clause   |   What + S + V + is + [Focused Element]",
     "rationale": "Band 7.0+ cần sự đa dạng cú pháp (variety of complex structures). Câu chẻ giúp tạo điểm nhấn dứt khoát cho luận điểm chính.",
+    "rationaleEn": "Cleft sentences spotlight your core argument with authoritative precision, boosting Grammatical Range to Band 7.0–7.5+.",
     "basicSentence": "Financial instability primarily discourages young couples from having children.",
     "band8Sentence": "It is financial instability, rather than career ambition, that primarily discourages young couples from starting a family.",
     "prompt": "Viết lại câu sau dùng câu chẻ 'It is... that' để nhấn mạnh 'education':",
+    "promptEn": "Rewrite the sentence using an 'It is... that' cleft structure to emphasize 'education':",
     "testInput": "Education plays the most crucial role in breaking the cycle of poverty.",
     "modelAnswer": "It is quality education that plays the most decisive role in breaking the generational cycle of poverty.",
     "drills": [
       {
-        "question": "Dùng 'It is... that' nhấn mạnh nguyên nhân 'lack of regulation':",
+        "question": "Which sentence applies an 'It is... that' cleft structure accurately?",
+        "questionVi": "Câu nào áp dụng câu chẻ 'It is... that' để nhấn mạnh nguyên nhân chuẩn xác nhất?",
         "origin": "A lack of strict regulations causes widespread online fraud.",
-        "correctPattern": "It is a lack of strict governmental regulations that enables widespread digital fraud to flourish."
+        "correctPattern": "It is a lack of strict governmental regulations that enables widespread digital fraud to flourish.",
+        "options": [
+          "It is a lack of strict governmental regulations which enabling widespread digital fraud.",
+          "It is a lack of strict governmental regulations that enables widespread digital fraud to flourish.",
+          "It is a lack of strict governmental regulations what enables widespread digital fraud to flourish.",
+          "There is a lack of strict governmental regulations that enables widespread digital fraud."
+        ],
+        "correctIndex": 1,
+        "explanation": "Câu chẻ nhấn mạnh dùng đúng khung 'It is + [danh từ/cụm danh từ] + that + động từ chia theo chủ ngữ được nhấn mạnh' ('enables').",
+        "explanationEn": "It-clefts follow 'It is + focused noun phrase + that + verb' (never 'what' or 'There is... that')."
+      },
+      {
+        "question": "Choose the grammatically accurate 'What-cleft' sentence for Task 2:",
+        "questionVi": "Chọn câu chẻ 'What-cleft' đúng ngữ pháp cho Writing Task 2:",
+        "options": [
+          "What urban planners need most are a coherent long-term transit strategy.",
+          "What urban planners need most is a coherent long-term transit strategy.",
+          "What do urban planners need most is a coherent long-term transit strategy.",
+          "That urban planners need most is a coherent long-term transit strategy."
+        ],
+        "correctIndex": 1,
+        "explanation": "Câu chẻ 'What + S + V' không đảo trợ động từ ('do') và chia động từ số ít ('is') khi đối tượng phía sau là số ít ('a coherent strategy').",
+        "explanationEn": "What-clefts use declarative word order (no 'do') and match 'is' to the singular complement ('a coherent long-term transit strategy')."
       }
     ]
   },
   {
     "id": "gr-b7-3",
     "title": "Negative Inversion with 'Not only' (Đảo ngữ phủ định chuẩn Band 7.5)",
+    "titleEn": "Negative Inversion with 'Not only... but also' (Band 7.5+)",
     "bandTarget": "Band 7.0 - 7.5",
     "bandLevel": "7.5",
     "formula": "Not only + Auxiliary (does/do/can/should) + S + V, but S + also + V...",
+    "formulaEn": "Not only + Auxiliary (does/do/did/can/has) + S + bare V, but S + also + V...",
     "rationale": "Đảo ngữ là cấu trúc ăn điểm vàng trong tiêu chí Grammatical Range ở Band 7.5 khi được sử dụng tự nhiên và chính xác.",
+    "rationaleEn": "Negative inversion is a signature Band 7.5–8.0 complex structure when deployed naturally with strict auxiliary–subject inversion.",
     "basicSentence": "Studying abroad improves foreign language fluency, and it also develops independence.",
     "band8Sentence": "Not only does studying abroad enhance foreign language proficiency, but it also fosters personal independence and resilience.",
     "prompt": "Chuyển câu sau sang dạng đảo ngữ bắt đầu bằng 'Not only does':",
+    "promptEn": "Transform the sentence using negative inversion starting with 'Not only does':",
     "testInput": "Physical exercise reduces cardiovascular risk, and it also boosts mental well-being.",
     "modelAnswer": "Not only does regular exercise reduce cardiovascular risk, but it also substantially boosts mental well-being.",
     "drills": [
       {
-        "question": "Chuyển câu dùng đảo ngữ 'Not only can':",
+        "question": "Which sentence applies negative inversion with 'Not only can' accurately?",
+        "questionVi": "Câu nào áp dụng đảo ngữ 'Not only can' chuẩn xác hoàn toàn?",
         "origin": "Renewable energy can lower greenhouse emissions, and it can also generate new green jobs.",
-        "correctPattern": "Not only can renewable energy lower greenhouse emissions, but it can also generate sustainable green employment."
+        "correctPattern": "Not only can renewable energy lower greenhouse emissions, but it can also generate sustainable green employment.",
+        "options": [
+          "Not only renewable energy can lower emissions, but it can also generate sustainable green employment.",
+          "Not only can renewable energy lowers emissions, but it can also generate sustainable green employment.",
+          "Not only can renewable energy lower greenhouse emissions, but it can also generate sustainable green employment.",
+          "Not only does renewable energy can lower emissions, but it also generates green employment."
+        ],
+        "correctIndex": 2,
+        "explanation": "Đảo modal verb 'can' lên trước chủ ngữ 'renewable energy' và giữ động từ chính ở dạng nguyên mẫu ('lower').",
+        "explanationEn": "Invert the modal auxiliary 'can' before the subject 'renewable energy' and keep the main verb in bare form ('lower')."
+      },
+      {
+        "question": "Select the accurate negative inversion sentence with 'Rarely' or 'Only by':",
+        "questionVi": "Chọn câu đảo ngữ chính xác với 'Rarely' hoặc 'Only by':",
+        "options": [
+          "Only by investing in public transit cities can solve chronic congestion.",
+          "Only by investing in public transit can cities solve chronic congestion.",
+          "Rarely governments have faced such an interconnected global crisis.",
+          "Only by invest in public transit can cities solve chronic congestion."
+        ],
+        "correctIndex": 1,
+        "explanation": "Sau 'Only by + V-ing', mệnh đề chính bắt buộc đảo ngữ: 'can cities solve' (không viết 'cities can solve').",
+        "explanationEn": "After an opening 'Only by + V-ing' phrase, the main clause must invert auxiliary and subject ('can cities solve')."
       }
     ]
   },
   {
     "id": "gr-b7-4",
     "title": "Nominalization (Danh từ hóa nâng Band 7.0 -> 7.5)",
+    "titleEn": "Nominalization (Academic Noun-Phrase Packaging for Band 7.5+)",
     "bandTarget": "Band 7.0 - 7.5",
     "bandLevel": "7.5",
     "formula": "Biến đổi [Động từ/Tính từ + liên từ] thành [Cụm danh từ học thuật: Noun + of + Noun]",
+    "formulaEn": "Transform [Verb/Adjective Clause] → [Academic Noun Phrase + Causal Verb + Noun Phrase]",
     "rationale": "Danh từ hóa giúp câu văn súc tích, mang tính học thuật cao và tránh lối diễn đạt kể lể dài dòng của Band 6.",
+    "rationaleEn": "Nominalization packs actions and qualities into concise academic noun phrases, replacing wordy Band 6 clauses with crisp Band 7.5–8.0 register.",
     "basicSentence": "Because the climate is changing rapidly, sea levels are rising worldwide.",
     "band8Sentence": "Rapid climate change has directly contributed to the worldwide rise in sea levels.",
     "prompt": "Danh từ hóa câu sau (invest -> investment, expand -> expansion):",
+    "promptEn": "Nominalize the sentence below (e.g., invest → investment, decrease → reduction):",
     "testInput": "Because the city invested heavily in subway networks, traffic congestion decreased.",
     "modelAnswer": "Heavy municipal investment in subway networks resulted in a marked reduction in traffic congestion.",
     "drills": [
       {
-        "question": "Danh từ hóa vế 'People migrate to urban areas':",
+        "question": "Which sentence nominalizes 'When people migrate to urban areas rapidly' most effectively?",
+        "questionVi": "Câu nào danh từ hóa vế 'When people migrate to urban areas rapidly' chuẩn học thuật Band 7.5+?",
         "origin": "When people migrate to urban areas rapidly, it puts pressure on public housing.",
-        "correctPattern": "The rapid migration of rural demographics to urban centers exerts intense pressure on public housing."
+        "correctPattern": "The rapid migration of rural demographics to urban centers exerts intense pressure on public housing.",
+        "options": [
+          "The rapidly migration of rural people to cities puts pressure on public housing.",
+          "The rapid migration of rural demographics to urban centers exerts intense pressure on public housing.",
+          "Migrating rapidly to urban centers, it exerts intense pressure on public housing.",
+          "Because the rapid migration to cities, it exerts pressure on public housing."
+        ],
+        "correctIndex": 1,
+        "explanation": "'The rapid migration of...' dùng tính từ 'rapid' bổ nghĩa cho danh từ 'migration' và nối trực tiếp với động từ học thuật 'exerts' — không cần 'it' thừa.",
+        "explanationEn": "'The rapid migration of...' correctly pairs adjective 'rapid' with noun 'migration' as the subject of 'exerts', avoiding redundant 'it'."
+      },
+      {
+        "question": "Choose the cleanest nominalized rewrite of 'Because oil prices rose sharply, transport costs grew':",
+        "questionVi": "Chọn câu danh từ hóa chuẩn nhất cho 'Because oil prices rose sharply, transport costs grew':",
+        "options": [
+          "The sharp rise in oil prices precipitated a surge in transportation costs.",
+          "The sharply rise in oil prices caused transportation costs to grew.",
+          "Because of the sharp rise in oil prices, so transportation costs surged.",
+          "A sharp rising of oil prices has been increased transportation costs."
+        ],
+        "correctIndex": 0,
+        "explanation": "Chuyển 'oil prices rose sharply' → 'The sharp rise in oil prices' và 'transport costs grew' → 'a surge in transportation costs', nối bằng động từ 'precipitated'.",
+        "explanationEn": "Converts both clauses into dense noun phrases ('The sharp rise in oil prices' / 'a surge in transportation costs') linked by the transitive verb 'precipitated'."
       }
     ]
   },

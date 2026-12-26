@@ -46,13 +46,13 @@ export const BADGE_LOCALIZATION_EN = {
 export const FEATURE_LOCALIZATION_EN = {
   'feat-grammar-studio': {
     title: 'Full-Screen 4-Pillar Grammar Studio (/grammar)',
-    shortDesc: 'Edge-to-edge IELTS Grammar Mastery Platform at /grammar featuring 4 integrated pillars: 3-Phase Curriculum (40 Cambridge-aligned units + Active Upgrade Lab), Error Clinic (26 high-frequency traps), 10-Question GRA Diagnostic, and A1–A7 Cambridge Handbook.',
+    shortDesc: 'Edge-to-edge IELTS Grammar Mastery Platform at /grammar featuring 4 integrated pillars: 3-Phase Curriculum (45 Cambridge-aligned units, 100% interactive MCQ + formula signal checker), Error Clinic (26 traps), 10-Question GRA Diagnostic, Weak Queue, and 2-way linked A1–A7 Handbook.',
     badge: 'New Release',
     highlights: [
-      'True Full-Screen Workspace (100vw × 100dvh): Includes Focus Mode sidebar toggle (Alt + Z) and shareable deep-links (?view=clinic|diagnostic|handbook and ?rule=...).',
-      '3-Phase Curriculum (40 Units): 10 Core Band GRA + 20 Collins Units + 10 Expansion Units (Gerunds/Infinitives, Data Prepositions, Parallelism, Word Forms, Reduced Participles, Subjunctive, Noun Clauses, Ellipsis, Causatives & Punctuation).',
-      'Error Clinic (26 Traps): Covers Comma Splices, Subject–Verb Agreement, Tenses, Articles & Plurals, Clauses & Voice, and L1 Interference with Spot & Fix MCQ and Surgery Rewrite modes.',
-      'GRA Band Diagnostic & Handbook (A1–A7): 10-question assessment estimating GRA readiness with 1-click jumps to weak units, alongside an integrated bilingual editorial grammar reader.'
+      'True Full-Screen Workspace (100vw × 100dvh): Features Focus Mode (Alt + Z), per-Band roadmap progress bars (5.5–6.0, 6.0–6.5, 7.0+), and a persistent Weak Queue for missed rules.',
+      '3-Phase Curriculum (45 Units, 100% MCQ): 10 Core Band GRA (2 drills/unit) + 20 Collins Units + 15 Expansion Units covering Determiners, Result/Degree, Indirect Questions, Time Prepositions, Pronouns/Reflexives, and all advanced Task 2 structures.',
+      'Smart Upgrade Lab & Error Clinic (26 Traps): Offline rule-aware formula signal checker paired with Spot & Fix MCQ and Surgery Rewrite practice.',
+      'GRA Band Diagnostic & 2-Way Linked Handbook (A1–A7): 10-question assessment with 1-click weak-unit jumps, plus direct "Practice Related Units" bridges inside every handbook chapter.'
     ],
     usageGuide: 'Open the "Tools" menu on the Navbar and select "Grammar Studio (/grammar)" or navigate directly to /grammar.',
     quickActionLabel: 'Open Grammar Studio (/grammar)'

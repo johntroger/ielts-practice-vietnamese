@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { getLocalizedGrammarItem, getLocalizedGrammarPrompt } from '../../utils/vocabLocalization';
 import { scoreUserRewrite } from '../../utils/rewriteScorer';
+import { analyzeGrammarSignals } from '../../utils/grammarFormulaChecker';
 import QuickJumpDropdown from './QuickJumpDropdown';
 
 export default function GrammarArchitectureStage({
@@ -36,10 +37,12 @@ export default function GrammarArchitectureStage({
   if (!grammarItem) return null;
 
   const loc = getLocalizedGrammarItem(grammarItem, isEn);
-  const currentDrill = loc.drills?.[0] || grammarItem.drills?.[0] || null;
+  const drillsList = (loc.drills && loc.drills.length > 0) ? loc.drills : (grammarItem.drills || []);
+  const [activeDrillIdx, setActiveDrillIdx] = useState(0);
+  const currentDrill = drillsList[activeDrillIdx] || drillsList[0] || null;
   const drillPromptText = isEn
     ? getLocalizedGrammarPrompt(currentDrill?.question || loc.prompt, loc.title, true)
-    : (currentDrill?.question || loc.prompt);
+    : (currentDrill?.questionVi || currentDrill?.question || loc.prompt);
 
   const [activePhase, setActivePhase] = useState('blueprint');
   const [selectedDrillChoice, setSelectedDrillChoice] = useState(null);
@@ -50,22 +53,34 @@ export default function GrammarArchitectureStage({
   // Phase 3: Active Sentence Upgrade Lab state
   const [userSentence, setUserSentence] = useState('');
   const [labResult, setLabResult] = useState(null);
+  const [labSignals, setLabSignals] = useState([]);
   const [showLabModel, setShowLabModel] = useState(false);
 
-  const labBaseSentence = currentDrill?.origin || grammarItem.testInput || loc.basicSentence || '';
-  const labModelAnswer = currentDrill?.correctPattern || loc.band8Sentence || loc.modelAnswer || '';
+  const firstDrill = drillsList[0] || null;
+  const labBaseSentence = firstDrill?.origin || grammarItem.testInput || loc.basicSentence || '';
+  const labModelAnswer = firstDrill?.correctPattern || loc.band8Sentence || loc.modelAnswer || '';
 
   useEffect(() => {
+    setActiveDrillIdx(0);
     setSelectedDrillChoice(null);
     setIsDrillChecked(false);
     setUserSentence('');
     setLabResult(null);
+    setLabSignals([]);
     setShowLabModel(false);
   }, [grammarItem.id]);
 
+  const handleSwitchDrill = (idx) => {
+    setActiveDrillIdx(idx);
+    setSelectedDrillChoice(null);
+    setIsDrillChecked(false);
+  };
+
   const handleCheckLab = () => {
     const result = scoreUserRewrite(userSentence, labBaseSentence, labModelAnswer, isEn);
+    const signals = analyzeGrammarSignals(grammarItem, userSentence, isEn);
     setLabResult(result);
+    setLabSignals(signals);
     if (result.score > 0 && onRecordAttempt) {
       onRecordAttempt(grammarItem.id, result.score >= 7);
     }
@@ -74,6 +89,7 @@ export default function GrammarArchitectureStage({
   const handleResetLab = () => {
     setUserSentence('');
     setLabResult(null);
+    setLabSignals([]);
     setShowLabModel(false);
   };
 
@@ -328,10 +344,31 @@ export default function GrammarArchitectureStage({
 
         {/* PHASE 2: DRILL */}
         {activePhase === 'drill' && (
-          <div className="bg-white rounded-3xl border border-[#e5e9ea] p-6 sm:p-7 shadow-xs space-y-5">
-            <span className="text-[10px] font-black uppercase tracking-wider text-[#004646]">
-              {isEn ? 'TASK 2 SENTENCE TRANSFORMATION' : 'BÀI TẬP CHUYỂN CÂU NÂNG BAND'}
-            </span>
+          <div className="bg-white rounded-3xl border border-[#e5e9ea] p-5 sm:p-7 shadow-xs space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[10px] font-black uppercase tracking-wider text-[#004646]">
+                {isEn ? 'TASK 2 SENTENCE TRANSFORMATION' : 'BÀI TẬP CHUYỂN CÂU NÂNG BAND'}
+              </span>
+
+              {drillsList.length > 1 && (
+                <div className="flex items-center space-x-1 bg-[#f7f5ef] p-1 rounded-xl border border-[#d9e3e4]">
+                  {drillsList.map((_, dIdx) => (
+                    <button
+                      key={dIdx}
+                      type="button"
+                      onClick={() => handleSwitchDrill(dIdx)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition cursor-pointer ${
+                        activeDrillIdx === dIdx
+                          ? 'bg-[#004646] text-white shadow-2xs'
+                          : 'text-slate-600 hover:bg-white'
+                      }`}
+                    >
+                      {isEn ? `Drill ${dIdx + 1}` : `Câu ${dIdx + 1}`}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {currentDrill && currentDrill.options && currentDrill.options.length > 0 ? (
               <div className="space-y-4">
@@ -388,9 +425,23 @@ export default function GrammarArchitectureStage({
                     {isEn ? 'Check Transformation' : 'Kiểm tra câu viết'}
                   </button>
                 ) : (
-                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1">
-                    <p className="font-bold">{isEn ? 'Examiner Rationale:' : 'Phân tích của giám khảo:'}</p>
-                    <p>{currentDrill.explanation || loc.rationale}</p>
+                  <div className="space-y-3">
+                    <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 space-y-1">
+                      <p className="font-bold">{isEn ? 'Examiner Rationale:' : 'Phân tích của giám khảo:'}</p>
+                      <p>{(isEn ? currentDrill.explanationEn : currentDrill.explanation) || currentDrill.explanation || loc.rationale}</p>
+                    </div>
+                    {drillsList.length > 1 && activeDrillIdx < drillsList.length - 1 && (
+                      <div className="flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() => handleSwitchDrill(activeDrillIdx + 1)}
+                          className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-[#004646] hover:bg-[#003838] text-white text-xs font-extrabold cursor-pointer shadow-xs"
+                        >
+                          <span>{isEn ? `Next Drill (${activeDrillIdx + 2}/${drillsList.length})` : `Câu tiếp theo (${activeDrillIdx + 2}/${drillsList.length})`}</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -538,6 +589,24 @@ export default function GrammarArchitectureStage({
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm leading-relaxed font-medium">{labResult.message}</p>
+
+                {labSignals.length > 0 && (
+                  <div className="pt-2 border-t border-current/15 flex flex-wrap gap-1.5">
+                    {labSignals.map((sig, sIdx) => (
+                      <span
+                        key={sIdx}
+                        className={`inline-flex items-center space-x-1 text-[11px] font-bold px-2.5 py-1 rounded-full border ${
+                          sig.passed
+                            ? 'bg-emerald-100/90 text-emerald-900 border-emerald-300'
+                            : 'bg-rose-100/90 text-rose-900 border-rose-300'
+                        }`}
+                      >
+                        {sig.passed ? <CheckCircle2 className="w-3 h-3 shrink-0" /> : <XCircle className="w-3 h-3 shrink-0" />}
+                        <span>{sig.label}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
