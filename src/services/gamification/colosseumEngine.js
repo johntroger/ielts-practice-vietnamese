@@ -15,6 +15,12 @@ export const COLOSSEUM_ROUND_SECONDS = 15;
 export const COLOSSEUM_QUEUE_FALLBACK_SECONDS = 9;
 export const COLOSSEUM_PROFILE_STORAGE_KEY = 'ielts_arena_colosseum_profile_v1';
 
+export const COLOSSEUM_MODES = {
+  DUEL_1V1: '1v1',
+  TITAN_1VN: '1vN',
+  ROYALE_FFA: 'royale'
+};
+
 export const COLOSSEUM_WAGER_TIERS = {
   friendly: {
     id: 'friendly',
@@ -244,6 +250,135 @@ export function createShadowOpponent(myElo = 1200, difficulty = 'medium', seed =
     elo: shadowElo,
     isShadow: true,
     roundPlan
+  };
+}
+
+/**
+ * Generates a squad of `count` distinct Smart Shadow Challengers for 1vMany or Battle Royale.
+ */
+export function createShadowSquad(myElo = 1200, difficulty = 'medium', count = 3, seed = Date.now()) {
+  const safeCount = Math.max(1, Math.min(7, Number(count) || 3));
+  const rng = createMulberry32(hashString(`squad_${seed}_${difficulty}`));
+  const pool = [...SHADOW_NAMES];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = pool[i];
+    pool[i] = pool[j];
+    pool[j] = tmp;
+  }
+
+  const accuracyBase = {
+    easy: 0.64,
+    medium: 0.70,
+    hard: 0.75,
+    nightmare: 0.80
+  }[difficulty] || 0.70;
+
+  return pool.slice(0, safeCount).map((pick, idx) => {
+    const memberRng = createMulberry32(hashString(`member_${seed}_${idx}_${pick.name}`));
+    const eloOffset = seededInt(memberRng, -90, 90);
+    const memberAcc = Math.max(0.45, Math.min(0.90, accuracyBase + (seededInt(memberRng, -8, 8) / 100)));
+    const roundPlan = [];
+    let combo = 0;
+
+    for (let r = 0; r < COLOSSEUM_ROUNDS; r++) {
+      const isCorrect = memberRng() < memberAcc;
+      const timeTakenMs = seededInt(memberRng, 2600, 12200);
+      combo = isCorrect ? combo + 1 : 0;
+      const points = calculateRoundPoints({
+        isCorrect,
+        timeTakenMs,
+        roundTimeMs: COLOSSEUM_ROUND_SECONDS * 1000,
+        combo,
+        isFinalDouble: r === COLOSSEUM_ROUNDS - 1
+      });
+      roundPlan.push({
+        roundIndex: r,
+        isCorrect,
+        timeTakenMs,
+        points,
+        combo
+      });
+    }
+
+    return {
+      id: `shadow_${idx}_${hashString(pick.name + seed)}`,
+      displayName: pick.name,
+      avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${pick.avatarSeed}`,
+      elo: Math.max(900, myElo + eloOffset),
+      isShadow: true,
+      roundPlan
+    };
+  });
+}
+
+/**
+ * Calculates Titan starting HP for 1 vs Many (Titan Stand).
+ * Scales cleanly with challenger count so 1v3 and 1v5 feel tense and fair.
+ */
+export function calculateTitanMaxHp(challengerCount = 3) {
+  const count = Math.max(2, Math.min(7, Number(challengerCount) || 3));
+  return count * 320;
+}
+
+/**
+ * Computes round damage dealt to the Titan by the Challenger Squad.
+ * - If Titan answers correctly: Titan's Aegis blocks 65% of incoming squad damage.
+ * - If Titan misses: Challengers deal 100% full burst damage to Titan HP!
+ */
+export function evaluateTitanRoundDamage({
+  titanCorrect = false,
+  challengerRoundPoints = []
+}) {
+  const rawSquadDamage = (challengerRoundPoints || []).reduce((sum, pts) => sum + Math.max(0, Number(pts) || 0), 0);
+  const mitigationFactor = titanCorrect ? 0.35 : 1.0;
+  const damageToTitan = Math.round(rawSquadDamage * mitigationFactor);
+  return {
+    rawSquadDamage,
+    mitigated: Boolean(titanCorrect),
+    damageToTitan
+  };
+}
+
+/**
+ * Evaluates final outcome & reward multiplier for 1vMany (Titan Stand) and Battle Royale (FFA).
+ */
+export function evaluateMultiPlayerOutcome({
+  mode = COLOSSEUM_MODES.ROYALE_FFA,
+  myId,
+  standings = [],
+  titanHpRemaining = 0,
+  isUserTitan = true,
+  challengerCount = 3
+}) {
+  const sorted = [...standings].sort((a, b) => (b.score || 0) - (a.score || 0));
+  const myIndex = sorted.findIndex(p => p.id === myId);
+  const myRank = myIndex >= 0 ? myIndex + 1 : sorted.length;
+
+  if (mode === COLOSSEUM_MODES.TITAN_1VN) {
+    const titanSurvived = titanHpRemaining > 0;
+    const isWin = isUserTitan ? titanSurvived : !titanSurvived;
+    const rewardMultiplier = isWin
+      ? (isUserTitan ? (challengerCount >= 5 ? 2.0 : 1.5) : 1.4)
+      : 0;
+    return {
+      outcome: isWin ? 'win' : 'loss',
+      myRank,
+      totalPlayers: sorted.length,
+      rewardMultiplier,
+      titanSurvived
+    };
+  }
+
+  // Battle Royale (FFA): Rank #1 = Win (1.5x), Rank #2-3 (if >= 4 players) = Draw/Podium (0.8x), else Loss
+  const outcome = myRank === 1 ? 'win' : (myRank <= 3 && sorted.length >= 4 ? 'draw' : 'loss');
+  const rewardMultiplier = myRank === 1 ? 1.6 : myRank === 2 ? 0.9 : myRank === 3 ? 0.6 : 0;
+  return {
+    outcome,
+    myRank,
+    totalPlayers: sorted.length,
+    rewardMultiplier,
+    titanSurvived: null
   };
 }
 

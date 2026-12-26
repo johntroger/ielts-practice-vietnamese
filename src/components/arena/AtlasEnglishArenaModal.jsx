@@ -447,7 +447,19 @@ export default function AtlasEnglishArenaModal({
     playSfx('battleStart');
   }, [playSfx]);
 
-  const handleFinishColosseumMatch = useCallback(({ myScore, opponentScore, roundHistory, forfeitWin }) => {
+  const handleFinishColosseumMatch = useCallback(({
+    mode = '1v1',
+    myScore,
+    opponentScore,
+    roundHistory,
+    forfeitWin,
+    standings = [],
+    titanHpRemaining = null,
+    titanMaxHp = null,
+    isUserTitan = true,
+    challengerCount = 1,
+    multiOutcome = null
+  }) => {
     const match = activeColosseumMatch;
     if (colosseumChannelRef.current) {
       colosseumChannelRef.current.disconnect();
@@ -457,25 +469,37 @@ export default function AtlasEnglishArenaModal({
     if (!match) return;
 
     const wagerTier = COLOSSEUM_WAGER_TIERS[match.wagerId] || COLOSSEUM_WAGER_TIERS.friendly;
+    const isMulti = mode === '1vN' || mode === 'royale';
+    const opponentLabel = mode === '1vN'
+      ? (isEn ? `Titan Squad (1v${challengerCount})` : `Đội Thách Đấu (1v${challengerCount})`)
+      : mode === 'royale'
+        ? (isEn ? `Royale (${standings.length}P)` : `Sinh Tồn (${standings.length}P)`)
+        : (match.opponent?.displayName || 'Gladiator');
+
+    const effectiveForfeit = Boolean(forfeitWin) || (isMulti && multiOutcome?.outcome === 'win');
+    const effectiveMyScore = isMulti && multiOutcome?.outcome === 'loss' ? Math.min(myScore, Math.max(0, opponentScore - 1)) : myScore;
+    const effectiveOppScore = isMulti && multiOutcome?.outcome === 'draw' ? effectiveMyScore : opponentScore;
+
     const result = recordColosseumMatchResult({
-      opponentName: match.opponent?.displayName || 'Gladiator',
+      opponentName: opponentLabel,
       opponentElo: match.opponent?.elo || 1200,
-      myScore,
-      opponentScore,
+      myScore: effectiveMyScore,
+      opponentScore: effectiveOppScore,
       difficulty: match.difficulty || selectedDifficulty,
       wagerId: match.wagerId || 'friendly',
       isShadow: Boolean(match.isShadow),
-      forfeitWin: Boolean(forfeitWin)
+      forfeitWin: effectiveForfeit
     });
 
+    const rewardMultiplier = isMulti ? (multiOutcome?.rewardMultiplier ?? 1) : 1;
     let payout = 0;
     if (result.outcome === 'win') {
-      payout = wagerTier.winGold;
-      addGold(payout, `Colosseum 1v1 Victory (${wagerTier.labelEn})`, false);
+      payout = Math.round(wagerTier.winGold * Math.max(1, rewardMultiplier));
+      addGold(payout, `Colosseum ${mode.toUpperCase()} Victory (${wagerTier.labelEn})`, false);
       playSfx('victory');
     } else if (result.outcome === 'draw' && wagerTier.drawGold > 0) {
-      payout = wagerTier.drawGold;
-      addGold(payout, `Colosseum 1v1 Draw (${wagerTier.labelEn})`, false);
+      payout = Math.round(wagerTier.drawGold * Math.max(0.6, rewardMultiplier));
+      addGold(payout, `Colosseum ${mode.toUpperCase()} Podium/Draw (${wagerTier.labelEn})`, false);
       playChime();
     } else {
       playSfx('wrong');
@@ -494,7 +518,7 @@ export default function AtlasEnglishArenaModal({
           currentUser?.email?.split('@')[0] ||
           'Gladiator',
         avatarUrl: currentUser?.user_metadata?.avatar_url || null,
-        opponentName: match.opponent?.displayName || 'Gladiator',
+        opponentName: opponentLabel,
         opponentElo: match.opponent?.elo || 1200,
         myScore,
         opponentScore,
@@ -509,19 +533,26 @@ export default function AtlasEnglishArenaModal({
     }
 
     setColosseumSummary({
+      mode,
       outcome: result.outcome,
       forfeitWin: Boolean(forfeitWin),
       myScore,
       opponentScore,
-      opponentName: match.opponent?.displayName || 'Gladiator',
+      opponentName: opponentLabel,
       eloBefore: result.eloBefore,
       eloAfter: result.eloAfter,
       eloDelta: result.eloDelta,
       stake: wagerTier.stake,
       goldNet: payout - wagerTier.stake,
+      rewardMultiplier,
+      standings,
+      myRank: multiOutcome?.myRank || null,
+      titanHpRemaining,
+      titanMaxHp,
+      isUserTitan,
       roundHistory: roundHistory || []
     });
-  }, [activeColosseumMatch, currentUser, playChime, playSfx, selectedDifficulty]);
+  }, [activeColosseumMatch, currentUser, isEn, playChime, playSfx, selectedDifficulty]);
 
   const handleExitColosseumMatch = useCallback(() => {
     if (colosseumChannelRef.current) {

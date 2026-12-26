@@ -1,14 +1,13 @@
 /**
  * src/components/arena/colosseum/ArenaColosseumBattleView.jsx
  *
- * Full-Screen Live 1v1 Simultaneous PvP Battle View for Atlas Colosseum.
- * - 7 synchronized rounds (15s each), Round 7 = Final Double (x2 Points)
- * - Anti-cheat Lock-Before-Reveal protocol over Supabase Realtime Broadcast
- * - Smart Shadow Challenger pacing fallback
- * - Tug-of-War Score Bar, Disconnect Forfeit protection & Atli Quick Emotes
+ * Unified Full-Screen Simultaneous PvP Battle View for Atlas Colosseum:
+ * - 1v1 Duel: Live VS HUD + Tug-of-War Score Bar
+ * - 1 vs Many (Titan Stand): Asymmetric Titan HP Bar vs Challenger Swarm
+ * - Battle Royale (FFA): Live Multi-Player Ranking Strip (3–8 Players)
  */
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   Volume2,
   VolumeX,
@@ -18,19 +17,26 @@ import {
   XCircle,
   Flame,
   Swords,
-  Clock
+  Clock,
+  Crown,
+  Shield,
+  Users
 } from 'lucide-react';
 import { useTranslation } from '../../../i18n';
 import { getLocalizedArenaQuestion } from '../../../data/arenaQuestionTranslations.js';
 import { triggerHaptic } from '../../../utils/hapticHelper.js';
 import {
+  COLOSSEUM_MODES,
   COLOSSEUM_ROUNDS,
   COLOSSEUM_ROUND_SECONDS,
   COLOSSEUM_EMOTES,
-  calculateRoundPoints
+  calculateRoundPoints,
+  calculateTitanMaxHp,
+  evaluateTitanRoundDamage,
+  evaluateMultiPlayerOutcome
 } from '../../../services/gamification/colosseumEngine.js';
 
-const REVEAL_DURATION_MS = 2600;
+const REVEAL_DURATION_MS = 2700;
 const ROUND_TIME_MS = COLOSSEUM_ROUND_SECONDS * 1000;
 
 export default function ArenaColosseumBattleView({
@@ -45,10 +51,26 @@ export default function ArenaColosseumBattleView({
   onToggleMute
 }) {
   const { isEn } = useTranslation();
+  const mode = matchConfig?.mode || COLOSSEUM_MODES.DUEL_1V1;
+  const isTitanMode = mode === COLOSSEUM_MODES.TITAN_1VN;
+  const isRoyaleMode = mode === COLOSSEUM_MODES.ROYALE_FFA;
+  const isMultiPlayer = isTitanMode || isRoyaleMode;
+
   const questions = matchConfig?.questions || [];
   const totalRounds = questions.length || COLOSSEUM_ROUNDS;
-  const opponent = matchConfig?.opponent || { displayName: 'Gladiator', elo: 1200, isShadow: true };
-  const isShadow = Boolean(matchConfig?.isShadow || opponent?.isShadow);
+  const opponentsList = useMemo(() => {
+    if (Array.isArray(matchConfig?.opponents) && matchConfig.opponents.length > 0) {
+      return matchConfig.opponents;
+    }
+    return matchConfig?.opponent ? [matchConfig.opponent] : [];
+  }, [matchConfig]);
+
+  const primaryOpponent = opponentsList[0] || { id: 'opp', displayName: 'Gladiator', elo: 1200, isShadow: true };
+  const isUserTitan = !isTitanMode || !matchConfig?.titanId || matchConfig.titanId === currentPlayer?.id;
+  const challengerCount = isTitanMode
+    ? (isUserTitan ? opponentsList.length : Math.max(1, opponentsList.length))
+    : opponentsList.length;
+  const titanMaxHp = useMemo(() => calculateTitanMaxHp(Math.max(2, challengerCount)), [challengerCount]);
   const channel = matchConfig?.channel || null;
 
   const [roundIdx, setRoundIdx] = useState(0);
@@ -56,29 +78,34 @@ export default function ArenaColosseumBattleView({
   const [phase, setPhase] = useState('playing'); // 'playing' | 'reveal'
   const [mySelectedOpt, setMySelectedOpt] = useState(null);
   const [myLocked, setMyLocked] = useState(false);
-  const [oppLocked, setOppLocked] = useState(false);
+  const [lockedOppIds, setLockedOppIds] = useState([]);
   const [myScore, setMyScore] = useState(0);
-  const [oppScore, setOppScore] = useState(0);
   const [myCombo, setMyCombo] = useState(0);
-  const [oppCombo, setOppCombo] = useState(0);
+  const [oppScores, setOppScores] = useState(() => {
+    const map = {};
+    opponentsList.forEach(o => { map[o.id] = 0; });
+    return map;
+  });
+  const [titanHp, setTitanHp] = useState(titanMaxHp);
+  const [lastTitanDamage, setLastTitanDamage] = useState(null); // { damage, mitigated }
   const [lastRoundSummary, setLastRoundSummary] = useState(null);
   const [roundHistory, setRoundHistory] = useState([]);
 
   // Emote & disconnect states
   const [emoteCooldown, setEmoteCooldown] = useState(false);
-  const [floatingEmote, setFloatingEmote] = useState(null); // { from: 'me' | 'opp', emote }
+  const [floatingEmote, setFloatingEmote] = useState(null);
   const [oppDisconnected, setOppDisconnected] = useState(false);
 
   const roundStartRef = useRef(Date.now());
   const myLockInfoRef = useRef(null);
-  const oppLockInfoRef = useRef(null);
+  const oppRoundRevealsRef = useRef({});
   const finishedRef = useRef(false);
   const advanceTimerRef = useRef(null);
-  const shadowTimerRef = useRef(null);
+  const shadowTimersRef = useRef([]);
   const myScoreRef = useRef(0);
-  const oppScoreRef = useRef(0);
   const myComboRef = useRef(0);
-  const oppComboRef = useRef(0);
+  const oppScoresRef = useRef({ ...oppScores });
+  const titanHpRef = useRef(titanMaxHp);
   const roundHistoryRef = useRef([]);
 
   const rawQ = questions[roundIdx];
@@ -88,22 +115,100 @@ export default function ArenaColosseumBattleView({
     rawQ && (rawQ.skillCategory === 'listening' || rawQ.type === 'listening_trap' || rawQ.audioText)
   );
 
+  // Compute live ranked standings for Royale / Summary
+  const liveStandings = useMemo(() => {
+    const list = [
+      {
+        id: currentPlayer?.id || 'me',
+        displayName: currentPlayer?.displayName || (isEn ? 'You' : 'Bạn'),
+        avatarUrl: currentPlayer?.avatarUrl,
+        score: myScore,
+        isCurrentUser: true,
+        isTitan: isTitanMode && isUserTitan
+      },
+      ...opponentsList.map(o => ({
+        id: o.id,
+        displayName: o.displayName,
+        avatarUrl: o.avatarUrl,
+        score: oppScores[o.id] || 0,
+        isCurrentUser: false,
+        isShadow: Boolean(o.isShadow),
+        isTitan: isTitanMode && !isUserTitan && o.id === matchConfig?.titanId
+      }))
+    ];
+    return list.sort((a, b) => (b.score || 0) - (a.score || 0));
+  }, [currentPlayer, isEn, isTitanMode, isUserTitan, matchConfig?.titanId, myScore, oppScores, opponentsList]);
+
   const finishMatchOnce = useCallback((forfeitWin = false) => {
     if (finishedRef.current) return;
     finishedRef.current = true;
     stopAudio?.();
     if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-    if (shadowTimerRef.current) clearTimeout(shadowTimerRef.current);
-    if (channel) {
-      channel.disconnect();
-    }
+    shadowTimersRef.current.forEach(t => clearTimeout(t));
+    shadowTimersRef.current = [];
+    if (channel) channel.disconnect();
+
+    const finalStandings = [
+      {
+        id: currentPlayer?.id || 'me',
+        displayName: currentPlayer?.displayName || (isEn ? 'You' : 'Bạn'),
+        avatarUrl: currentPlayer?.avatarUrl,
+        score: myScoreRef.current,
+        isCurrentUser: true,
+        isTitan: isTitanMode && isUserTitan
+      },
+      ...opponentsList.map(o => ({
+        id: o.id,
+        displayName: o.displayName,
+        avatarUrl: o.avatarUrl,
+        score: oppScoresRef.current[o.id] || 0,
+        isCurrentUser: false,
+        isShadow: Boolean(o.isShadow),
+        isTitan: isTitanMode && !isUserTitan && o.id === matchConfig?.titanId
+      }))
+    ].sort((a, b) => (b.score || 0) - (a.score || 0));
+
+    const topOppScore = Math.max(0, ...opponentsList.map(o => oppScoresRef.current[o.id] || 0));
+    const multiEval = isMultiPlayer
+      ? evaluateMultiPlayerOutcome({
+          mode,
+          myId: currentPlayer?.id || 'me',
+          standings: finalStandings,
+          titanHpRemaining: titanHpRef.current,
+          isUserTitan,
+          challengerCount
+        })
+      : null;
+
     onFinishMatch?.({
+      mode,
       myScore: myScoreRef.current,
-      opponentScore: oppScoreRef.current,
+      opponentScore: isMultiPlayer ? topOppScore : (oppScoresRef.current[primaryOpponent.id] || 0),
       roundHistory: roundHistoryRef.current,
-      forfeitWin
+      forfeitWin,
+      standings: finalStandings,
+      titanHpRemaining: isTitanMode ? titanHpRef.current : null,
+      titanMaxHp: isTitanMode ? titanMaxHp : null,
+      isUserTitan,
+      challengerCount,
+      multiOutcome: multiEval
     });
-  }, [channel, onFinishMatch, stopAudio]);
+  }, [
+    challengerCount,
+    channel,
+    currentPlayer,
+    isEn,
+    isMultiPlayer,
+    isTitanMode,
+    isUserTitan,
+    matchConfig?.titanId,
+    mode,
+    onFinishMatch,
+    opponentsList,
+    primaryOpponent.id,
+    stopAudio,
+    titanMaxHp
+  ]);
 
   const showEmoteBubble = useCallback((from, emoteId) => {
     const emote = COLOSSEUM_EMOTES.find(e => e.id === emoteId);
@@ -136,34 +241,71 @@ export default function ArenaColosseumBattleView({
     setMyCombo(nextMyCombo);
     setMyScore(myScoreRef.current);
 
-    let oppDelta = 0;
-    let isOppCorrect = false;
+    // Broadcast our score to any real players in the room
+    channel?.sendAnswerReveal({
+      roundIndex: roundIdx,
+      isCorrect: isMyCorrect,
+      points: myDelta,
+      totalScore: myScoreRef.current,
+      combo: nextMyCombo,
+      timeTakenMs: myInfo?.timeTakenMs ?? ROUND_TIME_MS
+    });
 
-    if (isShadow) {
-      const plan = opponent?.roundPlan?.[roundIdx];
-      isOppCorrect = Boolean(plan?.isCorrect);
-      oppDelta = plan?.points || 0;
-      oppComboRef.current = plan?.combo || 0;
-      oppScoreRef.current += oppDelta;
-      setOppCombo(oppComboRef.current);
-      setOppScore(oppScoreRef.current);
-    } else if (oppLockInfoRef.current?.revealed) {
-      isOppCorrect = Boolean(oppLockInfoRef.current.isCorrect);
-      oppDelta = oppLockInfoRef.current.points || 0;
-      oppScoreRef.current = oppLockInfoRef.current.totalScore ?? (oppScoreRef.current + oppDelta);
-      oppComboRef.current = oppLockInfoRef.current.combo ?? oppComboRef.current;
-      setOppCombo(oppComboRef.current);
-      setOppScore(oppScoreRef.current);
-    } else {
-      // Broadcast our reveal so live opponent gets exact score
-      channel?.sendAnswerReveal({
-        roundIndex: roundIdx,
-        isCorrect: isMyCorrect,
-        points: myDelta,
-        totalScore: myScoreRef.current,
-        combo: nextMyCombo,
-        timeTakenMs: myInfo?.timeTakenMs ?? ROUND_TIME_MS
+    // Tally every opponent's round score (shadow + live)
+    const nextScores = { ...oppScoresRef.current };
+    const challengerRoundPts = [];
+    let primaryOppDelta = 0;
+    let primaryOppCorrect = false;
+
+    for (const opp of opponentsList) {
+      let delta = 0;
+      let correct = false;
+      if (opp.isShadow) {
+        const plan = opp.roundPlan?.[roundIdx];
+        delta = plan?.points || 0;
+        correct = Boolean(plan?.isCorrect);
+        nextScores[opp.id] = (nextScores[opp.id] || 0) + delta;
+      } else {
+        const liveRev = oppRoundRevealsRef.current[opp.id];
+        if (liveRev) {
+          delta = liveRev.points || 0;
+          correct = Boolean(liveRev.isCorrect);
+          nextScores[opp.id] = liveRev.totalScore ?? ((nextScores[opp.id] || 0) + delta);
+        }
+      }
+      if (opp.id === primaryOpponent.id) {
+        primaryOppDelta = delta;
+        primaryOppCorrect = correct;
+      }
+      if (isTitanMode) {
+        if (isUserTitan || opp.id !== matchConfig?.titanId) {
+          challengerRoundPts.push(delta);
+        }
+      }
+    }
+
+    if (isTitanMode && !isUserTitan) {
+      challengerRoundPts.push(myDelta);
+    }
+
+    oppScoresRef.current = nextScores;
+    setOppScores(nextScores);
+
+    // Titan HP calculation for 1 vs Many
+    let titanFellEarly = false;
+    if (isTitanMode) {
+      const titanAnsweredCorrect = isUserTitan
+        ? isMyCorrect
+        : Boolean(oppRoundRevealsRef.current[matchConfig?.titanId]?.isCorrect);
+      const dmgEval = evaluateTitanRoundDamage({
+        titanCorrect: titanAnsweredCorrect,
+        challengerRoundPoints: challengerRoundPts
       });
+      const nextHp = Math.max(0, titanHpRef.current - dmgEval.damageToTitan);
+      titanHpRef.current = nextHp;
+      setTitanHp(nextHp);
+      setLastTitanDamage({ damage: dmgEval.damageToTitan, mitigated: dmgEval.mitigated });
+      if (nextHp <= 0) titanFellEarly = true;
     }
 
     if (isMyCorrect) {
@@ -178,8 +320,8 @@ export default function ArenaColosseumBattleView({
       round: roundIdx + 1,
       myCorrect: isMyCorrect,
       myPoints: myDelta,
-      oppCorrect: isOppCorrect,
-      oppPoints: oppDelta,
+      oppCorrect: primaryOppCorrect,
+      oppPoints: primaryOppDelta,
       isFinalDouble: roundIdx === totalRounds - 1
     };
     roundHistoryRef.current = [...roundHistoryRef.current, histEntry];
@@ -188,25 +330,40 @@ export default function ArenaColosseumBattleView({
 
     advanceTimerRef.current = setTimeout(() => {
       if (finishedRef.current) return;
-      if (roundIdx + 1 >= totalRounds) {
+      if (titanFellEarly || roundIdx + 1 >= totalRounds) {
         finishMatchOnce(false);
       } else {
         setRoundIdx(prev => prev + 1);
       }
     }, REVEAL_DURATION_MS);
-  }, [channel, finishMatchOnce, isShadow, opponent?.roundPlan, phase, playSfx, questions, roundIdx, stopAudio, totalRounds]);
+  }, [
+    channel,
+    finishMatchOnce,
+    isTitanMode,
+    isUserTitan,
+    matchConfig?.titanId,
+    opponentsList,
+    phase,
+    playSfx,
+    primaryOpponent.id,
+    questions,
+    roundIdx,
+    stopAudio,
+    totalRounds
+  ]);
 
-  // Reset per-round state & schedule shadow rival / auto-play audio
+  // Reset per-round state & schedule shadow squad timers / audio
   useEffect(() => {
     if (finishedRef.current) return;
     setPhase('playing');
     setTimeLeft(COLOSSEUM_ROUND_SECONDS);
     setMySelectedOpt(null);
     setMyLocked(false);
-    setOppLocked(false);
+    setLockedOppIds([]);
     setLastRoundSummary(null);
+    setLastTitanDamage(null);
     myLockInfoRef.current = null;
-    oppLockInfoRef.current = null;
+    oppRoundRevealsRef.current = {};
     roundStartRef.current = Date.now();
 
     const curQ = questions[roundIdx];
@@ -214,58 +371,57 @@ export default function ArenaColosseumBattleView({
       speak?.(curQ.audioText || 'audio', curQ);
     }
 
-    if (isShadow) {
-      const plan = opponent?.roundPlan?.[roundIdx];
+    shadowTimersRef.current.forEach(t => clearTimeout(t));
+    shadowTimersRef.current = [];
+
+    opponentsList.forEach((opp) => {
+      if (!opp.isShadow) return;
+      const plan = opp.roundPlan?.[roundIdx];
       const delay = plan?.timeTakenMs || 6500;
-      shadowTimerRef.current = setTimeout(() => {
+      const t = setTimeout(() => {
         if (!finishedRef.current) {
-          oppLockInfoRef.current = { locked: true, timeTakenMs: delay };
-          setOppLocked(true);
+          setLockedOppIds(prev => (prev.includes(opp.id) ? prev : [...prev, opp.id]));
         }
       }, delay);
-    }
+      shadowTimersRef.current.push(t);
+    });
 
     return () => {
-      if (shadowTimerRef.current) clearTimeout(shadowTimerRef.current);
+      shadowTimersRef.current.forEach(t => clearTimeout(t));
+      shadowTimersRef.current = [];
     };
-  }, [roundIdx, isShadow, opponent?.roundPlan, questions, speak]);
+  }, [roundIdx, opponentsList, questions, speak]);
 
-  // Live Realtime listeners
+  // Live Realtime listeners for all real players in the room
   useEffect(() => {
-    if (!channel || isShadow) return undefined;
-    // Note: channel handlers were bound on room creation; we also provide a lightweight custom listener bridge
-    // by overriding send/callbacks isn't needed if we attach cleanly via event callbacks in matchConfig
-    if (typeof matchConfig?.bindLiveCallbacks === 'function') {
-      matchConfig.bindLiveCallbacks({
-        onOpponentLocked: ({ roundIndex, timeTakenMs }) => {
-          if (roundIndex === roundIdx) {
-            oppLockInfoRef.current = { ...(oppLockInfoRef.current || {}), locked: true, timeTakenMs };
-            setOppLocked(true);
-          }
-        },
-        onOpponentReveal: ({ roundIndex, isCorrect, points, totalScore, combo }) => {
-          if (roundIndex === roundIdx) {
-            oppLockInfoRef.current = { revealed: true, isCorrect, points, totalScore, combo };
-            oppScoreRef.current = totalScore;
-            setOppScore(totalScore);
-            setOppCombo(combo || 0);
-          }
-        },
-        onEmote: ({ emoteId }) => {
-          showEmoteBubble('opp', emoteId);
-        },
-        onOpponentLeft: () => {
-          setOppDisconnected(true);
-          setTimeout(() => {
-            finishMatchOnce(true);
-          }, 4000);
+    if (!channel || typeof matchConfig?.bindLiveCallbacks !== 'function') return undefined;
+    matchConfig.bindLiveCallbacks({
+      onOpponentLocked: ({ playerId, roundIndex }) => {
+        if (roundIndex === roundIdx && playerId) {
+          setLockedOppIds(prev => (prev.includes(playerId) ? prev : [...prev, playerId]));
         }
-      });
-    }
+      },
+      onOpponentReveal: ({ playerId, roundIndex, isCorrect, points, totalScore, combo }) => {
+        if (roundIndex === roundIdx && playerId) {
+          oppRoundRevealsRef.current[playerId] = { isCorrect, points, totalScore, combo };
+          oppScoresRef.current[playerId] = totalScore;
+          setOppScores(prev => ({ ...prev, [playerId]: totalScore }));
+        }
+      },
+      onEmote: ({ emoteId }) => {
+        showEmoteBubble('opp', emoteId);
+      },
+      onOpponentLeft: () => {
+        if (mode === COLOSSEUM_MODES.DUEL_1V1) {
+          setOppDisconnected(true);
+          setTimeout(() => finishMatchOnce(true), 4000);
+        }
+      }
+    });
     return undefined;
-  }, [channel, finishMatchOnce, isShadow, matchConfig, roundIdx, showEmoteBubble]);
+  }, [channel, finishMatchOnce, matchConfig, mode, roundIdx, showEmoteBubble]);
 
-  // 15-second round countdown
+  // 15s Round Countdown
   useEffect(() => {
     if (phase !== 'playing' || finishedRef.current) return undefined;
     const timer = setInterval(() => {
@@ -281,20 +437,19 @@ export default function ArenaColosseumBattleView({
     return () => clearInterval(timer);
   }, [phase, roundIdx, revealCurrentRound]);
 
-  // Early reveal once both players have locked in
+  // Early reveal once I and every opponent in the room have locked in
   useEffect(() => {
-    if (phase === 'playing' && myLocked && oppLocked) {
+    if (phase === 'playing' && myLocked && opponentsList.length > 0 && lockedOppIds.length >= opponentsList.length) {
       const quickTimer = setTimeout(() => revealCurrentRound(), 350);
       return () => clearTimeout(quickTimer);
     }
     return undefined;
-  }, [phase, myLocked, oppLocked, revealCurrentRound]);
+  }, [phase, myLocked, lockedOppIds.length, opponentsList.length, revealCurrentRound]);
 
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
-      if (shadowTimerRef.current) clearTimeout(shadowTimerRef.current);
+      shadowTimersRef.current.forEach(t => clearTimeout(t));
       stopAudio?.();
     };
   }, [stopAudio]);
@@ -318,16 +473,19 @@ export default function ArenaColosseumBattleView({
     setTimeout(() => setEmoteCooldown(false), 3000);
   };
 
-  const totalScoreSum = Math.max(1, myScore + oppScore);
+  const primaryOppScore = oppScores[primaryOpponent.id] || 0;
+  const totalScoreSum = Math.max(1, myScore + primaryOppScore);
   const myBarPercent = Math.round((myScore / totalScoreSum) * 100);
   const timerPercent = Math.max(0, Math.min(100, (timeLeft / COLOSSEUM_ROUND_SECONDS) * 100));
+  const titanHpPercent = Math.max(0, Math.min(100, Math.round((titanHp / Math.max(1, titanMaxHp)) * 100)));
+  const myRank = Math.max(1, liveStandings.findIndex(p => p.isCurrentUser) + 1);
 
   return (
     <div className="w-full h-full flex flex-col overflow-hidden arena-obsidian-bg text-white select-none">
-      {/* Live VS Header HUD */}
+      {/* Adaptive Mode Header HUD */}
       <header className="w-full bg-[#0b101c]/95 backdrop-blur-xl border-b border-rose-500/25 px-2.5 sm:px-6 lg:px-10 py-2 sm:py-2.5 shrink-0">
         <div className="w-full flex items-center justify-between gap-2 sm:gap-4">
-          {/* Player (You) */}
+          {/* Left Identity */}
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
             <img
               src={currentPlayer?.avatarUrl || 'https://api.dicebear.com/7.x/bottts/svg?seed=You'}
@@ -336,6 +494,7 @@ export default function ArenaColosseumBattleView({
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
+                {isTitanMode && isUserTitan && <Crown className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
                 <span className="text-xs sm:text-sm font-black text-amber-200 truncate">
                   {currentPlayer?.displayName || (isEn ? 'You' : 'Bạn')}
                 </span>
@@ -347,6 +506,11 @@ export default function ArenaColosseumBattleView({
               </div>
               <div className="flex items-center gap-1.5 text-[11px] font-mono">
                 <span className="font-black text-white">{myScore}</span>
+                {isRoyaleMode && (
+                  <span className="text-[10px] text-purple-300 font-black">
+                    #{myRank}/{liveStandings.length}
+                  </span>
+                )}
                 {myLocked && phase === 'playing' && (
                   <span className="text-[9px] text-emerald-300 font-bold flex items-center gap-0.5">
                     <Lock className="w-2.5 h-2.5" /> {isEn ? 'Locked' : 'Đã chốt'}
@@ -357,7 +521,7 @@ export default function ArenaColosseumBattleView({
           </div>
 
           {/* Center: Round & Timer */}
-          <div className="flex flex-col items-center shrink-0 min-w-[92px] sm:min-w-[160px]">
+          <div className="flex flex-col items-center shrink-0 min-w-[92px] sm:min-w-[165px]">
             <div className="flex items-center gap-1.5 mb-0.5">
               <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-300">
                 {isEn ? `Round ${roundIdx + 1}/${totalRounds}` : `Vòng ${roundIdx + 1}/${totalRounds}`}
@@ -386,42 +550,71 @@ export default function ArenaColosseumBattleView({
             </div>
           </div>
 
-          {/* Opponent + Controls */}
+          {/* Right: Opponent / Swarm Status + Controls */}
           <div className="flex items-center justify-end gap-2 sm:gap-2.5 min-w-0 flex-1">
-            <div className="min-w-0 text-right">
-              <div className="flex items-center justify-end gap-1">
-                <span className="text-xs sm:text-sm font-black text-rose-200 truncate">
-                  {opponent.displayName}
-                </span>
+            {isMultiPlayer ? (
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="text-right min-w-0">
+                  <div className="text-xs sm:text-sm font-black text-rose-200 truncate flex items-center justify-end gap-1">
+                    <Users className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                    <span>
+                      {isTitanMode
+                        ? (isEn ? `Squad (${opponentsList.length})` : `Đội Thách Đấu (${opponentsList.length})`)
+                        : (isEn ? `${liveStandings.length} Fighters` : `${liveStandings.length} Đấu Sĩ`)}
+                    </span>
+                  </div>
+                  <div className="text-[10px] font-mono text-emerald-300 font-bold">
+                    {lockedOppIds.length}/{opponentsList.length} {isEn ? 'Locked' : 'Đã chốt'}
+                  </div>
+                </div>
+                <div className="hidden sm:flex -space-x-2 shrink-0">
+                  {opponentsList.slice(0, 4).map((o) => (
+                    <img
+                      key={o.id}
+                      src={o.avatarUrl || 'https://api.dicebear.com/7.x/bottts/svg?seed=Rival'}
+                      alt={o.displayName}
+                      className={`w-7 h-7 rounded-full border-2 bg-slate-900 ${
+                        lockedOppIds.includes(o.id) ? 'border-emerald-400' : 'border-rose-500/70'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
-              <div className="flex items-center justify-end gap-1.5 text-[11px] font-mono">
-                {phase === 'playing' && (
-                  <span className={`text-[9px] font-bold flex items-center gap-0.5 ${
-                    oppDisconnected ? 'text-rose-400' : oppLocked ? 'text-emerald-300' : 'text-slate-400'
-                  }`}>
-                    {oppDisconnected
-                      ? (isEn ? 'Left' : 'Rời trận')
-                      : oppLocked
-                        ? (<><Lock className="w-2.5 h-2.5" /> {isEn ? 'Locked' : 'Đã chốt'}</>)
-                        : (isEn ? 'Thinking...' : 'Đang nghĩ...')}
-                  </span>
-                )}
-                <span className="font-black text-white">{oppScore}</span>
-              </div>
-            </div>
-            <div className="relative shrink-0">
-              <img
-                src={opponent.avatarUrl || 'https://api.dicebear.com/7.x/bottts/svg?seed=Rival'}
-                alt={opponent.displayName}
-                className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-rose-500 bg-slate-900"
-              />
-              <span
-                className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-slate-950 ${
-                  isShadow ? 'bg-violet-400' : 'bg-emerald-400 animate-pulse'
-                }`}
-                title={isShadow ? (isEn ? 'Shadow Challenger' : 'Đối Thủ Bóng') : (isEn ? 'Live Opponent' : 'Đối Thủ Trực Tuyến')}
-              />
-            </div>
+            ) : (
+              <>
+                <div className="min-w-0 text-right">
+                  <div className="text-xs sm:text-sm font-black text-rose-200 truncate">
+                    {primaryOpponent.displayName}
+                  </div>
+                  <div className="flex items-center justify-end gap-1.5 text-[11px] font-mono">
+                    {phase === 'playing' && (
+                      <span className={`text-[9px] font-bold flex items-center gap-0.5 ${
+                        oppDisconnected ? 'text-rose-400' : lockedOppIds.includes(primaryOpponent.id) ? 'text-emerald-300' : 'text-slate-400'
+                      }`}>
+                        {oppDisconnected
+                          ? (isEn ? 'Left' : 'Rời trận')
+                          : lockedOppIds.includes(primaryOpponent.id)
+                            ? (<><Lock className="w-2.5 h-2.5" /> {isEn ? 'Locked' : 'Đã chốt'}</>)
+                            : (isEn ? 'Thinking...' : 'Đang nghĩ...')}
+                      </span>
+                    )}
+                    <span className="font-black text-white">{primaryOppScore}</span>
+                  </div>
+                </div>
+                <div className="relative shrink-0">
+                  <img
+                    src={primaryOpponent.avatarUrl || 'https://api.dicebear.com/7.x/bottts/svg?seed=Rival'}
+                    alt={primaryOpponent.displayName}
+                    className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-rose-500 bg-slate-900"
+                  />
+                  <span
+                    className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-slate-950 ${
+                      primaryOpponent.isShadow ? 'bg-violet-400' : 'bg-emerald-400 animate-pulse'
+                    }`}
+                  />
+                </div>
+              </>
+            )}
 
             <div className="flex items-center gap-0.5 shrink-0 ml-1">
               <button
@@ -448,13 +641,52 @@ export default function ArenaColosseumBattleView({
           </div>
         </div>
 
-        {/* Tug-of-War Score Bar */}
-        <div className="w-full h-1.5 rounded-full bg-rose-500/40 overflow-hidden mt-2 flex">
-          <div
-            className="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500"
-            style={{ width: `${myScore === 0 && oppScore === 0 ? 50 : myBarPercent}%` }}
-          />
-        </div>
+        {/* Mode-Specific Live Telemetry Bar */}
+        {isTitanMode ? (
+          <div className="w-full mt-2 flex items-center gap-2.5">
+            <span className="text-[10px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1 shrink-0">
+              <Shield className="w-3 h-3 text-amber-400" />
+              <span>{isEn ? 'TITAN HP' : 'MÁU TITAN'}</span>
+            </span>
+            <div className="flex-1 h-2.5 rounded-full bg-slate-900 border border-slate-800 overflow-hidden relative">
+              <div
+                className={`h-full transition-all duration-500 ${
+                  titanHpPercent <= 30
+                    ? 'bg-gradient-to-r from-rose-600 to-red-400 animate-pulse'
+                    : 'bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-400'
+                }`}
+                style={{ width: `${titanHpPercent}%` }}
+              />
+            </div>
+            <span className="text-[11px] font-mono font-black text-amber-200 shrink-0">
+              {titanHp}/{titanMaxHp}
+            </span>
+          </div>
+        ) : isRoyaleMode ? (
+          <div className="w-full mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            {liveStandings.slice(0, 5).map((p, i) => (
+              <div
+                key={p.id}
+                className={`flex items-center gap-1.5 px-2 py-0.5 rounded-lg border text-[10px] font-bold shrink-0 ${
+                  p.isCurrentUser
+                    ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
+                    : 'bg-slate-900/80 border-slate-800 text-slate-300'
+                }`}
+              >
+                <span className="font-mono font-black text-amber-300">#{i + 1}</span>
+                <span className="truncate max-w-[85px]">{p.displayName}</span>
+                <span className="font-mono text-white">{p.score}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="w-full h-1.5 rounded-full bg-rose-500/40 overflow-hidden mt-2 flex">
+            <div
+              className="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500"
+              style={{ width: `${myScore === 0 && primaryOppScore === 0 ? 50 : myBarPercent}%` }}
+            />
+          </div>
+        )}
       </header>
 
       {/* Main Question Stage */}
@@ -568,14 +800,34 @@ export default function ArenaColosseumBattleView({
             {phase === 'reveal' && lastRoundSummary && (
               <div className="arena-surface-gold rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 border-amber-400/40">
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 font-black text-xs sm:text-sm">
+                  <div className="flex items-center gap-2 font-black text-xs sm:text-sm flex-wrap">
                     <span className={lastRoundSummary.myCorrect ? 'text-emerald-300' : 'text-rose-300'}>
                       {isEn ? `You: +${lastRoundSummary.myPoints}` : `Bạn: +${lastRoundSummary.myPoints}`}
                     </span>
-                    <span className="text-slate-600">•</span>
-                    <span className={lastRoundSummary.oppCorrect ? 'text-amber-300' : 'text-slate-400'}>
-                      {opponent.displayName}: +{lastRoundSummary.oppPoints}
-                    </span>
+                    {isTitanMode && lastTitanDamage ? (
+                      <>
+                        <span className="text-slate-600">•</span>
+                        <span className={lastTitanDamage.mitigated ? 'text-cyan-300' : 'text-rose-400'}>
+                          {lastTitanDamage.mitigated
+                            ? (isEn ? `🛡️ Shielded! -${lastTitanDamage.damage} Titan HP` : `🛡️ Đỡ Đòn! -${lastTitanDamage.damage} HP Titan`)
+                            : (isEn ? `💥 Heavy Hit! -${lastTitanDamage.damage} Titan HP` : `💥 Trúng Đòn Nặng! -${lastTitanDamage.damage} HP Titan`)}
+                        </span>
+                      </>
+                    ) : !isMultiPlayer ? (
+                      <>
+                        <span className="text-slate-600">•</span>
+                        <span className={lastRoundSummary.oppCorrect ? 'text-amber-300' : 'text-slate-400'}>
+                          {primaryOpponent.displayName}: +{lastRoundSummary.oppPoints}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-slate-600">•</span>
+                        <span className="text-purple-300">
+                          {isEn ? `Current Rank: #${myRank}/${liveStandings.length}` : `Hạng hiện tại: #${myRank}/${liveStandings.length}`}
+                        </span>
+                      </>
+                    )}
                   </div>
                   {(localizedQ.explanation || rawQ.explanation) && (
                     <p className="text-xs text-slate-300 mt-1 leading-relaxed line-clamp-2">
@@ -584,7 +836,7 @@ export default function ArenaColosseumBattleView({
                   )}
                 </div>
                 <span className="text-[11px] font-mono font-bold text-amber-300 shrink-0">
-                  {roundIdx + 1 >= totalRounds
+                  {roundIdx + 1 >= totalRounds || (isTitanMode && titanHp <= 0)
                     ? (isEn ? 'Finalizing...' : 'Đang tổng kết...')
                     : (isEn ? 'Next round...' : 'Qua vòng tiếp...')}
                 </span>

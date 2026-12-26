@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  COLOSSEUM_MODES,
   COLOSSEUM_ROUNDS,
   COLOSSEUM_ROUND_SECONDS,
   COLOSSEUM_WAGER_TIERS,
@@ -15,7 +16,11 @@ import {
   getColosseumTier,
   calculateEloDelta,
   calculateRoundPoints,
-  createShadowOpponent
+  createShadowOpponent,
+  createShadowSquad,
+  calculateTitanMaxHp,
+  evaluateTitanRoundDamage,
+  evaluateMultiPlayerOutcome
 } from '../src/services/gamification/colosseumEngine.js';
 
 function it(name, fn) {
@@ -137,6 +142,40 @@ it('6. UI components, Arena integration, i18n, and Phase 2 SQL migration exist a
   assert.ok(vi.includes("modeColosseum: 'Đấu Trường 1v1'"), 'Vietnamese locale must define modeColosseum');
 });
 
+it('7. 1 vs Many (Titan Stand) & Battle Royale (FFA) engine mechanics work accurately', () => {
+  const squad = createShadowSquad(1250, 'hard', 5, 'titan_seed_1');
+  assert.equal(squad.length, 5, 'Squad must generate exact requested count');
+  assert.equal(new Set(squad.map(s => s.displayName)).size, 5, 'Squad members must have unique names');
+
+  assert.equal(calculateTitanMaxHp(3), 960);
+  assert.equal(calculateTitanMaxHp(5), 1600);
+
+  const shielded = evaluateTitanRoundDamage({ titanCorrect: true, challengerRoundPoints: [100, 100, 100] });
+  const unshielded = evaluateTitanRoundDamage({ titanCorrect: false, challengerRoundPoints: [100, 100, 100] });
+  assert.equal(shielded.damageToTitan, 105, 'Correct answer must mitigate 65% of squad damage');
+  assert.equal(unshielded.damageToTitan, 300, 'Wrong answer must take 100% squad burst damage');
+
+  const titanWin = evaluateMultiPlayerOutcome({
+    mode: COLOSSEUM_MODES.TITAN_1VN,
+    myId: 'me',
+    standings: [{ id: 'me', score: 800 }, { id: 'a', score: 600 }],
+    titanHpRemaining: 420,
+    isUserTitan: true,
+    challengerCount: 5
+  });
+  assert.equal(titanWin.outcome, 'win');
+  assert.equal(titanWin.rewardMultiplier, 2.0, '1v5 Titan Victory must grant 2.0x multiplier');
+
+  const royaleFirst = evaluateMultiPlayerOutcome({
+    mode: COLOSSEUM_MODES.ROYALE_FFA,
+    myId: 'me',
+    standings: [{ id: 'me', score: 950 }, { id: 'a', score: 810 }, { id: 'b', score: 700 }, { id: 'c', score: 600 }]
+  });
+  assert.equal(royaleFirst.outcome, 'win');
+  assert.equal(royaleFirst.myRank, 1);
+  assert.equal(royaleFirst.rewardMultiplier, 1.6);
+});
+
 if (!process.exitCode) {
-  console.log('\n🎉 All 6/6 Step 211 Colosseum 1v1 PvP Tests Passed Cleanly!\n');
+  console.log('\n🎉 All 7/7 Step 211 Colosseum 1v1 / 1vMany / Royale Tests Passed Cleanly!\n');
 }

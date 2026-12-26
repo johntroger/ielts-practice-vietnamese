@@ -22,10 +22,13 @@ export function resetColosseumDbCircuitBreaker() {
 export function createColosseumRoomChannel({
   roomCode,
   player,
+  mode = '1v1',
   difficulty = 'medium',
   wagerId = 'friendly',
   isHost = false,
+  autoStartOnJoin = true,
   onOpponentJoined,
+  onParticipantsChange,
   onOpponentLeft,
   onMatchStart,
   onOpponentLocked,
@@ -38,6 +41,7 @@ export function createColosseumRoomChannel({
   let isClosed = false;
   let hasStarted = false;
   let opponentRef = null;
+  let latestParticipants = [];
   let dynamicHandlers = {};
 
   const channel = supabase.channel(channelName, {
@@ -51,23 +55,38 @@ export function createColosseumRoomChannel({
     .on('presence', { event: 'sync' }, () => {
       if (isClosed) return;
       const state = channel.presenceState();
-      const allUsers = Object.values(state).flat();
-      const other = allUsers.find(u => u && u.id !== player.id);
+      const allUsers = Object.values(state)
+        .flat()
+        .filter(Boolean)
+        .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+
+      // Deduplicate by id
+      const uniqueMap = new Map();
+      for (const u of allUsers) {
+        if (u?.id && !uniqueMap.has(u.id)) uniqueMap.set(u.id, u);
+      }
+      latestParticipants = Array.from(uniqueMap.values());
+      onParticipantsChange?.(latestParticipants);
+      dynamicHandlers.onParticipantsChange?.(latestParticipants);
+
+      const other = latestParticipants.find(u => u && u.id !== player.id);
 
       if (other && !opponentRef) {
         opponentRef = other;
         onOpponentJoined?.(other);
 
-        // Host automatically starts the match with a shared deterministic seed
-        if (isHost && !hasStarted) {
+        // In 1v1 mode with autoStartOnJoin, Host starts automatically when Guest joins
+        if (isHost && autoStartOnJoin && mode === '1v1' && !hasStarted) {
           hasStarted = true;
           const seed = `${normalizedCode}_${Date.now()}`;
           const payload = {
             seed,
+            mode: '1v1',
             difficulty,
             wagerId,
             hostPlayer: player,
             guestPlayer: other,
+            participants: latestParticipants,
             startedAt: Date.now()
           };
           channel.send({
@@ -77,7 +96,7 @@ export function createColosseumRoomChannel({
           });
           onMatchStart?.(payload);
         }
-      } else if (!other && opponentRef && hasStarted) {
+      } else if (!other && opponentRef && hasStarted && mode === '1v1') {
         onOpponentLeft?.(opponentRef);
         dynamicHandlers.onOpponentLeft?.(opponentRef);
       }
@@ -132,6 +151,30 @@ export function createColosseumRoomChannel({
     roomCode: normalizedCode,
     setLiveHandlers(handlers = {}) {
       dynamicHandlers = handlers || {};
+    },
+    startMultiPlayerMatch({ mode: overrideMode, difficulty: overrideDiff, wagerId: overrideWager, shadowSquad = [] } = {}) {
+      if (isClosed || hasStarted) return null;
+      hasStarted = true;
+      const seed = `${normalizedCode}_${Date.now()}`;
+      const participants = latestParticipants.length > 0 ? latestParticipants : [player];
+      const payload = {
+        seed,
+        mode: overrideMode || mode,
+        difficulty: overrideDiff || difficulty,
+        wagerId: overrideWager || wagerId,
+        hostPlayer: player,
+        titanId: player.id,
+        participants,
+        shadowSquad,
+        startedAt: Date.now()
+      };
+      channel.send({
+        type: 'broadcast',
+        event: 'match_start',
+        payload
+      });
+      onMatchStart?.(payload);
+      return payload;
     },
     sendAnswerLocked(roundIndex, timeTakenMs) {
       if (isClosed) return;
