@@ -18,7 +18,7 @@ let state = {
   activeSkill: safeGet('ielts_active_skill', 'writing'),
   isFocusMode: safeGet('ielts_focus_mode', false),
   isSlimHeader: safeGet('ielts_slim_header', false),
-  workspaceLayout: safeGet('ielts_workspace_layout', 'split')
+  workspaceLayout: safeGet('ielts_workspace_layout', 'single')
 };
 
 const listeners = new Set();

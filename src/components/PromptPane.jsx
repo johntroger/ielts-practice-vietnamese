@@ -146,7 +146,8 @@ export default function PromptPane({
   isMastered = false,
   onToggleMastered,
   onOpenLibrary,
-  writingViewMode = 'pro'
+  writingViewMode = 'pro',
+  isSingleColumn = false
 }) {
   const { t, isEn } = useTranslation();
   const [showModelAnswer, setShowModelAnswer] = useState(false);
@@ -296,7 +297,7 @@ export default function PromptPane({
   const isProcessOrMap = task.taskNumber === 1 && (task.type === 'process' || task.type === 'map' || !!task.processSteps || !!task.mapChanges);
 
   return (
-    <div className="p-4 sm:p-6 pb-24 sm:pb-12 max-w-3xl mx-auto space-y-5">
+    <div className={`p-4 sm:p-6 pb-24 sm:pb-12 ${isSingleColumn ? 'w-full' : 'max-w-3xl mx-auto'} space-y-5`}>
       
       {/* Redesigned Unified Task Header Card */}
       <div className="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-4 sm:p-5 space-y-3.5 transition-all">

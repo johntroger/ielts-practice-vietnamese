@@ -1281,7 +1281,7 @@ export default function ListeningWorkspace({
 
             {/* Single-Column Scrollable Content */}
             <div className="flex-1 overflow-y-auto">
-              <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 space-y-4 pb-16">
+              <div className="w-full px-3 sm:px-6 lg:px-8 py-4 space-y-4 pb-16">
                 {/* Collapsible Context / Map / Scratchpad / Transcript Card */}
                 <section className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
                   <div className="bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between gap-2">

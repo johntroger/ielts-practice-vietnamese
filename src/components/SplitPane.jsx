@@ -81,7 +81,7 @@ export default function SplitPane({ leftPane, rightPane, defaultSplit = 50, layo
   if (layout === 'single' && isTabletOrDesktop) {
     return (
       <div className="flex-1 w-full min-h-0 overflow-y-auto bg-slate-50/70">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-5 pb-10">
+        <div className="w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-5 pb-10">
           {/* Section 1: Task Prompt Card (Collapsible) */}
           <section className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
             <div className="px-4 py-2 bg-slate-50 border-b border-slate-200/80 flex items-center justify-between gap-2">

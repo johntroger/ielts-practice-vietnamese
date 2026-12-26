@@ -243,6 +243,7 @@ export default function WritingWorkspace({
             onToggleMastered={() => onToggleMastered?.(currentTask?.id)}
             onOpenLibrary={onOpenLibrary}
             writingViewMode={writingViewMode}
+            isSingleColumn={workspaceLayout === 'single'}
           />
         }
         rightPane={
