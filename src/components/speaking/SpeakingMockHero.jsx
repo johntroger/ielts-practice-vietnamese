@@ -38,14 +38,14 @@ export default function SpeakingMockHero({
   const SHOW_AI_GENERATOR_BUTTONS = false;
 
   return (
-    <div className="w-full max-w-5xl xl:max-w-6xl space-y-4 sm:space-y-5 animate-in fade-in duration-200">
+    <div className="w-full space-y-4 sm:space-y-5 animate-in fade-in duration-200">
       
       {/* Top Welcome Banner */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-purple-950/80 via-slate-900 to-slate-900 border border-purple-800/40 relative overflow-hidden shadow-xl">
+      <div className="p-5 sm:p-6 lg:p-7 rounded-3xl bg-gradient-to-r from-purple-950/80 via-slate-900 to-slate-900 border border-purple-800/40 relative overflow-hidden shadow-xl">
         <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
         
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative z-10">
-          <div className="space-y-1.5 max-w-xl">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative z-10">
+          <div className="space-y-1.5 max-w-3xl flex-1">
             <div className="flex items-center space-x-2">
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/30">
                 {isEn ? '100% IDP / BC Exam Simulation' : 'Mô Phỏng 100% Khảo Thí IDP / BC'}
@@ -306,7 +306,11 @@ export default function SpeakingMockHero({
 
               <span className="text-xs text-slate-400 font-bold flex items-center space-x-1 pl-1">
                 <Clock className="w-3.5 h-3.5" />
-                <span>{activeMockPack.estTime || '11 – 14 Mins'}</span>
+                <span>
+                  {isEn
+                    ? (activeMockPack.estTimeEn || (activeMockPack.estTime ? activeMockPack.estTime.replace(/phút/gi, 'mins') : '11 – 14 mins'))
+                    : (activeMockPack.estTime || '11 – 14 phút')}
+                </span>
               </span>
             </div>
 
@@ -315,11 +319,11 @@ export default function SpeakingMockHero({
               <select
                 value={selectedMockId}
                 onChange={(e) => setSelectedMockId(e.target.value)}
-                className="bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-1.5 text-xs text-slate-200 font-bold focus:outline-hidden focus:border-purple-500 max-w-[240px] sm:max-w-[280px] truncate cursor-pointer"
+                className="bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-1.5 text-xs text-slate-200 font-bold focus:outline-hidden focus:border-purple-500 max-w-[240px] sm:max-w-[360px] lg:max-w-[420px] truncate cursor-pointer"
               >
                 {filteredMockPacks.map(p => (
                   <option key={p.id} value={p.id}>
-                    {p.title}
+                    {isEn ? (p.titleEn || p.title) : p.title}
                   </option>
                 ))}
               </select>
@@ -339,10 +343,10 @@ export default function SpeakingMockHero({
           {/* Title & Summary */}
           <div className="space-y-1.5 relative z-10">
             <h4 className="text-lg sm:text-xl font-black text-white leading-snug">
-              {activeMockPack.title}
+              {isEn ? (activeMockPack.titleEn || activeMockPack.title) : activeMockPack.title}
             </h4>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              {activeMockPack.summary}
+              {isEn ? (activeMockPack.summaryEn || activeMockPack.summary) : activeMockPack.summary}
             </p>
           </div>
 
@@ -440,7 +444,7 @@ export default function SpeakingMockHero({
         <div className="p-4 sm:p-5 rounded-2xl bg-purple-950/40 border border-purple-800/50 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3.5 sm:gap-4 overflow-hidden">
           <div className="text-xs text-slate-300 text-left min-w-0 flex-1 space-y-1">
             <span className="font-bold text-white block text-sm sm:text-base leading-snug">
-              {isEn ? 'Ready to test with: ' : 'Sẵn sàng thi với gói: '}<span className="text-purple-300 font-extrabold">{activeMockPack.title}</span>?
+              {isEn ? 'Ready to test with: ' : 'Sẵn sàng thi với gói: '}<span className="text-purple-300 font-extrabold">{isEn ? (activeMockPack.titleEn || activeMockPack.title) : activeMockPack.title}</span>?
             </span>
             <span className="text-slate-400 text-xs block leading-relaxed">
               {isEn

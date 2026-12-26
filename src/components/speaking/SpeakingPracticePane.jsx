@@ -541,7 +541,7 @@ export default function SpeakingPracticePane({
   };
 
   return (
-    <div className="w-full max-w-5xl xl:max-w-6xl space-y-4 sm:space-y-5 animate-in fade-in duration-200">
+    <div className="w-full space-y-4 sm:space-y-5 animate-in fade-in duration-200">
       
       {/* 1. Header Navigation & Part Switcher */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 bg-slate-900/90 border border-slate-800 p-2 sm:p-2.5 rounded-2xl">

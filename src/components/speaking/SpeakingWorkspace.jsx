@@ -408,8 +408,8 @@ export default function SpeakingWorkspace({
 
       {/* 1. BROWSER PRE-FLIGHT NOTICE BANNER */}
       {isEdge ? (
-        <div className="bg-gradient-to-r from-amber-950 via-slate-900 to-amber-950 border-b border-amber-500/50 px-4 py-2.5 flex items-center justify-between text-xs text-amber-100 shrink-0 shadow-md">
-          <div className="flex items-center space-x-2.5 max-w-4xl">
+        <div className="bg-gradient-to-r from-amber-950 via-slate-900 to-amber-950 border-b border-amber-500/50 px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs text-amber-100 shrink-0 shadow-md">
+          <div className="flex items-center space-x-2.5 flex-1">
             <span className="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black text-[10px] uppercase shrink-0">
               {isEn ? "Chrome Recommended" : "Khuyên dùng Chrome"}
             </span>
@@ -427,8 +427,8 @@ export default function SpeakingWorkspace({
           </button>
         </div>
       ) : !isChrome ? (
-        <div className="bg-gradient-to-r from-rose-950 via-slate-900 to-rose-950 border-b border-rose-500/50 px-4 py-2.5 flex items-center justify-between text-xs text-rose-100 shrink-0 shadow-md">
-          <div className="flex items-center space-x-2.5 max-w-4xl">
+        <div className="bg-gradient-to-r from-rose-950 via-slate-900 to-rose-950 border-b border-rose-500/50 px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between text-xs text-rose-100 shrink-0 shadow-md">
+          <div className="flex items-center space-x-2.5 flex-1">
             <span className="px-2 py-0.5 rounded bg-rose-500 text-white font-black text-[10px] uppercase shrink-0">
               {isEn ? "Chrome Recommended" : "Khuyên dùng Chrome"}
             </span>
@@ -448,7 +448,7 @@ export default function SpeakingWorkspace({
       ) : null}
 
       {/* 2. MAIN CONTENT STAGE */}
-      <div className="flex-1 overflow-y-auto p-2.5 sm:p-5 flex flex-col items-center justify-start">
+      <div className="flex-1 overflow-y-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col items-stretch justify-start">
         
         {activeMode === 'mock' ? (
           /* ========================================================= */

@@ -642,7 +642,7 @@ export default function SpeakingExaminerRoom({
         </div>
 
         {/* Main Examiner Question / Cue Card Stage */}
-        <div className="w-full max-w-2xl mt-5 z-10">
+        <div className="w-full max-w-4xl mt-5 z-10">
           
           {/* PART 2 CUE CARD SPECIAL DISPLAY */}
           {(currentStage === 'part2_prep' || currentStage === 'part2_speak') ? (
@@ -738,7 +738,7 @@ export default function SpeakingExaminerRoom({
         </div>
 
         {/* Live Candidate Speech Recognition Feedback & Intermission Notice */}
-        <div className="w-full max-w-xl mt-3 z-10 space-y-2">
+        <div className="w-full max-w-3xl mt-3 z-10 space-y-2">
           {/* INTERMISSION CALLOUT: Ready to Answer Notice */}
           {isAwaitingCandidateMic && !isMicActive && !speechEngine.isSpeaking && (
             <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/90 via-slate-900/90 to-emerald-950/90 border-2 border-emerald-500 shadow-2xl shadow-emerald-500/20 animate-in fade-in zoom-in-95 duration-200">
