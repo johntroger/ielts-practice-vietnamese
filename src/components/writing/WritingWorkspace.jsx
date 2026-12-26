@@ -265,6 +265,7 @@ export default function WritingWorkspace({
             writingViewMode={writingViewMode}
             onToggleWritingViewMode={handleToggleWritingViewMode}
             onAddVocab={onAddVocab}
+            isSingleColumn={workspaceLayout === 'single'}
           />
         }
       />

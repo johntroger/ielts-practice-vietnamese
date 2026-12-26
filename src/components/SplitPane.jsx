@@ -111,7 +111,7 @@ export default function SplitPane({ leftPane, rightPane, defaultSplit = 50, layo
           </section>
 
           {/* Section 2: Writing Editor Card */}
-          <section className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col min-h-[540px]">
+          <section className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
             {rightPane}
           </section>
         </div>

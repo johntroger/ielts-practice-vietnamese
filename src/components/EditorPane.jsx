@@ -20,7 +20,10 @@ import {
   GitCommit,
   SlidersHorizontal,
   ShieldAlert,
-  Zap
+  Zap,
+  Copy,
+  Trash2,
+  Type
 } from 'lucide-react';
 import { analyzeParagraphs, analyzeLexicalDiversity, calculateWpm } from '../utils/textAnalytics';
 import InSituLexicalUpgrader from './InSituLexicalUpgrader';
@@ -29,7 +32,7 @@ import { useTranslation } from '../i18n/index.js';
 import { analyzeTask2Coherence } from '../utils/coherenceAnalyzer';
 import { analyzeSentenceStructures } from '../services/sentenceAnalyzer';
 import { findLexicalUpgrades } from '../data/academicThesaurus';
-import { safeSetRaw } from '../utils/storageService.js';
+import { safeGet, safeSet, safeSetRaw } from '../utils/storageService.js';
 
 const Task1DataCoverageModal = React.lazy(() => import('./Task1DataCoverageModal'));
 const Task2CoherenceModal = React.lazy(() => import('./Task2CoherenceModal'));
@@ -50,10 +53,14 @@ export default function EditorPane({
   onEditorFocus,
   writingViewMode = 'pro',
   onToggleWritingViewMode,
-  onAddVocab
+  onAddVocab,
+  isSingleColumn = false
 }) {
   const { t, isEn } = useTranslation();
   const [spellcheckEnabled, setSpellcheckEnabled] = useState(mode === 'practice');
+  const [editorFontSize, setEditorFontSize] = useState(() => safeGet('ielts_writing_editor_font_size', 'base'));
+  const [copiedEssay, setCopiedEssay] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
   const [isMetricsMenuOpen, setIsMetricsMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('essay'); // 'essay' | 'outline'
   const [showParagraphDetails, setShowParagraphDetails] = useState(false);
@@ -128,6 +135,60 @@ export default function EditorPane({
 
   const isWordCountMet = totalWords >= task.minWords;
   const wordDiff = task.minWords - totalWords;
+  const wordProgressPct = task?.minWords ? Math.min(100, Math.round((totalWords / task.minWords) * 100)) : 0;
+
+  // Auto-grow textarea height smoothly in 1-Column mode so writers never fight double scrollbars
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    if (isSingleColumn && activeTab === 'essay') {
+      el.style.height = 'auto';
+      el.style.height = `${Math.max(440, el.scrollHeight)}px`;
+    } else {
+      el.style.height = '';
+    }
+  }, [essayText, isSingleColumn, activeTab, editorFontSize]);
+
+  // Reset clear confirmation automatically after 3.5 seconds
+  useEffect(() => {
+    if (!confirmClear) return;
+    const timer = setTimeout(() => setConfirmClear(false), 3500);
+    return () => clearTimeout(timer);
+  }, [confirmClear]);
+
+  const handleChangeEditorFontSize = (size) => {
+    setEditorFontSize(size);
+    safeSet('ielts_writing_editor_font_size', size);
+  };
+
+  const handleCopyEssay = async () => {
+    if (!essayText?.trim()) return;
+    try {
+      await navigator.clipboard.writeText(essayText);
+      setCopiedEssay(true);
+      setTimeout(() => setCopiedEssay(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard permission denied
+    }
+  };
+
+  const handleClearEssay = () => {
+    if (!essayText?.trim()) return;
+    if (!confirmClear) {
+      setConfirmClear(true);
+      return;
+    }
+    setEssayText('');
+    setConfirmClear(false);
+    textareaRef.current?.focus();
+  };
+
+  const editorTypographyClass =
+    editorFontSize === 'lg'
+      ? 'text-[17px] sm:text-[18.5px] leading-[1.9]'
+      : editorFontSize === 'sm'
+        ? 'text-[14px] sm:text-[15px] leading-[1.75]'
+        : 'text-[15.5px] sm:text-[16.5px] leading-[1.85]';
 
   const task1OverviewCheck = React.useMemo(() => {
     if (!isTask1) return null;
@@ -257,7 +318,7 @@ export default function EditorPane({
   };
 
   return (
-    <div className="flex flex-col h-full bg-slate-50 pb-1 sm:pb-2 overflow-hidden">
+    <div className={`flex flex-col flex-1 bg-slate-50 ${isSingleColumn ? '' : 'h-full overflow-hidden'}`}>
       
       {/* Top Editor Toolbar (Compact, Zero Overflow in Split-Screen) */}
       <div 
@@ -651,6 +712,34 @@ export default function EditorPane({
                   <span className="font-bold">{currentWpm} WPM</span>
                 </div>
 
+                {/* Font Size Selector */}
+                <div className="flex items-center justify-between p-2 rounded-lg bg-slate-50 text-slate-700">
+                  <div className="flex items-center space-x-2">
+                    <Type className="w-4 h-4 text-slate-400 shrink-0" />
+                    <span>{isEn ? 'Font Size:' : 'Cỡ chữ:'}</span>
+                  </div>
+                  <div className="flex items-center space-x-1">
+                    {[
+                      { id: 'sm', label: 'A-' },
+                      { id: 'base', label: 'A' },
+                      { id: 'lg', label: 'A+' }
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => handleChangeEditorFontSize(opt.id)}
+                        className={`px-1.5 py-0.5 rounded text-[11px] font-bold transition-colors cursor-pointer ${
+                          editorFontSize === opt.id
+                            ? 'bg-indigo-600 text-white shadow-2xs'
+                            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 {/* Spellcheck Toggle */}
                 <button
                   onClick={() => {
@@ -676,10 +765,43 @@ export default function EditorPane({
 
       </div>
 
+      {/* Slim Live Word-Target Progress Strip */}
+      <div
+        className="h-1 w-full bg-slate-100 shrink-0 overflow-hidden"
+        role="progressbar"
+        aria-valuenow={wordProgressPct}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label={isEn ? 'Word count target progress' : 'Tiến độ số từ mục tiêu'}
+      >
+        <div
+          className={`h-full transition-all duration-300 ease-out ${
+            isWordCountMet
+              ? 'bg-emerald-500'
+              : wordProgressPct >= 60
+                ? 'bg-indigo-500'
+                : 'bg-amber-400'
+          }`}
+          style={{ width: `${wordProgressPct}%` }}
+        />
+      </div>
+
       {/* Main Textarea Area */}
-      <div className="flex-1 p-2.5 sm:p-4 lg:p-6 flex flex-col min-h-[300px] sm:min-h-[380px] md:min-h-0 h-full relative overflow-hidden">
+      <div
+        className={`flex-1 flex flex-col relative ${
+          isSingleColumn
+            ? 'p-3 sm:p-5 lg:p-6'
+            : 'p-2.5 sm:p-4 lg:p-6 min-h-[300px] sm:min-h-[380px] md:min-h-0 h-full overflow-hidden'
+        }`}
+      >
         {activeTab === 'essay' ? (
-          <div className="flex-1 flex flex-col h-full min-h-[280px] sm:min-h-[350px] md:min-h-0 bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden relative focus-within:border-slate-300 transition-colors">
+          <div
+            className={`flex-1 flex flex-col bg-white rounded-xl border border-slate-200/90 shadow-2xs relative focus-within:border-indigo-300 focus-within:ring-2 focus-within:ring-indigo-500/10 transition-all ${
+              isSingleColumn
+                ? 'min-h-[440px]'
+                : 'h-full min-h-[280px] sm:min-h-[350px] md:min-h-0 overflow-hidden'
+            }`}
+          >
             <textarea
               ref={textareaRef}
               value={essayText}
@@ -699,14 +821,18 @@ export default function EditorPane({
               }}
               onKeyDown={(e) => {
                 handleUserTyping();
-                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                if (!e.nativeEvent?.isComposing && (e.ctrlKey || e.metaKey) && e.key === 'Enter') {
                   e.preventDefault();
                   if (onSubmitEssay) onSubmitEssay();
                 }
               }}
               spellCheck={spellcheckEnabled}
               placeholder={isEn ? "Start writing your essay response here... (Press Enter twice for a new paragraph • Press Ctrl+Enter to submit • Highlight any word to trigger Lexical Upgrader)" : "Bắt đầu viết bài luận của bạn tại đây... (Nhấn Enter hai lần để sang đoạn mới • Nhấn Ctrl+Enter để nộp bài • Bôi đen từ bất kỳ để Nâng Cấp Từ Vựng C1/C2)"}
-              className="flex-1 w-full h-full min-h-[280px] sm:min-h-[350px] md:min-h-0 p-3.5 sm:p-5 lg:p-7 resize-none focus:outline-none text-slate-850 font-sans text-[15px] sm:text-[16px] leading-[1.8] tracking-wide selection:bg-amber-100 selection:text-amber-950 placeholder:text-slate-400 placeholder:font-normal overflow-y-auto"
+              className={`flex-1 w-full p-4 sm:p-6 lg:p-8 resize-none focus:outline-none text-slate-800 font-sans tracking-[0.01em] selection:bg-amber-100 selection:text-amber-950 placeholder:text-slate-400 placeholder:font-normal bg-transparent ${editorTypographyClass} ${
+                isSingleColumn
+                  ? 'min-h-[440px] overflow-hidden'
+                  : 'h-full min-h-[280px] sm:min-h-[350px] md:min-h-0 overflow-y-auto'
+              }`}
             />
 
             {/* In-Situ Lexical Upgrader Floating Popover */}
@@ -722,7 +848,13 @@ export default function EditorPane({
             )}
           </div>
         ) : (
-          <div className="flex-1 flex flex-col h-full min-h-[300px] sm:min-h-[380px] md:min-h-0 bg-white rounded-xl border border-indigo-200 shadow-2xs overflow-hidden p-3.5 sm:p-5 space-y-3 overflow-y-auto">
+          <div
+            className={`flex-1 flex flex-col bg-white rounded-xl border border-indigo-200 shadow-2xs p-3.5 sm:p-5 space-y-3 ${
+              isSingleColumn
+                ? 'min-h-[440px]'
+                : 'h-full min-h-[300px] sm:min-h-[380px] md:min-h-0 overflow-y-auto'
+            }`}
+          >
             {/* Header & Mode Switcher */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
               <div className="flex items-center space-x-2">
@@ -972,34 +1104,114 @@ export default function EditorPane({
         </div>
       )}
 
-      {/* Paragraph Counter & Auto-save Status Footer */}
-      <div className="bg-white border-t border-slate-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      {/* Paragraph Counter, Quick Actions & Auto-save Status Footer */}
+      <div className="bg-white border-t border-slate-200 px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         
-        {/* Paragraph Breakdown Trigger */}
-        <div className="flex items-center space-x-2">
+        {/* Left: Paragraph Breakdown Trigger + Live Telemetry */}
+        <div className="flex flex-wrap items-center gap-2">
           <button
+            type="button"
             onClick={() => setShowParagraphDetails(!showParagraphDetails)}
-            className="flex items-center space-x-1 font-semibold text-slate-700 hover:text-red-600 transition-colors"
+            className="flex items-center space-x-1 font-semibold text-slate-700 hover:text-red-600 transition-colors cursor-pointer"
           >
             <BarChart2 className="w-3.5 h-3.5 text-slate-400" />
             <span>{isEn ? `Paragraph breakdown (${paragraphs.length})` : `Phân bổ ${paragraphs.length} đoạn văn`}</span>
             <ChevronDown className={`w-3 h-3 transition-transform ${showParagraphDetails ? 'rotate-180' : ''}`} />
           </button>
 
-          {/* Quick inline badges */}
-          <div className="hidden sm:flex items-center space-x-1.5 pl-2 border-l border-slate-200">
-            {paragraphs.map((p, i) => (
-              <span key={i} className="px-1.5 py-0.5 rounded bg-slate-100 text-[11px] font-medium text-slate-600">
-                {isEn ? 'P' : 'Đ'}{i + 1}: <strong>{p.words}w</strong>
-              </span>
-            ))}
+          {/* Quick inline paragraph badges */}
+          {paragraphs.length > 0 && (
+            <div className="hidden sm:flex items-center space-x-1.5 pl-2 border-l border-slate-200">
+              {paragraphs.map((p, i) => (
+                <span key={i} className="px-1.5 py-0.5 rounded bg-slate-100 text-[11px] font-medium text-slate-600">
+                  {isEn ? 'P' : 'Đ'}{i + 1}: <strong>{p.words}w</strong>
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Live Sentence Count & Word Target Remaining */}
+          <div className="hidden md:flex items-center space-x-2 pl-2 border-l border-slate-200 text-[11px] text-slate-400">
+            <span>
+              {sentenceAnalysis.totalSentences} {isEn ? (sentenceAnalysis.totalSentences === 1 ? 'sentence' : 'sentences') : 'câu'}
+            </span>
+            <span>•</span>
+            <span className={isWordCountMet ? 'text-emerald-600 font-semibold' : 'text-amber-600 font-medium'}>
+              {isWordCountMet
+                ? (isEn ? 'Word target met ✓' : 'Đủ số từ mục tiêu ✓')
+                : (isEn ? `${wordDiff} words to target` : `Còn thiếu ${wordDiff} từ`)}
+            </span>
           </div>
         </div>
 
-        {/* Auto-save timestamp */}
-        <div className="flex items-center space-x-1 text-slate-400 text-[11px]">
-          <Save className="w-3 h-3" />
-          <span>{isEn ? `Auto-saved: ${lastSaved ? lastSaved.toLocaleTimeString('en-US') : 'Syncing...'}` : `Tự động lưu: ${lastSaved ? lastSaved.toLocaleTimeString('vi-VN') : 'Đang đồng bộ...'}`}</span>
+        {/* Right: Quick Font Size, Copy, Clear & Auto-save */}
+        <div className="flex items-center space-x-2 ml-auto">
+          {/* Quick Font Size Switcher */}
+          <div className="hidden sm:flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200/70" title={isEn ? 'Adjust editor font size' : 'Chỉnh cỡ chữ trình soạn thảo'}>
+            {[
+              { id: 'sm', label: 'A-' },
+              { id: 'base', label: 'A' },
+              { id: 'lg', label: 'A+' }
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => handleChangeEditorFontSize(opt.id)}
+                className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold transition-colors cursor-pointer ${
+                  editorFontSize === opt.id
+                    ? 'bg-white text-indigo-700 shadow-2xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Copy Essay Button */}
+          {essayText?.trim().length > 0 && (
+            <>
+              <button
+                type="button"
+                onClick={handleCopyEssay}
+                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 text-[11px] font-semibold transition-colors cursor-pointer"
+                title={isEn ? 'Copy essay to clipboard' : 'Sao chép toàn bộ bài viết'}
+              >
+                {copiedEssay ? (
+                  <>
+                    <Check className="w-3 h-3 text-emerald-600" />
+                    <span className="text-emerald-700">{isEn ? 'Copied' : 'Đã chép'}</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3 h-3" />
+                    <span className="hidden sm:inline">{isEn ? 'Copy' : 'Sao chép'}</span>
+                  </>
+                )}
+              </button>
+
+              {/* Safe 2-Step Clear Draft Button */}
+              <button
+                type="button"
+                onClick={handleClearEssay}
+                className={`inline-flex items-center space-x-1 px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                  confirmClear
+                    ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                    : 'bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600'
+                }`}
+                title={isEn ? 'Clear current draft' : 'Xóa toàn bộ bài nháp hiện tại'}
+              >
+                <Trash2 className="w-3 h-3" />
+                <span>{confirmClear ? (isEn ? 'Confirm clear?' : 'Xác nhận xóa?') : (isEn ? 'Clear' : 'Xóa')}</span>
+              </button>
+            </>
+          )}
+
+          {/* Auto-save timestamp */}
+          <div className="flex items-center space-x-1 text-slate-400 text-[11px] pl-1">
+            <Save className="w-3 h-3 shrink-0" />
+            <span>{isEn ? `Auto-saved: ${lastSaved ? lastSaved.toLocaleTimeString('en-US') : 'Syncing...'}` : `Tự động lưu: ${lastSaved ? lastSaved.toLocaleTimeString('vi-VN') : 'Đang đồng bộ...'}`}</span>
+          </div>
         </div>
 
       </div>
@@ -1009,14 +1221,14 @@ export default function EditorPane({
         <div className="bg-slate-100 border-t border-slate-200 p-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs animate-in slide-in-from-bottom-2 duration-150">
           {paragraphs.map((p, idx) => (
             <div key={idx} className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs space-y-1">
-              <span className="font-bold text-slate-800 block truncate">{p.label}</span>
+              <span className="font-bold text-slate-800 block truncate">{isEn ? (p.labelEn || p.label) : p.label}</span>
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-500">{isEn ? "Actual:" : "Thực tế:"}</span>
                 <span className="font-bold text-red-600">{p.words} {isEn ? 'words' : 'từ'}</span>
               </div>
               <div className="flex items-center justify-between text-[11px] text-slate-400">
                 <span>{isEn ? "Recommended:" : "Khuyên dùng:"}</span>
-                <span>{p.recommended}</span>
+                <span>{isEn ? (p.recommendedEn || p.recommended) : p.recommended}</span>
               </div>
             </div>
           ))}

@@ -37,38 +37,54 @@ export function analyzeParagraphs(text, taskNumber = 2) {
   return rawParagraphs.map((para, index) => {
     const words = countWords(para);
     let label = `Đoạn ${index + 1}`;
+    let labelEn = `Paragraph ${index + 1}`;
     let recommended = '80 - 100 từ';
+    let recommendedEn = '80 - 100 words';
 
     if (taskNumber === 2) {
       if (index === 0) {
         label = 'Mở bài (Introduction)';
+        labelEn = 'Introduction';
         recommended = '35 - 50 từ';
+        recommendedEn = '35 - 50 words';
       } else if (index === rawParagraphs.length - 1 && rawParagraphs.length >= 3) {
         label = 'Kết bài (Conclusion)';
+        labelEn = 'Conclusion';
         recommended = '30 - 45 từ';
+        recommendedEn = '30 - 45 words';
       } else {
         label = `Thân bài ${index} (Body)`;
+        labelEn = `Body Paragraph ${index}`;
         recommended = '85 - 110 từ';
+        recommendedEn = '85 - 110 words';
       }
     } else {
       // Task 1
       if (index === 0) {
         label = 'Mở bài (Intro)';
+        labelEn = 'Introduction';
         recommended = '20 - 30 từ';
+        recommendedEn = '20 - 30 words';
       } else if (index === 1) {
         label = 'Tổng quan (Overview)';
+        labelEn = 'Overview';
         recommended = '35 - 50 từ';
+        recommendedEn = '35 - 50 words';
       } else {
         label = `Thân bài ${index - 1} (Body)`;
+        labelEn = `Body Paragraph ${index - 1}`;
         recommended = '55 - 75 từ';
+        recommendedEn = '55 - 75 words';
       }
     }
 
     return {
       index,
       label,
+      labelEn,
       words,
       recommended,
+      recommendedEn,
       content: para
     };
   });
