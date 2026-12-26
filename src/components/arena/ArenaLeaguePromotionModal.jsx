@@ -28,7 +28,7 @@ export default function ArenaLeaguePromotionModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-      <div className="w-full max-w-md bg-gradient-to-b from-slate-900 to-slate-950 border border-amber-500/50 rounded-3xl p-5 sm:p-6 text-white shadow-2xl flex flex-col items-center text-center relative max-h-[92dvh] overflow-y-auto">
+      <div className="w-full max-w-md arena-surface-gold rounded-3xl p-5 sm:p-6 text-white shadow-2xl flex flex-col items-center text-center relative max-h-[92dvh] overflow-y-auto">
         {/* Decorative Golden Ambient Glow */}
         <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-48 h-48 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -42,7 +42,7 @@ export default function ArenaLeaguePromotionModal({
         </button>
 
         {/* Trophy Fanfare Icon */}
-        <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-500/30 to-purple-600/30 border-2 border-amber-400/60 flex items-center justify-center text-amber-300 shadow-xl shadow-amber-500/20 mb-4 animate-bounce">
+        <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-amber-400/25 to-emerald-500/20 border-2 border-amber-400/60 flex items-center justify-center text-amber-300 shadow-xl shadow-amber-500/20 mb-4 animate-bounce">
           <Trophy className="w-10 h-10" />
         </div>
 
@@ -106,7 +106,7 @@ export default function ArenaLeaguePromotionModal({
         <button
           type="button"
           onClick={onClose}
-          className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm transition-all cursor-pointer shadow-lg shadow-amber-500/30 active:scale-95"
+          className="arena-btn-gold w-full py-3.5 px-6 rounded-xl font-black text-sm cursor-pointer"
         >
           {isEn ? 'Enter Arena Now' : 'Vào Đấu Ngay'}
         </button>

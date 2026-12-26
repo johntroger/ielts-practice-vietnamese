@@ -24,6 +24,8 @@ export default function ArenaHeaderBar({
   isFullscreen = false,
   isSpeedrunMode = false,
   isSurgeActive = false,
+  questionHistory = [],
+  questions = [],
   onToggleSpeedrun,
   onToggleMute,
   onToggleFullscreen,
@@ -180,6 +182,34 @@ export default function ArenaHeaderBar({
           </button>
         </div>
       </div>
+
+      {/* Segmented Question Stepper (Shows answered history & Boss slot) */}
+      {totalQuestions > 0 && (
+        <div className="max-w-6xl mx-auto px-2.5 sm:px-6 pb-1.5 flex items-center gap-1" aria-label={isEn ? 'Question progress' : 'Tiến độ câu hỏi'}>
+          {Array.from({ length: totalQuestions }).map((_, idx) => {
+            const hist = questionHistory[idx];
+            const isActive = idx === currentIndex;
+            const isBossSlot = Boolean(questions[idx]?.isBossQuestion) || (totalQuestions >= 7 && idx === totalQuestions - 1);
+            let segClass = 'bg-slate-800/90';
+            if (hist) {
+              segClass = hist.isCorrect
+                ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.45)]'
+                : 'bg-rose-500 shadow-[0_0_6px_rgba(244,63,94,0.4)]';
+            } else if (isActive) {
+              segClass = 'bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]';
+            } else if (isBossSlot) {
+              segClass = 'bg-slate-800 ring-1 ring-amber-500/45';
+            }
+            return (
+              <span
+                key={idx}
+                className={`h-1 sm:h-1.5 flex-1 rounded-full transition-all duration-300 ${segClass}`}
+                title={isBossSlot ? (isEn ? `Q${idx + 1} (Boss)` : `Câu ${idx + 1} (Trùm)`) : (isEn ? `Q${idx + 1}` : `Câu ${idx + 1}`)}
+              />
+            );
+          })}
+        </div>
+      )}
 
       {/* Full-width dynamic energy bar running along header bottom */}
       <div className="w-full h-1 bg-slate-900 relative overflow-hidden">

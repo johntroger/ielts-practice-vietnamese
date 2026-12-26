@@ -19,6 +19,7 @@ import { triggerHaptic } from '../utils/hapticHelper.js';
 
 export function useArenaAudio() {
   const [isMuted, setIsMuted] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   const unlockAudio = useCallback(() => {
     unlockAudioContext();
@@ -29,6 +30,7 @@ export function useArenaAudio() {
       const next = !prev;
       if (next) {
         stopAllAudio();
+        setIsSpeaking(false);
       }
       return next;
     });
@@ -42,11 +44,33 @@ export function useArenaAudio() {
 
   const speak = useCallback((textOrQuestion, questionOrCallbacks = {}) => {
     if (isMuted || !textOrQuestion) return;
-    if (questionOrCallbacks && typeof questionOrCallbacks === 'object' && (questionOrCallbacks.audioUrl || questionOrCallbacks.isR2Audio || questionOrCallbacks.audioText)) {
-      speakArenaText(questionOrCallbacks);
+    const isQuestionObj = questionOrCallbacks && typeof questionOrCallbacks === 'object' && (questionOrCallbacks.audioUrl || questionOrCallbacks.isR2Audio || questionOrCallbacks.audioText);
+    const origOnStart = !isQuestionObj ? questionOrCallbacks?.onStart : undefined;
+    const origOnEnd = !isQuestionObj ? questionOrCallbacks?.onEnd : undefined;
+    const origOnError = !isQuestionObj ? questionOrCallbacks?.onError : undefined;
+
+    const wrappedCallbacks = {
+      onStart: () => {
+        setIsSpeaking(true);
+        origOnStart?.();
+      },
+      onEnd: () => {
+        setIsSpeaking(false);
+        origOnEnd?.();
+      },
+      onError: (e) => {
+        setIsSpeaking(false);
+        origOnError?.(e);
+      }
+    };
+
+    if (isQuestionObj) {
+      setIsSpeaking(true);
+      speakArenaText(questionOrCallbacks, wrappedCallbacks);
       return;
     }
-    speakArenaText(textOrQuestion, questionOrCallbacks);
+    setIsSpeaking(true);
+    speakArenaText(textOrQuestion, { ...questionOrCallbacks, ...wrappedCallbacks });
   }, [isMuted]);
 
   const playSfx = useCallback((type = 'correct', comboCount = 0) => {
@@ -57,6 +81,7 @@ export function useArenaAudio() {
 
   const stopAudio = useCallback(() => {
     stopAllAudio();
+    setIsSpeaking(false);
   }, []);
 
   useEffect(() => {
@@ -67,6 +92,7 @@ export function useArenaAudio() {
 
   return {
     isMuted,
+    isSpeaking,
     toggleMute,
     playChime,
     playSfx,

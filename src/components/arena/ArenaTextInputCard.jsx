@@ -148,7 +148,7 @@ export default function ArenaTextInputCard({
                 : 'bg-rose-950/40 border-rose-500 text-rose-200 ring-2 ring-rose-500/30'
               : nearMissState?.isNearMiss
                 ? 'bg-amber-950/30 border-amber-500 text-amber-100 ring-2 ring-amber-500/40 focus:border-amber-400'
-                : 'bg-slate-900/90 border-slate-700/80 text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 hover:border-slate-600'
+                : 'bg-slate-900/90 border-slate-700/80 text-white focus:border-amber-400 focus:ring-2 focus:ring-amber-500/25 hover:border-slate-600'
           }`}
         />
 
@@ -195,7 +195,7 @@ export default function ArenaTextInputCard({
                   inputRef.current.focus();
                 }
               }}
-              className="px-2 py-1 bg-slate-800/80 hover:bg-slate-700/80 active:bg-indigo-600/30 border border-slate-700 text-slate-300 hover:text-white rounded-lg text-xs font-mono font-semibold transition-all shrink-0 cursor-pointer shadow-xs active:scale-95"
+              className="px-2 py-1 bg-slate-800/80 hover:bg-slate-700/80 active:bg-amber-500/25 border border-slate-700 hover:border-amber-500/40 text-slate-300 hover:text-amber-200 rounded-lg text-xs font-mono font-semibold transition-all shrink-0 cursor-pointer shadow-xs active:scale-95"
               title={isEn ? `Append "${affix}"` : `Chèn nhanh "${affix}"`}
             >
               {affix}
@@ -241,7 +241,7 @@ export default function ArenaTextInputCard({
               }}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer active:scale-95 ${
                 activeValue?.trim()
-                  ? 'bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white shadow-indigo-950/50'
+                  ? 'arena-btn-gold'
                   : 'bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed opacity-60'
               }`}
             >

@@ -56,7 +56,7 @@ it('3. AtlasEnglishArenaModal replaces stacked mobile tabs with 4-tab Bottom Nav
   assert.ok(code.includes('pb-[max(0.4rem,env(safe-area-inset-bottom))]'), 'Bottom nav must respect safe-area-inset-bottom');
   assert.ok(code.includes('hidden lg:flex w-full items-center justify-center'), 'Top mode switcher must be desktop-only (hidden lg:flex)');
   assert.ok(!code.includes('Return to Battle Setup'), 'Obsolete Return to Battle Setup button should be removed');
-  assert.ok(code.includes('src="/mascot/atli_.webp"'), 'DEFEATED screen must show Atli comfort mascot');
+  assert.ok(code.includes('src="/mascot/atli_comfort.webp"'), 'DEFEATED screen must show Atli comfort mascot');
 });
 
 it('4. ArenaHeaderBar fits narrow mobile screens with compact shield counter pill', () => {
@@ -112,6 +112,25 @@ it('8. P1 mobile fixes: Treasury tabs, Difficulty labels, Daily Quest descriptio
   assert.ok(!daily.includes('hidden sm:block'), 'Daily Sprint quest descriptions must remain visible on mobile');
   assert.ok(lb.includes('max-h-[55dvh] lg:max-h-[340px]'), 'Leaderboard must use comfortable height on mobile tab');
   assert.ok(summary.includes('max-h-[92dvh]') && summary.includes('rounded-2xl text-[11px]'), 'Sprint summary must use 92dvh and rounded-2xl voice bubble');
+});
+
+it('9. Advanced Game-Feel UX: exit guard pause, question stepper, floating XP, auto-scroll, audio wave, nav badges & reduced-motion', () => {
+  const css = read('src/index.css');
+  const engine = read('src/hooks/useArenaSprintEngine.js');
+  const audio = read('src/hooks/useArenaAudio.js');
+  const modal = read('src/components/arena/AtlasEnglishArenaModal.jsx');
+  const header = read('src/components/arena/ArenaHeaderBar.jsx');
+  const qCard = read('src/components/arena/ArenaQuestionCard.jsx');
+
+  assert.ok(css.includes('animate-arena-xp-float') && css.includes('animate-arena-q-enter') && css.includes('arena-sound-bar'), 'CSS must define XP float, question enter, and sound bar animations');
+  assert.ok(css.includes('prefers-reduced-motion: reduce'), 'CSS must respect prefers-reduced-motion');
+  assert.ok(engine.includes('isPaused = false') && engine.includes('if (isPaused)'), 'useArenaSprintEngine must support pausing timer');
+  assert.ok(audio.includes('isSpeaking') && audio.includes('setIsSpeaking'), 'useArenaAudio must expose isSpeaking state');
+  assert.ok(modal.includes('isExitConfirmOpen') && modal.includes('isPaused: isExitConfirmOpen'), 'Modal must wire accidental exit guard to pause timer');
+  assert.ok(modal.includes('floatingXpPop') && modal.includes('triggerFloatingXp'), 'Modal must render floating XP burst feedback');
+  assert.ok(modal.includes('hasUnclaimedDailyVault') && modal.includes('towerRun.currentFloorIndex'), 'Bottom nav must render actionable vault dot and tower floor badge');
+  assert.ok(header.includes('questionHistory = []') && header.includes('Question progress'), 'ArenaHeaderBar must render segmented question stepper');
+  assert.ok(qCard.includes('explanationRef') && qCard.includes('arena-sound-bar') && qCard.includes('animate-arena-q-enter'), 'ArenaQuestionCard must auto-scroll explanation, animate question entry, and render audio wave');
 });
 
 console.log(`\n🎉 All ${passed}/${total} Step 210 Mobile UI Ergonomics Tests Passed Cleanly!\n`);

@@ -71,12 +71,12 @@ export default function PublicLearnerProfileModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
       <div 
-        className="relative w-full max-w-lg bg-slate-900 border border-slate-800 rounded-3xl p-4 sm:p-7 shadow-2xl text-white flex flex-col gap-4 sm:gap-6 max-h-[92dvh] overflow-y-auto"
+        className="relative w-full max-w-lg arena-surface rounded-3xl p-4 sm:p-7 shadow-2xl text-white flex flex-col gap-4 sm:gap-6 max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Background Ambient Glow */}
         <div className={`absolute -top-24 -right-24 w-60 h-60 rounded-full blur-3xl opacity-20 pointer-events-none bg-gradient-to-br ${
-          isOwner ? 'from-amber-500 to-indigo-600' : 'from-indigo-500 to-purple-600'
+          isOwner ? 'from-amber-400 to-amber-600' : 'from-amber-500/70 to-emerald-500/60'
         }`} />
 
         {/* Top Action Bar */}
@@ -245,10 +245,10 @@ export default function PublicLearnerProfileModal({
             type="button"
             onClick={handleSendKudo}
             disabled={hasCheered}
-            className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs transition-all cursor-pointer border ${
+            className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs transition-all cursor-pointer ${
               hasCheered
-                ? 'bg-rose-950/40 border-rose-500/40 text-rose-300 cursor-default'
-                : 'bg-slate-800 hover:bg-slate-700/80 border-slate-700 text-slate-200 active:scale-95'
+                ? 'bg-rose-950/40 border border-rose-500/40 text-rose-300 cursor-default'
+                : 'arena-btn-obsidian text-slate-200'
             }`}
           >
             <Heart className={`w-4 h-4 ${hasCheered ? 'fill-rose-400 text-rose-400' : 'text-rose-400'}`} />
@@ -262,7 +262,7 @@ export default function PublicLearnerProfileModal({
               onClose?.();
               onChallengeSprint?.();
             }}
-            className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
+            className="arena-btn-gold flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-black text-xs cursor-pointer"
           >
             <Swords className="w-4 h-4" />
             <span>{t('arena.challengeInArena')}</span>

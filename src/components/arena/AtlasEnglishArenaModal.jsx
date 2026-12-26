@@ -59,7 +59,7 @@ import {
   checkAndApplyRetroactiveBackfill 
 } from '../../services/gamification/atlasWalletService.js';
 import { getStreakShieldData, evaluateStreakProtection } from '../../services/gamification/atlasStreakShieldService.js';
-import { recordDailyQuestProgress, QUEST_TYPES } from '../../services/gamification/atlasDailyQuestService.js';
+import { recordDailyQuestProgress, QUEST_TYPES, getDailySprintsData, isDailySprintsAllCompleted } from '../../services/gamification/atlasDailyQuestService.js';
 import { isSurgeActive, getSurgeRemainingSeconds, formatSurgeTimer } from '../../services/gamification/atlasSurgeService.js';
 import { createGhostDuel } from '../../services/gamification/ghostDuelService.js';
 import { initOfflineQueueAutoSync } from '../../services/gamification/offlineQueueService.js';
@@ -106,8 +106,11 @@ export default function AtlasEnglishArenaModal({
   onOpenTheory = null
 }) {
   const { t, isEn } = useTranslation();
-  const { isMuted, toggleMute, playChime, playSfx, speak, stopAudio, unlockAudio } = useArenaAudio();
+  const { isMuted, isSpeaking, toggleMute, playChime, playSfx, speak, stopAudio, unlockAudio } = useArenaAudio();
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isExitConfirmOpen, setIsExitConfirmOpen] = useState(false);
+  const [floatingXpPop, setFloatingXpPop] = useState(null);
+  const xpPopTimerRef = useRef(null);
 
   // State for real-user leaderboard data
   const [leaderboardData, setLeaderboardData] = useState(() => 
@@ -304,6 +307,7 @@ export default function AtlasEnglishArenaModal({
 
   const sprint = useArenaSprintEngine({
     user: currentUser,
+    isPaused: isExitConfirmOpen,
     onSprintEnd: async (summary) => {
       if (summary && summary.finalXp > 0) {
         // Calculate old and new level to detect Level-Up
@@ -583,6 +587,7 @@ export default function AtlasEnglishArenaModal({
   }, [onClose, stopAudio]);
 
   const handleReturnToLobby = useCallback(async () => {
+    setIsExitConfirmOpen(false);
     stopAudio();
     if (activeGate) {
       setActiveGate(null);
@@ -777,10 +782,30 @@ export default function AtlasEnglishArenaModal({
   // Auto-advance timer ref for speedrun mode
   const autoAdvanceTimerRef = useRef(null);
 
+  const triggerFloatingXp = useCallback((comboBefore = 0) => {
+    const baseXp = ARENA_DIFFICULTY_CONFIG[selectedDifficulty]?.baseXpPerQuestion || 20;
+    const nextCombo = (comboBefore || 0) + 1;
+    if (xpPopTimerRef.current) clearTimeout(xpPopTimerRef.current);
+    setFloatingXpPop({ id: Date.now(), xp: baseXp, combo: nextCombo });
+    xpPopTimerRef.current = setTimeout(() => setFloatingXpPop(null), 950);
+  }, [selectedDifficulty]);
+
+  const hasUnclaimedDailyVault = useMemo(() => {
+    try {
+      const dailyData = getDailySprintsData();
+      return isDailySprintsAllCompleted(dailyData) && !dailyData.isVaultClaimed;
+    } catch {
+      return false;
+    }
+  }, [isOpen, sprint.phase, leaderboardData, rightPanelTab]);
+
   useEffect(() => {
     return () => {
       if (autoAdvanceTimerRef.current) {
         clearTimeout(autoAdvanceTimerRef.current);
+      }
+      if (xpPopTimerRef.current) {
+        clearTimeout(xpPopTimerRef.current);
       }
     };
   }, []);
@@ -821,6 +846,7 @@ export default function AtlasEnglishArenaModal({
         });
         if (isCorrect) {
           playSfx('correct', sprint.combo || 0);
+          triggerFloatingXp(sprint.combo || 0);
           sprint.checkAnswer();
           if (isSpeedrunMode) {
             if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
@@ -842,6 +868,7 @@ export default function AtlasEnglishArenaModal({
         const isCorrect = curQ && sprint.selectedOption === curQ.correctIndex;
         if (isCorrect) {
           playSfx('correct');
+          triggerFloatingXp(sprint.combo || 0);
           sprint.checkAnswer();
           if (isSpeedrunMode) {
             if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
@@ -856,7 +883,7 @@ export default function AtlasEnglishArenaModal({
         }
       }
     }
-  }, [sprint, playSfx, isSpeedrunMode, triggerShake]);
+  }, [sprint, playSfx, isSpeedrunMode, triggerShake, triggerFloatingXp]);
 
   const handleSelectOption = useCallback((idx) => {
     if (sprint.phase !== ARENA_SPRINT_PHASES.ACTIVE || sprint.isAnswerChecked) return;
@@ -1570,6 +1597,11 @@ export default function AtlasEnglishArenaModal({
                     <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.9)]" />
                   )}
                   <Castle className={`w-4 h-4 mb-0.5 ${gameMode === 'tower' ? 'text-rose-400' : ''}`} />
+                  {towerRun && !towerRun.isCompleted && !towerRun.isDefeated && (
+                    <span className="absolute top-0.5 right-1 px-1 py-px rounded bg-amber-400 text-slate-950 text-[8px] font-mono font-black leading-none shadow-sm">
+                      {isEn ? `F${(towerRun.currentFloorIndex || 0) + 1}` : `T${(towerRun.currentFloorIndex || 0) + 1}`}
+                    </span>
+                  )}
                   <span className="truncate w-full text-center">{isEn ? 'Babel' : 'Tháp Babel'}</span>
                 </button>
 
@@ -1591,6 +1623,12 @@ export default function AtlasEnglishArenaModal({
                     <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]" />
                   )}
                   <Trophy className={`w-4 h-4 mb-0.5 ${gameMode === 'blitz' && activeMobileTab === 'leaderboard' ? 'text-amber-400' : ''}`} />
+                  {hasUnclaimedDailyVault && (
+                    <span
+                      className="absolute top-1 right-2.5 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-[#0b101c] animate-pulse"
+                      title={isEn ? 'Daily Vault ready to claim' : 'Rương Mục Tiêu Ngày sẵn sàng nhận'}
+                    />
+                  )}
                   <span className="truncate w-full text-center">{isEn ? 'Ranks' : 'Xếp Hạng'}</span>
                 </button>
               </div>
@@ -1614,9 +1652,30 @@ export default function AtlasEnglishArenaModal({
               onToggleSpeedrun={toggleSpeedrun}
               onToggleMute={toggleMute}
               onToggleFullscreen={toggleFullscreen}
-              onClose={handleReturnToLobby}
+              questionHistory={sprint.questionHistory}
+              questions={sprint.questions}
+              onClose={() => {
+                stopAudio();
+                setIsExitConfirmOpen(true);
+              }}
             />
-            <div className="px-3 sm:px-6 py-1.5 sm:py-2.5 flex-1 min-h-0 flex flex-col items-center justify-start overflow-y-auto">
+            <div className="relative px-3 sm:px-6 py-1.5 sm:py-2.5 flex-1 min-h-0 flex flex-col items-center justify-start overflow-y-auto">
+              {/* Floating +XP / Combo Popup */}
+              {floatingXpPop && (
+                <div
+                  key={floatingXpPop.id}
+                  className="pointer-events-none fixed top-20 left-1/2 z-40 animate-arena-xp-float flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/70 backdrop-blur-md shadow-[0_0_16px_rgba(16,185,129,0.45)]"
+                >
+                  <span className="font-mono font-black text-sm sm:text-base text-emerald-300">
+                    +{floatingXpPop.xp} XP
+                  </span>
+                  {floatingXpPop.combo >= 2 && (
+                    <span className="text-xs font-black text-amber-300">
+                      🔥 {floatingXpPop.combo}x
+                    </span>
+                  )}
+                </div>
+              )}
               <div className={`w-full max-w-2xl sm:max-w-3xl lg:max-w-5xl pb-2 sm:pb-3 transition-all duration-300 ${
                 isScreenShaking ? 'animate-arena-shake ring-2 ring-rose-500/50 rounded-2xl' : ''
               }`}>
@@ -1639,7 +1698,9 @@ export default function AtlasEnglishArenaModal({
                 )}
                 {currentQ && (
                   <ArenaQuestionCard
+                    key={currentQ.id}
                     question={currentQ}
+                    isAudioPlaying={isSpeaking}
                     selectedOption={sprint.selectedOption}
                     userInputText={sprint.userInputText}
                     onUserInputChange={sprint.setUserInputText}
@@ -1783,6 +1844,55 @@ export default function AtlasEnglishArenaModal({
               />
             </div>
           ) : null
+        )}
+
+        {/* Accidental Exit Guard Confirmation Sheet (Pauses Timer) */}
+        {isExitConfirmOpen && (
+          <div
+            className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-3 pb-[max(1rem,env(safe-area-inset-bottom))] bg-slate-950/75 backdrop-blur-sm animate-in fade-in duration-150"
+            onClick={() => setIsExitConfirmOpen(false)}
+          >
+            <div
+              role="dialog"
+              aria-modal="true"
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm arena-surface-gold rounded-3xl p-5 text-white shadow-2xl flex flex-col items-center text-center gap-3.5 animate-arena-dock-pop"
+            >
+              <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-amber-400/80 shadow-lg ring-2 ring-amber-400/20">
+                <img
+                  src="/mascot/atli_thinking.webp"
+                  alt="Atli"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <h3 className="text-base sm:text-lg font-black text-amber-200">
+                  {isEn ? 'Leave Current Match?' : 'Thoát Trận Đang Đấu?'}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {isEn
+                    ? `Timer paused. Progress (Q${sprint.currentIndex + 1}/${sprint.questions.length}) won't be saved if you exit now.`
+                    : `Đồng hồ đã tạm dừng. Tiến trình (Câu ${sprint.currentIndex + 1}/${sprint.questions.length}) sẽ không được lưu nếu bạn thoát ngay.`}
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 w-full pt-1">
+                <button
+                  type="button"
+                  onClick={() => setIsExitConfirmOpen(false)}
+                  className="arena-btn-gold w-full py-3 rounded-xl font-black text-sm cursor-pointer"
+                >
+                  {isEn ? 'Resume Match' : 'Tiếp Tục Thi Đấu'}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReturnToLobby}
+                  className="arena-btn-obsidian w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm text-slate-300 cursor-pointer"
+                >
+                  {isEn ? 'Exit to Lobby' : 'Thoát Ra Sảnh'}
+                </button>
+              </div>
+            </div>
+          </div>
         )}
 
         {/* Public Learner Profile Modal (Peer Profile Viewer) */}

@@ -87,7 +87,7 @@ export default function ArenaTowerBossFightCard({
             className={`h-full rounded-full transition-all duration-300 ${
               isEnraged
                 ? 'bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 animate-pulse'
-                : 'bg-gradient-to-r from-rose-600 to-purple-600'
+                : 'bg-gradient-to-r from-rose-600 via-rose-500 to-amber-400'
             }`}
             style={{ width: `${hpPercent}%` }}
           />

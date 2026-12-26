@@ -30,7 +30,7 @@ export default function ArenaTowerShopModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-2xl bg-slate-900 border-2 border-cyan-500/60 rounded-3xl shadow-2xl text-white flex flex-col p-4 sm:p-6 gap-4 animate-in zoom-in-95 duration-200 max-h-[92dvh] overflow-y-auto"
+        className="w-full max-w-2xl arena-surface border border-amber-500/35 rounded-3xl shadow-2xl text-white flex flex-col p-4 sm:p-6 gap-4 animate-in zoom-in-95 duration-200 max-h-[92dvh] overflow-y-auto"
         role="dialog"
         aria-modal="true"
       >
@@ -91,9 +91,9 @@ export default function ArenaTowerShopModal({
                     type="button"
                     disabled={!canAfford}
                     onClick={() => onBuyItem?.(item)}
-                    className={`w-full mt-2 py-1.5 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
+                    className={`w-full mt-2 py-2 min-h-[38px] rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
                       canAfford
-                        ? 'bg-cyan-600 hover:bg-cyan-500 text-white shadow-md shadow-cyan-600/30 cursor-pointer active:scale-95'
+                        ? 'arena-btn-emerald cursor-pointer'
                         : 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700/40'
                     }`}
                   >
@@ -141,9 +141,9 @@ export default function ArenaTowerShopModal({
                       type="button"
                       disabled={!canAfford}
                       onClick={() => onBuyItem?.(relic, true)}
-                      className={`w-full mt-2 py-1.5 rounded-lg text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
+                      className={`w-full mt-2 py-2 min-h-[38px] rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${
                         canAfford
-                          ? 'bg-purple-600 hover:bg-purple-500 text-white shadow-md shadow-purple-600/30 cursor-pointer active:scale-95'
+                          ? 'arena-btn-gold cursor-pointer'
                           : 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700/40'
                       }`}
                     >
@@ -162,7 +162,7 @@ export default function ArenaTowerShopModal({
           <button
             type="button"
             onClick={onLeaveShop}
-            className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-sm active:scale-95"
+            className="arena-btn-obsidian px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm cursor-pointer"
           >
             {isEn ? 'Continue →' : 'Tiếp Tục →'}
           </button>

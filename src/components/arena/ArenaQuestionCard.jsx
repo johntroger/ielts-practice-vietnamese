@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import { Volume2, CheckCircle2, XCircle, ArrowRight, Check, Sparkles, SkipForward } from 'lucide-react';
 import { useTranslation } from '../../i18n';
 import ArenaMediaViewer from './ArenaMediaViewer.jsx';
@@ -184,9 +184,19 @@ export default function ArenaQuestionCard({
   onSkipQuestion,
   onSkip,
   onNextQuestion,
-  onPlayAudio
+  onPlayAudio,
+  isAudioPlaying = false
 }) {
   const { t, isEn } = useTranslation();
+  const explanationRef = useRef(null);
+
+  useEffect(() => {
+    if (!isAnswerChecked || !explanationRef.current) return;
+    const id = setTimeout(() => {
+      explanationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 60);
+    return () => clearTimeout(id);
+  }, [isAnswerChecked]);
 
   if (!question) return null;
 
@@ -209,8 +219,8 @@ export default function ArenaQuestionCard({
   const perkInfo = getPerkById(equippedPerk);
 
   return (
-    <div className={`w-full max-w-2xl sm:max-w-3xl lg:max-w-5xl mx-auto flex flex-col gap-2 sm:gap-2.5 py-0.5 transition-all duration-300 ${
-      question.isBossQuestion ? 'rounded-2xl p-2 sm:p-2.5 bg-gradient-to-b from-amber-950/20 via-slate-900/40 to-purple-950/25 border-2 border-amber-500/40 shadow-xl shadow-amber-950/30 ring-1 ring-amber-400/30' : ''
+    <div className={`animate-arena-q-enter w-full max-w-2xl sm:max-w-3xl lg:max-w-5xl mx-auto flex flex-col gap-2 sm:gap-2.5 py-0.5 transition-all duration-300 ${
+      question.isBossQuestion ? 'rounded-2xl p-2 sm:p-2.5 bg-gradient-to-b from-amber-950/20 via-slate-900/40 to-rose-950/20 border-2 border-amber-500/40 shadow-xl shadow-amber-950/30 ring-1 ring-amber-400/30' : ''
     }`}>
       {/* Category Pill, Topic, Difficulty & Audio Button (Single scrollable row on mobile) */}
       <div className="flex items-center justify-between gap-2">
@@ -272,11 +282,25 @@ export default function ArenaQuestionCard({
           <button
             type="button"
             onClick={() => onPlayAudio?.(localizedQ.audioText, question)}
-            className="flex items-center gap-1.5 text-xs font-bold text-indigo-300 hover:text-white bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/35 px-3 py-1.5 min-h-[36px] rounded-lg transition-all cursor-pointer shadow-xs active:scale-95 shrink-0"
+            className={`flex items-center gap-1.5 text-xs font-bold border px-3 py-1.5 min-h-[36px] rounded-xl transition-all cursor-pointer shadow-xs active:scale-95 shrink-0 ${
+              isAudioPlaying
+                ? 'text-amber-200 bg-amber-500/20 border-amber-400/70 shadow-[0_0_12px_rgba(245,158,11,0.28)]'
+                : 'text-amber-200/90 hover:text-white bg-slate-900/80 hover:bg-slate-800 border-amber-500/35'
+            }`}
           >
-            <Volume2 className="w-3.5 h-3.5 shrink-0" />
-            <span className="sm:hidden">{isEn ? 'Listen' : 'Nghe'}</span>
-            <span className="hidden sm:inline">{t('arena.playAudio') || (isEn ? 'Play Audio (Space)' : 'Nghe Audio (Phím cách)')}</span>
+            {isAudioPlaying ? (
+              <span className="flex items-end gap-[2px] h-3.5 w-3.5 shrink-0" aria-hidden="true">
+                <span className="arena-sound-bar w-[3px] h-full rounded-full bg-amber-300" style={{ animationDelay: '0ms' }} />
+                <span className="arena-sound-bar w-[3px] h-full rounded-full bg-amber-300" style={{ animationDelay: '150ms' }} />
+                <span className="arena-sound-bar w-[3px] h-full rounded-full bg-amber-300" style={{ animationDelay: '300ms' }} />
+              </span>
+            ) : (
+              <Volume2 className="w-3.5 h-3.5 shrink-0 text-amber-300" />
+            )}
+            <span className="sm:hidden">{isAudioPlaying ? (isEn ? 'Playing' : 'Đang phát') : (isEn ? 'Listen' : 'Nghe')}</span>
+            <span className="hidden sm:inline">
+              {isAudioPlaying ? (isEn ? 'Playing Audio...' : 'Đang phát audio...') : (t('arena.playAudio') || (isEn ? 'Play Audio (Space)' : 'Nghe Audio (Phím cách)'))}
+            </span>
           </button>
         )}
       </div>
@@ -420,15 +444,15 @@ export default function ArenaQuestionCard({
 
       {/* Explanation Box */}
       {isAnswerChecked && (
-        <div className={`p-4 sm:p-4.5 rounded-xl border text-xs sm:text-sm leading-relaxed shadow-md ${
+        <div ref={explanationRef} className={`p-3 sm:p-4.5 rounded-2xl border text-xs sm:text-sm leading-relaxed shadow-md ${
           isSkipped
-            ? 'bg-amber-950/30 border-amber-800/50 text-amber-300'
+            ? 'bg-amber-950/30 border-amber-700/50 text-amber-200'
             : isCorrect 
-              ? 'bg-emerald-950/30 border-emerald-800/50 text-emerald-300' 
-              : 'bg-red-950/30 border-red-800/50 text-red-300'
+              ? 'bg-emerald-950/30 border-emerald-700/50 text-emerald-200' 
+              : 'bg-rose-950/30 border-rose-700/50 text-rose-200'
         }`}>
-          <div className="font-extrabold text-sm sm:text-base flex items-center justify-between gap-2 mb-1.5">
-            <div className="flex items-center gap-2">
+          <div className={`${(isCorrect && (question.isBossQuestion || question.isRevengeQuestion)) ? 'flex' : 'hidden sm:flex'} font-extrabold text-sm sm:text-base items-center justify-between gap-2 mb-1.5`}>
+            <div className="hidden sm:flex items-center gap-2">
               {isSkipped ? (
                 <>
                   <SkipForward className="w-4 h-4 text-amber-400" />

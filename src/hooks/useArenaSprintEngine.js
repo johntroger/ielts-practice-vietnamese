@@ -847,7 +847,7 @@ export function finishSprintAction(state, user = null) {
  * Employs a robust Timestamp Delta Timer (ticks every 250ms, computing Date.now() delta)
  * to eliminate mobile background timer drift or sleep throttling.
  */
-export function useArenaSprintEngine({ user = null, onSprintEnd = null } = {}) {
+export function useArenaSprintEngine({ user = null, onSprintEnd = null, isPaused = false } = {}) {
   const [state, setState] = useState(INITIAL_SPRINT_STATE);
   const timerRef = useRef(null);
   const startTimeRef = useRef(null);
@@ -908,6 +908,15 @@ export function useArenaSprintEngine({ user = null, onSprintEnd = null } = {}) {
 
   // Timestamp Delta Timer (Tick interval: 250ms for smooth synchronization)
   useEffect(() => {
+    if (isPaused) {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      startTimeRef.current = null;
+      return undefined;
+    }
+
     if (state.phase === ARENA_SPRINT_PHASES.ACTIVE || state.phase === ARENA_SPRINT_PHASES.REVIEWING_ANSWER) {
       if (!startTimeRef.current) {
         // Resume from current remaining time if not set
@@ -944,7 +953,7 @@ export function useArenaSprintEngine({ user = null, onSprintEnd = null } = {}) {
         timerRef.current = null;
       }
     };
-  }, [state.phase, user, onSprintEnd, state.timeRemaining]);
+  }, [state.phase, user, onSprintEnd, state.timeRemaining, isPaused]);
 
   const skipQuestion = useCallback(() => {
     setState(prev => {

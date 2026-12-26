@@ -43,10 +43,10 @@ export default function ArenaGhostDuelBar({
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto mb-2 px-2.5 sm:px-3 py-1.5 bg-slate-900/90 backdrop-blur border border-indigo-500/30 rounded-xl shadow-md flex items-center justify-between gap-1.5 sm:gap-3 text-xs">
+    <div className="w-full max-w-2xl mx-auto mb-2 px-2.5 sm:px-3 py-1.5 arena-surface rounded-xl flex items-center justify-between gap-1.5 sm:gap-3 text-xs">
       {/* You Column */}
       <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-        <div className="hidden sm:flex w-6 h-6 rounded-full bg-indigo-600/30 border border-indigo-400/50 items-center justify-center text-[10px] font-black text-indigo-300 shrink-0">
+        <div className="hidden sm:flex w-6 h-6 rounded-full bg-amber-500/20 border border-amber-400/50 items-center justify-center text-[10px] font-black text-amber-300 shrink-0">
           YOU
         </div>
         <div className="truncate">
@@ -68,7 +68,7 @@ export default function ArenaGhostDuelBar({
         </div>
         <div className="w-full bg-slate-800 rounded-full h-1 mt-1.5 overflow-hidden flex relative">
           <div 
-            className="bg-indigo-500 h-full transition-all duration-300"
+            className="bg-amber-400 h-full transition-all duration-300"
             style={{ width: `${userProgressPercent}%` }}
           />
           <div 

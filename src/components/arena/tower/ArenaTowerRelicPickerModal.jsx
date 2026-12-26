@@ -31,7 +31,7 @@ export default function ArenaTowerRelicPickerModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-2xl bg-slate-900 border-2 border-indigo-500/60 rounded-3xl shadow-2xl text-white flex flex-col p-4 sm:p-6 gap-3.5 sm:gap-4 max-h-[92dvh] overflow-y-auto animate-in zoom-in-95 duration-200"
+        className="w-full max-w-2xl arena-surface border border-amber-500/35 rounded-3xl shadow-2xl text-white flex flex-col p-4 sm:p-6 gap-3.5 sm:gap-4 max-h-[92dvh] overflow-y-auto animate-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
       >
@@ -76,7 +76,7 @@ export default function ArenaTowerRelicPickerModal({
               <button
                 type="button"
                 onClick={() => onSelectRelic?.(relic)}
-                className="w-full mt-2 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs shadow-md shadow-indigo-600/30 transition-all cursor-pointer active:scale-95"
+                className="arena-btn-gold w-full mt-2 flex items-center justify-center gap-2 py-2.5 rounded-xl font-black text-xs cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>{isEn ? 'Claim Artifact' : 'Nhận Cổ Vật'}</span>
