@@ -2272,12 +2272,53 @@ export default function AboutPage({
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div>
-              {t('about.authorCredit', 'Được phát triển với tâm huyết vì cộng đồng IELTS Việt Nam')}
+          <div className="pt-6 space-y-3">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div>
+                {t('about.authorCredit', 'Được phát triển với tâm huyết vì cộng đồng IELTS Việt Nam')}
+              </div>
+              <div className="font-mono text-[11px] text-slate-400">
+                {wpData.meta.version} • Local-First Learning Architecture
+              </div>
             </div>
-            <div className="font-mono text-[11px] text-slate-400">
-              {wpData.meta.version} • Local-First Learning Architecture
+
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800/60 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 font-bold text-[10px] tracking-wide text-slate-700 dark:text-slate-200">
+                  CC BY 4.0
+                </span>
+                <span>
+                  {isEn ? (
+                    <>
+                      Content on this website is licensed under{' '}
+                      <a
+                        href="https://creativecommons.org/licenses/by/4.0/"
+                        target="_blank"
+                        rel="license noopener noreferrer"
+                        className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-0.5"
+                      >
+                        <span>Creative Commons Attribution 4.0 International (CC BY 4.0)</span>
+                        <ArrowUpRight className="w-3 h-3 shrink-0" />
+                      </a>
+                      .
+                    </>
+                  ) : (
+                    <>
+                      Nội dung trên website này được phát hành theo giấy phép{' '}
+                      <a
+                        href="https://creativecommons.org/licenses/by/4.0/deed.vi"
+                        target="_blank"
+                        rel="license noopener noreferrer"
+                        className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-0.5"
+                      >
+                        <span>Creative Commons Ghi công 4.0 Quốc tế (CC BY 4.0)</span>
+                        <ArrowUpRight className="w-3 h-3 shrink-0" />
+                      </a>
+                      .
+                    </>
+                  )}
+                </span>
+              </div>
             </div>
           </div>
         </div>
