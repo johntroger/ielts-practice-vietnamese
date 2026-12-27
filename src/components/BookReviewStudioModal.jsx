@@ -21,6 +21,7 @@ import { BOOK_CATALOG, loadBookWithTimings, loadBookVariants } from '../data/boo
 import BookAudioPlayerDock from './bookReview/BookAudioPlayerDock';
 import BookSyncedReader from './bookReview/BookSyncedReader';
 import BookComprehensionQuiz from './bookReview/BookComprehensionQuiz';
+import BookDailyVocabLab from './bookReview/BookDailyVocabLab';
 import { safeGet, safeSet } from '../utils/storageService';
 import { speakText, stopSpeech } from '../utils/speechAudio';
 import { useTranslation } from '../i18n';
@@ -44,6 +45,7 @@ export default function BookReviewStudioModal({
   const [activeBook, setActiveBook] = useState(null);
   const [isLoadingBook, setIsLoadingBook] = useState(false);
   const [activeTab, setActiveTab] = useState('read'); // 'read' | 'quiz'
+  const [studioView, setStudioView] = useState('library'); // 'library' | 'vocabLab'
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
@@ -98,13 +100,20 @@ export default function BookReviewStudioModal({
     });
   }, []);
 
-  // Handle initial deep-link params (e.g. /book-review?book=atomic-habits)
+  // Handle initial deep-link params (e.g. /book-review?book=atomic-habits or /book-review?tab=vocab)
   useEffect(() => {
     if (!isOpen) return;
-    if (initialParams && typeof initialParams === 'object' && initialParams.book) {
-      const match = BOOK_CATALOG.find((b) => b.slug === initialParams.book);
-      if (match) {
-        setSelectedSlug(match.slug);
+    if (initialParams && typeof initialParams === 'object') {
+      if (initialParams.tab === 'vocab') {
+        setSelectedSlug(null);
+        setStudioView('vocabLab');
+      }
+      if (initialParams.book) {
+        const match = BOOK_CATALOG.find((b) => b.slug === initialParams.book);
+        if (match) {
+          setSelectedSlug(match.slug);
+          setStudioView('library');
+        }
       }
     }
   }, [isOpen, initialParams]);
@@ -792,8 +801,37 @@ export default function BookReviewStudioModal({
             </div>
           </div>
 
-          {/* Center Tabs when inside a book */}
-          {activeBook && (
+          {/* Center Tabs: Library vs Daily B2-C2 Vocab Lab OR Read vs Quiz inside a book */}
+          {!activeBook ? (
+            <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl shrink-0">
+              <button
+                type="button"
+                onClick={() => setStudioView('library')}
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  studioView === 'library'
+                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span className="sm:hidden">{isEn ? 'Books' : 'Sách'}</span>
+                <span className="hidden sm:inline">{isEn ? `Book Library (${BOOK_CATALOG.length})` : `Thư Viện Sách (${BOOK_CATALOG.length})`}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setStudioView('vocabLab')}
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  studioView === 'vocabLab'
+                    ? 'bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-400 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span className="sm:hidden">B2–C2</span>
+                <span className="hidden sm:inline">{isEn ? 'Daily Vocab B2–C2 & Quiz' : 'Luyện Từ B2–C2 & Quiz'}</span>
+              </button>
+            </div>
+          ) : (
             <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl shrink-0">
               <button
                 type="button"
@@ -835,8 +873,20 @@ export default function BookReviewStudioModal({
           </button>
         </header>
 
-        {/* BODY: LIBRARY VIEW (FULL-SCREEN + LEFT SIDEBAR) OR ACTIVE BOOK VIEW */}
-        {!selectedSlug ? (
+        {/* BODY: DAILY VOCAB LAB, LIBRARY VIEW, OR ACTIVE BOOK VIEW */}
+        {!selectedSlug && studioView === 'vocabLab' ? (
+          <BookDailyVocabLab
+            isEn={isEn}
+            apiKey={apiKey}
+            model={model}
+            savedWordsSet={savedWordsSet}
+            onSaveVocab={handleSaveVocab}
+            onOpenBook={(slug) => {
+              setStudioView('library');
+              setSelectedSlug(slug);
+            }}
+          />
+        ) : !selectedSlug ? (
           <div className="flex-1 flex min-h-0 overflow-hidden bg-slate-50 dark:bg-slate-950 relative">
             {/* Desktop Left Sidebar */}
             <aside className="hidden lg:flex flex-col w-72 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">

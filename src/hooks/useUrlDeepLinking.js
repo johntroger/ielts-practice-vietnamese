@@ -1155,7 +1155,9 @@ export function useUrlDeepLinking({
   const extractBookReviewParams = () => {
     const search = new URLSearchParams(window.location.search);
     const book = search.get('book') || null;
-    return book ? { book } : true;
+    const tab = search.get('tab') || null;
+    if (!book && !tab) return true;
+    return { book, tab };
   };
 
   useRouteListener(
