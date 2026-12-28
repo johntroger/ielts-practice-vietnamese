@@ -1151,11 +1151,18 @@ export function useUrlDeepLinking({
     }
   }, [modals.dictation]);
 
-  // 11. Book Review & Expressive Audiobook Studio (/book-review, /tools/book-review, /tom-tat-sach)
+  // 11. Book Review & Expressive Audiobook Studio (/book-review, /book-review/vocab|flashcard|practice|quiz|wordlist)
   const extractBookReviewParams = () => {
+    const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '');
     const search = new URLSearchParams(window.location.search);
     const book = search.get('book') || null;
-    const tab = search.get('tab') || null;
+    let tab = search.get('tab') || null;
+    if (!tab && pathname.startsWith('/book-review/')) {
+      const sub = pathname.slice('/book-review/'.length).split('/')[0];
+      if (['vocab', 'daily', 'flashcard', 'flashcards', 'practice', 'quiz', 'weekend', 'wordlist', 'export'].includes(sub)) {
+        tab = sub;
+      }
+    }
     if (!book && !tab) return true;
     return { book, tab };
   };

@@ -29,6 +29,24 @@ import { useTranslation } from '../i18n';
 const PROGRESS_STORAGE_KEY = 'ielts_book_review_progress_v1';
 const BOOKS_PER_PAGE = 9;
 
+const VOCAB_TAB_URLS = {
+  daily: '/book-review/vocab',
+  flashcard: '/book-review/flashcard',
+  practice: '/book-review/practice',
+  weekend: '/book-review/quiz',
+  export: '/book-review/wordlist'
+};
+
+function normalizeVocabTab(rawTab) {
+  const t = String(rawTab || '').trim().toLowerCase();
+  if (t === 'flashcard' || t === 'flashcards' || t === 'cards') return 'flashcard';
+  if (t === 'practice' || t === 'drill' || t === 'drills') return 'practice';
+  if (t === 'quiz' || t === 'weekend' || t === 'test') return 'weekend';
+  if (t === 'wordlist' || t === 'export' || t === 'bank' || t === 'list') return 'export';
+  if (t === 'vocab' || t === 'daily') return 'daily';
+  return null;
+}
+
 export default function BookReviewStudioModal({
   isOpen,
   onClose,
@@ -46,6 +64,7 @@ export default function BookReviewStudioModal({
   const [isLoadingBook, setIsLoadingBook] = useState(false);
   const [activeTab, setActiveTab] = useState('read'); // 'read' | 'quiz'
   const [studioView, setStudioView] = useState('library'); // 'library' | 'vocabLab'
+  const [vocabSubTab, setVocabSubTab] = useState('daily'); // 'daily' | 'flashcard' | 'practice' | 'weekend' | 'export'
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
@@ -100,15 +119,26 @@ export default function BookReviewStudioModal({
     });
   }, []);
 
-  // Handle initial deep-link params (e.g. /book-review?book=atomic-habits or /book-review?tab=vocab)
+  // Sync browser URL cleanly without triggering full reloads
+  const syncBrowserUrl = useCallback((targetPath) => {
+    if (typeof window === 'undefined' || !targetPath) return;
+    const currentFull = `${window.location.pathname}${window.location.search}`;
+    if (currentFull !== targetPath) {
+      window.history.replaceState(null, '', targetPath);
+    }
+  }, []);
+
+  // Handle initial deep-link params (e.g. /book-review?book=atomic-habits, /book-review/flashcard, /book-review/practice)
   useEffect(() => {
     if (!isOpen) return;
     if (initialParams && typeof initialParams === 'object') {
-      if (initialParams.tab === 'vocab') {
+      const normalizedTab = normalizeVocabTab(initialParams.tab);
+      if (normalizedTab) {
         setSelectedSlug(null);
         setStudioView('vocabLab');
-      }
-      if (initialParams.book) {
+        setVocabSubTab(normalizedTab);
+        syncBrowserUrl(VOCAB_TAB_URLS[normalizedTab] || '/book-review/vocab');
+      } else if (initialParams.book) {
         const match = BOOK_CATALOG.find((b) => b.slug === initialParams.book);
         if (match) {
           setSelectedSlug(match.slug);
@@ -116,7 +146,7 @@ export default function BookReviewStudioModal({
         }
       }
     }
-  }, [isOpen, initialParams]);
+  }, [isOpen, initialParams, syncBrowserUrl]);
 
   // Reset audio & load full book + synced timings when selectedSlug changes
   useEffect(() => {
@@ -766,6 +796,7 @@ export default function BookReviewStudioModal({
                 onClick={() => {
                   setSelectedSlug(null);
                   setActiveTab('read');
+                  syncBrowserUrl('/book-review');
                 }}
                 className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0"
                 title={isEn ? 'Back to Library' : 'Quay lại Thư viện sách'}
@@ -786,8 +817,8 @@ export default function BookReviewStudioModal({
                     : (isEn ? 'Book Review Studio' : 'Thư Viện Tóm Tắt Sách Học Thuật')}
                 </h2>
                 {!activeBook && (
-                  <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
-                    /book-review
+                  <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-black font-mono bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                    {studioView === 'vocabLab' ? (VOCAB_TAB_URLS[vocabSubTab] || '/book-review/vocab') : '/book-review'}
                   </span>
                 )}
               </div>
@@ -806,7 +837,10 @@ export default function BookReviewStudioModal({
             <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl shrink-0">
               <button
                 type="button"
-                onClick={() => setStudioView('library')}
+                onClick={() => {
+                  setStudioView('library');
+                  syncBrowserUrl('/book-review');
+                }}
                 className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
                   studioView === 'library'
                     ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
@@ -819,7 +853,10 @@ export default function BookReviewStudioModal({
               </button>
               <button
                 type="button"
-                onClick={() => setStudioView('vocabLab')}
+                onClick={() => {
+                  setStudioView('vocabLab');
+                  syncBrowserUrl(VOCAB_TAB_URLS[vocabSubTab] || '/book-review/vocab');
+                }}
                 className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
                   studioView === 'vocabLab'
                     ? 'bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-400 shadow-sm'
@@ -881,9 +918,15 @@ export default function BookReviewStudioModal({
             model={model}
             savedWordsSet={savedWordsSet}
             onSaveVocab={handleSaveVocab}
+            initialSubTab={vocabSubTab}
+            onSubTabChange={(nextTab) => {
+              setVocabSubTab(nextTab);
+              syncBrowserUrl(VOCAB_TAB_URLS[nextTab] || '/book-review/vocab');
+            }}
             onOpenBook={(slug) => {
               setStudioView('library');
               setSelectedSlug(slug);
+              syncBrowserUrl(`/book-review?book=${encodeURIComponent(slug)}`);
             }}
           />
         ) : !selectedSlug ? (
@@ -1007,7 +1050,10 @@ export default function BookReviewStudioModal({
                   return (
                     <div
                       key={book.slug}
-                      onClick={() => setSelectedSlug(book.slug)}
+                      onClick={() => {
+                        setSelectedSlug(book.slug);
+                        syncBrowserUrl(`/book-review?book=${encodeURIComponent(book.slug)}`);
+                      }}
                       className="group rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col"
                     >
                       {/* Editorial Book Cover Top */}

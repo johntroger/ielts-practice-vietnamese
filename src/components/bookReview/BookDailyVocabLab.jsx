@@ -20,13 +20,27 @@ import {
   Layers,
   Languages,
   SlidersHorizontal,
-  X
+  X,
+  RotateCw,
+  Brain,
+  Zap,
+  Link2
 } from 'lucide-react';
 import { safeGet, safeSet } from '../../utils/storageService';
 import { speakText } from '../../utils/speechAudio';
+import { calculateNextReview, SRS_GRADES, isItemDue } from '../../utils/srsService';
 import { callGeminiApi, robustJsonParse, DEFAULT_MODEL } from '../../services/ai/coreGeminiClient';
+import VocabPracticePanel from '../VocabPracticePanel';
 
 const VOCAB_LAB_STORAGE_KEY = 'ielts_book_vocab_lab_v1';
+
+const TAB_PATH_MAP = {
+  daily: '/book-review/vocab',
+  flashcard: '/book-review/flashcard',
+  practice: '/book-review/practice',
+  weekend: '/book-review/quiz',
+  export: '/book-review/wordlist'
+};
 
 function getTodayIso() {
   const d = new Date();
@@ -79,6 +93,8 @@ export default function BookDailyVocabLab({
   isEn = false,
   apiKey = '',
   model = DEFAULT_MODEL,
+  initialSubTab = 'daily',
+  onSubTabChange,
   savedWordsSet,
   onSaveVocab,
   onOpenBook
@@ -87,12 +103,30 @@ export default function BookDailyVocabLab({
   const [stats, setStats] = useState({ total: 0, B2: 0, C1: 0, C2: 0 });
   const [isLoadingBank, setIsLoadingBank] = useState(true);
 
-  const [subTab, setSubTab] = useState('daily'); // 'daily' | 'weekend' | 'export'
+  const [subTab, setSubTabState] = useState(initialSubTab || 'daily'); // 'daily' | 'flashcard' | 'practice' | 'weekend' | 'export'
   const [levelFilter, setLevelFilter] = useState('ALL'); // 'ALL' | 'B2' | 'C1' | 'C2'
   const [deckOffset, setDeckOffset] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [revealedIds, setRevealedIds] = useState({});
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  // Flashcard SM-2 state
+  const [flashcardScope, setFlashcardScope] = useState('daily'); // 'daily' | 'due' | 'all'
+  const [flashcardIdx, setFlashcardIdx] = useState(0);
+  const [isCardFlipped, setIsCardFlipped] = useState(false);
+  const [flashcardReviewed, setFlashcardReviewed] = useState(0);
+
+  useEffect(() => {
+    if (initialSubTab && initialSubTab !== subTab) {
+      setSubTabState(initialSubTab);
+    }
+  }, [initialSubTab]);
+
+  const setSubTab = useCallback((nextTab) => {
+    setSubTabState(nextTab);
+    onSubTabChange?.(nextTab);
+  }, [onSubTabChange]);
 
   // Persistent learner state
   const [labState, setLabState] = useState(() =>
@@ -101,6 +135,7 @@ export default function BookDailyVocabLab({
       studyMode: null, // 'en' | 'bilingual' | null (auto)
       masteredIds: [],
       reviewIds: [],
+      srsMap: {}, // { [wordId]: { repetition, intervalDays, easeFactor, nextReviewDate, lastReviewedAt } }
       weeklyLog: {}, // { 'YYYY-MM-DD': [id1, id2, ...] }
       quizHistory: []
     })
@@ -208,6 +243,126 @@ export default function BookDailyVocabLab({
   }, [filteredPool, labState.dailyTarget, todayIso, levelFilter, deckOffset, reviewSet, masteredSet]);
 
   const todayStudiedCount = (labState.weeklyLog?.[todayIso] || []).length;
+
+  // Flashcard SM-2 deck (supports Daily Set, Due SM-2 cards, or Full Level Pool)
+  const flashcardDeck = useMemo(() => {
+    const srsMap = labState.srsMap || {};
+    if (flashcardScope === 'daily') return dailyDeck;
+    if (flashcardScope === 'due') {
+      const due = filteredPool.filter((w) => {
+        const srs = srsMap[w.id];
+        return !srs || isItemDue(srs);
+      });
+      return due.slice(0, 50);
+    }
+    return filteredPool.slice(0, 100);
+  }, [flashcardScope, dailyDeck, filteredPool, labState.srsMap]);
+
+  const currentFlashcard = flashcardDeck[flashcardIdx] || flashcardDeck[0] || null;
+
+  useEffect(() => {
+    setFlashcardIdx(0);
+    setIsCardFlipped(false);
+  }, [flashcardScope, levelFilter, deckOffset]);
+
+  const handleRateFlashcard = useCallback((grade) => {
+    if (!currentFlashcard) return;
+    const prevSrs = labState.srsMap?.[currentFlashcard.id] || {};
+    const nextSrs = calculateNextReview(prevSrs, grade);
+
+    persistLab((prev) => {
+      const nextMastered = new Set(prev.masteredIds || []);
+      const nextReview = new Set(prev.reviewIds || []);
+      if (grade >= SRS_GRADES.GOOD) {
+        nextMastered.add(currentFlashcard.id);
+        nextReview.delete(currentFlashcard.id);
+      } else {
+        nextReview.add(currentFlashcard.id);
+        nextMastered.delete(currentFlashcard.id);
+      }
+      const prevToday = new Set(prev.weeklyLog?.[todayIso] || []);
+      prevToday.add(currentFlashcard.id);
+      return {
+        ...prev,
+        masteredIds: Array.from(nextMastered),
+        reviewIds: Array.from(nextReview),
+        srsMap: {
+          ...(prev.srsMap || {}),
+          [currentFlashcard.id]: {
+            ...nextSrs,
+            lastReviewedAt: Date.now()
+          }
+        },
+        weeklyLog: {
+          ...(prev.weeklyLog || {}),
+          [todayIso]: Array.from(prevToday)
+        }
+      };
+    });
+
+    setFlashcardReviewed((c) => c + 1);
+    setIsCardFlipped(false);
+    setFlashcardIdx((prev) => (prev + 1 < flashcardDeck.length ? prev + 1 : 0));
+  }, [currentFlashcard, labState.srsMap, persistLab, todayIso, flashcardDeck.length]);
+
+  // Adapter for VocabPracticePanel (6 active recall modes from /vocab-vault)
+  const practiceVocabList = useMemo(() => {
+    const srsMap = labState.srsMap || {};
+    return filteredPool.map((w) => {
+      const srs = srsMap[w.id] || {};
+      return {
+        id: w.id,
+        phrase: w.word,
+        meaning: isBilingual ? `${w.defVi} (${w.defEn})` : w.defEn,
+        meaningEn: w.defEn,
+        ipa: w.ipa,
+        example: w.example,
+        topic: w.cefrLevel,
+        level: w.cefrLevel,
+        repetition: srs.repetition || 0,
+        intervalDays: srs.intervalDays || 0,
+        easeFactor: srs.easeFactor || 2.5,
+        nextReviewDate: srs.nextReviewDate || null,
+        lastReviewedAt: srs.lastReviewedAt || null
+      };
+    });
+  }, [filteredPool, labState.srsMap, isBilingual]);
+
+  const handleUpdatePracticeVocab = useCallback((updatedItem) => {
+    if (!updatedItem?.id) return;
+    persistLab((prev) => {
+      const prevToday = new Set(prev.weeklyLog?.[todayIso] || []);
+      prevToday.add(updatedItem.id);
+      return {
+        ...prev,
+        srsMap: {
+          ...(prev.srsMap || {}),
+          [updatedItem.id]: {
+            repetition: updatedItem.repetition || 0,
+            intervalDays: updatedItem.intervalDays || 0,
+            easeFactor: updatedItem.easeFactor || 2.5,
+            nextReviewDate: updatedItem.nextReviewDate || null,
+            lastReviewedAt: updatedItem.lastReviewedAt || Date.now()
+          }
+        },
+        weeklyLog: {
+          ...(prev.weeklyLog || {}),
+          [todayIso]: Array.from(prevToday)
+        }
+      };
+    });
+  }, [persistLab, todayIso]);
+
+  const handleCopyTabUrl = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    const path = TAB_PATH_MAP[subTab] || '/book-review/vocab';
+    const fullUrl = `${window.location.origin}${path}`;
+    try {
+      navigator.clipboard?.writeText(fullUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch (e) {}
+  }, [subTab]);
 
   const markWordStatus = useCallback((wordId, status) => {
     persistLab((prev) => {
@@ -504,9 +659,11 @@ Return ONLY valid JSON:
             {isEn ? 'Study Mode' : 'Chế độ luyện tập'}
           </div>
           {[
-            { id: 'daily', icon: Calendar, label: isEn ? 'Daily 10–20 Words' : 'Học Hằng Ngày (10–20 từ)' },
-            { id: 'weekend', icon: Trophy, label: isEn ? 'Weekend Review Quiz' : 'Quiz Tổng Ôn Cuối Tuần' },
-            { id: 'export', icon: Download, label: isEn ? '1,000-Word Bank & Export' : 'Kho 1.000 Từ & Tải File' }
+            { id: 'daily', icon: Calendar, label: isEn ? 'Daily 10–20 Words' : 'Học Hằng Ngày (10–20 từ)', slug: '/vocab' },
+            { id: 'flashcard', icon: Brain, label: isEn ? 'Flashcards SM-2' : 'Flashcard SM-2', slug: '/flashcard' },
+            { id: 'practice', icon: Zap, label: isEn ? 'Practice (6 Modes)' : 'Luyện Tập (6 Chế Độ)', slug: '/practice' },
+            { id: 'weekend', icon: Trophy, label: isEn ? 'Weekend Review Quiz' : 'Quiz Tổng Ôn Cuối Tuần', slug: '/quiz' },
+            { id: 'export', icon: Download, label: isEn ? '1,000-Word Bank & Export' : 'Kho 1.000 Từ & Tải File', slug: '/wordlist' }
           ].map((tab) => {
             const Icon = tab.icon;
             const active = subTab === tab.id;
@@ -518,14 +675,21 @@ Return ONLY valid JSON:
                   setSubTab(tab.id);
                   onCloseMobile?.();
                 }}
-                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-left ${
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-left ${
                   active
                     ? 'bg-indigo-600 text-white shadow-sm'
                     : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" />
-                <span className="truncate">{tab.label}</span>
+                <span className="flex items-center gap-2 min-w-0">
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span className="truncate">{tab.label}</span>
+                </span>
+                <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded shrink-0 ${
+                  active ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                }`}>
+                  {tab.slug}
+                </span>
               </button>
             );
           })}
@@ -740,6 +904,19 @@ Return ONLY valid JSON:
               </div>
 
               <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                <button
+                  type="button"
+                  onClick={handleCopyTabUrl}
+                  title={TAB_PATH_MAP[subTab] || '/book-review/vocab'}
+                  className="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Link2 className="w-3.5 h-3.5" />}
+                  <span>
+                    {copiedLink
+                      ? (isEn ? 'Link Copied!' : 'Đã chép link!')
+                      : (TAB_PATH_MAP[subTab] || '/book-review/vocab')}
+                  </span>
+                </button>
                 {subTab === 'daily' && (
                   <button
                     type="button"
@@ -959,7 +1136,214 @@ Return ONLY valid JSON:
           </div>
         )}
 
-        {/* TAB 2: WEEKEND REVIEW QUIZ */}
+        {/* TAB 2: FLASHCARD SM-2 (Modeled on /vocab-vault) */}
+        {subTab === 'flashcard' && (
+          <div className="max-w-2xl mx-auto space-y-5 py-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
+                {[
+                  { id: 'daily', label: isEn ? `Today's ${dailyDeck.length}` : `Bộ hôm nay (${dailyDeck.length})` },
+                  { id: 'due', label: isEn ? 'Due SM-2' : 'Đến hạn SM-2' },
+                  { id: 'all', label: isEn ? 'All Pool' : 'Toàn bộ kho' }
+                ].map((sc) => (
+                  <button
+                    key={sc.id}
+                    type="button"
+                    onClick={() => setFlashcardScope(sc.id)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-colors ${
+                      flashcardScope === sc.id
+                        ? 'bg-indigo-600 text-white border-indigo-600'
+                        : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                    }`}
+                  >
+                    {sc.label}
+                  </button>
+                ))}
+              </div>
+              <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                {isEn ? `Reviewed this session: ${flashcardReviewed}` : `Đã ôn phiên này: ${flashcardReviewed}`}
+              </span>
+            </div>
+
+            {currentFlashcard ? (
+              <div className="space-y-5">
+                {/* Progress bar */}
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <span>
+                      {isEn
+                        ? `Flashcard ${flashcardIdx + 1} / ${flashcardDeck.length}`
+                        : `Thẻ ôn tập ${flashcardIdx + 1} / ${flashcardDeck.length}`}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                      CEFR {currentFlashcard.cefrLevel} · {currentFlashcard.pos}
+                    </span>
+                  </div>
+                  <div className="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div
+                      className="bg-gradient-to-r from-amber-500 to-indigo-600 h-full transition-all"
+                      style={{ width: `${((flashcardIdx + 1) / Math.max(1, flashcardDeck.length)) * 100}%` }}
+                    />
+                  </div>
+                </div>
+
+                {/* Dark Interactive Flip Card */}
+                <div
+                  onClick={() => setIsCardFlipped((f) => !f)}
+                  className="min-h-[280px] p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white shadow-2xl flex flex-col items-center justify-center text-center cursor-pointer border border-slate-700 hover:border-amber-400/60 transition-all select-none space-y-4 relative group"
+                >
+                  <div className="absolute top-4 right-4 text-[11px] text-slate-400 font-semibold flex items-center gap-1">
+                    <RotateCw className="w-3.5 h-3.5 group-hover:rotate-180 transition-transform duration-300" />
+                    <span>{isEn ? 'Click to flip' : 'Nhấp để lật thẻ'}</span>
+                  </div>
+
+                  {!isCardFlipped ? (
+                    <>
+                      <div className="text-[11px] font-black text-amber-400 uppercase tracking-widest">
+                        {isEn ? 'ACADEMIC VOCABULARY' : 'TỪ VỰNG HỌC THUẬT'} · {currentFlashcard.cefrLevel}
+                      </div>
+                      <div className="text-3xl sm:text-4xl font-black text-white tracking-tight px-4">
+                        {currentFlashcard.word}
+                      </div>
+                      <div className="text-sm font-mono text-indigo-200">{currentFlashcard.ipa}</div>
+                      <div className="flex items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            speakText(currentFlashcard.word, { lang: 'en-US', rate: 0.95 });
+                          }}
+                          className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 cursor-pointer"
+                          title={isEn ? 'Pronounce' : 'Nghe phát âm'}
+                        >
+                          <Volume2 className="w-5 h-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            speakText(currentFlashcard.word, { lang: 'en-US', rate: 0.65 });
+                          }}
+                          className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-amber-300 text-xs font-bold cursor-pointer"
+                          title={isEn ? 'Listen slowly' : 'Nghe chậm 0.7x'}
+                        >
+                          0.7x
+                        </button>
+                      </div>
+                      <p className="text-xs text-slate-400 pt-2">
+                        {isEn
+                          ? '(Try recalling the meaning and an example sentence before flipping...)'
+                          : '(Thử nhớ nghĩa và cách đặt câu trước khi lật thẻ...)'}
+                      </p>
+                    </>
+                  ) : (
+                    <div className="space-y-4 max-w-lg animate-in fade-in zoom-in-95 duration-150">
+                      <div className="text-[11px] font-black text-emerald-400 uppercase tracking-widest">
+                        {isEn ? 'Meaning & Context' : 'Ý Nghĩa & Ngữ Cảnh'}
+                      </div>
+                      <div className="text-lg sm:text-xl font-bold text-white leading-snug">
+                        {currentFlashcard.defEn}
+                      </div>
+                      {isBilingual && (
+                        <div className="text-base font-bold text-amber-300 leading-snug">
+                          {currentFlashcard.defVi}
+                        </div>
+                      )}
+                      {currentFlashcard.example && (
+                        <div className="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-sm text-indigo-100 italic flex items-start gap-2 text-left">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              speakText(currentFlashcard.example, { lang: 'en-US', rate: 0.92 });
+                            }}
+                            className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-amber-300 shrink-0 mt-0.5 cursor-pointer"
+                            title={isEn ? 'Listen to example' : 'Nghe câu ví dụ'}
+                          >
+                            <Volume2 className="w-3.5 h-3.5" />
+                          </button>
+                          <span>“{currentFlashcard.example}”</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {/* SM-2 Rating Buttons */}
+                {isCardFlipped ? (
+                  <div className="space-y-2 animate-in fade-in duration-150">
+                    <div className="text-center text-[11px] font-black text-slate-500 uppercase tracking-wider">
+                      {isEn ? 'Rate your recall (SM-2 Spaced Repetition):' : 'Đánh giá mức độ ghi nhớ (Thuật toán SM-2):'}
+                    </div>
+                    <div className="grid grid-cols-4 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleRateFlashcard(SRS_GRADES.AGAIN)}
+                        className="p-3 rounded-xl bg-red-50 hover:bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800 text-center cursor-pointer font-bold text-xs"
+                      >
+                        <span className="block text-sm">🔴</span>
+                        <span>{isEn ? 'Again' : 'Quên'}</span>
+                        <span className="block text-[9px] opacity-75 font-normal">{isEn ? '1 day' : '1 ngày'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRateFlashcard(SRS_GRADES.HARD)}
+                        className="p-3 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-center cursor-pointer font-bold text-xs"
+                      >
+                        <span className="block text-sm">🟡</span>
+                        <span>{isEn ? 'Hard' : 'Khó'}</span>
+                        <span className="block text-[9px] opacity-75 font-normal">{isEn ? '2–3 days' : '2–3 ngày'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRateFlashcard(SRS_GRADES.GOOD)}
+                        className="p-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-center cursor-pointer font-bold text-xs"
+                      >
+                        <span className="block text-sm">🟢</span>
+                        <span>{isEn ? 'Good' : 'Tốt'}</span>
+                        <span className="block text-[9px] opacity-75 font-normal">{isEn ? '4–7 days' : '4–7 ngày'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRateFlashcard(SRS_GRADES.EASY)}
+                        className="p-3 rounded-xl bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-center cursor-pointer font-bold text-xs"
+                      >
+                        <span className="block text-sm">🔵</span>
+                        <span>{isEn ? 'Easy' : 'Dễ'}</span>
+                        <span className="block text-[9px] opacity-75 font-normal">{isEn ? '10+ days' : '10+ ngày'}</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsCardFlipped(true)}
+                    className="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black shadow-md cursor-pointer transition-colors"
+                  >
+                    {isEn ? 'Show Answer & Example' : 'Lật thẻ xem nghĩa & ví dụ'}
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center text-sm font-semibold text-slate-500">
+                {isEn ? 'All due flashcards reviewed!' : 'Bạn đã ôn hết thẻ đến hạn hôm nay!'}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 3: ACTIVE RECALL PRACTICE (6 Modes from /vocab-vault) */}
+        {subTab === 'practice' && (
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden min-h-[560px] flex flex-col">
+            <VocabPracticePanel
+              vocabList={practiceVocabList}
+              isEn={!isBilingual}
+              onUpdateVocab={handleUpdatePracticeVocab}
+            />
+          </div>
+        )}
+
+        {/* TAB 4: WEEKEND REVIEW QUIZ */}
         {subTab === 'weekend' && (
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
