@@ -18,7 +18,9 @@ import {
   XCircle,
   Shuffle,
   Layers,
-  Languages
+  Languages,
+  SlidersHorizontal,
+  X
 } from 'lucide-react';
 import { safeGet, safeSet } from '../../utils/storageService';
 import { speakText } from '../../utils/speechAudio';
@@ -90,6 +92,7 @@ export default function BookDailyVocabLab({
   const [deckOffset, setDeckOffset] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
   const [revealedIds, setRevealedIds] = useState({});
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   // Persistent learner state
   const [labState, setLabState] = useState(() =>
@@ -473,180 +476,289 @@ Return ONLY valid JSON:
     ? quizQuestions.reduce((acc, q) => acc + (quizAnswers[q.id] === q.correctOptionId ? 1 : 0), 0)
     : 0;
 
-  return (
-    <div className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-950 px-3.5 sm:px-6 lg:px-8 py-5 sm:py-6">
-      <div className="max-w-5xl mx-auto space-y-6 pb-12">
-        {/* Hero Header + Stats */}
-        <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-900 via-violet-900 to-slate-950 text-white p-5 sm:p-7 shadow-xl relative overflow-hidden">
-          <div className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amber-400/15 blur-3xl pointer-events-none" />
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{isEn ? 'Daily Vocabulary Lab · B2 / C1 / C2' : 'Phòng Luyện Từ Mới Hằng Ngày · B2 / C1 / C2'}</span>
-              </div>
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight">
-                {isEn
-                  ? `Master 10–20 New Words Daily & Ace Your Weekend Quiz`
-                  : `Luyện 10–20 Từ Mới B2–C2 Mỗi Ngày & Làm Quiz Tổng Ôn Cuối Tuần`}
-              </h1>
-              <p className="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
-                {isEn
-                  ? `${stats.total} curated academic words extracted from our classic book library — with pronunciation, AI sentence coaching, weekend quizzes, and 1-click CSV/Markdown export.`
-                  : `${stats.total} từ vựng học thuật tinh tuyển từ kho 42 cuốn sách kinh điển — có phát âm, luyện đặt câu với AI, Quiz tổng ôn cuối tuần và tải file CSV/Markdown 1 chạm.`}
-              </p>
-            </div>
+  const renderSidebarContent = (onCloseMobile = null) => (
+    <div className="flex flex-col h-full">
+      <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+          <span className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-100">
+            {isEn ? 'Vocab Lab Controls' : 'Điều Khiển Luyện Từ'}
+          </span>
+        </div>
+        {onCloseMobile && (
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label={isEn ? 'Close sidebar' : 'Đóng thanh bên'}
+            className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        )}
+      </div>
 
-            <div className="grid grid-cols-3 gap-2 sm:gap-2.5 shrink-0">
-              <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-2.5 text-center">
-                <div className="flex items-center justify-center gap-1 text-amber-300 font-black text-base sm:text-lg">
-                  <Flame className="w-4 h-4" />
-                  <span>{studyStreak}</span>
-                </div>
-                <div className="text-[10px] text-indigo-100 font-semibold">{isEn ? 'Day Streak' : 'Chuỗi ngày'}</div>
-              </div>
-              <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-2.5 text-center">
-                <div className="font-black text-base sm:text-lg text-emerald-300">
-                  {masteredSet.size}/{stats.total}
-                </div>
-                <div className="text-[10px] text-indigo-100 font-semibold">{isEn ? 'Mastered' : 'Đã thuộc'}</div>
-              </div>
-              <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/15 px-3 py-2.5 text-center">
-                <div className="font-black text-base sm:text-lg text-sky-300">
-                  {weeklyWordIds.length}
-                </div>
-                <div className="text-[10px] text-indigo-100 font-semibold">{isEn ? 'This Week' : 'Tuần này'}</div>
-              </div>
-            </div>
+      <div className="flex-1 overflow-y-auto p-4 space-y-6">
+        {/* Practice Mode */}
+        <div className="space-y-1.5">
+          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+            {isEn ? 'Study Mode' : 'Chế độ luyện tập'}
+          </div>
+          {[
+            { id: 'daily', icon: Calendar, label: isEn ? 'Daily 10–20 Words' : 'Học Hằng Ngày (10–20 từ)' },
+            { id: 'weekend', icon: Trophy, label: isEn ? 'Weekend Review Quiz' : 'Quiz Tổng Ôn Cuối Tuần' },
+            { id: 'export', icon: Download, label: isEn ? '1,000-Word Bank & Export' : 'Kho 1.000 Từ & Tải File' }
+          ].map((tab) => {
+            const Icon = tab.icon;
+            const active = subTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setSubTab(tab.id);
+                  onCloseMobile?.();
+                }}
+                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-left ${
+                  active
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
+              >
+                <Icon className="w-4 h-4 shrink-0" />
+                <span className="truncate">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Language Immersion Mode */}
+        <div className="space-y-2">
+          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            {isEn ? 'Display Language' : 'Chế độ ngôn ngữ'}
+          </div>
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onClick={() => persistLab({ studyMode: 'en' })}
+              className={`py-2 px-2 rounded-xl text-[11px] font-extrabold border transition-all cursor-pointer ${
+                !isBilingual
+                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+              }`}
+            >
+              {isEn ? 'Full English' : 'Full Tiếng Anh'}
+            </button>
+            <button
+              type="button"
+              onClick={() => persistLab({ studyMode: 'bilingual' })}
+              className={`py-2 px-2 rounded-xl text-[11px] font-extrabold border flex items-center justify-center gap-1 transition-all cursor-pointer ${
+                isBilingual
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+              }`}
+            >
+              <Languages className="w-3 h-3" />
+              <span>{isEn ? 'EN–VI' : 'Song ngữ'}</span>
+            </button>
           </div>
         </div>
 
-        {/* Control Bar: Level Filter + Daily Goal + Mode Switcher */}
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          {/* Level Pills */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {[
-              { id: 'ALL', label: isEn ? `All (${stats.total})` : `Tất cả (${stats.total})` },
-              { id: 'B2', label: `B2 (${stats.B2})` },
-              { id: 'C1', label: `C1 (${stats.C1})` },
-              { id: 'C2', label: `C2 (${stats.C2})` }
-            ].map((lvl) => (
+        {/* CEFR Level Filter */}
+        <div className="space-y-1.5">
+          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+            {isEn ? 'CEFR Level Bank' : 'Lọc theo trình độ'}
+          </div>
+          {[
+            { id: 'ALL', label: isEn ? 'All Levels (B2–C2)' : 'Tất cả (B2–C2)', count: stats.total },
+            { id: 'B2', label: 'CEFR B2 (Upper-Int)', count: stats.B2 },
+            { id: 'C1', label: 'CEFR C1 (Advanced)', count: stats.C1 },
+            { id: 'C2', label: 'CEFR C2 (Mastery)', count: stats.C2 }
+          ].map((lvl) => {
+            const active = levelFilter === lvl.id;
+            return (
               <button
                 key={lvl.id}
                 type="button"
                 onClick={() => {
                   setLevelFilter(lvl.id);
                   setQuizQuestions([]);
+                  onCloseMobile?.();
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-                  levelFilter === lvl.id
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  active
+                    ? 'bg-slate-900 dark:bg-indigo-600 text-white'
+                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
-                {lvl.label}
+                <span className="truncate">{lvl.label}</span>
+                <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-black ${
+                  active
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                }`}>
+                  {lvl.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Daily Goal Selector */}
+        <div className="space-y-2">
+          <div className="text-[11px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            {isEn ? 'Daily Target' : 'Mục tiêu mỗi ngày'}
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {[10, 15, 20].map((n) => (
+              <button
+                key={n}
+                type="button"
+                onClick={() => persistLab({ dailyTarget: n })}
+                className={`py-2 rounded-xl text-xs font-black border cursor-pointer transition-colors ${
+                  (labState.dailyTarget || 15) === n
+                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+                }`}
+              >
+                {n} {isEn ? 'w' : 'từ'}
               </button>
             ))}
           </div>
+          <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+            {isEn
+              ? `${todayStudiedCount} words practiced today`
+              : `Hôm nay đã luyện ${todayStudiedCount} từ`}
+          </p>
+        </div>
+      </div>
 
-          {/* Study Language Mode Toggle: Full English vs Bilingual EN-VI */}
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <div className="inline-flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700">
+      {/* Bottom Progress Summary */}
+      <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-2">
+        <div className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          {isEn ? 'Your Vocab Progress' : 'Tiến độ từ vựng'}
+        </div>
+        <div className="grid grid-cols-3 gap-1.5 text-center">
+          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2">
+            <div className="flex items-center justify-center gap-0.5 text-amber-500 font-black text-sm">
+              <Flame className="w-3.5 h-3.5" />
+              <span>{studyStreak}</span>
+            </div>
+            <div className="text-[10px] font-semibold text-slate-500">{isEn ? 'Streak' : 'Chuỗi'}</div>
+          </div>
+          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2">
+            <div className="font-black text-sm text-emerald-600 dark:text-emerald-400">
+              {masteredSet.size}
+            </div>
+            <div className="text-[10px] font-semibold text-slate-500">{isEn ? 'Mastered' : 'Thuộc'}</div>
+          </div>
+          <div className="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2">
+            <div className="font-black text-sm text-indigo-600 dark:text-indigo-400">
+              {weeklyWordIds.length}
+            </div>
+            <div className="text-[10px] font-semibold text-slate-500">{isEn ? '7 Days' : '7 ngày'}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="flex-1 flex min-h-0 overflow-hidden bg-slate-50 dark:bg-slate-950 relative">
+      {/* Desktop Left Sidebar */}
+      <aside className="hidden lg:flex flex-col w-72 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        {renderSidebarContent()}
+      </aside>
+
+      {/* Mobile Sidebar Drawer */}
+      {isMobileSidebarOpen && (
+        <div className="fixed inset-0 z-[110] lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            onClick={() => setIsMobileSidebarOpen(false)}
+          />
+          <aside className="relative w-80 max-w-[85vw] h-full bg-white dark:bg-slate-900 shadow-2xl border-r border-slate-200 dark:border-slate-800 flex flex-col z-10 animate-in slide-in-from-left duration-200">
+            {renderSidebarContent(() => setIsMobileSidebarOpen(false))}
+          </aside>
+        </div>
+      )}
+
+      {/* Right Full-Width Main Workspace */}
+      <main className="flex-1 overflow-y-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6">
+        <div className="w-full space-y-5 pb-12">
+          {/* Mobile Quick Controls Bar */}
+          <div className="flex lg:hidden items-center justify-between gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setIsMobileSidebarOpen(true)}
+              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 shadow-xs cursor-pointer"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600" />
+              <span>{isEn ? 'Menu & Filters' : 'Chế độ & Lọc'}</span>
+            </button>
+
+            <div className="inline-flex items-center bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800">
               <button
                 type="button"
                 onClick={() => persistLab({ studyMode: 'en' })}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold flex items-center gap-1 transition-all cursor-pointer ${
-                  !isBilingual
-                    ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer ${
+                  !isBilingual ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                <span>{isEn ? 'Full English' : 'Full Tiếng Anh'}</span>
+                {isEn ? 'Full EN' : 'Full Anh'}
               </button>
               <button
                 type="button"
                 onClick={() => persistLab({ studyMode: 'bilingual' })}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold flex items-center gap-1 transition-all cursor-pointer ${
-                  isBilingual
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer ${
+                  isBilingual ? 'bg-emerald-600 text-white' : 'text-slate-600 dark:text-slate-400'
                 }`}
               >
-                <Languages className="w-3 h-3" />
-                <span>{isEn ? 'Bilingual (EN–VI)' : 'Song ngữ EN–VI'}</span>
+                {isEn ? 'EN–VI' : 'Song ngữ'}
               </button>
             </div>
+          </div>
 
-            {/* Sub-Tabs */}
-            <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-            {[
-              { id: 'daily', icon: Calendar, label: isEn ? 'Daily 10–20' : 'Học Hằng Ngày' },
-              { id: 'weekend', icon: Trophy, label: isEn ? 'Weekend Quiz' : 'Quiz Cuối Tuần' },
-              { id: 'export', icon: Download, label: isEn ? 'Wordlist & Export' : 'Kho Từ & Tải File' }
-            ].map((tab) => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setSubTab(tab.id)}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
-                    subTab === tab.id
-                      ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+          {/* Full-Width Compact Hero Banner */}
+          <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-indigo-900 via-violet-900 to-slate-950 text-white p-5 sm:p-6 shadow-xl relative overflow-hidden">
+            <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-amber-400/15 blur-3xl pointer-events-none" />
+            <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+              <div className="space-y-1.5 max-w-3xl">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-300 text-[10px] sm:text-[11px] font-black uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{isEn ? `Daily Vocabulary Lab · ${stats.total} Words (B2–C2)` : `Phòng Luyện Từ Mới Hằng Ngày · ${stats.total} Từ (B2–C2)`}</span>
+                </div>
+                <h1 className="text-lg sm:text-2xl font-black tracking-tight">
+                  {isEn
+                    ? 'Master 10–20 New Words Daily & Ace Your Weekend Quiz'
+                    : 'Luyện 10–20 Từ Mới B2–C2 Mỗi Ngày & Làm Quiz Tổng Ôn Cuối Tuần'}
+                </h1>
+                <p className="text-xs sm:text-sm text-indigo-100/90 leading-relaxed">
+                  {isEn
+                    ? `${stats.total} curated academic words (B2: ${stats.B2} · C1: ${stats.C1} · C2: ${stats.C2}) with pronunciation, Full English / Bilingual toggle, AI sentence coaching, weekend quizzes, and CSV/Markdown export.`
+                    : `${stats.total} từ vựng học thuật tinh tuyển (B2: ${stats.B2} · C1: ${stats.C1} · C2: ${stats.C2}) — có phát âm, chuyển đổi Full Tiếng Anh / Song ngữ, AI sửa đặt câu, Quiz cuối tuần và tải file CSV/Markdown.`}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                {subTab === 'daily' && (
+                  <button
+                    type="button"
+                    onClick={() => setDeckOffset((v) => v + 1)}
+                    className="px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-black flex items-center gap-1.5 shadow-md cursor-pointer"
+                  >
+                    <Shuffle className="w-3.5 h-3.5" />
+                    <span>{isEn ? 'Next Word Set' : 'Đổi bộ từ mới'}</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
-        </div>
 
         {/* TAB 1: DAILY 10-20 WORDS TRAINER */}
         {subTab === 'daily' && (
           <div className="space-y-6">
-            {/* Daily Goal & Deck Controls */}
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                  {isEn ? 'Daily Goal:' : 'Mục tiêu mỗi ngày:'}
-                </span>
-                {[10, 15, 20].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    onClick={() => persistLab({ dailyTarget: n })}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-black border cursor-pointer transition-colors ${
-                      (labState.dailyTarget || 15) === n
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-                    }`}
-                  >
-                    {n} {isEn ? 'words' : 'từ'}
-                  </button>
-                ))}
-                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 ml-1">
-                  {isEn
-                    ? `(${todayStudiedCount} practiced today)`
-                    : `(Hôm nay đã luyện ${todayStudiedCount} từ)`}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setDeckOffset((v) => v + 1)}
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer"
-              >
-                <Shuffle className="w-3.5 h-3.5 text-indigo-600" />
-                <span>{isEn ? 'Next Set' : 'Đổi bộ từ mới'}</span>
-              </button>
-            </div>
-
-            {/* Daily Word Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Daily Word Cards Grid — Full-Screen 1 to 4 columns */}
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
               {dailyDeck.map((item, idx) => {
                 const isMastered = masteredSet.has(item.id);
                 const isReview = reviewSet.has(item.id);
@@ -917,7 +1029,7 @@ Return ONLY valid JSON:
               </div>
             )}
 
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
               {quizQuestions.map((q, qIdx) => {
                 const chosen = quizAnswers[q.id];
                 const isRight = quizSubmitted && chosen === q.correctOptionId;
@@ -1154,7 +1266,8 @@ Return ONLY valid JSON:
             </div>
           </div>
         )}
-      </div>
+        </div>
+      </main>
     </div>
   );
 }
