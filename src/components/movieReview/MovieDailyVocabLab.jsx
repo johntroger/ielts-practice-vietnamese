@@ -86,7 +86,7 @@ export default function MovieDailyVocabLab({
   onBackToLibrary,
 }) {
   const [bankData, setBankData] = useState([]);
-  const [bankStats, setBankStats] = useState({ totalWords: 162, sourceMoviesCount: 20 });
+  const [bankStats, setBankStats] = useState({ totalWords: 1037, sourceMoviesCount: 20 });
   const [isLoadingBank, setIsLoadingBank] = useState(true);
 
   const [labState, setLabState] = useState(() => {
