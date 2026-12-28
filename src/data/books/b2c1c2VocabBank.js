@@ -1,10 +1,10 @@
 /**
- * Curated B2, C1, C2 Academic & Book Vocabulary Bank (378 unique words)
- * Auto-compiled from the 42-book library glossaries + IELTS Core B2 Academic set.
+ * Curated B2, C1, C2 Academic & Book Vocabulary Bank (1000 unique words)
+ * Compiled from the 42-book library glossaries + IELTS Core B2/C1/C2 Academic sets.
  * Lazy-loaded on demand by BookDailyVocabLab inside /book-review.
  */
 
-export const B2_C1_C2_VOCAB_STATS = {"total":378,"B2":116,"C1":153,"C2":109};
+export const B2_C1_C2_VOCAB_STATS = {"total":1000,"B2":335,"C1":362,"C2":303};
 
 export const B2_C1_C2_VOCAB_BANK = [
   {
@@ -51,6 +51,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "Easy to reach, enter, use, or understand.",
     "defVi": "Dễ tiếp cận, dễ hiểu.",
     "example": "Good non-fiction makes complex research accessible to everyday readers.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-accommodate",
+    "word": "accommodate",
+    "ipa": "/əˈkɑːmədeɪt/",
+    "pos": "verb",
+    "defEn": "To provide space for someone or adjust to meet specific needs or requests.",
+    "defVi": "Đáp ứng, điều chỉnh để phù hợp hoặc cung cấp chỗ ở.",
+    "example": "Universities are redesigning lecture halls to accommodate students with diverse learning needs.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-accomplish",
+    "word": "accomplish",
+    "ipa": "/əˈkɑːmplɪʃ/",
+    "pos": "verb",
+    "defEn": "To achieve or complete something successfully through effort.",
+    "defVi": "Hoàn thành, đạt được thành công.",
+    "example": "Clear milestones help remote teams accomplish complex projects on schedule.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-accountable",
+    "word": "accountable",
+    "ipa": "/əˈkaʊntəbl/",
+    "pos": "adjective",
+    "defEn": "Required or expected to justify actions or decisions; responsible.",
+    "defVi": "Chịu trách nhiệm giải trình.",
+    "example": "Public officials must remain accountable to citizens for how tax revenue is spent.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -104,6 +140,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-adapt",
+    "word": "adapt",
+    "ipa": "/əˈdæpt/",
+    "pos": "verb",
+    "defEn": "To adjust or modify something to suit new conditions or uses.",
+    "defVi": "Thích nghi, điều chỉnh cho phù hợp với hoàn cảnh mới.",
+    "example": "Schools must adapt their curriculum as digital tools evolve.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-adaptable",
     "word": "adaptable",
     "ipa": "/əˈdæp.tə.bəl/",
@@ -123,6 +171,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "Satisfactory or acceptable in quality or quantity for a purpose.",
     "defVi": "Đầy đủ, đáp ứng yêu cầu.",
     "example": "Without adequate sleep, memory consolidation drops sharply.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-adhere",
+    "word": "adhere",
+    "ipa": "/ədˈhɪr/",
+    "pos": "verb",
+    "defEn": "To follow or stick firmly to a rule, agreement, or set of principles.",
+    "defVi": "Tuân thủ nghiêm ngặt (quy tắc, nguyên tắc).",
+    "example": "All clinical researchers must adhere to strict ethical guidelines when collecting data.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-adjust",
+    "word": "adjust",
+    "ipa": "/əˈdʒʌst/",
+    "pos": "verb",
+    "defEn": "To alter or move slightly to achieve a desired fit, result, or adaptation.",
+    "defVi": "Điều chỉnh, thích ứng.",
+    "example": "First-year students often need a semester to adjust to independent academic study.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-administer",
+    "word": "administer",
+    "ipa": "/ədˈmɪnɪstər/",
+    "pos": "verb",
+    "defEn": "To manage and be responsible for the running of an organization, system, or test.",
+    "defVi": "Quản lý, điều hành, tổ chức thực hiện.",
+    "example": "Local councils administer public libraries and community welfare programs.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-adolescent",
+    "word": "adolescent",
+    "ipa": "/ˌædəˈlesnt/",
+    "pos": "noun",
+    "defEn": "A young person in the process of developing from a child into an adult.",
+    "defVi": "Thanh thiếu niên, người ở tuổi vị thành niên.",
+    "example": "Psychologists note that sleep deprivation strongly affects an adolescent's emotional regulation.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -150,6 +246,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "B2",
     "sourceBookTitle": "Drive: The Surprising Truth About What Motivates Us",
     "sourceBookSlug": "drive"
+  },
+  {
+    "id": "b2-allegation",
+    "word": "allegation",
+    "ipa": "/ˌæləˈɡeɪʃn/",
+    "pos": "noun",
+    "defEn": "A claim or assertion that someone has done something illegal or wrong, typically without proof yet.",
+    "defVi": "Lời cáo buộc (chưa được chứng minh).",
+    "example": "An independent committee was appointed to investigate the allegation of workplace discrimination.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "b2-allocate",
@@ -188,6 +296,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-amendment",
+    "word": "amendment",
+    "ipa": "/əˈmendmənt/",
+    "pos": "noun",
+    "defEn": "A formal change or addition made to a law, constitution, or official document.",
+    "defVi": "Sự sửa đổi, bổ sung (luật, văn bản).",
+    "example": "Parliament approved an amendment to the labor code to protect gig-economy workers.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-analyze",
     "word": "analyze",
     "ipa": "/ˈæn.ə.laɪz/",
@@ -200,6 +320,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-antibiotic",
+    "word": "antibiotic",
+    "ipa": "/ˌæn.ti.baɪˈɒt.ɪk/",
+    "pos": "noun",
+    "defEn": "A medicine that inhibits the growth of or destroys microorganisms such as bacteria.",
+    "defVi": "Thuốc kháng sinh.",
+    "example": "Overuse of antibiotics has led to the emergence of drug-resistant bacteria.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-anticipate",
     "word": "anticipate",
     "ipa": "/ænˈtɪs.ɪ.peɪt/",
@@ -207,6 +339,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To regard as probable; to expect or predict and prepare for.",
     "defVi": "Dự đoán trước, lường trước.",
     "example": "Skilled planners anticipate obstacles before launching a major project.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-anxiety",
+    "word": "anxiety",
+    "ipa": "/æŋˈzaɪəti/",
+    "pos": "noun",
+    "defEn": "A feeling of worry, nervousness, or unease about an uncertain outcome.",
+    "defVi": "Sự lo âu, lo lắng.",
+    "example": "High-stakes standardized exams can trigger severe anxiety among secondary school students.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -260,6 +404,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-assert",
+    "word": "assert",
+    "ipa": "/əˈsɜːrt/",
+    "pos": "verb",
+    "defEn": "To state a fact, belief, or right confidently and forcefully.",
+    "defVi": "Khẳng định, quả quyết.",
+    "example": "Witnesses are encouraged to assert only what they directly observed during the incident.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-assess",
     "word": "assess",
     "ipa": "/əˈses/",
@@ -294,6 +450,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "B2",
     "sourceBookTitle": "Drive: The Surprising Truth About What Motivates Us",
     "sourceBookSlug": "drive"
+  },
+  {
+    "id": "b2-atmosphere",
+    "word": "atmosphere",
+    "ipa": "/ˈæt.məs.fɪər/",
+    "pos": "noun",
+    "defEn": "The envelope of gases surrounding the earth or another planet.",
+    "defVi": "Khí quyển.",
+    "example": "Carbon dioxide concentrations in the atmosphere have reached historic highs.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "b2-attain",
@@ -356,6 +524,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "drive"
   },
   {
+    "id": "b2-ballot",
+    "word": "ballot",
+    "ipa": "/ˈbælət/",
+    "pos": "noun",
+    "defEn": "A system or sheet of paper used to cast a secret vote in an election.",
+    "defVi": "Lá phiếu, cuộc bỏ phiếu kín.",
+    "example": "Union members decided by secret ballot whether to accept the revised wage offer.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-ban",
+    "word": "ban",
+    "ipa": "/bæn/",
+    "pos": "verb",
+    "defEn": "To officially or legally prohibit something.",
+    "defVi": "Cấm, ra lệnh cấm.",
+    "example": "Several European cities have voted to ban single-use plastics in municipal offices.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-barrier",
     "word": "barrier",
     "ipa": "/ˈbær.i.ər/",
@@ -363,6 +555,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "An obstacle or circumstance that prevents progress or communication.",
     "defVi": "Rào cản, trở ngại.",
     "example": "Fear of making mistakes is the biggest barrier to fluent speaking.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-behavior",
+    "word": "behavior",
+    "ipa": "/bɪˈheɪvjər/",
+    "pos": "noun",
+    "defEn": "The way in which a person or group acts or conducts themselves, especially toward others.",
+    "defVi": "Hành vi, cách cư xử.",
+    "example": "Social psychologists study how group norms shape individual behavior in public spaces.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -380,6 +584,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-beneficiary",
+    "word": "beneficiary",
+    "ipa": "/ˌbenɪˈfɪʃeri/",
+    "pos": "noun",
+    "defEn": "A person or group that receives advantages, funds, or benefits from a policy or program.",
+    "defVi": "Người thụ hưởng.",
+    "example": "Low-income families are the primary beneficiaries of subsidized childcare programs.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-bias",
     "word": "bias",
     "ipa": "/ˈbaɪ.əs/",
@@ -392,6 +608,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-biodiversity",
+    "word": "biodiversity",
+    "ipa": "/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/",
+    "pos": "noun",
+    "defEn": "The variety of plant and animal life in a particular habitat or the world.",
+    "defVi": "Đa dạng sinh học.",
+    "example": "Protecting tropical rainforests is vital to preserving global biodiversity.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-boost",
     "word": "boost",
     "ipa": "/buːst/",
@@ -399,6 +627,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To help or encourage something to increase or improve.",
     "defVi": "Thúc đẩy, nâng cao.",
     "example": "Reviewing flashcards before sleep can boost long-term retention.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-bribery",
+    "word": "bribery",
+    "ipa": "/ˈbraɪbəri/",
+    "pos": "noun",
+    "defEn": "The illegal practice of offering money or favors to influence an official's decision.",
+    "defVi": "Hành vi hối lộ.",
+    "example": "Strict auditing procedures were introduced to eliminate bribery in public procurement.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-burden",
+    "word": "burden",
+    "ipa": "/ˈbɜːrdn/",
+    "pos": "noun",
+    "defEn": "A heavy responsibility, duty, or financial cost that causes hardship.",
+    "defVi": "Gánh nặng.",
+    "example": "Rising tuition fees place a substantial financial burden on young graduates.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-bypass",
+    "word": "bypass",
+    "ipa": "/ˈbaɪpæs/",
+    "pos": "verb",
+    "defEn": "To go around or avoid an obstacle, rule, or standard procedure.",
+    "defVi": "Đi vòng qua, lách qua, bỏ qua (quy trình).",
+    "example": "Emergency legislation allowed the agency to bypass normal approval delays.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-campaign",
+    "word": "campaign",
+    "ipa": "/kæmˈpeɪn/",
+    "pos": "noun",
+    "defEn": "An organized series of actions intended to achieve a political, social, or commercial goal.",
+    "defVi": "Chiến dịch.",
+    "example": "The public health campaign raised awareness about mental well-being at work.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-candidate",
+    "word": "candidate",
+    "ipa": "/ˈkændɪdət/",
+    "pos": "noun",
+    "defEn": "A person who applies for a job, runs for political office, or takes an examination.",
+    "defVi": "Ứng cử viên, thí sinh.",
+    "example": "Each candidate must demonstrate both technical skill and strong communication ability.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -428,6 +716,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-caution",
+    "word": "caution",
+    "ipa": "/ˈkɔːʃn/",
+    "pos": "noun",
+    "defEn": "Care taken to avoid danger, mistakes, or hasty conclusions.",
+    "defVi": "Sự thận trọng, cảnh giác.",
+    "example": "Policymakers should exercise caution before generalizing findings from a small study.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-censorship",
+    "word": "censorship",
+    "ipa": "/ˈsensərʃɪp/",
+    "pos": "noun",
+    "defEn": "The official suppression or restriction of speech, media, or information.",
+    "defVi": "Sự kiểm duyệt.",
+    "example": "Debates over online censorship often balance free expression against public safety.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-challenge",
     "word": "challenge",
     "ipa": "/ˈtʃæl.ɪndʒ/",
@@ -435,6 +747,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To question the truth or validity of a traditional belief or claim.",
     "defVi": "Thách thức, đặt nghi vấn với quan điểm cũ.",
     "example": "Behavioral economics challenged the idea that humans are always rational.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-chronic",
+    "word": "chronic",
+    "ipa": "/ˈkrɒn.ɪk/",
+    "pos": "adjective",
+    "defEn": "Persisting for a long time or constantly recurring, especially regarding an illness.",
+    "defVi": "Mãn tính.",
+    "example": "Long-term exposure to air pollution can trigger chronic respiratory conditions.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -452,6 +776,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-citizen",
+    "word": "citizen",
+    "ipa": "/ˈsɪtɪzn/",
+    "pos": "noun",
+    "defEn": "A legally recognized member of a state or country with rights and duties.",
+    "defVi": "Công dân.",
+    "example": "Active civic education prepares every citizen to participate thoughtfully in elections.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-civic",
+    "word": "civic",
+    "ipa": "/ˈsɪvɪk/",
+    "pos": "adjective",
+    "defEn": "Relating to a city, its administration, or the duties and responsibilities of citizens.",
+    "defVi": "Thuộc về công dân, đô thị.",
+    "example": "Volunteering at local shelters strengthens civic responsibility among young adults.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-clarify",
     "word": "clarify",
     "ipa": "/ˈklær.ə.faɪ/",
@@ -459,6 +807,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To make a statement or situation less confused and more comprehensible.",
     "defVi": "Làm rõ, giải thích cho sáng tỏ.",
     "example": "Writing a brief outline helps clarify your main argument before drafting.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-clause",
+    "word": "clause",
+    "ipa": "/klɔːz/",
+    "pos": "noun",
+    "defEn": "A specific section or condition in a legal document, contract, or treaty.",
+    "defVi": "Điều khoản (trong hợp đồng, luật).",
+    "example": "Employees should review the confidentiality clause carefully before signing a contract.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-coercion",
+    "word": "coercion",
+    "ipa": "/koʊˈɜːrʒn/",
+    "pos": "noun",
+    "defEn": "The practice of persuading someone to do something by using force or threats.",
+    "defVi": "Sự ép buộc, cưỡng chế.",
+    "example": "A confession obtained through psychological coercion is inadmissible in court.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -483,6 +855,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To work jointly with others on an activity or project.",
     "defVi": "Hợp tác, cùng làm việc chung.",
     "example": "Modern breakthroughs happen when specialists collaborate across fields.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-colleague",
+    "word": "colleague",
+    "ipa": "/ˈkɑːliːɡ/",
+    "pos": "noun",
+    "defEn": "A person with whom one works in a profession or organization.",
+    "defVi": "Đồng nghiệp.",
+    "example": "Open dialogue with a colleague can resolve misunderstandings before they escalate.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -524,6 +908,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-compensate",
+    "word": "compensate",
+    "ipa": "/ˈkɑːmpenseɪt/",
+    "pos": "verb",
+    "defEn": "To pay someone for loss or injury, or to offset a weakness with a strength.",
+    "defVi": "Bồi thường, bù đắp.",
+    "example": "The company agreed to compensate workers for unpaid overtime hours.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-competence",
+    "word": "competence",
+    "ipa": "/ˈkɑːmpɪtəns/",
+    "pos": "noun",
+    "defEn": "The ability to do something successfully and efficiently to a required standard.",
+    "defVi": "Năng lực, trình độ chuyên môn.",
+    "example": "Vocational training focuses on building practical competence alongside theoretical knowledge.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-comply",
+    "word": "comply",
+    "ipa": "/kəmˈplaɪ/",
+    "pos": "verb",
+    "defEn": "To act in accordance with a law, rule, standard, or official request.",
+    "defVi": "Tuân theo, chấp hành.",
+    "example": "All private schools must comply with national safety and accreditation standards.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-comprehensive",
     "word": "comprehensive",
     "ipa": "/ˌkɒm.prɪˈhen.sɪv/",
@@ -543,6 +963,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "An agreement reached by each side making concessions; or to weaken quality.",
     "defVi": "Sự thỏa hiệp; hoặc làm suy giảm chất lượng.",
     "example": "Never compromise your core sleep schedule for low-value screen time.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-compulsory",
+    "word": "compulsory",
+    "ipa": "/kəmˈpʌlsəri/",
+    "pos": "adjective",
+    "defEn": "Required by law or a rule; obligatory.",
+    "defVi": "Bắt buộc.",
+    "example": "Primary education is compulsory for all children between the ages of six and fourteen.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-concede",
+    "word": "concede",
+    "ipa": "/kənˈsiːd/",
+    "pos": "verb",
+    "defEn": "To admit that something is true or valid after first denying or resisting it.",
+    "defVi": "Thừa nhận, nhượng bộ.",
+    "example": "Even critics of the policy concede that graduation rates have improved steadily.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -572,6 +1016,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-condemn",
+    "word": "condemn",
+    "ipa": "/kənˈdem/",
+    "pos": "verb",
+    "defEn": "To express strong disapproval of something, typically on moral or legal grounds.",
+    "defVi": "Lên án, kết án.",
+    "example": "International observers were quick to condemn violations of press freedom.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-confidential",
+    "word": "confidential",
+    "ipa": "/ˌkɑːnfɪˈdenʃl/",
+    "pos": "adjective",
+    "defEn": "Intended to be kept secret or restricted to authorized people.",
+    "defVi": "Bảo mật, kín.",
+    "example": "Counselors are legally bound to keep patient records strictly confidential.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-conformity",
     "word": "conformity",
     "ipa": "/kənˈfɔː.mə.ti/",
@@ -596,6 +1064,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "to-kill-a-mockingbird"
   },
   {
+    "id": "b2-consensus",
+    "word": "consensus",
+    "ipa": "/kənˈsensəs/",
+    "pos": "noun",
+    "defEn": "General agreement among a group of people.",
+    "defVi": "Sự đồng thuận.",
+    "example": "After months of debate, the committee reached a consensus on teacher training reforms.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-consequence",
     "word": "consequence",
     "ipa": "/ˈkɒn.sɪ.kwəns/",
@@ -603,6 +1083,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "A result or effect of an action or condition.",
     "defVi": "Hệ quả, kết quả tất yếu.",
     "example": "Short-term shortcuts often carry hidden long-term consequences.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-conservation",
+    "word": "conservation",
+    "ipa": "/ˌkɒn.səˈveɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The protection and careful management of natural environments and wildlife.",
+    "defVi": "Sự bảo tồn.",
+    "example": "Wildlife conservation programs have helped several endangered species recover.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -764,6 +1256,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-curriculum",
+    "word": "curriculum",
+    "ipa": "/kəˈrɪkjələm/",
+    "pos": "noun",
+    "defEn": "The set of subjects and coursework offered by a school or educational program.",
+    "defVi": "Chương trình giảng dạy.",
+    "example": "Integrating media literacy into the national curriculum helps students evaluate news critically.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-debate",
+    "word": "debate",
+    "ipa": "/dɪˈbeɪt/",
+    "pos": "noun",
+    "defEn": "A formal discussion on a particular topic in which opposing arguments are presented.",
+    "defVi": "Cuộc tranh luận.",
+    "example": "There is ongoing debate about whether homework improves learning outcomes in young children.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-deceive",
+    "word": "deceive",
+    "ipa": "/dɪˈsiːv/",
+    "pos": "verb",
+    "defEn": "To cause someone to believe something that is not true, typically for personal gain.",
+    "defVi": "Lừa dối, đánh lừa.",
+    "example": "Consumer protection laws penalize companies that intentionally deceive buyers with false claims.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-decisive",
+    "word": "decisive",
+    "ipa": "/dɪˈsaɪsɪv/",
+    "pos": "adjective",
+    "defEn": "Able to make decisions quickly and effectively, or settling an issue conclusively.",
+    "defVi": "Quyết đoán, mang tính quyết định.",
+    "example": "Decisive leadership during a crisis helps maintain public trust in institutions.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-decline",
     "word": "decline",
     "ipa": "/dɪˈklaɪn/",
@@ -771,6 +1311,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "A gradual and continuous loss of strength, numbers, quality, or value.",
     "defVi": "Sự suy giảm; giảm dần.",
     "example": "Without periodic review, newly learned words rapidly decline in memory.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-deduce",
+    "word": "deduce",
+    "ipa": "/dɪˈduːs/",
+    "pos": "verb",
+    "defEn": "To arrive at a conclusion by logical reasoning from available evidence.",
+    "defVi": "Suy luận, suy ra.",
+    "example": "From the survey responses, researchers could deduce why commuter satisfaction had fallen.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-defendant",
+    "word": "defendant",
+    "ipa": "/dɪˈfendənt/",
+    "pos": "noun",
+    "defEn": "An individual or organization sued or accused in a court of law.",
+    "defVi": "Bị cáo, bị đơn.",
+    "example": "Every defendant has the legal right to representation during a criminal trial.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-deficit",
+    "word": "deficit",
+    "ipa": "/ˈdefɪsɪt/",
+    "pos": "noun",
+    "defEn": "The amount by which something, especially money or a resource, falls short of what is needed.",
+    "defVi": "Sự thâm hụt, thiếu hụt.",
+    "example": "The municipal government raised transit fares to reduce its annual budget deficit.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-deforestation",
+    "word": "deforestation",
+    "ipa": "/ˌdiː.fɒr.ɪˈsteɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The clearing or thinning of forests by humans for agriculture or development.",
+    "defVi": "Nạn phá rừng.",
+    "example": "Rapid deforestation in the Amazon accelerates global climate change.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-delegate",
+    "word": "delegate",
+    "ipa": "/ˈdelɪɡeɪt/",
+    "pos": "verb",
+    "defEn": "To entrust a task or responsibility to another person, typically a subordinate.",
+    "defVi": "Ủy quyền, giao phó.",
+    "example": "Effective managers know when to delegate routine tasks so they can focus on strategy.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -788,6 +1388,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-democracy",
+    "word": "democracy",
+    "ipa": "/dɪˈmɑːkrəsi/",
+    "pos": "noun",
+    "defEn": "A system of government in which power is vested in the people through elected representatives.",
+    "defVi": "Nền dân chủ.",
+    "example": "An independent judiciary is widely considered a cornerstone of modern democracy.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-demonstrate",
     "word": "demonstrate",
     "ipa": "/ˈdem.ən.streɪt/",
@@ -800,6 +1412,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-deprive",
+    "word": "deprive",
+    "ipa": "/dɪˈpraɪv/",
+    "pos": "verb",
+    "defEn": "To deny a person or group the possession or use of something necessary.",
+    "defVi": "Tước đoạt, làm mất đi.",
+    "example": "Chronic underfunding can deprive rural students of basic laboratory facilities.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-derive",
     "word": "derive",
     "ipa": "/dɪˈraɪv/",
@@ -807,6 +1431,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To obtain something from a specified source or origin.",
     "defVi": "Bắt nguồn từ, rút ra từ.",
     "example": "Many English academic terms derive from Latin and Greek roots.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-deter",
+    "word": "deter",
+    "ipa": "/dɪˈtɜːr/",
+    "pos": "verb",
+    "defEn": "To discourage someone from doing something by instilling doubt or fear of consequences.",
+    "defVi": "Răn đe, ngăn chặn.",
+    "example": "Heavier fines alone may not deter repeat offenders without rehabilitation programs.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-devote",
+    "word": "devote",
+    "ipa": "/dɪˈvoʊt/",
+    "pos": "verb",
+    "defEn": "To give all or a large part of one's time, effort, or resources to a specific activity.",
+    "defVi": "Cống hiến, dành trọn (thời gian, công sức).",
+    "example": "Universities should devote greater funding to early-career researchers.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-diagnose",
+    "word": "diagnose",
+    "ipa": "/ˌdaɪəɡˈnoʊs/",
+    "pos": "verb",
+    "defEn": "To identify the nature of an illness, psychological condition, or systemic problem.",
+    "defVi": "Chẩn đoán, xác định nguyên nhân vấn đề.",
+    "example": "Early screening makes it easier to diagnose learning disabilities in primary school.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-diagnosis",
+    "word": "diagnosis",
+    "ipa": "/ˌdaɪ.əɡˈnəʊ.sɪs/",
+    "pos": "noun",
+    "defEn": "The identification of the nature of an illness by examination of the symptoms.",
+    "defVi": "Sự chẩn đoán.",
+    "example": "Early diagnosis of cancer significantly improves patient survival rates.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-dilemma",
+    "word": "dilemma",
+    "ipa": "/dɪˈlemə/",
+    "pos": "noun",
+    "defEn": "A difficult situation in which a choice must be made between two or more undesirable alternatives.",
+    "defVi": "Tình thế tiến thoái lưỡng nan.",
+    "example": "Journalists often face an ethical dilemma between public interest and individual privacy.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -831,6 +1515,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "Controlled, consistent behavior resulting from training and clear systems.",
     "defVi": "Tính kỷ luật, nề nếp rèn luyện.",
     "example": "Good environment design makes daily discipline feel almost effortless.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-disclose",
+    "word": "disclose",
+    "ipa": "/dɪsˈkloʊz/",
+    "pos": "verb",
+    "defEn": "To make secret or previously unknown information public.",
+    "defVi": "Tiết lộ, công khai.",
+    "example": "Researchers are required to disclose any financial ties to industry sponsors.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -896,6 +1592,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-drought",
+    "word": "drought",
+    "ipa": "/draʊt/",
+    "pos": "noun",
+    "defEn": "A prolonged period of abnormally low rainfall leading to a shortage of water.",
+    "defVi": "Hạn hán.",
+    "example": "Severe drought has threatened crop yields across the agricultural region.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-ecosystem",
+    "word": "ecosystem",
+    "ipa": "/ˈiː.kəʊ.sɪs.təm/",
+    "pos": "noun",
+    "defEn": "A biological community of interacting organisms and their physical environment.",
+    "defVi": "Hệ sinh thái.",
+    "example": "Oil spills can devastate marine ecosystems for decades.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-educator",
+    "word": "educator",
+    "ipa": "/ˈedʒukeɪtər/",
+    "pos": "noun",
+    "defEn": "A person who provides instruction or specializes in the theory and practice of teaching.",
+    "defVi": "Nhà giáo dục, người làm công tác giảng dạy.",
+    "example": "Every experienced educator recognizes that student motivation varies across subjects.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-efficient",
     "word": "efficient",
     "ipa": "/ɪˈfɪʃ.ənt/",
@@ -903,6 +1635,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "Achieving maximum productivity with minimum wasted effort or expense.",
     "defVi": "Hiệu quả, tối ưu công sức và thời gian.",
     "example": "Spaced repetition is one of the most efficient ways to retain vocabulary.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-eligible",
+    "word": "eligible",
+    "ipa": "/ˈelɪdʒəbl/",
+    "pos": "adjective",
+    "defEn": "Having the right or meeting the necessary conditions to do or obtain something.",
+    "defVi": "Đủ điều kiện, đủ tư cách.",
+    "example": "Full-time graduate students are eligible for subsidized housing on campus.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -920,6 +1664,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-eloquent",
+    "word": "eloquent",
+    "ipa": "/ˈeləkwənt/",
+    "pos": "adjective",
+    "defEn": "Fluent, clear, and persuasive in speaking or writing.",
+    "defVi": "Hùng hồn, lưu loát, có sức thuyết phục.",
+    "example": "Her eloquent defense of public libraries persuaded the city council to restore funding.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-emerge",
     "word": "emerge",
     "ipa": "/ɪˈmɜːdʒ/",
@@ -927,6 +1683,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To become apparent, important, or prominent over time.",
     "defVi": "Xuất hiện, nổi lên rõ nét.",
     "example": "Clear patterns emerge when you track your study habits for thirty days.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-emissions",
+    "word": "emissions",
+    "ipa": "/ɪˈmɪʃ.ənz/",
+    "pos": "noun",
+    "defEn": "Gases and other substances discharged into the air, especially from vehicles or factories.",
+    "defVi": "Khí thải.",
+    "example": "Governments are introducing stricter targets to cut carbon emissions by 2030.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -956,6 +1724,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-empower",
+    "word": "empower",
+    "ipa": "/ɪmˈpaʊər/",
+    "pos": "verb",
+    "defEn": "To give someone the authority, confidence, or tools to take control of their own situation.",
+    "defVi": "Trao quyền, tạo động lực làm chủ.",
+    "example": "Community legal clinics empower tenants to understand their housing rights.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-enable",
     "word": "enable",
     "ipa": "/ɪˈneɪ.bəl/",
@@ -963,6 +1743,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To give someone the authority, tools, or means to do something.",
     "defVi": "Tạo điều kiện, cho phép làm được điều gì.",
     "example": "Shared stories enable millions of strangers to cooperate peacefully.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-endorse",
+    "word": "endorse",
+    "ipa": "/ɪnˈdɔːrs/",
+    "pos": "verb",
+    "defEn": "To declare public approval or support for a policy, candidate, or proposal.",
+    "defVi": "Tán thành, ủng hộ công khai.",
+    "example": "Several medical associations chose to endorse the proposed ban on sugary drinks in schools.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-enforce",
+    "word": "enforce",
+    "ipa": "/ɪnˈfɔːrs/",
+    "pos": "verb",
+    "defEn": "To compel observance of or compliance with a law, rule, or obligation.",
+    "defVi": "Thực thi, thi hành (luật lệ).",
+    "example": "Without sufficient inspectors, governments struggle to enforce workplace safety regulations.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -992,6 +1796,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-enroll",
+    "word": "enroll",
+    "ipa": "/ɪnˈroʊl/",
+    "pos": "verb",
+    "defEn": "To officially register as a member of an institution or a student in a course.",
+    "defVi": "Ghi danh, đăng ký nhập học.",
+    "example": "More adult learners now enroll in evening courses to upgrade their digital skills.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-entitle",
+    "word": "entitle",
+    "ipa": "/ɪnˈtaɪtl/",
+    "pos": "verb",
+    "defEn": "To give someone a legal right or valid claim to receive or do something.",
+    "defVi": "Trao quyền, cho phép hưởng quyền lợi.",
+    "example": "Paid parental leave laws entitle new parents to take time off without losing their jobs.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-epidemic",
+    "word": "epidemic",
+    "ipa": "/ˌep.ɪˈdem.ɪk/",
+    "pos": "noun",
+    "defEn": "A widespread occurrence of an infectious disease in a community at a particular time.",
+    "defVi": "Dịch bệnh.",
+    "example": "Health authorities acted swiftly to contain the seasonal flu epidemic.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-equality",
+    "word": "equality",
+    "ipa": "/iˈkwɑːləti/",
+    "pos": "noun",
+    "defEn": "The state of being equal in status, rights, and opportunities.",
+    "defVi": "Sự bình đẳng.",
+    "example": "Transparent salary bands are a practical step toward gender equality in the workplace.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-erasure",
     "word": "erasure",
     "ipa": "/ɪˈreɪ.ʒər/",
@@ -1004,6 +1856,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "1984"
   },
   {
+    "id": "b2-erosion",
+    "word": "erosion",
+    "ipa": "/ɪˈrəʊ.ʒən/",
+    "pos": "noun",
+    "defEn": "The gradual wearing away of soil, rock, or land by wind, water, or natural agents.",
+    "defVi": "Sự xói mòn.",
+    "example": "Planting coastal mangroves helps prevent shoreline erosion during storms.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-essential",
     "word": "essential",
     "ipa": "/ɪˈsen.ʃəl/",
@@ -1011,6 +1875,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "Absolutely necessary; extremely important and fundamental.",
     "defVi": "Thiết yếu, không thể thiếu.",
     "example": "Honest self-reflection is essential for continuous intellectual growth.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-ethics",
+    "word": "ethics",
+    "ipa": "/ˈeθɪks/",
+    "pos": "noun",
+    "defEn": "Moral principles that govern a person's behavior or the conducting of a profession.",
+    "defVi": "Đạo đức, quy chuẩn đạo đức nghề nghiệp.",
+    "example": "Medical students complete mandatory seminars in clinical ethics before treating patients.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -1040,6 +1916,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-evolution",
+    "word": "evolution",
+    "ipa": "/ˌiː.vəˈluː.ʃən/",
+    "pos": "noun",
+    "defEn": "The process by which different kinds of living organisms developed from earlier forms.",
+    "defVi": "Sự tiến hóa.",
+    "example": "Fossil records provide compelling evidence for the evolution of marine mammals.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-evolve",
     "word": "evolve",
     "ipa": "/ɪˈvɒlv/",
@@ -1047,6 +1935,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To develop gradually, especially from a simple to a more complex form.",
     "defVi": "Tiến hóa, phát triển dần theo thời gian.",
     "example": "Your study strategy should evolve as your English advances from B2 to C2.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-exaggerate",
+    "word": "exaggerate",
+    "ipa": "/ɪɡˈzædʒəreɪt/",
+    "pos": "verb",
+    "defEn": "To represent something as being larger, worse, or more important than it really is.",
+    "defVi": "Phóng đại, thổi phồng.",
+    "example": "Sensational headlines often exaggerate the findings of preliminary scientific studies.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-execute",
+    "word": "execute",
+    "ipa": "/ˈeksɪkjuːt/",
+    "pos": "verb",
+    "defEn": "To carry out or put a plan, order, or course of action into effect.",
+    "defVi": "Thực hiện, triển khai.",
+    "example": "Even a well-designed policy can fail if local agencies lack resources to execute it.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-experiment",
+    "word": "experiment",
+    "ipa": "/ɪkˈsper.ɪ.mənt/",
+    "pos": "noun",
+    "defEn": "A scientific procedure undertaken to make a discovery or test a theory.",
+    "defVi": "Thí nghiệm.",
+    "example": "The researchers designed a controlled experiment to measure soil fertility.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -1064,6 +1988,78 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "drive"
   },
   {
+    "id": "b2-facilitate",
+    "word": "facilitate",
+    "ipa": "/fəˈsɪlɪteɪt/",
+    "pos": "verb",
+    "defEn": "To make an action, discussion, or process easier or more achievable.",
+    "defVi": "Tạo điều kiện thuận lợi, hỗ trợ tiến trình.",
+    "example": "A skilled moderator can facilitate respectful discussion among opposing viewpoints.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-faculty",
+    "word": "faculty",
+    "ipa": "/ˈfæklti/",
+    "pos": "noun",
+    "defEn": "The teaching staff of a university or college, or an inherent mental ability.",
+    "defVi": "Đội ngũ giảng viên; khoa (đại học); năng lực trí tuệ.",
+    "example": "The university hired twenty new faculty members to expand its data science department.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-fatigue",
+    "word": "fatigue",
+    "ipa": "/fəˈtiːɡ/",
+    "pos": "noun",
+    "defEn": "Extreme tiredness resulting from prolonged mental or physical exertion.",
+    "defVi": "Sự mệt mỏi kiệt sức.",
+    "example": "Decision fatigue can impair judgment during long shifts in emergency rooms.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-feasible",
+    "word": "feasible",
+    "ipa": "/ˈfiːzəbl/",
+    "pos": "adjective",
+    "defEn": "Possible and practical to do easily or conveniently.",
+    "defVi": "Khả thi, có thể thực hiện được.",
+    "example": "A four-day workweek may be feasible for knowledge industries but harder for retail.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-federal",
+    "word": "federal",
+    "ipa": "/ˈfedərəl/",
+    "pos": "adjective",
+    "defEn": "Relating to a system of government in which several states unite under a central authority.",
+    "defVi": "Thuộc liên bang.",
+    "example": "Environmental protection standards are often shared between federal and state authorities.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-feedback",
+    "word": "feedback",
+    "ipa": "/ˈfiːdbæk/",
+    "pos": "noun",
+    "defEn": "Information or criticism given about performance to help guide future improvement.",
+    "defVi": "Phản hồi, nhận xét góp ý.",
+    "example": "Timely written feedback helps students identify recurring grammatical errors.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-fluctuate",
     "word": "fluctuate",
     "ipa": "/ˈflʌk.tʃu.eɪt/",
@@ -1071,6 +2067,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To rise and fall irregularly in number, level, or intensity.",
     "defVi": "Dao động, lên xuống thất thường.",
     "example": "Daily motivation will naturally fluctuate, so rely on solid routines.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-fossil",
+    "word": "fossil",
+    "ipa": "/ˈfɒs.əl/",
+    "pos": "noun",
+    "defEn": "The preserved remains of ancient organisms, or fuels formed from them such as coal and oil.",
+    "defVi": "Hóa thạch.",
+    "example": "Transitioning away from fossil fuels is essential for meeting climate goals.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-foster",
+    "word": "foster",
+    "ipa": "/ˈfɔːstər/",
+    "pos": "verb",
+    "defEn": "To encourage the development or growth of ideas, skills, or positive relationships.",
+    "defVi": "Nuôi dưỡng, thúc đẩy phát triển.",
+    "example": "Collaborative classrooms foster critical thinking and mutual respect among peers.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -1100,6 +2120,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-fraud",
+    "word": "fraud",
+    "ipa": "/frɔːd/",
+    "pos": "noun",
+    "defEn": "Wrongful or criminal deception intended to result in financial or personal gain.",
+    "defVi": "Sự gian lận, lừa đảo.",
+    "example": "Digital verification tools have helped banks detect identity fraud more rapidly.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-fulfill",
+    "word": "fulfill",
+    "ipa": "/fʊlˈfɪl/",
+    "pos": "verb",
+    "defEn": "To carry out a duty, meet a requirement, or achieve a desired goal.",
+    "defVi": "Hoàn thành, đáp ứng (yêu cầu, nghĩa vụ).",
+    "example": "Candidates must fulfill all residency requirements before applying for citizenship.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-fundamental",
     "word": "fundamental",
     "ipa": "/ˌfʌn.dəˈmen.təl/",
@@ -1119,6 +2163,150 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To cause something to arise, exist, or be produced.",
     "defVi": "Tạo ra, sản sinh ra.",
     "example": "Quiet walks without screens often generate our clearest creative ideas.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-genetics",
+    "word": "genetics",
+    "ipa": "/dʒəˈnet.ɪks/",
+    "pos": "noun",
+    "defEn": "The study of heredity and the variation of inherited characteristics.",
+    "defVi": "Di truyền học.",
+    "example": "Advances in genetics have enabled doctors to identify hereditary disease risks.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-gesture",
+    "word": "gesture",
+    "ipa": "/ˈdʒestʃər/",
+    "pos": "noun",
+    "defEn": "A movement of the hands or body to express an idea, or an action showing intention.",
+    "defVi": "Cử chỉ, điệu bộ; hành động thể hiện thiện chí.",
+    "example": "Nonverbal cues such as posture and gesture strongly influence how listeners interpret speech.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-glacier",
+    "word": "glacier",
+    "ipa": "/ˈɡlæs.i.ər/",
+    "pos": "noun",
+    "defEn": "A slowly moving mass of ice formed by the accumulation and compaction of snow.",
+    "defVi": "Sông băng.",
+    "example": "Melting glaciers contribute significantly to rising global sea levels.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-governance",
+    "word": "governance",
+    "ipa": "/ˈɡʌvərnəns/",
+    "pos": "noun",
+    "defEn": "The way in which an organization, institution, or state is managed and controlled.",
+    "defVi": "Sự quản trị, cách thức điều hành.",
+    "example": "Strong corporate governance reduces the risk of financial mismanagement.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-grant",
+    "word": "grant",
+    "ipa": "/ɡrænt/",
+    "pos": "noun",
+    "defEn": "A sum of money given by a government or organization for a specific purpose, such as research.",
+    "defVi": "Khoản tài trợ, trợ cấp.",
+    "example": "The sociology department received a government grant to study urban housing trends.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-gravity",
+    "word": "gravity",
+    "ipa": "/ˈɡræv.ə.ti/",
+    "pos": "noun",
+    "defEn": "The force that attracts a body toward the center of the earth or any other physical body having mass.",
+    "defVi": "Trọng lực.",
+    "example": "Astronauts experience muscle loss after prolonged periods in zero gravity.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-greenhouse",
+    "word": "greenhouse",
+    "ipa": "/ˈɡriːn.haʊs/",
+    "pos": "noun",
+    "defEn": "A glass building for growing plants, or used to describe heat-trapping atmospheric gases.",
+    "defVi": "Nhà kính (hoặc hiệu ứng nhà kính).",
+    "example": "Methane is a potent greenhouse gas produced by livestock farming.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-grievance",
+    "word": "grievance",
+    "ipa": "/ˈɡriːvəns/",
+    "pos": "noun",
+    "defEn": "A real or imagined cause for complaint, especially unfair treatment at work.",
+    "defVi": "Lời phàn nàn, khiếu nại về sự bất công.",
+    "example": "Human resources established a formal channel for employees to file workplace grievances.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-guideline",
+    "word": "guideline",
+    "ipa": "/ˈɡaɪdlaɪn/",
+    "pos": "noun",
+    "defEn": "A general rule, principle, or piece of advice intended to direct behavior or procedures.",
+    "defVi": "Hướng dẫn, nguyên tắc chỉ đạo.",
+    "example": "Universities have published new guidelines on the ethical use of AI in coursework.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-habitat",
+    "word": "habitat",
+    "ipa": "/ˈhæb.ɪ.tæt/",
+    "pos": "noun",
+    "defEn": "The natural home or environment of an animal, plant, or other organism.",
+    "defVi": "Môi trường sống tự nhiên.",
+    "example": "Urban sprawl has destroyed the natural habitat of many native birds.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-harassment",
+    "word": "harassment",
+    "ipa": "/həˈræsmənt/",
+    "pos": "noun",
+    "defEn": "Aggressive pressure, intimidation, or repeated unwelcome behavior toward someone.",
+    "defVi": "Sự quấy rối.",
+    "example": "Anti-harassment training is now mandatory for managers in most multinational firms.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-hesitate",
+    "word": "hesitate",
+    "ipa": "/ˈhezɪteɪt/",
+    "pos": "verb",
+    "defEn": "To pause in indecision before saying or doing something.",
+    "defVi": "Do dự, ngập ngừng.",
+    "example": "Students sometimes hesitate to ask questions in large lectures for fear of judgment.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -1148,6 +2336,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-hinder",
+    "word": "hinder",
+    "ipa": "/ˈhɪndər/",
+    "pos": "verb",
+    "defEn": "To create difficulties that delay or obstruct progress.",
+    "defVi": "Cản trở, gây trở ngại.",
+    "example": "Poor internet connectivity continues to hinder remote education in mountainous regions.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-hostile",
+    "word": "hostile",
+    "ipa": "/ˈhɑːstl/",
+    "pos": "adjective",
+    "defEn": "Showing strong opposition, unfriendliness, or aggression.",
+    "defVi": "Thù địch, chống đối, không thân thiện.",
+    "example": "A hostile work environment significantly increases employee turnover.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-household",
+    "word": "household",
+    "ipa": "/ˈhaʊshoʊld/",
+    "pos": "noun",
+    "defEn": "A group of people, often a family, living together in one home as a social unit.",
+    "defVi": "Hộ gia đình.",
+    "example": "Survey data showed that the average urban household spends a third of its income on rent.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-humanitarian",
+    "word": "humanitarian",
+    "ipa": "/hjuːˌmænɪˈteriən/",
+    "pos": "adjective",
+    "defEn": "Concerned with or seeking to promote human welfare and reduce suffering.",
+    "defVi": "Nhân đạo.",
+    "example": "Humanitarian organizations coordinated emergency food deliveries after the flood.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-hypocrisy",
     "word": "hypocrisy",
     "ipa": "/hɪˈpɒk.rə.si/",
@@ -1172,6 +2408,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-ideology",
+    "word": "ideology",
+    "ipa": "/ˌaɪdiˈɑːlədʒi/",
+    "pos": "noun",
+    "defEn": "A system of political, social, or economic ideas and ideals forming the basis of policy.",
+    "defVi": "Hệ tư tưởng.",
+    "example": "Voters often prioritize practical economic results over strict political ideology.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-illiterate",
+    "word": "illiterate",
+    "ipa": "/ɪˈlɪtərət/",
+    "pos": "adjective",
+    "defEn": "Unable to read or write.",
+    "defVi": "Mù chữ.",
+    "example": "Adult literacy programs have dramatically reduced the number of illiterate citizens.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-illustrate",
+    "word": "illustrate",
+    "ipa": "/ˈɪləstreɪt/",
+    "pos": "verb",
+    "defEn": "To explain or make something clear by using examples, charts, or comparisons.",
+    "defVi": "Minh họa, làm rõ bằng ví dụ.",
+    "example": "The case study serves to illustrate how small policy changes can alter commuter habits.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-immunity",
+    "word": "immunity",
+    "ipa": "/ɪˈmjuː.nə.ti/",
+    "pos": "noun",
+    "defEn": "The ability of an organism to resist a particular infection or toxin.",
+    "defVi": "Khả năng miễn dịch.",
+    "example": "Adequate sleep and regular exercise help strengthen natural immunity.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-impartial",
+    "word": "impartial",
+    "ipa": "/ɪmˈpɑːrʃl/",
+    "pos": "adjective",
+    "defEn": "Treating all rivals or disputants equally; fair and unbiased.",
+    "defVi": "Công tâm, vô tư, không thiên vị.",
+    "example": "Judges are expected to remain impartial regardless of media coverage.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-implement",
     "word": "implement",
     "ipa": "/ˈɪm.plɪ.ment/",
@@ -1179,6 +2475,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "To put a decision, plan, or system into practical effect.",
     "defVi": "Triển khai, áp dụng vào thực tế.",
     "example": "Reading is valuable only when you implement at least one key idea.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-imply",
+    "word": "imply",
+    "ipa": "/ɪmˈplaɪ/",
+    "pos": "verb",
+    "defEn": "To strongly suggest the truth or existence of something without stating it directly.",
+    "defVi": "Ngụ ý, hàm ý.",
+    "example": "Correlation between two variables does not necessarily imply a causal relationship.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-impose",
+    "word": "impose",
+    "ipa": "/ɪmˈpoʊz/",
+    "pos": "verb",
+    "defEn": "To force an unwelcome rule, tax, or penalty to be accepted or put in place.",
+    "defVi": "Áp đặt, đánh (thuế, phạt).",
+    "example": "Authorities decided to impose stricter speed limits near primary schools.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-impulse",
+    "word": "impulse",
+    "ipa": "/ˈɪmpʌls/",
+    "pos": "noun",
+    "defEn": "A sudden strong and unreflective urge or desire to act.",
+    "defVi": "Sự bốc đồng, xung động nhất thời.",
+    "example": "Online retailers design one-click checkouts to capitalize on consumer impulse.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -1196,6 +2528,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "drive"
   },
   {
+    "id": "b2-incorporate",
+    "word": "incorporate",
+    "ipa": "/ɪnˈkɔːrpəreɪt/",
+    "pos": "verb",
+    "defEn": "To include or integrate something as part of a larger whole.",
+    "defVi": "Kết hợp, tích hợp, đưa vào.",
+    "example": "The revised syllabus will incorporate hands-on group workshops every Friday.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-indicator",
+    "word": "indicator",
+    "ipa": "/ˈɪndɪkeɪtər/",
+    "pos": "noun",
+    "defEn": "A measurable sign or factor that shows the state or level of something.",
+    "defVi": "Chỉ số, dấu hiệu đo lường.",
+    "example": "Youth employment rates are a reliable indicator of long-term economic health.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-inevitable",
     "word": "inevitable",
     "ipa": "/ɪnˈev.ɪ.tə.bəl/",
@@ -1203,6 +2559,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "Certain to happen; unavoidable.",
     "defVi": "Không thể tránh khỏi, tất yếu.",
     "example": "Setbacks are inevitable on any ambitious learning journey.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-infer",
+    "word": "infer",
+    "ipa": "/ɪnˈfɜːr/",
+    "pos": "verb",
+    "defEn": "To conclude information from evidence and reasoning rather than from explicit statements.",
+    "defVi": "Suy ra, phỏng đoán dựa trên bằng chứng.",
+    "example": "Readers can infer the author's skepticism from the cautious tone of the conclusion.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-inhibit",
+    "word": "inhibit",
+    "ipa": "/ɪnˈhɪbɪt/",
+    "pos": "verb",
+    "defEn": "To hinder, restrain, or prevent an action, process, or psychological response.",
+    "defVi": "Ức chế, kìm hãm.",
+    "example": "Fear of making mistakes can inhibit language learners from speaking fluently.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-initiative",
+    "word": "initiative",
+    "ipa": "/ɪˈnɪʃətɪv/",
+    "pos": "noun",
+    "defEn": "A new plan or program to solve a problem, or the ability to act independently.",
+    "defVi": "Sáng kiến; tính chủ động.",
+    "example": "The city launched a mentoring initiative to support first-generation university applicants.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -1218,6 +2610,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "B2",
     "sourceBookTitle": "To Kill a Mockingbird",
     "sourceBookSlug": "to-kill-a-mockingbird"
+  },
+  {
+    "id": "b2-inquire",
+    "word": "inquire",
+    "ipa": "/ɪnˈkwaɪər/",
+    "pos": "verb",
+    "defEn": "To ask for information or conduct a formal investigation into a matter.",
+    "defVi": "Hỏi thăm, tìm hiểu, điều tra.",
+    "example": "Applicants may inquire about scholarship eligibility through the admissions office.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "b2-insight",
@@ -1244,6 +2648,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": null
   },
   {
+    "id": "b2-interact",
+    "word": "interact",
+    "ipa": "/ˌɪntərˈækt/",
+    "pos": "verb",
+    "defEn": "To communicate or act in such a way as to have an effect on one another.",
+    "defVi": "Tương tác.",
+    "example": "Social media has reshaped how young people interact with peers across borders.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-intrinsic",
     "word": "intrinsic",
     "ipa": "/ɪnˈtrɪn.zɪk/",
@@ -1254,6 +2670,222 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "B2",
     "sourceBookTitle": "Drive: The Surprising Truth About What Motivates Us",
     "sourceBookSlug": "drive"
+  },
+  {
+    "id": "b2-jargon",
+    "word": "jargon",
+    "ipa": "/ˈdʒɑːrɡən/",
+    "pos": "noun",
+    "defEn": "Special words or expressions used by a profession that are difficult for outsiders to understand.",
+    "defVi": "Thuật ngữ chuyên ngành (khó hiểu với người ngoài).",
+    "example": "Legal documents are often rewritten in plain English to reduce confusing jargon.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-judicial",
+    "word": "judicial",
+    "ipa": "/dʒuˈdɪʃl/",
+    "pos": "adjective",
+    "defEn": "Relating to courts of law, judges, or the administration of justice.",
+    "defVi": "Thuộc về tư pháp.",
+    "example": "Judicial independence ensures that rulings are based on law rather than political pressure.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-jurisdiction",
+    "word": "jurisdiction",
+    "ipa": "/ˌdʒʊrɪsˈdɪkʃn/",
+    "pos": "noun",
+    "defEn": "The official power or geographic area within which a court or authority can make legal decisions.",
+    "defVi": "Thẩm quyền xét xử, phạm vi quyền hạn pháp lý.",
+    "example": "Cross-border cybercrime poses challenges because it spans multiple legal jurisdictions.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-justify",
+    "word": "justify",
+    "ipa": "/ˈdʒʌstɪfaɪ/",
+    "pos": "verb",
+    "defEn": "To show or prove that a decision, action, or belief is right or reasonable.",
+    "defVi": "Biện minh, chứng minh là hợp lý.",
+    "example": "Agencies must provide clear data to justify increases in public expenditure.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-kinship",
+    "word": "kinship",
+    "ipa": "/ˈkɪnʃɪp/",
+    "pos": "noun",
+    "defEn": "Family relationship or a close sense of shared connection and affinity.",
+    "defVi": "Quan hệ họ hàng, sự gắn kết thân thuộc.",
+    "example": "In many rural communities, kinship networks still provide vital support during hardship.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-laboratory",
+    "word": "laboratory",
+    "ipa": "/ləˈbɒr.ə.tər.i/",
+    "pos": "noun",
+    "defEn": "A room or building equipped for scientific experiments, research, or teaching.",
+    "defVi": "Phòng thí nghiệm.",
+    "example": "The vaccine underwent rigorous testing in the laboratory before human trials.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-landfill",
+    "word": "landfill",
+    "ipa": "/ˈlænd.fɪl/",
+    "pos": "noun",
+    "defEn": "A site designated for the disposal of waste materials by burial.",
+    "defVi": "Bãi chôn lấp rác thải.",
+    "example": "Composting organic waste can dramatically reduce the volume sent to landfills.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-lawsuit",
+    "word": "lawsuit",
+    "ipa": "/ˈlɔːsuːt/",
+    "pos": "noun",
+    "defEn": "A legal claim or dispute brought to a court of law for a decision.",
+    "defVi": "Vụ kiện tụng.",
+    "example": "Consumer groups filed a lawsuit against the airline over misleading cancellation fees.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-lecture",
+    "word": "lecture",
+    "ipa": "/ˈlektʃər/",
+    "pos": "noun",
+    "defEn": "An educational talk given to a group of students or an audience on a particular subject.",
+    "defVi": "Bài giảng (đại học), bài diễn thuyết.",
+    "example": "Recorded lectures allow working students to review complex material at their own pace.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-legislation",
+    "word": "legislation",
+    "ipa": "/ˌledʒɪsˈleɪʃn/",
+    "pos": "noun",
+    "defEn": "Laws, considered collectively, or the process of making and enacting laws.",
+    "defVi": "Luật pháp, hệ thống văn bản luật.",
+    "example": "New data privacy legislation requires platforms to obtain explicit user consent.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-legitimate",
+    "word": "legitimate",
+    "ipa": "/lɪˈdʒɪtɪmət/",
+    "pos": "adjective",
+    "defEn": "Conforming to the law or rules; reasonable and justifiable.",
+    "defVi": "Hợp pháp, chính đáng.",
+    "example": "Parents raised legitimate concerns about the lack of pedestrian crossings near the school.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-lenient",
+    "word": "lenient",
+    "ipa": "/ˈliːniənt/",
+    "pos": "adjective",
+    "defEn": "More merciful or tolerant than expected when imposing punishment or enforcing rules.",
+    "defVi": "Khoan hồng, nhẹ tay, dễ dãi.",
+    "example": "Critics argued that the court's lenient sentence failed to reflect the severity of the fraud.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-liable",
+    "word": "liable",
+    "ipa": "/ˈlaɪəbl/",
+    "pos": "adjective",
+    "defEn": "Legally responsible for something, or likely to experience a particular outcome.",
+    "defVi": "Chịu trách nhiệm pháp lý; dễ bị, có khả năng bị.",
+    "example": "Employers can be held legally liable if they ignore documented safety hazards.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-literacy",
+    "word": "literacy",
+    "ipa": "/ˈlɪtərəsi/",
+    "pos": "noun",
+    "defEn": "The ability to read and write, or competence in a specified area such as finance or media.",
+    "defVi": "Khả năng đọc viết; kiến thức nền tảng về một lĩnh vực.",
+    "example": "Financial literacy courses help young adults manage student loans responsibly.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-lobby",
+    "word": "lobby",
+    "ipa": "/ˈlɑːbi/",
+    "pos": "verb",
+    "defEn": "To seek to influence a politician or public official on a specific issue or law.",
+    "defVi": "Vận động hành lang.",
+    "example": "Environmental groups continue to lobby lawmakers for stricter emissions targets.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-logic",
+    "word": "logic",
+    "ipa": "/ˈlɑːdʒɪk/",
+    "pos": "noun",
+    "defEn": "Reasoning conducted according to strict principles of validity and sound judgment.",
+    "defVi": "Lô-gic, sự suy luận chặt chẽ.",
+    "example": "A persuasive academic essay relies on clear logic rather than emotional appeals.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-mandate",
+    "word": "mandate",
+    "ipa": "/ˈmændeɪt/",
+    "pos": "noun",
+    "defEn": "An official order or commission to do something, or authority granted by voters.",
+    "defVi": "Sắc lệnh, nhiệm vụ ủy thác, quyền hạn được giao.",
+    "example": "The newly elected council claimed a clear mandate to expand public transit.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-manipulate",
+    "word": "manipulate",
+    "ipa": "/məˈnɪpjuleɪt/",
+    "pos": "verb",
+    "defEn": "To control or influence a person, data, or situation cleverly and often unfairly.",
+    "defVi": "Thao túng, chi phối.",
+    "example": "Misleading advertisements often manipulate consumer emotions to drive impulse purchases.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "b2-mastery",
@@ -1268,6 +2900,210 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "drive"
   },
   {
+    "id": "b2-mediate",
+    "word": "mediate",
+    "ipa": "/ˈmiːdieɪt/",
+    "pos": "verb",
+    "defEn": "To intervene in a dispute to bring about an agreement or reconciliation.",
+    "defVi": "Hòa giải, làm trung gian giải quyết.",
+    "example": "An external specialist was invited to mediate the wage dispute between staff and management.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-mentor",
+    "word": "mentor",
+    "ipa": "/ˈmentɔːr/",
+    "pos": "noun",
+    "defEn": "An experienced and trusted adviser who guides a less experienced person.",
+    "defVi": "Người cố vấn, người hướng dẫn.",
+    "example": "Having an experienced mentor accelerates a junior employee's professional growth.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-merit",
+    "word": "merit",
+    "ipa": "/ˈmerɪt/",
+    "pos": "noun",
+    "defEn": "The quality of being particularly good or worthy, especially deserving praise or reward.",
+    "defVi": "Giá trị, công lao, năng lực xứng đáng.",
+    "example": "Promotions in the civil service should be awarded strictly on merit rather than seniority.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-minority",
+    "word": "minority",
+    "ipa": "/maɪˈnɔːrəti/",
+    "pos": "noun",
+    "defEn": "The smaller number or part, especially a social group differing from the dominant population.",
+    "defVi": "Thiểu số, nhóm thiểu số.",
+    "example": "Constitutional safeguards exist to protect the rights of minority communities.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-mislead",
+    "word": "mislead",
+    "ipa": "/ˌmɪsˈliːd/",
+    "pos": "verb",
+    "defEn": "To cause someone to have the wrong idea or impression about something.",
+    "defVi": "Gây hiểu lầm, dẫn dắt sai lệch.",
+    "example": "Selective use of statistics can easily mislead readers about actual crime trends.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-moderate",
+    "word": "moderate",
+    "ipa": "/ˈmɑːdərət/",
+    "pos": "adjective",
+    "defEn": "Average in amount, intensity, or degree; avoiding extremes in politics or behavior.",
+    "defVi": "Ôn hòa, vừa phải, không cực đoan.",
+    "example": "Research suggests that moderate levels of stress can occasionally sharpen focus.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-molecule",
+    "word": "molecule",
+    "ipa": "/ˈmɒl.ɪ.kjuːl/",
+    "pos": "noun",
+    "defEn": "A group of atoms bonded together, representing the smallest fundamental unit of a chemical compound.",
+    "defVi": "Phân tử.",
+    "example": "Chemists synthesized a new molecule capable of capturing carbon from the air.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-monitor",
+    "word": "monitor",
+    "ipa": "/ˈmɑːnɪtər/",
+    "pos": "verb",
+    "defEn": "To observe and check the progress or quality of something over a period of time.",
+    "defVi": "Giám sát, theo dõi.",
+    "example": "Independent regulators monitor air quality and publish weekly reports for residents.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-motive",
+    "word": "motive",
+    "ipa": "/ˈmoʊtɪv/",
+    "pos": "noun",
+    "defEn": "A reason for doing something, especially one that is hidden or not obvious.",
+    "defVi": "Động cơ, mục đích thúc đẩy.",
+    "example": "Investigators examined financial records to establish a clear motive for the theft.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-negotiate",
+    "word": "negotiate",
+    "ipa": "/nɪˈɡoʊʃieɪt/",
+    "pos": "verb",
+    "defEn": "To try to reach an agreement or compromise through formal discussion.",
+    "defVi": "Đàm phán, thương lượng.",
+    "example": "Diplomats met in Geneva to negotiate a new international trade agreement.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-neutral",
+    "word": "neutral",
+    "ipa": "/ˈnuːtrəl/",
+    "pos": "adjective",
+    "defEn": "Not helping or supporting either side in a conflict or disagreement; unbiased.",
+    "defVi": "Trung lập, khách quan.",
+    "example": "Survey questions should use neutral language so they do not sway participants' answers.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-norm",
+    "word": "norm",
+    "ipa": "/nɔːrm/",
+    "pos": "noun",
+    "defEn": "A standard or pattern of social behavior that is typical or expected in a group.",
+    "defVi": "Chuẩn mực, quy chuẩn xã hội.",
+    "example": "Remote work has rapidly shifted from a rare exception to an accepted workplace norm.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-notorious",
+    "word": "notorious",
+    "ipa": "/noʊˈtɔːriəs/",
+    "pos": "adjective",
+    "defEn": "Famous or well known, typically for some bad quality or deed.",
+    "defVi": "Khét tiếng, nổi tiếng theo nghĩa xấu.",
+    "example": "The intersection was notorious for traffic accidents before smart signals were installed.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-nurture",
+    "word": "nurture",
+    "ipa": "/ˈnɜːrtʃər/",
+    "pos": "verb",
+    "defEn": "To care for and encourage the growth or development of a child, talent, or idea.",
+    "defVi": "Nuôi dưỡng, chăm sóc phát triển.",
+    "example": "Supportive parents and teachers work together to nurture a child's curiosity.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-nutrition",
+    "word": "nutrition",
+    "ipa": "/njuːˈtrɪʃ.ən/",
+    "pos": "noun",
+    "defEn": "The process of obtaining the food necessary for health and growth.",
+    "defVi": "Dinh dưỡng.",
+    "example": "Proper nutrition during early childhood supports healthy cognitive development.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-obesity",
+    "word": "obesity",
+    "ipa": "/əʊˈbiː.sə.ti/",
+    "pos": "noun",
+    "defEn": "The state of being grossly overweight to an extent that impairs health.",
+    "defVi": "Bệnh béo phì.",
+    "example": "Public health campaigns aim to tackle rising rates of childhood obesity.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-obey",
+    "word": "obey",
+    "ipa": "/oʊˈbeɪ/",
+    "pos": "verb",
+    "defEn": "To comply with the command, direction, or law of an authority.",
+    "defVi": "Tuân theo, vâng lời.",
+    "example": "Citizens are more likely to obey laws when they perceive the legal system as fair.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-objective",
     "word": "objective",
     "ipa": "/əbˈdʒek.tɪv/",
@@ -1278,6 +3114,90 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "B2",
     "sourceBookTitle": "1984",
     "sourceBookSlug": "1984"
+  },
+  {
+    "id": "b2-obligation",
+    "word": "obligation",
+    "ipa": "/ˌɑːblɪˈɡeɪʃn/",
+    "pos": "noun",
+    "defEn": "An act or course of action to which a person is morally or legally bound; a duty.",
+    "defVi": "Nghĩa vụ, bổn phận.",
+    "example": "Companies have a moral obligation to minimize the environmental impact of their supply chains.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-obscure",
+    "word": "obscure",
+    "ipa": "/əbˈskjʊr/",
+    "pos": "adjective",
+    "defEn": "Not well known, or not clearly expressed and difficult to understand.",
+    "defVi": "Mơ hồ, khó hiểu; ít được biết đến.",
+    "example": "The committee revised several obscure regulations to make compliance simpler for small businesses.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-offense",
+    "word": "offense",
+    "ipa": "/əˈfens/",
+    "pos": "noun",
+    "defEn": "A breach of a law or rule; an illegal act, or annoyance caused by an insult.",
+    "defVi": "Hành vi phạm tội, vi phạm; sự xúc phạm.",
+    "example": "Driving without insurance is treated as a serious offense under national traffic law.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-omit",
+    "word": "omit",
+    "ipa": "/əˈmɪt/",
+    "pos": "verb",
+    "defEn": "To leave out or exclude someone or something, either intentionally or by forgetfulness.",
+    "defVi": "Bỏ sót, lược bỏ.",
+    "example": "Academic reports must not omit inconvenient data that contradicts the main hypothesis.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-opponent",
+    "word": "opponent",
+    "ipa": "/əˈpoʊnənt/",
+    "pos": "noun",
+    "defEn": "Someone who competes against or opposes another in a debate, contest, or election.",
+    "defVi": "Đối thủ, người phản đối.",
+    "example": "In a structured debate, acknowledging an opponent's strongest point builds credibility.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-optimistic",
+    "word": "optimistic",
+    "ipa": "/ˌɑːptɪˈmɪstɪk/",
+    "pos": "adjective",
+    "defEn": "Hopeful and confident about the future or the successful outcome of something.",
+    "defVi": "Lạc quan.",
+    "example": "Educators remain optimistic that blended learning will widen access to higher education.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-organism",
+    "word": "organism",
+    "ipa": "/ˈɔː.ɡən.ɪ.zəm/",
+    "pos": "noun",
+    "defEn": "An individual animal, plant, or single-celled life form.",
+    "defVi": "Sinh vật.",
+    "example": "Deep-sea organisms have adapted to survive under extreme water pressure.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "b2-orthodoxy",
@@ -1292,6 +3212,78 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "1984"
   },
   {
+    "id": "b2-oversee",
+    "word": "oversee",
+    "ipa": "/ˌoʊvərˈsiː/",
+    "pos": "verb",
+    "defEn": "To supervise a person or their work, especially in an official capacity.",
+    "defVi": "Giám sát, trông coi điều hành.",
+    "example": "An independent board was created to oversee the distribution of public research funds.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-parliament",
+    "word": "parliament",
+    "ipa": "/ˈpɑːrləmənt/",
+    "pos": "noun",
+    "defEn": "The highest legislative body in many countries, responsible for debating and passing laws.",
+    "defVi": "Quốc hội, nghị viện.",
+    "example": "The education bill will be debated in parliament before a final vote next month.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-participate",
+    "word": "participate",
+    "ipa": "/pɑːrˈtɪsɪpeɪt/",
+    "pos": "verb",
+    "defEn": "To take part in an activity, discussion, or civic process.",
+    "defVi": "Tham gia.",
+    "example": "Over two thousand residents chose to participate in the urban planning consultation.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-penalty",
+    "word": "penalty",
+    "ipa": "/ˈpenəlti/",
+    "pos": "noun",
+    "defEn": "A punishment imposed for breaking a law, rule, or contract.",
+    "defVi": "Hình phạt, khoản tiền phạt.",
+    "example": "Late tax filings incur a financial penalty unless an official extension is granted.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-perceive",
+    "word": "perceive",
+    "ipa": "/pərˈsiːv/",
+    "pos": "verb",
+    "defEn": "To interpret or look on someone or something in a particular way.",
+    "defVi": "Nhận thức, nhìn nhận, cảm nhận.",
+    "example": "Employees who perceive leadership as fair are far more engaged in their daily work.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-persist",
+    "word": "persist",
+    "ipa": "/pərˈsɪst/",
+    "pos": "verb",
+    "defEn": "To continue firmly in an opinion, course of action, or condition despite difficulty.",
+    "defVi": "Kiên trì; tiếp tục tồn tại dai dẳng.",
+    "example": "Despite targeted scholarships, regional gaps in university enrollment still persist.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-perspective",
     "word": "perspective",
     "ipa": "/pəˈspek.tɪv/",
@@ -1299,6 +3291,102 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "A particular attitude toward or way of regarding something; a point of view.",
     "defVi": "Góc nhìn, quan điểm.",
     "example": "Comparing A2 and C2 versions of a text widens your stylistic perspective.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-persuade",
+    "word": "persuade",
+    "ipa": "/pərˈsweɪd/",
+    "pos": "verb",
+    "defEn": "To cause someone to do or believe something through reasoning or argument.",
+    "defVi": "Thuyết phục.",
+    "example": "Concrete evidence is usually more effective than emotion when trying to persuade voters.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-pesticide",
+    "word": "pesticide",
+    "ipa": "/ˈpes.tɪ.saɪd/",
+    "pos": "noun",
+    "defEn": "A chemical substance used to kill insects or other organisms harmful to crops.",
+    "defVi": "Thuốc trừ sâu.",
+    "example": "Excessive pesticide use can contaminate groundwater and harm pollinators.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-petition",
+    "word": "petition",
+    "ipa": "/pəˈtɪʃn/",
+    "pos": "noun",
+    "defEn": "A formal written request, typically signed by many people, appealing to authority.",
+    "defVi": "Đơn kiến nghị, bản thỉnh nguyện.",
+    "example": "Local residents submitted a petition calling for a new public park in the district.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-plausible",
+    "word": "plausible",
+    "ipa": "/ˈplɔːzəbl/",
+    "pos": "adjective",
+    "defEn": "Seeming reasonable, believable, or probable based on available facts.",
+    "defVi": "Hợp lý, có vẻ đáng tin.",
+    "example": "The committee asked analysts to propose a plausible explanation for the sudden drop in turnout.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-policy",
+    "word": "policy",
+    "ipa": "/ˈpɑːləsi/",
+    "pos": "noun",
+    "defEn": "A course or principle of action adopted or proposed by a government, party, or organization.",
+    "defVi": "Chính sách.",
+    "example": "Evidence-based education policy relies on longitudinal data rather than short-term trends.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-pollution",
+    "word": "pollution",
+    "ipa": "/pəˈluː.ʃən/",
+    "pos": "noun",
+    "defEn": "The presence or introduction of harmful substances into the environment.",
+    "defVi": "Sự ô nhiễm.",
+    "example": "Industrial waste is a major contributor to freshwater pollution.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-pragmatic",
+    "word": "pragmatic",
+    "ipa": "/præɡˈmætɪk/",
+    "pos": "adjective",
+    "defEn": "Dealing with problems sensibly and realistically based on practical rather than theoretical considerations.",
+    "defVi": "Thực tế, thực dụng theo hướng hợp lý.",
+    "example": "Mayors often take a pragmatic approach to housing shortages by partnering with private builders.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-precedent",
+    "word": "precedent",
+    "ipa": "/ˈpresɪdənt/",
+    "pos": "noun",
+    "defEn": "An earlier event, ruling, or decision regarded as an example or guide for later cases.",
+    "defVi": "Tiền lệ, án lệ.",
+    "example": "The Supreme Court ruling set a legal precedent for protecting digital privacy.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -1316,6 +3404,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "to-kill-a-mockingbird"
   },
   {
+    "id": "b2-prevail",
+    "word": "prevail",
+    "ipa": "/prɪˈveɪl/",
+    "pos": "verb",
+    "defEn": "To prove more powerful than opposing forces, or to be widespread in a particular area.",
+    "defVi": "Thắng thế, chiếm ưu thế; phổ biến.",
+    "example": "Negotiators hoped that common sense would prevail during the final round of talks.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-priority",
+    "word": "priority",
+    "ipa": "/praɪˈɔːrəti/",
+    "pos": "noun",
+    "defEn": "A thing regarded as more important than others and requiring earlier attention.",
+    "defVi": "Sự ưu tiên, vấn đề ưu tiên hàng đầu.",
+    "example": "Improving early childhood education should be a top priority for national budgets.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-propaganda",
     "word": "propaganda",
     "ipa": "/ˌprɒp.əˈɡæn.də/",
@@ -1326,6 +3438,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "B2",
     "sourceBookTitle": "1984",
     "sourceBookSlug": "1984"
+  },
+  {
+    "id": "b2-prosecute",
+    "word": "prosecute",
+    "ipa": "/ˈprɑːsɪkjuːt/",
+    "pos": "verb",
+    "defEn": "To institute legal proceedings against a person or organization for a crime.",
+    "defVi": "Truy tố, khởi tố.",
+    "example": "Authorities pledged to prosecute any firm found dumping toxic waste illegally.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-qualification",
+    "word": "qualification",
+    "ipa": "/ˌkwɑːlɪfɪˈkeɪʃn/",
+    "pos": "noun",
+    "defEn": "An official certificate, degree, or skill that makes someone suitable for a job or activity.",
+    "defVi": "Bằng cấp, trình độ chuyên môn.",
+    "example": "Many employers now value practical experience alongside formal academic qualifications.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-quota",
+    "word": "quota",
+    "ipa": "/ˈkwoʊtə/",
+    "pos": "noun",
+    "defEn": "A fixed minimum or maximum number or share of people or things allowed or required.",
+    "defVi": "Hạn ngạch, chỉ tiêu.",
+    "example": "Some countries have introduced gender quotas to increase female representation on corporate boards.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-radiation",
+    "word": "radiation",
+    "ipa": "/ˌreɪ.diˈeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The emission of energy as electromagnetic waves or as moving subatomic particles.",
+    "defVi": "Bức xạ.",
+    "example": "The ozone layer shields Earth from harmful ultraviolet radiation.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-rational",
+    "word": "rational",
+    "ipa": "/ˈræʃnəl/",
+    "pos": "adjective",
+    "defEn": "Based on or in accordance with reason or logic rather than impulse or emotion.",
+    "defVi": "Có lý trí, hợp lý.",
+    "example": "Behavioral economics shows that consumers do not always make purely rational choices.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "b2-rebellion",
@@ -1352,6 +3524,114 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "to-kill-a-mockingbird"
   },
   {
+    "id": "b2-recycle",
+    "word": "recycle",
+    "ipa": "/ˌriːˈsaɪ.kəl/",
+    "pos": "verb",
+    "defEn": "To convert waste materials into reusable material to prevent waste.",
+    "defVi": "Tái chế.",
+    "example": "Municipalities encourage residents to recycle glass, paper, and aluminum.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-reform",
+    "word": "reform",
+    "ipa": "/rɪˈfɔːrm/",
+    "pos": "noun",
+    "defEn": "The improvement or amendment of what is wrong, corrupt, or unsatisfactory in a system.",
+    "defVi": "Sự cải cách.",
+    "example": "Comprehensive prison reform emphasizes vocational training to reduce reoffending.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-refute",
+    "word": "refute",
+    "ipa": "/rɪˈfjuːt/",
+    "pos": "verb",
+    "defEn": "To prove a statement, argument, or theory to be wrong or false using evidence.",
+    "defVi": "Bác bỏ (bằng lập luận, bằng chứng).",
+    "example": "Long-term clinical trials were needed to refute misleading claims circulating online.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-regulate",
+    "word": "regulate",
+    "ipa": "/ˈreɡjuleɪt/",
+    "pos": "verb",
+    "defEn": "To control or supervise an activity or industry by means of official rules and laws.",
+    "defVi": "Điều tiết, quản lý bằng quy định.",
+    "example": "Governments are working together to regulate how tech companies use personal data.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-rehabilitate",
+    "word": "rehabilitate",
+    "ipa": "/ˌriːəˈbɪlɪteɪt/",
+    "pos": "verb",
+    "defEn": "To restore someone to health or normal social life through training and therapy.",
+    "defVi": "Cải tạo, phục hồi chức năng, giúp tái hòa nhập cộng đồng.",
+    "example": "Juvenile justice programs aim to rehabilitate young offenders rather than simply punish them.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-reinforce",
+    "word": "reinforce",
+    "ipa": "/ˌriːɪnˈfɔːrs/",
+    "pos": "verb",
+    "defEn": "To strengthen or support an existing feeling, idea, habit, or structure.",
+    "defVi": "Củng cố, tăng cường.",
+    "example": "Positive encouragement from teachers can reinforce a student's confidence in mathematics.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-relevant",
+    "word": "relevant",
+    "ipa": "/ˈreləvənt/",
+    "pos": "adjective",
+    "defEn": "Closely connected or appropriate to the matter being discussed or considered.",
+    "defVi": "Liên quan, thích hợp, sát với vấn đề.",
+    "example": "Applicants should highlight only the work experience that is directly relevant to the role.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-remedy",
+    "word": "remedy",
+    "ipa": "/ˈremədi/",
+    "pos": "noun",
+    "defEn": "A successful way of curing an illness or solving a social, legal, or organizational problem.",
+    "defVi": "Biện pháp khắc phục, phương thuốc.",
+    "example": "Increasing affordable housing supply is the most effective long-term remedy for homelessness.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-renewable",
+    "word": "renewable",
+    "ipa": "/rɪˈnjuː.ə.bəl/",
+    "pos": "adjective",
+    "defEn": "Capable of being replenished naturally over a short period of time, such as wind or solar energy.",
+    "defVi": "Có thể tái tạo.",
+    "example": "Investing in renewable energy reduces dependence on imported fossil fuels.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-resilient",
     "word": "resilient",
     "ipa": "/rɪˈzɪl.jənt/",
@@ -1359,6 +3639,150 @@ export const B2_C1_C2_VOCAB_BANK = [
     "defEn": "Able to withstand or recover quickly from difficult conditions or setbacks.",
     "defVi": "Kiên cường, có sức bật tốt sau khó khăn.",
     "example": "Resilient learners treat every wrong quiz answer as useful feedback.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-resolve",
+    "word": "resolve",
+    "ipa": "/rɪˈzɑːlv/",
+    "pos": "verb",
+    "defEn": "To settle or find a satisfactory solution to a problem, dispute, or doubt.",
+    "defVi": "Giải quyết, tháo gỡ.",
+    "example": "Structured dialogue helped the two departments resolve their disagreement over budgets.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-retain",
+    "word": "retain",
+    "ipa": "/rɪˈteɪn/",
+    "pos": "verb",
+    "defEn": "To continue to have, keep possession of, or remember information.",
+    "defVi": "Giữ lại, duy trì, ghi nhớ.",
+    "example": "Flexible working hours help organizations retain experienced staff.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-sanction",
+    "word": "sanction",
+    "ipa": "/ˈsæŋkʃn/",
+    "pos": "noun",
+    "defEn": "A threatened penalty for disobeying a law or rule, or an official economic restriction.",
+    "defVi": "Biện pháp trừng phạt, chế tài.",
+    "example": "Economic sanctions are sometimes used by governments to pressure states into compliance.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-skeptical",
+    "word": "skeptical",
+    "ipa": "/ˈskeptɪkl/",
+    "pos": "adjective",
+    "defEn": "Not easily convinced; having doubts or reservations about a claim.",
+    "defVi": "Hoài nghi, nghi ngờ.",
+    "example": "Scientists remain skeptical of any study whose results cannot be replicated independently.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-solar",
+    "word": "solar",
+    "ipa": "/ˈsəʊ.lər/",
+    "pos": "adjective",
+    "defEn": "Relating to or determined by the sun, especially regarding energy generation.",
+    "defVi": "Thuộc về mặt trời.",
+    "example": "Falling manufacturing costs have made solar panels more affordable for households.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-specimen",
+    "word": "specimen",
+    "ipa": "/ˈspes.ɪ.mən/",
+    "pos": "noun",
+    "defEn": "An individual animal, plant, piece of a mineral, or sample used for scientific study.",
+    "defVi": "Mẫu vật.",
+    "example": "Botanists collected rare plant specimens from the remote mountain valley.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-statute",
+    "word": "statute",
+    "ipa": "/ˈstætʃuːt/",
+    "pos": "noun",
+    "defEn": "A written law formally enacted by a legislative body.",
+    "defVi": "Đạo luật, quy chế thành văn.",
+    "example": "The lawyer cited a municipal statute governing noise levels in residential areas.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-stereotype",
+    "word": "stereotype",
+    "ipa": "/ˈsteriətaɪp/",
+    "pos": "noun",
+    "defEn": "A widely held but fixed and oversimplified image or idea of a particular type of person or group.",
+    "defVi": "Khuôn mẫu, định kiến rập khuôn.",
+    "example": "Diverse representation in textbooks helps challenge outdated occupational stereotypes.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-stipulate",
+    "word": "stipulate",
+    "ipa": "/ˈstɪpjuleɪt/",
+    "pos": "verb",
+    "defEn": "To demand or specify a condition or requirement as part of an agreement or law.",
+    "defVi": "Quy định rõ, đặt điều kiện.",
+    "example": "Scholarship terms stipulate that recipients must maintain a minimum grade average.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-subordinate",
+    "word": "subordinate",
+    "ipa": "/səˈbɔːrdɪnət/",
+    "pos": "noun",
+    "defEn": "A person under the authority or control of another within an organization.",
+    "defVi": "Cấp dưới, người thuộc quyền.",
+    "example": "Good supervisors invite honest feedback from every subordinate on their team.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-subsidy",
+    "word": "subsidy",
+    "ipa": "/ˈsʌbsədi/",
+    "pos": "noun",
+    "defEn": "A sum of money granted by the state to support an industry or keep essential prices low.",
+    "defVi": "Khoản trợ giá, trợ cấp của nhà nước.",
+    "example": "Public transit relies on government subsidies to keep fares affordable for commuters.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-supervise",
+    "word": "supervise",
+    "ipa": "/ˈsuːpərvaɪz/",
+    "pos": "verb",
+    "defEn": "To observe and direct the execution of a task, project, or group of workers.",
+    "defVi": "Giám sát, quản lý trực tiếp.",
+    "example": "Senior professors supervise doctoral candidates throughout their dissertation research.",
     "cefrLevel": "B2",
     "sourceBookTitle": "IELTS Core B2 Academic",
     "sourceBookSlug": null
@@ -1376,6 +3800,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "1984"
   },
   {
+    "id": "b2-sustainable",
+    "word": "sustainable",
+    "ipa": "/səˈsteɪ.nə.bəl/",
+    "pos": "adjective",
+    "defEn": "Able to be maintained at a certain rate or level without depleting natural resources.",
+    "defVi": "Bền vững.",
+    "example": "Cities must adopt sustainable transport systems to curb air pollution.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-symptom",
+    "word": "symptom",
+    "ipa": "/ˈsɪmp.təm/",
+    "pos": "noun",
+    "defEn": "A physical or mental feature indicating a condition of disease.",
+    "defVi": "Triệu chứng.",
+    "example": "Patients should consult a doctor if symptoms persist for more than a week.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-tactic",
+    "word": "tactic",
+    "ipa": "/ˈtæktɪk/",
+    "pos": "noun",
+    "defEn": "An action or strategy carefully planned to achieve a specific short-term objective.",
+    "defVi": "Chiến thuật, thủ thuật.",
+    "example": "Delaying a vote is a common political tactic used to weaken support for a bill.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-tenure",
+    "word": "tenure",
+    "ipa": "/ˈtenjər/",
+    "pos": "noun",
+    "defEn": "The holding of an office or guaranteed permanent academic appointment.",
+    "defVi": "Nhiệm kỳ; chế độ biên chế giáo sư đại học.",
+    "example": "Academic tenure is designed to protect professors' freedom to pursue controversial research.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "b2-testimony",
     "word": "testimony",
     "ipa": "/ˈtes.tɪ.mə.ni/",
@@ -1386,6 +3858,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "B2",
     "sourceBookTitle": "To Kill a Mockingbird",
     "sourceBookSlug": "to-kill-a-mockingbird"
+  },
+  {
+    "id": "b2-therapy",
+    "word": "therapy",
+    "ipa": "/ˈθer.ə.pi/",
+    "pos": "noun",
+    "defEn": "Treatment intended to relieve or heal a physical or psychological disorder.",
+    "defVi": "Liệu pháp điều trị.",
+    "example": "Physical therapy plays a key role in recovery after joint surgery.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-tolerate",
+    "word": "tolerate",
+    "ipa": "/ˈtɑːləreɪt/",
+    "pos": "verb",
+    "defEn": "To allow the existence or practice of something that one dislikes or disagrees with.",
+    "defVi": "Khoan dung, chấp nhận, chịu đựng.",
+    "example": "Democratic societies must tolerate peaceful dissent even when opinions are unpopular.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "b2-totalitarian",
@@ -1400,6 +3896,162 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "1984"
   },
   {
+    "id": "b2-transparent",
+    "word": "transparent",
+    "ipa": "/trænsˈpærənt/",
+    "pos": "adjective",
+    "defEn": "Open to public scrutiny; easy to understand and free from hidden agendas.",
+    "defVi": "Minh bạch, rõ ràng.",
+    "example": "Transparent hiring criteria help reduce unconscious bias during recruitment.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-treaty",
+    "word": "treaty",
+    "ipa": "/ˈtriːti/",
+    "pos": "noun",
+    "defEn": "A formally concluded and ratified agreement between countries.",
+    "defVi": "Hiệp ước.",
+    "example": "Over one hundred nations signed the treaty to curb cross-border wildlife trafficking.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-unanimous",
+    "word": "unanimous",
+    "ipa": "/juˈnænɪməs/",
+    "pos": "adjective",
+    "defEn": "Fully in agreement, with every member of a group sharing the same view.",
+    "defVi": "Nhất trí hoàn toàn, đồng lòng.",
+    "example": "The jury reached a unanimous decision after two days of careful deliberation.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-undermine",
+    "word": "undermine",
+    "ipa": "/ˌʌndərˈmaɪn/",
+    "pos": "verb",
+    "defEn": "To gradually weaken or damage the effectiveness, authority, or confidence of someone or something.",
+    "defVi": "Làm suy yếu, phá hoại ngầm.",
+    "example": "Widespread misinformation can undermine public confidence in democratic institutions.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-vaccination",
+    "word": "vaccination",
+    "ipa": "/ˌvæk.sɪˈneɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "Treatment with a vaccine to produce immunity against an infectious disease.",
+    "defVi": "Sự tiêm chủng.",
+    "example": "Widespread childhood vaccination has nearly eradicated polio worldwide.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-verify",
+    "word": "verify",
+    "ipa": "/ˈverɪfaɪ/",
+    "pos": "verb",
+    "defEn": "To make sure or demonstrate that something is true, accurate, or justified.",
+    "defVi": "Xác minh, kiểm chứng.",
+    "example": "Responsible journalists always verify claims with multiple independent sources before publishing.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-violate",
+    "word": "violate",
+    "ipa": "/ˈvaɪəleɪt/",
+    "pos": "verb",
+    "defEn": "To break or fail to comply with a law, formal agreement, or fundamental right.",
+    "defVi": "Vi phạm, xâm phạm.",
+    "example": "Sharing user location data without consent may violate national privacy laws.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-welfare",
+    "word": "welfare",
+    "ipa": "/ˈwelfer/",
+    "pos": "noun",
+    "defEn": "The health, happiness, and economic well-being of a person or community, or state financial aid.",
+    "defVi": "Phúc lợi xã hội, sự thịnh vượng và an sinh.",
+    "example": "Child welfare services intervene when a young person's safety at home is at risk.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-wildfire",
+    "word": "wildfire",
+    "ipa": "/ˈwaɪld.faɪər/",
+    "pos": "noun",
+    "defEn": "A large, destructive fire that spreads quickly over woodland or brush.",
+    "defVi": "Cháy rừng.",
+    "example": "Rising summer temperatures have increased the frequency of devastating wildfires.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-yield",
+    "word": "yield",
+    "ipa": "/jiːld/",
+    "pos": "verb",
+    "defEn": "To produce or provide a result, answer, or return; to give way to arguments or pressure.",
+    "defVi": "Mang lại (kết quả), sản sinh; nhượng bộ.",
+    "example": "Long-term investment in primary healthcare tends to yield substantial savings for governments.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "b2-zone",
+    "word": "zone",
+    "ipa": "/zoʊn/",
+    "pos": "noun",
+    "defEn": "An area or stretch of land designated for a specific purpose, restriction, or urban use.",
+    "defVi": "Khu vực, vùng quy hoạch.",
+    "example": "Creating a pedestrian-only zone in the city center boosted foot traffic for local shops.",
+    "cefrLevel": "B2",
+    "sourceBookTitle": "IELTS Core B2 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-accord",
+    "word": "accord",
+    "ipa": "/əˈkɔːd/",
+    "pos": "noun",
+    "defEn": "An official agreement or treaty reached between nations or opposing factions.",
+    "defVi": "Hiệp định, thỏa thuận chính thức.",
+    "example": "Under the Paris climate accord, signatory nations submit updated emissions targets every five years.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-accountability",
+    "word": "accountability",
+    "ipa": "/əˌkaʊn.təˈbɪl.ə.ti/",
+    "pos": "noun",
+    "defEn": "The fact or condition of being responsible for one's actions and able to justify decisions publicly.",
+    "defVi": "Trách nhiệm giải trình.",
+    "example": "Independent audits strengthen financial accountability across public infrastructure projects.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-accumulative",
     "word": "accumulative",
     "ipa": "/əˈkjuː.mjə.lə.tɪv/",
@@ -1412,6 +4064,186 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "outliers"
   },
   {
+    "id": "c1-acidification",
+    "word": "acidification",
+    "ipa": "/əˌsɪd.ɪ.fɪˈkeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The ongoing decrease in the pH of the Earth's oceans or soils caused by the uptake of carbon dioxide.",
+    "defVi": "Sự axit hóa.",
+    "example": "Ocean acidification threatens coral reefs and shellfish populations around the globe.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-afforestation",
+    "word": "afforestation",
+    "ipa": "/əˌfɒr.ɪˈsteɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The establishment of a forest or stand of trees in an area where there was no previous tree cover.",
+    "defVi": "Sự trồng rừng mới.",
+    "example": "Large-scale afforestation projects can stabilize barren land and create new wildlife corridors.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-alienation",
+    "word": "alienation",
+    "ipa": "/ˌeɪ.li.əˈneɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The state or experience of feeling isolated or estranged from a group, activity, or society.",
+    "defVi": "Sự xa lánh, cảm giác bị tách biệt khỏi cộng đồng.",
+    "example": "Long commutes and solitary remote work can intensify feelings of social alienation.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-alleviate",
+    "word": "alleviate",
+    "ipa": "/əˈliː.vi.eɪt/",
+    "pos": "verb",
+    "defEn": "To make suffering, deficiency, or a severe problem less intense or burdensome.",
+    "defVi": "Làm dịu đi, giảm nhẹ khó khăn hoặc gánh nặng.",
+    "example": "Expanded public transit networks can significantly alleviate urban traffic congestion.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-ameliorate",
+    "word": "ameliorate",
+    "ipa": "/əˈmiː.li.ə.reɪt/",
+    "pos": "verb",
+    "defEn": "To make something unsatisfactory or harmful better and more tolerable.",
+    "defVi": "Cải thiện, làm cho tình trạng xấu trở nên tốt hơn.",
+    "example": "Targeted subsidies were introduced to ameliorate the living conditions of rural families.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-amortization",
+    "word": "amortization",
+    "ipa": "/əˌmɔː.taɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The action or process of gradually writing off the initial cost of an asset or repaying a loan in installments.",
+    "defVi": "Sự khấu hao, trả góp dần nợ.",
+    "example": "The amortization schedule outlines how much principal and interest is paid each month.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-anachronism",
+    "word": "anachronism",
+    "ipa": "/əˈnæk.rə.nɪ.zəm/",
+    "pos": "noun",
+    "defEn": "A thing belonging or appropriate to a period other than that in which it exists; something outdated.",
+    "defVi": "Sự lỗi thời, chi tiết sai lệch thời đại.",
+    "example": "Many legal reformers view certain centuries-old courtroom formalities as an expensive anachronism.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-analytical",
+    "word": "analytical",
+    "ipa": "/ˌæn.əˈlɪt.ɪ.kəl/",
+    "pos": "adjective",
+    "defEn": "Relating to or using systematic logical analysis to break down complex problems.",
+    "defVi": "Có tính phân tích, tư duy phân tách logic.",
+    "example": "Higher education aims to cultivate strong analytical skills rather than rote memorization.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-anomaly",
+    "word": "anomaly",
+    "ipa": "/əˈnɒm.ə.li/",
+    "pos": "noun",
+    "defEn": "Something that deviates from what is standard, normal, or expected.",
+    "defVi": "Điểm bất thường, ngoại lệ so với quy luật.",
+    "example": "Meteorologists initially dismissed the unseasonable heatwave as a statistical anomaly.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-antecedent",
+    "word": "antecedent",
+    "ipa": "/ˌæn.tɪˈsiː.dənt/",
+    "pos": "noun",
+    "defEn": "A thing or event that existed before or logically precedes another.",
+    "defVi": "Tiền đề lịch sử, sự việc xảy ra trước làm nguyên nhân.",
+    "example": "Understanding the historical antecedents of the conflict is vital for lasting diplomacy.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-anthropogenic",
+    "word": "anthropogenic",
+    "ipa": "/ˌæn.θrə.pəˈdʒen.ɪk/",
+    "pos": "adjective",
+    "defEn": "Originating in human activity, chiefly referring to environmental pollution and pollutants.",
+    "defVi": "Do con người gây ra.",
+    "example": "Scientific consensus confirms that anthropogenic emissions are the primary driver of recent warming.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-antiquity",
+    "word": "antiquity",
+    "ipa": "/ænˈtɪk.wə.ti/",
+    "pos": "noun",
+    "defEn": "The ancient past, especially the period before the Middle Ages.",
+    "defVi": "Thời cổ đại; cổ vật lâu đời.",
+    "example": "Public debates over civic duty trace their philosophical roots back to classical antiquity.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-appraise",
+    "word": "appraise",
+    "ipa": "/əˈpreɪz/",
+    "pos": "verb",
+    "defEn": "To assess the value, quality, or performance of someone or something.",
+    "defVi": "Thẩm định, đánh giá giá trị hoặc hiệu quả.",
+    "example": "Independent auditors were appointed to appraise the effectiveness of the poverty-reduction program.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-arable",
+    "word": "arable",
+    "ipa": "/ˈær.ə.bəl/",
+    "pos": "adjective",
+    "defEn": "Used or suitable for growing crops.",
+    "defVi": "Có thể trồng trọt, canh tác được.",
+    "example": "Rapid urbanization is steadily encroaching on the nation's most productive arable land.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-arbitrage",
+    "word": "arbitrage",
+    "ipa": "/ˈɑː.bɪ.trɑːʒ/",
+    "pos": "noun",
+    "defEn": "The simultaneous buying and selling of securities or commodities in different markets to profit from price differences.",
+    "defVi": "Kinh doanh chênh lệch giá.",
+    "example": "High-frequency trading algorithms exploit tiny arbitrage opportunities within milliseconds.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-arbitrary",
     "word": "arbitrary",
     "ipa": "/ˈɑː.bɪ.trər.i/",
@@ -1422,6 +4254,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Outliers: The Story of Success",
     "sourceBookSlug": "outliers"
+  },
+  {
+    "id": "c1-archive",
+    "word": "archive",
+    "ipa": "/ˈɑː.kaɪv/",
+    "pos": "noun",
+    "defEn": "A collection of historical documents or records providing information about a place, institution, or group.",
+    "defVi": "Kho lưu trữ tài liệu lịch sử.",
+    "example": "Digitizing municipal archives has enabled scholars worldwide to study nineteenth-century census data.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-artifact",
+    "word": "artifact",
+    "ipa": "/ˈɑː.tɪ.fækt/",
+    "pos": "noun",
+    "defEn": "An object made by a human being, typically one of cultural or historical interest.",
+    "defVi": "Hiện vật lịch sử, đồ tạo tác khảo cổ.",
+    "example": "Excavations uncovered ceramic artifacts indicating active maritime trade with neighboring islands.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-ascertain",
+    "word": "ascertain",
+    "ipa": "/ˌæs.əˈteɪn/",
+    "pos": "verb",
+    "defEn": "To find something out for certain; to make sure of a fact through investigation.",
+    "defVi": "Xác minh chắc chắn, tìm hiểu rõ sự thật.",
+    "example": "Further clinical trials are required to ascertain the long-term safety of the vaccine.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-assimilation",
+    "word": "assimilation",
+    "ipa": "/əˌsɪm.ɪˈleɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The process by which a minority group adopts the culture, customs, or values of a dominant group.",
+    "defVi": "Sự đồng hóa văn hóa, hòa nhập vào cộng đồng chủ đạo.",
+    "example": "Sociologists contrast cultural assimilation with multicultural models that preserve minority languages.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-asylum",
+    "word": "asylum",
+    "ipa": "/əˈsaɪ.ləm/",
+    "pos": "noun",
+    "defEn": "The protection granted by a nation to someone who has left their native country as a political refugee.",
+    "defVi": "Quyền tị nạn.",
+    "example": "International conventions outline the legal rights of individuals seeking political asylum.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-attention-residue",
@@ -1446,6 +4338,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Grit: The Power of Passion and Perseverance",
     "sourceBookSlug": "grit"
+  },
+  {
+    "id": "c1-augmentation",
+    "word": "augmentation",
+    "ipa": "/ˌɔːɡ.menˈteɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The action or process of making or becoming greater in size, capability, or effectiveness.",
+    "defVi": "Sự tăng cường, bổ sung nâng cao.",
+    "example": "Artificial intelligence is most effective when used for human augmentation rather than full replacement.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-austerity",
+    "word": "austerity",
+    "ipa": "/ɒsˈter.ə.ti/",
+    "pos": "noun",
+    "defEn": "Difficult economic conditions created by government measures to reduce public expenditure and debt.",
+    "defVi": "Chính sách thắt lưng buộc bụng.",
+    "example": "Prolonged austerity measures sparked widespread protests over cuts to public education.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-authoritative",
@@ -1484,6 +4400,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-power-of-habit"
   },
   {
+    "id": "c1-axiom",
+    "word": "axiom",
+    "ipa": "/ˈæk.si.əm/",
+    "pos": "noun",
+    "defEn": "A statement or proposition regarded as being established, accepted, or self-evidently true.",
+    "defVi": "Tiên đề, chân lý hiển nhiên được thừa nhận.",
+    "example": "It is a widely accepted axiom of public health that prevention is more cost-effective than treatment.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-benchmarking",
     "word": "benchmarking",
     "ipa": "/ˈbentʃ.mɑː.kɪŋ/",
@@ -1494,6 +4422,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Ultralearning: Master Hard Skills, Outsmart the Competition",
     "sourceBookSlug": "ultralearning"
+  },
+  {
+    "id": "c1-benevolent",
+    "word": "benevolent",
+    "ipa": "/bəˈnev.əl.ənt/",
+    "pos": "adjective",
+    "defEn": "Well-meaning, kind, and motivated by a desire to promote the welfare of others.",
+    "defVi": "Nhân từ, có thiện chí, vì lợi ích chung.",
+    "example": "Critics warned against assuming that technology monopolies act as benevolent stewards of data.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-bifurcate",
@@ -1508,6 +4448,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "deep-work"
   },
   {
+    "id": "c1-bilateral",
+    "word": "bilateral",
+    "ipa": "/ˌbaɪˈlæt.ər.əl/",
+    "pos": "adjective",
+    "defEn": "Having or relating to two sides; involving two countries or parties directly.",
+    "defVi": "Song phương.",
+    "example": "The two nations signed a bilateral trade pact to eliminate duties on agricultural goods.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-binary",
     "word": "binary",
     "ipa": "/ˈbaɪ.nər.i/",
@@ -1520,6 +4472,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "factfulness"
   },
   {
+    "id": "c1-bioaccumulation",
+    "word": "bioaccumulation",
+    "ipa": "/ˌbaɪ.əʊ.əˌkjuː.mjəˈleɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The gradual accumulation of toxic substances, such as pesticides or heavy metals, in a living organism.",
+    "defVi": "Sự tích tụ sinh học.",
+    "example": "Mercury bioaccumulation in predatory fish poses serious health risks to seafood consumers.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-biodegradable",
+    "word": "biodegradable",
+    "ipa": "/ˌbaɪ.əʊ.dɪˈɡreɪ.də.bəl/",
+    "pos": "adjective",
+    "defEn": "Capable of being decomposed by bacteria or other living organisms without harming the environment.",
+    "defVi": "Có thể phân hủy sinh học.",
+    "example": "Retailers are replacing single-use plastic bags with biodegradable packaging materials.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-biomarker",
+    "word": "biomarker",
+    "ipa": "/ˈbaɪ.əʊˌmɑː.kər/",
+    "pos": "noun",
+    "defEn": "A measurable substance in an organism whose presence indicates a disease, infection, or physiological state.",
+    "defVi": "Dấu ấn sinh học.",
+    "example": "Scientists discovered a blood biomarker that predicts Alzheimer's disease years before symptoms appear.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-biometrics",
+    "word": "biometrics",
+    "ipa": "/ˌbaɪ.əʊˈmet.rɪks/",
+    "pos": "noun",
+    "defEn": "The measurement and statistical analysis of people's unique physical and behavioral characteristics for identification.",
+    "defVi": "Sinh trắc học.",
+    "example": "Airports increasingly deploy facial biometrics to speed up international border checks.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-bottleneck",
     "word": "bottleneck",
     "ipa": "/ˈbɒt.əl.nek/",
@@ -1530,6 +4530,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Essentialism: The Disciplined Pursuit of Less",
     "sourceBookSlug": "essentialism"
+  },
+  {
+    "id": "c1-breakthrough",
+    "word": "breakthrough",
+    "ipa": "/ˈbreɪk.θruː/",
+    "pos": "noun",
+    "defEn": "A sudden, dramatic, and important discovery or development in science or technology.",
+    "defVi": "Bước đột phá.",
+    "example": "Recent breakthroughs in gene editing offer hope for curing inherited blood disorders.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-buffer",
@@ -1616,6 +4628,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "grit"
   },
   {
+    "id": "c1-cardiology",
+    "word": "cardiology",
+    "ipa": "/ˌkɑː.diˈɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The branch of medicine that deals with diseases and abnormalities of the heart.",
+    "defVi": "Tim mạch học.",
+    "example": "Wearable heart monitors are generating valuable diagnostic data for preventive cardiology.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-catalyst",
     "word": "catalyst",
     "ipa": "/ˈkæt.əl.ɪst/",
@@ -1640,6 +4664,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "good-to-great"
   },
   {
+    "id": "c1-catchment",
+    "word": "catchment",
+    "ipa": "/ˈkætʃ.mənt/",
+    "pos": "noun",
+    "defEn": "An area of land where rainfall collects and drains off into a common river or reservoir.",
+    "defVi": "Lưu vực (thu nước).",
+    "example": "Protecting forests within the river catchment helps maintain clean urban drinking water.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-causation",
     "word": "causation",
     "ipa": "/kɔːˈzeɪ.ʃən/",
@@ -1652,6 +4688,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "freakonomics"
   },
   {
+    "id": "c1-caveat",
+    "word": "caveat",
+    "ipa": "/ˈkæv.i.æt/",
+    "pos": "noun",
+    "defEn": "A warning or proviso of specific stipulations, conditions, or limitations.",
+    "defVi": "Điều kiện ràng buộc, lời lưu ý hoặc cảnh báo giới hạn.",
+    "example": "The findings are encouraging, with the caveat that the sample size was relatively small.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-chronicle",
+    "word": "chronicle",
+    "ipa": "/ˈkrɒn.ɪ.kəl/",
+    "pos": "verb",
+    "defEn": "To record a series of events in a factual and detailed chronological manner.",
+    "defVi": "Ghi chép lại theo trình tự lịch sử, biên niên.",
+    "example": "The documentary chronicles the transformation of the former industrial port into a cultural district.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-chronology",
+    "word": "chronology",
+    "ipa": "/krəˈnɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The arrangement of events or dates in the order of their occurrence.",
+    "defVi": "Niên đại học, trình tự thời gian của các sự kiện.",
+    "example": "Radiocarbon dating helped archaeologists establish a reliable chronology for the settlement.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-chunking",
     "word": "chunking",
     "ipa": "/ˈtʃʌŋ.kɪŋ/",
@@ -1662,6 +4734,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "The Power of Habit",
     "sourceBookSlug": "the-power-of-habit"
+  },
+  {
+    "id": "c1-clinical",
+    "word": "clinical",
+    "ipa": "/ˈklɪn.ɪ.kəl/",
+    "pos": "adjective",
+    "defEn": "Relating to the observation and treatment of actual patients rather than theoretical or laboratory studies.",
+    "defVi": "Lâm sàng.",
+    "example": "Every candidate pharmaceutical must pass multi-stage clinical trials before regulatory approval.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-coalition",
+    "word": "coalition",
+    "ipa": "/ˌkəʊ.əˈlɪʃ.ən/",
+    "pos": "noun",
+    "defEn": "A temporary alliance for combined action, especially of political parties forming a government.",
+    "defVi": "Liên minh.",
+    "example": "A broad coalition of cities pledged to achieve net-zero carbon emissions by mid-century.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-cogent",
+    "word": "cogent",
+    "ipa": "/ˈkəʊ.dʒənt/",
+    "pos": "adjective",
+    "defEn": "Clear, logical, and convincing in presentation or reasoning.",
+    "defVi": "Sắc bén, chặt chẽ và đầy sức thuyết phục.",
+    "example": "The author presents a cogent argument for reforming international copyright law.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-cognitive",
@@ -1700,6 +4808,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "freakonomics"
   },
   {
+    "id": "c1-colonial",
+    "word": "colonial",
+    "ipa": "/kəˈləʊ.ni.əl/",
+    "pos": "adjective",
+    "defEn": "Relating to or characteristic of a colony or the practice of acquiring political control over another country.",
+    "defVi": "Thuộc thời kỳ thuộc địa, thực dân.",
+    "example": "Many postcolonial nations inherited administrative boundaries drawn during the colonial era.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-commemorate",
+    "word": "commemorate",
+    "ipa": "/kəˈmem.ə.reɪt/",
+    "pos": "verb",
+    "defEn": "To recall and show respect for an important person or historical event in a ceremony or monument.",
+    "defVi": "Tưởng niệm, kỷ niệm một sự kiện hay nhân vật lịch sử.",
+    "example": "Cities often erect public monuments to commemorate pivotal moments in their civic history.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-commercialization",
+    "word": "commercialization",
+    "ipa": "/kəˌmɜː.ʃə.laɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The process of managing or running a new product or research discovery principally for financial gain.",
+    "defVi": "Sự thương mại hóa.",
+    "example": "Bridging the gap between university research and commercialization requires dedicated funding.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-commoditize",
     "word": "commoditize",
     "ipa": "/kəˈmɒd.ə.taɪz/",
@@ -1710,6 +4854,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Zero to One: Notes on Startups, or How to Build the Future",
     "sourceBookSlug": "zero-to-one"
+  },
+  {
+    "id": "c1-comorbidity",
+    "word": "comorbidity",
+    "ipa": "/ˌkəʊ.mɔːˈbɪd.ə.ti/",
+    "pos": "noun",
+    "defEn": "The simultaneous presence of two or more chronic diseases or medical conditions in a patient.",
+    "defVi": "Bệnh đồng mắc, bệnh nền đi kèm.",
+    "example": "Managing diabetes becomes more complex when clinicians must account for cardiac comorbidity.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-complacency",
@@ -1736,6 +4892,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "influence"
   },
   {
+    "id": "c1-complicity",
+    "word": "complicity",
+    "ipa": "/kəmˈplɪs.ə.ti/",
+    "pos": "noun",
+    "defEn": "The state of being involved with others in an illegal, unethical, or harmful activity.",
+    "defVi": "Sự đồng lõa, tiếp tay cho hành vi sai trái.",
+    "example": "The inquiry investigated corporate complicity in environmental violations abroad.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-compounding",
     "word": "compounding",
     "ipa": "/kəmˈpaʊn.dɪŋ/",
@@ -1746,6 +4914,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Atomic Habits",
     "sourceBookSlug": "atomic-habits"
+  },
+  {
+    "id": "c1-conceptualize",
+    "word": "conceptualize",
+    "ipa": "/kənˈsep.tʃu.ə.laɪz/",
+    "pos": "verb",
+    "defEn": "To form a concept, mental model, or theoretical idea of something.",
+    "defVi": "Khái niệm hóa, hình thành mô hình tư duy về một vấn đề.",
+    "example": "Modern linguists conceptualize language acquisition as an interplay between biology and environment.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-concession",
@@ -1772,6 +4952,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "freakonomics"
   },
   {
+    "id": "c1-conglomerate",
+    "word": "conglomerate",
+    "ipa": "/kənˈɡlɒm.ər.ət/",
+    "pos": "noun",
+    "defEn": "A large corporation formed by the merging of separate and diverse firms across multiple industries.",
+    "defVi": "Tập đoàn đa ngành.",
+    "example": "The multinational conglomerate operates subsidiaries in telecommunications, energy, and retail.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-conjecture",
+    "word": "conjecture",
+    "ipa": "/kənˈdʒek.tʃər/",
+    "pos": "noun",
+    "defEn": "An opinion or conclusion formed on the basis of incomplete information.",
+    "defVi": "Sự phỏng đoán, giả thuyết chưa có đủ bằng chứng.",
+    "example": "Without primary archival records, accounts of the early treaty remain largely a matter of conjecture.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-consolidation",
     "word": "consolidation",
     "ipa": "/kənˌsɒl.ɪˈdeɪ.ʃən/",
@@ -1782,6 +4986,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Make It Stick: The Science of Successful Learning",
     "sourceBookSlug": "make-it-stick"
+  },
+  {
+    "id": "c1-contend",
+    "word": "contend",
+    "ipa": "/kənˈtend/",
+    "pos": "verb",
+    "defEn": "To assert something as a position in an argument or debate.",
+    "defVi": "Cho rằng, khẳng định trong một cuộc tranh luận.",
+    "example": "Many economists contend that early childhood education yields the highest social returns.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-contrarian",
@@ -1820,6 +5036,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "good-to-great"
   },
   {
+    "id": "c1-corollary",
+    "word": "corollary",
+    "ipa": "/kəˈrɒl.ər.i/",
+    "pos": "noun",
+    "defEn": "A direct or natural consequence or result of a proposition or event.",
+    "defVi": "Hệ quả tất yếu, kết quả trực tiếp đi kèm.",
+    "example": "A natural corollary of an aging population is increased pressure on public healthcare systems.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-corrective-feedback",
     "word": "corrective feedback",
     "ipa": "/kəˈrek.tɪv ˈfiːd.bæk/",
@@ -1830,6 +5058,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Ultralearning: Master Hard Skills, Outsmart the Competition",
     "sourceBookSlug": "ultralearning"
+  },
+  {
+    "id": "c1-corroborate",
+    "word": "corroborate",
+    "ipa": "/kəˈrɒb.ə.reɪt/",
+    "pos": "verb",
+    "defEn": "To confirm or give support to a statement, theory, or finding with evidence.",
+    "defVi": "Củng cố, xác nhận bằng thêm bằng chứng.",
+    "example": "Recent climate records corroborate earlier predictions made by oceanographers.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-counterintuitive",
@@ -1868,6 +5108,102 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-power-of-habit"
   },
   {
+    "id": "c1-credibility",
+    "word": "credibility",
+    "ipa": "/ˌkred.əˈbɪl.ə.ti/",
+    "pos": "noun",
+    "defEn": "The quality of being trusted and believed in.",
+    "defVi": "Uy tín, độ đáng tin cậy.",
+    "example": "Repeated policy reversals eroded the administration's credibility among international partners.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-criterion",
+    "word": "criterion",
+    "ipa": "/kraɪˈtɪə.ri.ən/",
+    "pos": "noun",
+    "defEn": "A principle or standard by which something may be judged or decided.",
+    "defVi": "Tiêu chí, chuẩn mực đánh giá.",
+    "example": "Academic merit should not be the sole criterion for awarding university scholarships.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-cryptography",
+    "word": "cryptography",
+    "ipa": "/krɪpˈtɒɡ.rə.fi/",
+    "pos": "noun",
+    "defEn": "The art and science of writing or solving codes to secure digital communication.",
+    "defVi": "Mật mã học.",
+    "example": "Modern e-commerce relies on public-key cryptography to verify online transactions safely.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-culminate",
+    "word": "culminate",
+    "ipa": "/ˈkʌl.mɪ.neɪt/",
+    "pos": "verb",
+    "defEn": "To reach a climax or point of highest development after a long process.",
+    "defVi": "Đạt đến đỉnh điểm, kết thúc bằng một kết quả nổi bật.",
+    "example": "Years of diplomatic negotiations culminated in the signing of a historic trade accord.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-culpability",
+    "word": "culpability",
+    "ipa": "/ˌkʌl.pəˈbɪl.ə.ti/",
+    "pos": "noun",
+    "defEn": "Responsibility for a fault, wrongdoing, or legal offense; blameworthiness.",
+    "defVi": "Trách nhiệm về lỗi lầm, tội lỗi đáng bị quy trách nhiệm.",
+    "example": "Determining legal culpability in autonomous vehicle accidents poses a novel challenge for courts.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-curtail",
+    "word": "curtail",
+    "ipa": "/kɜːˈteɪl/",
+    "pos": "verb",
+    "defEn": "To reduce in extent or quantity; to impose a restriction on something.",
+    "defVi": "Cắt giảm, thu hẹp, hạn chế.",
+    "example": "Governments must curtail industrial emissions if they are to meet international climate targets.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-decarbonization",
+    "word": "decarbonization",
+    "ipa": "/ˌdiː.kɑː.bə.naɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The reduction or elimination of carbon dioxide emissions from energy and industrial systems.",
+    "defVi": "Quá trình khử carbon.",
+    "example": "Heavy industries such as steel and cement face the steepest challenges in decarbonization.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-decentralization",
+    "word": "decentralization",
+    "ipa": "/ˌdiː.sen.trə.laɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The distribution of administrative powers, functions, or computing networks away from a central authority.",
+    "defVi": "Sự phi tập trung hóa, phân quyền.",
+    "example": "Blockchain advocates argue that decentralization reduces single points of failure in finance.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-defensiveness",
     "word": "defensiveness",
     "ipa": "/dɪˈfen.sɪv.nəs/",
@@ -1892,6 +5228,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "influence"
   },
   {
+    "id": "c1-deficiency",
+    "word": "deficiency",
+    "ipa": "/dɪˈfɪʃ.ən.si/",
+    "pos": "noun",
+    "defEn": "A lack or shortage; a failing or shortcoming in quality or performance.",
+    "defVi": "Sự thiếu hụt, khiếm khuyết.",
+    "example": "The inspection revealed structural deficiencies in several bridges built during the 1960s.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-definite-optimism",
     "word": "definite optimism",
     "ipa": "/ˈdef.ɪ.nət ˈɒp.tɪ.mɪ.zəm/",
@@ -1902,6 +5250,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Zero to One: Notes on Startups, or How to Build the Future",
     "sourceBookSlug": "zero-to-one"
+  },
+  {
+    "id": "c1-degradation",
+    "word": "degradation",
+    "ipa": "/ˌdeɡ.rəˈdeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The deterioration of the environment through depletion of resources and destruction of ecosystems.",
+    "defVi": "Sự suy thoái (đất, môi trường).",
+    "example": "Intensive monoculture farming accelerates soil degradation and reduces long-term fertility.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-deliberate-practice",
@@ -1916,6 +5276,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "grit"
   },
   {
+    "id": "c1-democratization",
+    "word": "democratization",
+    "ipa": "/dɪˌmɒk.rə.taɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The action of making a technology, resource, or system accessible to everyone.",
+    "defVi": "Sự dân chủ hóa, phổ cập hóa.",
+    "example": "Open-source software has driven the democratization of machine learning tools worldwide.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-demographic",
+    "word": "demographic",
+    "ipa": "/ˌdem.əˈɡræf.ɪk/",
+    "pos": "adjective",
+    "defEn": "Relating to the structure, distribution, and statistical characteristics of human populations.",
+    "defVi": "Thuộc về nhân khẩu học.",
+    "example": "Declining birth rates are driving profound demographic shifts across East Asia and Europe.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-denominator",
     "word": "denominator",
     "ipa": "/dɪˈnɒm.ɪ.neɪ.tər/",
@@ -1926,6 +5310,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Factfulness: Ten Reasons We’re Wrong About the World",
     "sourceBookSlug": "factfulness"
+  },
+  {
+    "id": "c1-depletion",
+    "word": "depletion",
+    "ipa": "/dɪˈpliː.ʃən/",
+    "pos": "noun",
+    "defEn": "Reduction in the number or quantity of a natural resource to a critically low level.",
+    "defVi": "Sự cạn kiệt.",
+    "example": "Unregulated groundwater extraction has caused severe aquifer depletion in arid zones.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-deregulation",
+    "word": "deregulation",
+    "ipa": "/ˌdiː.reɡ.jəˈleɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The removal or reduction of government regulations or restrictions in a particular industry.",
+    "defVi": "Sự bãi bỏ quy định, nới lỏng quản lý.",
+    "example": "Airline deregulation in the late twentieth century fostered competition and lowered fares.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-desertification",
+    "word": "desertification",
+    "ipa": "/dɪˌzɜː.tɪ.fɪˈkeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The process by which fertile land becomes desert, typically as a result of drought or deforestation.",
+    "defVi": "Sa mạc hóa.",
+    "example": "Overgrazing and prolonged drought have accelerated desertification across semi-arid regions.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-desirable-difficulty",
@@ -1950,6 +5370,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Factfulness: Ten Reasons We’re Wrong About the World",
     "sourceBookSlug": "factfulness"
+  },
+  {
+    "id": "c1-digitization",
+    "word": "digitization",
+    "ipa": "/ˌdɪdʒ.ɪ.taɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The conversion of analog text, pictures, or sound into a digital form that can be processed by a computer.",
+    "defVi": "Sự số hóa.",
+    "example": "The digitization of historical archives has made rare manuscripts accessible to scholars globally.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-dignity",
@@ -2000,6 +5432,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "essentialism"
   },
   {
+    "id": "c1-discrepancy",
+    "word": "discrepancy",
+    "ipa": "/dɪˈskrep.ən.si/",
+    "pos": "noun",
+    "defEn": "An illogical or surprising lack of compatibility or similarity between two or more facts or figures.",
+    "defVi": "Sự sai lệch, sự không khớp giữa hai nguồn dữ liệu.",
+    "example": "Auditors noticed a significant discrepancy between reported revenues and tax filings.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-discursive",
+    "word": "discursive",
+    "ipa": "/dɪˈskɜː.sɪv/",
+    "pos": "adjective",
+    "defEn": "Proceeding by reasoning or argument rather than intuition; or digressing from subject to subject.",
+    "defVi": "Mang tính luận giải, diễn ngôn; hoặc lan man nhiều chủ đề.",
+    "example": "IELTS Writing Task 2 requires a balanced discursive essay addressing both sides of an issue.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-disparity",
+    "word": "disparity",
+    "ipa": "/dɪˈspær.ə.ti/",
+    "pos": "noun",
+    "defEn": "A great difference or inequality, especially one connected with perceived unfairness.",
+    "defVi": "Sự chênh lệch lớn, khoảng cách bất bình đẳng.",
+    "example": "There is a stark disparity in healthcare access between urban centers and remote villages.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-disproportionate",
     "word": "disproportionate",
     "ipa": "/ˌdɪs.prəˈpɔː.ʃən.ət/",
@@ -2010,6 +5478,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Factfulness: Ten Reasons We’re Wrong About the World",
     "sourceBookSlug": "factfulness"
+  },
+  {
+    "id": "c1-disruption",
+    "word": "disruption",
+    "ipa": "/dɪsˈrʌp.ʃən/",
+    "pos": "noun",
+    "defEn": "Radical change to an existing industry or market due to technological innovation.",
+    "defVi": "Sự gián đoạn, đột phá làm thay đổi thị trường.",
+    "example": "Streaming platforms caused profound disruption across traditional television and cinema industries.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-distribution",
@@ -2024,6 +5504,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "zero-to-one"
   },
   {
+    "id": "c1-divestment",
+    "word": "divestment",
+    "ipa": "/daɪˈvest.mənt/",
+    "pos": "noun",
+    "defEn": "The action or process of selling off subsidiary business interests or investments, often for ethical or strategic reasons.",
+    "defVi": "Sự thoái vốn.",
+    "example": "Several university endowments announced full divestment from coal and oil companies.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-dogma",
+    "word": "dogma",
+    "ipa": "/ˈdɒɡ.mə/",
+    "pos": "noun",
+    "defEn": "A principle or set of principles laid down by an authority as incontrovertibly true.",
+    "defVi": "Giáo điều, tín điều cứng nhắc không chấp nhận phản biện.",
+    "example": "Scientific progress often requires challenging entrenched economic or academic dogma.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-dogmatic",
+    "word": "dogmatic",
+    "ipa": "/dɒɡˈmæt.ɪk/",
+    "pos": "adjective",
+    "defEn": "Inclined to lay down principles as undeniably true without considering evidence or opposing views.",
+    "defVi": "Mang tính giáo điều, bảo thủ, áp đặt quan điểm.",
+    "example": "A dogmatic approach to education stifles creativity and independent inquiry.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-dopamine-driven",
     "word": "dopamine-driven",
     "ipa": "/ˈdəʊ.pə.miːn ˈdrɪv.ən/",
@@ -2036,6 +5552,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "atomic-habits"
   },
   {
+    "id": "c1-dwindle",
+    "word": "dwindle",
+    "ipa": "/ˈdwɪn.dəl/",
+    "pos": "verb",
+    "defEn": "To diminish gradually in size, amount, or strength.",
+    "defVi": "Thu nhỏ dần, cạn kiệt dần, suy giảm.",
+    "example": "As groundwater reserves dwindle, arid regions face acute agricultural shortages.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-ecological",
+    "word": "ecological",
+    "ipa": "/ˌiː.kəˈlɒdʒ.ɪ.kəl/",
+    "pos": "adjective",
+    "defEn": "Relating to or concerned with the relation of living organisms to one another and to their physical surroundings.",
+    "defVi": "Thuộc về sinh thái học.",
+    "example": "Constructing the dam without an impact study risked irreversible ecological damage.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-economies-of-scale",
     "word": "economies of scale",
     "ipa": "/ɪˈkɒn.ə.miz əv skeɪl/",
@@ -2046,6 +5586,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Zero to One: Notes on Startups, or How to Build the Future",
     "sourceBookSlug": "zero-to-one"
+  },
+  {
+    "id": "c1-efficacy",
+    "word": "efficacy",
+    "ipa": "/ˈef.ɪ.kə.si/",
+    "pos": "noun",
+    "defEn": "The ability of a medical treatment, intervention, or policy to produce the desired intended result.",
+    "defVi": "Hiệu quả, công hiệu (của thuốc, biện pháp).",
+    "example": "Phase three trials demonstrated the vaccine's high efficacy in preventing severe illness.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-egocentric",
@@ -2070,6 +5622,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Make It Stick: The Science of Successful Learning",
     "sourceBookSlug": "make-it-stick"
+  },
+  {
+    "id": "c1-elicit",
+    "word": "elicit",
+    "ipa": "/ɪˈlɪs.ɪt/",
+    "pos": "verb",
+    "defEn": "To evoke or draw out a response, answer, or reaction from someone.",
+    "defVi": "Gợi ra, khơi ra phản ứng hoặc câu trả lời.",
+    "example": "The proposed curriculum reform elicited strong opposition from teachers' unions.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-emancipation",
+    "word": "emancipation",
+    "ipa": "/ɪˌmæn.sɪˈpeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The fact or process of being set free from legal, social, or political restrictions.",
+    "defVi": "Sự giải phóng khỏi sự ràng buộc hay áp bức.",
+    "example": "Universal access to literacy was a decisive catalyst for women's social emancipation.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-embargo",
+    "word": "embargo",
+    "ipa": "/ɪmˈbɑː.ɡəʊ/",
+    "pos": "noun",
+    "defEn": "An official ban on trade or other commercial activity with a particular country.",
+    "defVi": "Lệnh cấm vận.",
+    "example": "The arms embargo was strictly enforced by naval patrols along the disputed coastline.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-empathetic",
@@ -2120,6 +5708,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "good-to-great"
   },
   {
+    "id": "c1-engender",
+    "word": "engender",
+    "ipa": "/ɪnˈdʒen.dər/",
+    "pos": "verb",
+    "defEn": "To cause or give rise to a feeling, situation, or social condition.",
+    "defVi": "Sản sinh ra, gây ra, khơi nguồn cho một trạng thái.",
+    "example": "Transparent leadership tends to engender loyalty and trust among employees.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-entitlement",
     "word": "entitlement",
     "ipa": "/ɪnˈtaɪ.təl.mənt/",
@@ -2144,6 +5744,78 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-power-of-habit"
   },
   {
+    "id": "c1-entrepreneur",
+    "word": "entrepreneur",
+    "ipa": "/ˌɒn.trə.prəˈnɜːr/",
+    "pos": "noun",
+    "defEn": "A person who sets up a business or businesses, taking on financial risks in the hope of profit and innovation.",
+    "defVi": "Doanh nhân khởi nghiệp.",
+    "example": "Access to seed funding encourages young entrepreneurs to bring clean-tech ideas to market.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-epidemiology",
+    "word": "epidemiology",
+    "ipa": "/ˌep.ɪ.diː.miˈɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The branch of medicine dealing with the incidence, distribution, and control of diseases in populations.",
+    "defVi": "Dịch tễ học.",
+    "example": "Wastewater surveillance has become a powerful tool in modern public health epidemiology.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-epoch",
+    "word": "epoch",
+    "ipa": "/ˈiː.pɒk/",
+    "pos": "noun",
+    "defEn": "A particular period of time in history or geology marked by distinctive events or developments.",
+    "defVi": "Kỷ nguyên, thời đại mang dấu ấn lịch sử.",
+    "example": "Geologists debate whether human activity has inaugurated a new planetary epoch.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-equitable",
+    "word": "equitable",
+    "ipa": "/ˈek.wɪ.tə.bəl/",
+    "pos": "adjective",
+    "defEn": "Fair and impartial, taking into account differing needs and circumstances.",
+    "defVi": "Công bằng, hợp tình hợp lý.",
+    "example": "International agreements must ensure an equitable distribution of climate adaptation funding.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-equivocal",
+    "word": "equivocal",
+    "ipa": "/ɪˈkwɪv.ə.kəl/",
+    "pos": "adjective",
+    "defEn": "Open to more than one interpretation; uncertain or questionable in nature.",
+    "defVi": "Mập mờ, nước đôi, không rõ ràng.",
+    "example": "The committee issued an equivocal statement that neither endorsed nor rejected the proposal.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-ethical",
+    "word": "ethical",
+    "ipa": "/ˈeθ.ɪ.kəl/",
+    "pos": "adjective",
+    "defEn": "Relating to moral principles or the branch of knowledge dealing with right and wrong conduct.",
+    "defVi": "Thuộc về đạo đức, hợp chuẩn mực đạo đức.",
+    "example": "Gene-editing technologies raise complex ethical dilemmas that legislation has yet to resolve.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-ethos",
     "word": "ethos",
     "ipa": "/ˈiː.θɒs/",
@@ -2154,6 +5826,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Grit: The Power of Passion and Perseverance",
     "sourceBookSlug": "grit"
+  },
+  {
+    "id": "c1-eutrophication",
+    "word": "eutrophication",
+    "ipa": "/juːˌtrɒf.ɪˈkeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "Excessive richness of nutrients in a body of water, causing dense plant growth and oxygen depletion.",
+    "defVi": "Hiện tượng phú dưỡng.",
+    "example": "Agricultural fertilizer runoff triggers eutrophication, suffocating fish in coastal lakes.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-exacerbate",
+    "word": "exacerbate",
+    "ipa": "/ɪɡˈzæs.ə.beɪt/",
+    "pos": "verb",
+    "defEn": "To make a problem, bad situation, or negative feeling significantly worse.",
+    "defVi": "Làm trầm trọng thêm, khiến tình hình tồi tệ hơn.",
+    "example": "Soaring housing costs have exacerbated socioeconomic inequality in major metropolitan areas.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-explicit",
+    "word": "explicit",
+    "ipa": "/ɪkˈsplɪs.ɪt/",
+    "pos": "adjective",
+    "defEn": "Stated clearly and in detail, leaving no room for confusion or doubt.",
+    "defVi": "Rõ ràng, minh bạch, nêu trực tiếp.",
+    "example": "The guidelines provide explicit criteria for evaluating grant applications.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-exploitation",
+    "word": "exploitation",
+    "ipa": "/ˌek.splɔɪˈteɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The action of treating someone unfairly in order to benefit from their work, or overusing resources.",
+    "defVi": "Sự bóc lột sức lao động; sự khai thác quá mức tài nguyên.",
+    "example": "Stricter supply-chain audits are necessary to prevent labor exploitation in developing economies.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-extinguish",
@@ -2168,6 +5888,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-power-of-habit"
   },
   {
+    "id": "c1-extrapolate",
+    "word": "extrapolate",
+    "ipa": "/ɪkˈstræp.ə.leɪt/",
+    "pos": "verb",
+    "defEn": "To extend the application of a conclusion or data to an unknown situation by assuming existing trends will continue.",
+    "defVi": "Ngoại suy, suy rộng từ dữ liệu hiện có.",
+    "example": "Researchers cautioned against extrapolating national policy from a single regional survey.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-feasibility",
+    "word": "feasibility",
+    "ipa": "/ˌfiː.zəˈbɪl.ə.ti/",
+    "pos": "noun",
+    "defEn": "The state or degree of being easily or conveniently done; practicality.",
+    "defVi": "Tính khả thi về mặt kỹ thuật hoặc thực tiễn.",
+    "example": "Engineers completed a feasibility study before approving the offshore wind farm.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-feudal",
+    "word": "feudal",
+    "ipa": "/ˈfjuː.dəl/",
+    "pos": "adjective",
+    "defEn": "Relating to the medieval social system in which land was held in exchange for service and loyalty.",
+    "defVi": "Thuộc chế độ phong kiến.",
+    "example": "The rise of merchant guilds gradually eroded the rigid hierarchies of feudal society.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-fiscal",
+    "word": "fiscal",
+    "ipa": "/ˈfɪs.kəl/",
+    "pos": "adjective",
+    "defEn": "Relating to government revenue, especially taxes and public spending.",
+    "defVi": "Thuộc về tài khóa.",
+    "example": "Prudent fiscal policy helps governments stabilize the economy during periods of downturn.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-flattery",
     "word": "flattery",
     "ipa": "/ˈflæt.ər.i/",
@@ -2178,6 +5946,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "How to Win Friends and Influence People",
     "sourceBookSlug": "how-to-win-friends"
+  },
+  {
+    "id": "c1-forestall",
+    "word": "forestall",
+    "ipa": "/fɔːˈstɔːl/",
+    "pos": "verb",
+    "defEn": "To prevent or obstruct an anticipated event or action by taking advance measures.",
+    "defVi": "Ngăn chặn trước, phòng ngừa từ sớm.",
+    "example": "Central banks raised interest rates to forestall an uncontrolled surge in inflation.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-friction",
@@ -2202,6 +5982,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "The Psychology of Money",
     "sourceBookSlug": "psychology-of-money"
+  },
+  {
+    "id": "c1-gauge",
+    "word": "gauge",
+    "ipa": "/ɡeɪdʒ/",
+    "pos": "verb",
+    "defEn": "To estimate or determine the magnitude, amount, or public sentiment of something.",
+    "defVi": "Đo lường, ước lượng, thăm dò mức độ.",
+    "example": "Municipal authorities conducted town halls to gauge resident support for the new tram line.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-genomic",
+    "word": "genomic",
+    "ipa": "/dʒəˈnəʊ.mɪk/",
+    "pos": "adjective",
+    "defEn": "Relating to the complete set of genes or genetic material present in a cell or organism.",
+    "defVi": "Thuộc về hệ gen.",
+    "example": "Rapid genomic sequencing allowed scientists to track emerging viral variants in real time.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-geopolitical",
+    "word": "geopolitical",
+    "ipa": "/ˌdʒiː.əʊ.pəˈlɪt.ɪ.kəl/",
+    "pos": "adjective",
+    "defEn": "Relating to politics, especially international relations, as influenced by geographical factors.",
+    "defVi": "Thuộc về địa chính trị.",
+    "example": "Geopolitical tensions in key shipping lanes can rapidly destabilize global oil markets.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-geothermal",
+    "word": "geothermal",
+    "ipa": "/ˌdʒiː.əʊˈθɜː.məl/",
+    "pos": "adjective",
+    "defEn": "Relating to or produced by the internal heat of the earth.",
+    "defVi": "Địa nhiệt.",
+    "example": "Iceland relies extensively on geothermal energy to heat homes and generate electricity.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-goodwill",
@@ -2252,6 +6080,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "psychology-of-money"
   },
   {
+    "id": "c1-hegemony",
+    "word": "hegemony",
+    "ipa": "/hɪˈɡem.ə.ni/",
+    "pos": "noun",
+    "defEn": "Leadership or dominance, especially by one country or social group over others.",
+    "defVi": "Quyền bá chủ, sự thống trị.",
+    "example": "Historians examine how economic shifts gradually erode a superpower's global hegemony.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-hierarchy",
     "word": "hierarchy",
     "ipa": "/ˈhaɪə.rɑː.ki/",
@@ -2262,6 +6102,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Grit: The Power of Passion and Perseverance",
     "sourceBookSlug": "grit"
+  },
+  {
+    "id": "c1-historiography",
+    "word": "historiography",
+    "ipa": "/hɪˌstɔː.riˈɒɡ.rə.fi/",
+    "pos": "noun",
+    "defEn": "The study of historical writing and the methods by which historians interpret the past.",
+    "defVi": "Sử học, phương pháp biên soạn và diễn giải lịch sử.",
+    "example": "Modern historiography places far greater emphasis on everyday social history than on royal biographies.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-hubris",
@@ -2298,6 +6150,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Deep Work",
     "sourceBookSlug": "deep-work"
+  },
+  {
+    "id": "c1-ideation",
+    "word": "ideation",
+    "ipa": "/ˌaɪ.diˈeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The creative process of generating, developing, and communicating new ideas.",
+    "defVi": "Quá trình hình thành ý tưởng.",
+    "example": "Cross-disciplinary workshops foster rapid ideation during the early stages of product design.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-identity-based",
@@ -2348,6 +6212,78 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "ultralearning"
   },
   {
+    "id": "c1-immunology",
+    "word": "immunology",
+    "ipa": "/ˌɪm.jʊˈnɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The branch of medicine and biology concerned with immunity and the immune system.",
+    "defVi": "Miễn dịch học.",
+    "example": "Research in immunology has clarified why autoimmune disorders disproportionately affect certain groups.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-impartiality",
+    "word": "impartiality",
+    "ipa": "/ɪmˌpɑː.ʃiˈæl.ə.ti/",
+    "pos": "noun",
+    "defEn": "Equal treatment of all rivals or disputants; fairness and freedom from bias.",
+    "defVi": "Tính khách quan, sự công tâm không thiên vị.",
+    "example": "Judicial impartiality is a cornerstone of public trust in the legal system.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-imperial",
+    "word": "imperial",
+    "ipa": "/ɪmˈpɪə.ri.əl/",
+    "pos": "adjective",
+    "defEn": "Relating to an empire or the exercise of sovereign dominance over multiple territories.",
+    "defVi": "Thuộc đế chế, đế quốc.",
+    "example": "Imperial expansion relied heavily on naval supremacy and standardized taxation systems.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-impetus",
+    "word": "impetus",
+    "ipa": "/ˈɪm.pɪ.təs/",
+    "pos": "noun",
+    "defEn": "The force or energy that makes something happen or happen more quickly.",
+    "defVi": "Động lực thúc đẩy, cú hích.",
+    "example": "Rising energy prices provided the impetus for rapid investment in renewable technologies.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-implicit",
+    "word": "implicit",
+    "ipa": "/ɪmˈplɪs.ɪt/",
+    "pos": "adjective",
+    "defEn": "Suggested or understood though not plainly or directly expressed.",
+    "defVi": "Ngầm hiểu, hàm ẩn, không nói thẳng ra.",
+    "example": "There was an implicit assumption in the study that all households had reliable internet access.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-incubator",
+    "word": "incubator",
+    "ipa": "/ˈɪŋ.kjʊ.beɪ.tər/",
+    "pos": "noun",
+    "defEn": "An organization designed to accelerate the growth and success of early-stage startups through mentorship and resources.",
+    "defVi": "Vườn ươm khởi nghiệp.",
+    "example": "The university's tech incubator provides fledgling founders with lab space and legal advice.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-indiscriminate",
     "word": "indiscriminate",
     "ipa": "/ˌɪn.dɪˈskrɪm.ɪ.nət/",
@@ -2372,6 +6308,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "grit"
   },
   {
+    "id": "c1-inference",
+    "word": "inference",
+    "ipa": "/ˈɪn.fər.əns/",
+    "pos": "noun",
+    "defEn": "A conclusion reached on the basis of evidence and logical reasoning.",
+    "defVi": "Sự suy luận, kết luận rút ra từ dữ kiện.",
+    "example": "Statistical inference allows researchers to generalize findings from a sample to a wider population.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-inflection-point",
     "word": "inflection point",
     "ipa": "/ɪnˈflek.ʃən pɔɪnt/",
@@ -2394,6 +6342,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Freakonomics",
     "sourceBookSlug": "freakonomics"
+  },
+  {
+    "id": "c1-intangible",
+    "word": "intangible",
+    "ipa": "/ɪnˈtæn.dʒə.bəl/",
+    "pos": "adjective",
+    "defEn": "Unable to be touched or easily measured; not having physical presence.",
+    "defVi": "Vô hình, khó đo đếm bằng vật chất.",
+    "example": "Cultural heritage provides intangible benefits that strengthen national identity and cohesion.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-integrity",
@@ -2432,6 +6392,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "make-it-stick"
   },
   {
+    "id": "c1-interoperability",
+    "word": "interoperability",
+    "ipa": "/ˌɪn.tərˌɒp.ər.əˈbɪl.ə.ti/",
+    "pos": "noun",
+    "defEn": "The ability of computer systems, software, or devices to exchange and make use of information seamlessly.",
+    "defVi": "Khả năng tương tác, liên thông hệ thống.",
+    "example": "Open technical standards are essential to ensure interoperability across healthcare platforms.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-interrogate",
+    "word": "interrogate",
+    "ipa": "/ɪnˈter.ə.ɡeɪt/",
+    "pos": "verb",
+    "defEn": "To examine or question a text, dataset, or assumption closely and critically.",
+    "defVi": "Chất vấn, kiểm tra kỹ lưỡng và có tính phản biện.",
+    "example": "Historians must interrogate official state documents for signs of ideological bias.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-intuition",
     "word": "intuition",
     "ipa": "/ˌɪn.tjuːˈɪʃ.ən/",
@@ -2454,6 +6438,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "The Power of Habit",
     "sourceBookSlug": "the-power-of-habit"
+  },
+  {
+    "id": "c1-latency",
+    "word": "latency",
+    "ipa": "/ˈleɪ.tən.si/",
+    "pos": "noun",
+    "defEn": "The delay before a transfer of data begins following an instruction for its transfer.",
+    "defVi": "Độ trễ (mạng, hệ thống).",
+    "example": "Ultra-low latency is critical for autonomous vehicles communicating with traffic networks.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-latent",
@@ -2480,6 +6476,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "outliers"
   },
   {
+    "id": "c1-legitimacy",
+    "word": "legitimacy",
+    "ipa": "/ləˈdʒɪt.ɪ.mə.si/",
+    "pos": "noun",
+    "defEn": "Conformity to the law or to rules; the quality of being accepted as rightful authority.",
+    "defVi": "Tính chính danh, tính hợp pháp và được công nhận.",
+    "example": "Democratic institutions derive their legitimacy from free, transparent, and periodic elections.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-liquidity",
+    "word": "liquidity",
+    "ipa": "/lɪˈkwɪd.ə.ti/",
+    "pos": "noun",
+    "defEn": "The availability of liquid assets or cash to a market or company to meet short-term obligations.",
+    "defVi": "Tính thanh khoản.",
+    "example": "Central banks injected emergency liquidity into the banking system to prevent a credit freeze.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-macroeconomics",
+    "word": "macroeconomics",
+    "ipa": "/ˌmæk.rəʊ.iː.kəˈnɒm.ɪks/",
+    "pos": "noun",
+    "defEn": "The branch of economics concerned with large-scale economic factors such as interest rates and national output.",
+    "defVi": "Kinh tế học vĩ mô.",
+    "example": "Understanding macroeconomics helps policymakers anticipate how trade shocks affect employment.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-malfeasance",
+    "word": "malfeasance",
+    "ipa": "/mælˈfiː.zəns/",
+    "pos": "noun",
+    "defEn": "Wrongdoing, especially dishonest or illegal conduct by a public official or corporate executive.",
+    "defVi": "Hành vi sai phạm, lạm quyền của quan chức hoặc lãnh đạo.",
+    "example": "Whistleblower protections are essential for exposing financial malfeasance in large institutions.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-malleable",
     "word": "malleable",
     "ipa": "/ˈmæl.i.ə.bəl/",
@@ -2502,6 +6546,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "The Psychology of Money",
     "sourceBookSlug": "psychology-of-money"
+  },
+  {
+    "id": "c1-marginalization",
+    "word": "marginalization",
+    "ipa": "/ˌmɑː.dʒɪ.nə.laɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The treatment of a person, group, or concept as insignificant or peripheral to mainstream society.",
+    "defVi": "Sự gạt ra bên lề xã hội.",
+    "example": "Lack of digital literacy risks accelerating the economic marginalization of older workers.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-massed-practice",
@@ -2552,6 +6608,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "ultralearning"
   },
   {
+    "id": "c1-methodology",
+    "word": "methodology",
+    "ipa": "/ˌmeθ.əˈdɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "A system of methods used in a particular area of study or activity.",
+    "defVi": "Phương pháp luận, hệ thống phương pháp nghiên cứu.",
+    "example": "Peer reviewers praised the study's longitudinal methodology and transparent data analysis.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-mitigated",
     "word": "mitigated",
     "ipa": "/ˈmɪt.ɪ.ɡeɪ.tɪd/",
@@ -2562,6 +6630,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Outliers: The Story of Success",
     "sourceBookSlug": "outliers"
+  },
+  {
+    "id": "c1-mitigation",
+    "word": "mitigation",
+    "ipa": "/ˌmɪt.ɪˈɡeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The action of reducing the severity, seriousness, or painfulness of something, especially environmental risks.",
+    "defVi": "Sự giảm thiểu (tác động, rủi ro).",
+    "example": "Climate mitigation strategies focus on cutting greenhouse gas emissions at their source.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-moat",
@@ -2588,6 +6668,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "good-to-great"
   },
   {
+    "id": "c1-monetary",
+    "word": "monetary",
+    "ipa": "/ˈmʌn.ɪ.tər.i/",
+    "pos": "adjective",
+    "defEn": "Relating to money or currency, especially central bank control of money supply and interest rates.",
+    "defVi": "Thuộc về tiền tệ.",
+    "example": "Tightening monetary policy can cool an overheating economy but may slow job creation.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-monetization",
+    "word": "monetization",
+    "ipa": "/ˌmʌn.ɪ.taɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The process of earning revenue from an asset, platform, or digital service.",
+    "defVi": "Sự kiếm tiền, tạo doanh thu từ sản phẩm.",
+    "example": "Media outlets are shifting from ad-based monetization toward paid digital subscriptions.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-morbidity",
+    "word": "morbidity",
+    "ipa": "/mɔːˈbɪd.ə.ti/",
+    "pos": "noun",
+    "defEn": "The condition of suffering from a disease or medical condition, or the rate of disease in a population.",
+    "defVi": "Tỷ lệ mắc bệnh, tình trạng bệnh tật.",
+    "example": "Preventive screening programs aim to lower cardiovascular morbidity in aging populations.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-multilateral",
+    "word": "multilateral",
+    "ipa": "/ˌmʌl.tiˈlæt.ər.əl/",
+    "pos": "adjective",
+    "defEn": "Agreed upon or participated in by three or more parties, especially the governments of different countries.",
+    "defVi": "Đa phương.",
+    "example": "Tackling transboundary pollution requires binding multilateral environmental agreements.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-myelin",
     "word": "myelin",
     "ipa": "/ˈmaɪ.ə.lɪn/",
@@ -2598,6 +6726,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Deep Work",
     "sourceBookSlug": "deep-work"
+  },
+  {
+    "id": "c1-nanotechnology",
+    "word": "nanotechnology",
+    "ipa": "/ˌnæn.əʊ.tekˈnɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The branch of technology that deals with dimensions and tolerances of less than 100 nanometers.",
+    "defVi": "Công nghệ nano.",
+    "example": "Advances in nanotechnology are enabling targeted drug delivery directly to tumor cells.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-negligible",
+    "word": "negligible",
+    "ipa": "/ˈneɡ.lɪ.dʒə.bəl/",
+    "pos": "adjective",
+    "defEn": "So small or unimportant as to be not worth considering; insignificant.",
+    "defVi": "Không đáng kể, rất nhỏ.",
+    "example": "The tax cut had a negligible impact on consumer spending among low-income households.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-network-effects",
@@ -2624,6 +6776,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "atomic-habits"
   },
   {
+    "id": "c1-neurology",
+    "word": "neurology",
+    "ipa": "/njʊəˈrɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The branch of medicine or biology that deals with the anatomy, functions, and disorders of the nervous system.",
+    "defVi": "Thần kinh học.",
+    "example": "Advances in brain imaging have revolutionized diagnostic accuracy in clinical neurology.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-neuroplasticity",
     "word": "neuroplasticity",
     "ipa": "/ˌnjʊə.rəʊ.plæˈstɪs.ə.ti/",
@@ -2634,6 +6798,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Make It Stick: The Science of Successful Learning",
     "sourceBookSlug": "make-it-stick"
+  },
+  {
+    "id": "c1-nuance",
+    "word": "nuance",
+    "ipa": "/ˈnjuː.ɑːns/",
+    "pos": "noun",
+    "defEn": "A subtle difference in or shade of meaning, expression, or perspective.",
+    "defVi": "Sắc thái tinh tế, điểm khác biệt nhỏ nhưng quan trọng.",
+    "example": "Public debates on immigration frequently overlook the economic nuances of skilled migration.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-objectivity",
+    "word": "objectivity",
+    "ipa": "/ˌɒb.dʒekˈtɪv.ə.ti/",
+    "pos": "noun",
+    "defEn": "The quality of being unbiased and basing judgments on verifiable facts.",
+    "defVi": "Tính khách quan dựa trên sự thật kiểm chứng được.",
+    "example": "Journalists strive for objectivity, even when reporting on deeply polarizing social issues.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-obsolescence",
+    "word": "obsolescence",
+    "ipa": "/ˌɒb.səlˈes.əns/",
+    "pos": "noun",
+    "defEn": "The process of becoming outdated or no longer used, especially due to rapid technological change.",
+    "defVi": "Sự lỗi thời.",
+    "example": "Critics argue that planned obsolescence in smartphones generates unnecessary electronic waste.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-oncology",
+    "word": "oncology",
+    "ipa": "/ɒŋˈkɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The study and treatment of tumors and cancer.",
+    "defVi": "Ung thư học.",
+    "example": "Immunotherapy represents one of the most promising frontiers in modern oncology.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-outlier",
@@ -2672,6 +6884,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "ultralearning"
   },
   {
+    "id": "c1-palliative",
+    "word": "palliative",
+    "ipa": "/ˈpæl.i.ə.tɪv/",
+    "pos": "adjective",
+    "defEn": "Relieving pain or alleviating a problem without dealing with the underlying cause, especially in serious illness.",
+    "defVi": "Giảm nhẹ (chăm sóc giảm nhẹ).",
+    "example": "Palliative care teams focus on maximizing quality of life for patients with terminal illnesses.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-paradigm",
     "word": "paradigm",
     "ipa": "/ˈpær.ə.daɪm/",
@@ -2696,6 +6920,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "good-to-great"
   },
   {
+    "id": "c1-paramount",
+    "word": "paramount",
+    "ipa": "/ˈpær.ə.maʊnt/",
+    "pos": "adjective",
+    "defEn": "More important than anything else; supreme in priority.",
+    "defVi": "Tối quan trọng, đặt lên hàng đầu.",
+    "example": "In aviation engineering, passenger safety is of paramount importance.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-parity",
+    "word": "parity",
+    "ipa": "/ˈpær.ə.ti/",
+    "pos": "noun",
+    "defEn": "The state or condition of being equal, especially regarding status, pay, or representation.",
+    "defVi": "Sự ngang bằng, bình đẳng về vị thế hoặc mức độ.",
+    "example": "Organizations have pledged to achieve gender parity on executive boards within five years.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-patent",
+    "word": "patent",
+    "ipa": "/ˈpeɪ.tənt/",
+    "pos": "noun",
+    "defEn": "A government authority or license conferring a right or title to exclude others from making or selling an invention.",
+    "defVi": "Bằng sáng chế.",
+    "example": "Strong patent protection incentivizes pharmaceutical firms to invest in costly drug research.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-pathology",
+    "word": "pathology",
+    "ipa": "/pəˈθɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The science of the causes and effects of diseases, especially the laboratory examination of body tissue.",
+    "defVi": "Bệnh lý học.",
+    "example": "Digital pathology tools assist specialists in detecting microscopic cellular abnormalities faster.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-permafrost",
+    "word": "permafrost",
+    "ipa": "/ˈpɜː.mə.frɒst/",
+    "pos": "noun",
+    "defEn": "A thick subsurface layer of soil that remains frozen throughout the year, occurring chiefly in polar regions.",
+    "defVi": "Tầng đất đóng băng vĩnh cửu.",
+    "example": "Thawing Arctic permafrost could release vast quantities of trapped methane into the air.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-perseverance",
     "word": "perseverance",
     "ipa": "/ˌpɜː.sɪˈvɪə.rəns/",
@@ -2706,6 +6990,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Grit: The Power of Passion and Perseverance",
     "sourceBookSlug": "grit"
+  },
+  {
+    "id": "c1-pertinent",
+    "word": "pertinent",
+    "ipa": "/ˈpɜː.tɪ.nənt/",
+    "pos": "adjective",
+    "defEn": "Relevant or directly applicable to a particular matter under discussion.",
+    "defVi": "Thích đáng, liên quan mật thiết đến vấn đề.",
+    "example": "She raised several pertinent questions regarding the long-term maintenance of the infrastructure.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-perverse",
@@ -2720,6 +7016,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "freakonomics"
   },
   {
+    "id": "c1-pharmacology",
+    "word": "pharmacology",
+    "ipa": "/ˌfɑː.məˈkɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The branch of medicine concerned with the uses, effects, and modes of action of drugs.",
+    "defVi": "Dược lý học.",
+    "example": "Personalized pharmacology tailors drug dosages to an individual's genetic metabolic profile.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-philanthropic",
+    "word": "philanthropic",
+    "ipa": "/ˌfɪl.ənˈθrɒp.ɪk/",
+    "pos": "adjective",
+    "defEn": "Seeking to promote the welfare of others, especially through generous donations to social causes.",
+    "defVi": "Thuộc hoạt động từ thiện, bác ái vì cộng đồng.",
+    "example": "Philanthropic foundations have played a decisive role in funding global malaria eradication.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-placebo",
+    "word": "placebo",
+    "ipa": "/pləˈsiː.bəʊ/",
+    "pos": "noun",
+    "defEn": "A harmless pill, medicine, or procedure prescribed for psychological benefit or as a control in testing new drugs.",
+    "defVi": "Giả dược.",
+    "example": "Randomized double-blind trials compare the new drug's effectiveness directly against a placebo.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-plateau",
     "word": "plateau",
     "ipa": "/plæˈtəʊ/",
@@ -2732,6 +7064,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "atomic-habits"
   },
   {
+    "id": "c1-polemic",
+    "word": "polemic",
+    "ipa": "/pəˈlem.ɪk/",
+    "pos": "noun",
+    "defEn": "A strong verbal or written attack on someone or something; a controversial argument.",
+    "defVi": "Bài bút chiến, lập luận công kích gay gắt.",
+    "example": "What began as an objective review quickly devolved into a political polemic.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-postulate",
+    "word": "postulate",
+    "ipa": "/ˈpɒs.tʃə.leɪt/",
+    "pos": "verb",
+    "defEn": "To suggest or assume the existence, fact, or truth of something as a basis for reasoning.",
+    "defVi": "Đặt giả định, đưa ra tiên đề làm cơ sở lập luận.",
+    "example": "Sociologists postulate that rapid urbanization weakens traditional community ties.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-power-law",
     "word": "power law",
     "ipa": "/ˈpaʊ.ər lɔː/",
@@ -2742,6 +7098,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Zero to One: Notes on Startups, or How to Build the Future",
     "sourceBookSlug": "zero-to-one"
+  },
+  {
+    "id": "c1-precipitate",
+    "word": "precipitate",
+    "ipa": "/prɪˈsɪp.ɪ.teɪt/",
+    "pos": "verb",
+    "defEn": "To cause an undesirable event or situation to happen suddenly, unexpectedly, or prematurely.",
+    "defVi": "Châm ngòi, đẩy nhanh sự bùng phát của một biến cố.",
+    "example": "The collapse of the regional bank precipitated a broader crisis of investor confidence.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-precursor",
+    "word": "precursor",
+    "ipa": "/ˌpriːˈkɜː.sər/",
+    "pos": "noun",
+    "defEn": "A person or thing that comes before another of the same kind; a forerunner.",
+    "defVi": "Tiền thân, yếu tố báo trước.",
+    "example": "Nineteenth-century telegraph networks served as the conceptual precursor to the modern internet.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-premise",
+    "word": "premise",
+    "ipa": "/ˈprem.ɪs/",
+    "pos": "noun",
+    "defEn": "A previous statement or proposition from which another is inferred or follows as a conclusion.",
+    "defVi": "Tiền đề, giả thiết nền tảng của lập luận.",
+    "example": "The entire economic reform rests on the premise that lower taxes stimulate innovation.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-principled",
+    "word": "principled",
+    "ipa": "/ˈprɪn.sə.pəld/",
+    "pos": "adjective",
+    "defEn": "Acting in accordance with morality and showing consistent recognition of right and wrong.",
+    "defVi": "Có nguyên tắc, chính trực.",
+    "example": "Effective governance depends on principled decision-making rather than short-term expediency.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-privatization",
+    "word": "privatization",
+    "ipa": "/ˌpraɪ.və.taɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The transfer of a business, industry, or service from public to private ownership and control.",
+    "defVi": "Sự tư nhân hóa.",
+    "example": "The privatization of water utilities remains controversial due to concerns over affordability.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-proactivity",
@@ -2780,6 +7196,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "grit"
   },
   {
+    "id": "c1-prognosis",
+    "word": "prognosis",
+    "ipa": "/prɒɡˈnəʊ.sɪs/",
+    "pos": "noun",
+    "defEn": "The likely course or outcome of a medical condition or disease.",
+    "defVi": "Tiên lượng (bệnh).",
+    "example": "With prompt surgical intervention, the patient's long-term prognosis is highly favorable.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-proliferate",
+    "word": "proliferate",
+    "ipa": "/prəˈlɪf.ər.eɪt/",
+    "pos": "verb",
+    "defEn": "To increase rapidly in numbers or multiply across a wide area.",
+    "defVi": "Sinh sôi nhanh chóng, gia tăng ồ ạt.",
+    "example": "Short-form video platforms have proliferated over the past decade, reshaping media consumption.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-proliferation",
+    "word": "proliferation",
+    "ipa": "/prəˌlɪf.əˈreɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "Rapid increase in the number or amount of something, such as technologies, weapons, or platforms.",
+    "defVi": "Sự gia tăng nhanh chóng, phổ biến tràn lan.",
+    "example": "The proliferation of generative AI tools has prompted urgent calls for international regulation.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-prophylaxis",
+    "word": "prophylaxis",
+    "ipa": "/ˌprɒf.ɪˈlæk.sɪs/",
+    "pos": "noun",
+    "defEn": "Action taken or treatment given to prevent a disease from occurring.",
+    "defVi": "Biện pháp phòng ngừa bệnh.",
+    "example": "Travelers visiting malaria-endemic regions are advised to take antimalarial prophylaxis.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-proprietary",
     "word": "proprietary",
     "ipa": "/prəˈpraɪ.ə.tər.i/",
@@ -2790,6 +7254,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Zero to One: Notes on Startups, or How to Build the Future",
     "sourceBookSlug": "zero-to-one"
+  },
+  {
+    "id": "c1-protectionism",
+    "word": "protectionism",
+    "ipa": "/prəˈtek.ʃən.ɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The theory or practice of shielding a country's domestic industries from foreign competition by taxing imports.",
+    "defVi": "Chủ nghĩa bảo hộ mậu dịch.",
+    "example": "Rising trade protectionism can disrupt global supply chains and inflate consumer prices.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-prototype",
+    "word": "prototype",
+    "ipa": "/ˈprəʊ.tə.taɪp/",
+    "pos": "noun",
+    "defEn": "A first, typical, or preliminary model of a product from which other forms are developed or copied.",
+    "defVi": "Nguyên mẫu, bản mẫu thử nghiệm.",
+    "example": "Engineers tested a working prototype of the solid-state battery under extreme temperatures.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-provenance",
+    "word": "provenance",
+    "ipa": "/ˈprɒv.ə.nəns/",
+    "pos": "noun",
+    "defEn": "The place of origin or earliest known history of an object, artwork, or document.",
+    "defVi": "Nguồn gốc xuất xứ của hiện vật hoặc tác phẩm.",
+    "example": "Auction houses are now required to verify the provenance of ancient manuscripts before sale.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-proxy",
@@ -2804,6 +7304,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "deep-work"
   },
   {
+    "id": "c1-quantify",
+    "word": "quantify",
+    "ipa": "/ˈkwɒn.tɪ.faɪ/",
+    "pos": "verb",
+    "defEn": "To express or measure the quantity or magnitude of something in numerical terms.",
+    "defVi": "Định lượng, đo lường bằng con số cụ thể.",
+    "example": "It remains difficult to quantify the psychological benefits of urban green spaces.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-quantum",
+    "word": "quantum",
+    "ipa": "/ˈkwɒn.təm/",
+    "pos": "adjective",
+    "defEn": "Relating to subatomic physics or next-generation computing that harnesses quantum-mechanical phenomena.",
+    "defVi": "Lượng tử.",
+    "example": "Quantum computers could eventually solve molecular simulations impossible for classical supercomputers.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-quarantine",
+    "word": "quarantine",
+    "ipa": "/ˈkwɒr.ən.tiːn/",
+    "pos": "noun",
+    "defEn": "A state, period, or place of isolation in which people or animals exposed to infectious disease are placed.",
+    "defVi": "Sự cách ly kiểm dịch.",
+    "example": "Strict maritime quarantine measures historically helped port cities halt the spread of plague.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-ramification",
+    "word": "ramification",
+    "ipa": "/ˌræm.ɪ.fɪˈkeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "A complex or unwelcome consequence of an action or event.",
+    "defVi": "Hệ lụy phức tạp, hậu quả kéo theo.",
+    "example": "Automated hiring algorithms carry serious legal and ethical ramifications for employers.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-rapport",
     "word": "rapport",
     "ipa": "/ræˈpɔːr/",
@@ -2814,6 +7362,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "How to Win Friends and Influence People",
     "sourceBookSlug": "how-to-win-friends"
+  },
+  {
+    "id": "c1-ratification",
+    "word": "ratification",
+    "ipa": "/ˌræt.ɪ.fɪˈkeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The action of signing or giving formal consent to a treaty, contract, or agreement, making it officially valid.",
+    "defVi": "Sự phê chuẩn (hiệp ước).",
+    "example": "The climate treaty entered into force following ratification by more than fifty parliaments.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-rationale",
+    "word": "rationale",
+    "ipa": "/ˌræʃ.əˈnɑːl/",
+    "pos": "noun",
+    "defEn": "A set of reasons or a logical basis for a course of action or a particular belief.",
+    "defVi": "Cơ sở lý luận, lý do căn bản đằng sau một quyết định.",
+    "example": "The minister explained the rationale behind introducing a congestion charge in the city center.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-reactance",
@@ -2828,6 +7400,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "influence"
   },
   {
+    "id": "c1-rebuttal",
+    "word": "rebuttal",
+    "ipa": "/rɪˈbʌt.əl/",
+    "pos": "noun",
+    "defEn": "A refutation or contradiction offered in response to an argument or accusation.",
+    "defVi": "Lời bác bỏ, sự phản biện lại một luận điểm.",
+    "example": "The scientist published a point-by-point rebuttal to the critique of her methodology.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-reciprocity",
     "word": "reciprocity",
     "ipa": "/ˌres.ɪˈprɒs.ə.ti/",
@@ -2838,6 +7422,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Influence: The Psychology of Persuasion",
     "sourceBookSlug": "influence"
+  },
+  {
+    "id": "c1-redress",
+    "word": "redress",
+    "ipa": "/rɪˈdres/",
+    "pos": "noun",
+    "defEn": "Remedy or compensation for a wrong, grievance, or unfairness.",
+    "defVi": "Sự bồi thường, khắc phục oan sai hoặc bất công.",
+    "example": "Consumers harmed by deceptive practices must have accessible legal avenues for redress.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-referendum",
+    "word": "referendum",
+    "ipa": "/ˌref.əˈren.dəm/",
+    "pos": "noun",
+    "defEn": "A general vote by the electorate on a single political question that has been referred to them for a direct decision.",
+    "defVi": "Cuộc trưng cầu dân ý.",
+    "example": "Citizens voted in a national referendum on whether to adopt constitutional reforms.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-relentless",
@@ -2852,6 +7460,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "good-to-great"
   },
   {
+    "id": "c1-remediation",
+    "word": "remediation",
+    "ipa": "/rɪˌmiː.diˈeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The action of reversing or stopping environmental damage, such as cleaning polluted soil or water.",
+    "defVi": "Sự khắc phục, cải tạo môi trường.",
+    "example": "Extensive soil remediation was required before the former factory site could be redeveloped.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-remittance",
+    "word": "remittance",
+    "ipa": "/rɪˈmɪt.əns/",
+    "pos": "noun",
+    "defEn": "A sum of money sent, especially by migrant workers abroad, to families in their home country.",
+    "defVi": "Kiều hối, tiền gửi về nước.",
+    "example": "Overseas remittances constitute a vital source of household income in many developing nations.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-renewal",
     "word": "renewal",
     "ipa": "/rɪˈnjuː.əl/",
@@ -2862,6 +7494,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "The 7 Habits of Highly Effective People",
     "sourceBookSlug": "the-7-habits"
+  },
+  {
+    "id": "c1-repercussion",
+    "word": "repercussion",
+    "ipa": "/ˌriː.pəˈkʌʃ.ən/",
+    "pos": "noun",
+    "defEn": "An unintended consequence occurring some time after an event or action, especially an unwelcome one.",
+    "defVi": "Hậu quả, tác động dây chuyền ngoài ý muốn.",
+    "example": "Deforestation in the Amazon has far-reaching repercussions for global rainfall patterns.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-repertoire",
@@ -2900,6 +7544,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "how-to-win-friends"
   },
   {
+    "id": "c1-restitution",
+    "word": "restitution",
+    "ipa": "/ˌres.tɪˈtjuː.ʃən/",
+    "pos": "noun",
+    "defEn": "The restoration of something lost or stolen to its proper owner; recompense for injury or loss.",
+    "defVi": "Sự hoàn trả, bồi hoàn tài sản hoặc di sản.",
+    "example": "Museums worldwide face growing calls for the restitution of artifacts acquired during colonial eras.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-retrieval-practice",
     "word": "retrieval practice",
     "ipa": "/rɪˈtriː.vəl ˈpræk.tɪs/",
@@ -2910,6 +7566,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Make It Stick: The Science of Successful Learning",
     "sourceBookSlug": "make-it-stick"
+  },
+  {
+    "id": "c1-rhetoric",
+    "word": "rhetoric",
+    "ipa": "/ˈret.ər.ɪk/",
+    "pos": "noun",
+    "defEn": "The art of effective or persuasive speaking or writing, often contrasted with substantive action.",
+    "defVi": "Tu từ học; lối nói hùng biện (đôi khi mang nghĩa sáo rỗng).",
+    "example": "Voters have grown skeptical of political rhetoric that is not backed by measurable reforms.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-rigorous",
@@ -2924,6 +7592,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "good-to-great"
   },
   {
+    "id": "c1-robotics",
+    "word": "robotics",
+    "ipa": "/rəʊˈbɒt.ɪks/",
+    "pos": "noun",
+    "defEn": "The branch of technology dealing with the design, construction, and operation of robots.",
+    "defVi": "Ngành công nghệ robot.",
+    "example": "Precision robotics has transformed minimally invasive surgical procedures in modern hospitals.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-robust",
+    "word": "robust",
+    "ipa": "/rəʊˈbʌst/",
+    "pos": "adjective",
+    "defEn": "Strong, resilient, and able to withstand adverse conditions or rigorous testing.",
+    "defVi": "Vững chắc, mạnh mẽ, chịu được thử thách khắt khe.",
+    "example": "Protecting personal data requires a robust regulatory framework with strict enforcement.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-salient",
     "word": "salient",
     "ipa": "/ˈseɪ.li.ənt/",
@@ -2934,6 +7626,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Atomic Habits",
     "sourceBookSlug": "atomic-habits"
+  },
+  {
+    "id": "c1-sanctions",
+    "word": "sanctions",
+    "ipa": "/ˈsæŋk.ʃənz/",
+    "pos": "noun",
+    "defEn": "Threatened or imposed penalties, especially economic restrictions, for disobeying international law or norms.",
+    "defVi": "Các biện pháp trừng phạt.",
+    "example": "Coordinated economic sanctions were imposed to deter violations of international maritime law.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-scalability",
+    "word": "scalability",
+    "ipa": "/ˌskeɪ.ləˈbɪl.ə.ti/",
+    "pos": "noun",
+    "defEn": "The capacity of a system, network, or business model to handle a growing amount of work smoothly.",
+    "defVi": "Khả năng mở rộng quy mô.",
+    "example": "Cloud computing offers startups unmatched scalability without massive upfront hardware costs.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-scapegoat",
@@ -2960,6 +7676,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-7-habits"
   },
   {
+    "id": "c1-scrupulous",
+    "word": "scrupulous",
+    "ipa": "/ˈskruː.pjə.ləs/",
+    "pos": "adjective",
+    "defEn": "Diligent, thorough, and extremely attentive to ethical principles and details.",
+    "defVi": "Cẩn trọng, tỉ mỉ và tuân thủ chặt chẽ chuẩn mực đạo đức.",
+    "example": "Medical researchers must maintain scrupulous adherence to informed-consent protocols.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-scrutiny",
     "word": "scrutiny",
     "ipa": "/ˈskruː.tɪ.ni/",
@@ -2984,6 +7712,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "mindset"
   },
   {
+    "id": "c1-semiconductor",
+    "word": "semiconductor",
+    "ipa": "/ˌsem.i.kənˈdʌk.tər/",
+    "pos": "noun",
+    "defEn": "A solid substance with electrical conductivity between an insulator and a conductor, essential to microchips.",
+    "defVi": "Chất bán dẫn.",
+    "example": "Global semiconductor shortages disrupted automotive and electronics production worldwide.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-sequestration",
+    "word": "sequestration",
+    "ipa": "/ˌsiː.kwəˈstreɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The long-term capture and storage of atmospheric carbon dioxide in soils, forests, or geological formations.",
+    "defVi": "Sự hấp thụ và lưu trữ (carbon).",
+    "example": "Restoring coastal wetlands is one of the most efficient methods of natural carbon sequestration.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-shallow-work",
     "word": "shallow work",
     "ipa": "/ˈʃæl.əʊ wɜːk/",
@@ -2994,6 +7746,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Deep Work",
     "sourceBookSlug": "deep-work"
+  },
+  {
+    "id": "c1-skepticism",
+    "word": "skepticism",
+    "ipa": "/ˈskep.tɪ.sɪ.zəm/",
+    "pos": "noun",
+    "defEn": "A questioning attitude or doubt toward claims that lack sufficient evidence.",
+    "defVi": "Thái độ hoài nghi khoa học, sự nghi ngờ có cơ sở.",
+    "example": "Healthy skepticism is essential when evaluating commercial health claims online.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-social-proof",
@@ -3018,6 +7782,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "The Power of Habit",
     "sourceBookSlug": "the-power-of-habit"
+  },
+  {
+    "id": "c1-solvency",
+    "word": "solvency",
+    "ipa": "/ˈsɒl.vən.si/",
+    "pos": "noun",
+    "defEn": "The possession of assets in excess of liabilities; the ability to pay one's long-term financial debts.",
+    "defVi": "Khả năng thanh toán nợ.",
+    "example": "Regulators conduct annual stress tests to verify the solvency of major commercial banks.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-specious",
+    "word": "specious",
+    "ipa": "/ˈspiː.ʃəs/",
+    "pos": "adjective",
+    "defEn": "Superficially plausible, but actually wrong or misleading upon closer examination.",
+    "defVi": "Có vẻ đúng bề ngoài nhưng thực chất sai lệch, ngụy biện.",
+    "example": "The advertisement relied on specious statistics to exaggerate the supplement's benefits.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-stagflation",
+    "word": "stagflation",
+    "ipa": "/stæɡˈfleɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "Persistent high inflation combined with high unemployment and stagnant economic demand.",
+    "defVi": "Lạm phát đình trệ.",
+    "example": "Economists warned that surging energy prices coupled with weak growth could trigger stagflation.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-stagnate",
+    "word": "stagnate",
+    "ipa": "/stæɡˈneɪt/",
+    "pos": "verb",
+    "defEn": "To cease developing or advancing; to become inactive or dull.",
+    "defVi": "Trì trệ, giậm chân tại chỗ.",
+    "example": "Without sustained investment in research, national productivity is likely to stagnate.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-stamina",
@@ -3056,6 +7868,78 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-7-habits"
   },
   {
+    "id": "c1-stratification",
+    "word": "stratification",
+    "ipa": "/ˌstræt.ɪ.fɪˈkeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The arrangement or classification of society into distinct socioeconomic layers or classes.",
+    "defVi": "Sự phân tầng xã hội.",
+    "example": "Unequal funding for public schools reinforces long-term socioeconomic stratification.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-stringent",
+    "word": "stringent",
+    "ipa": "/ˈstrɪn.dʒənt/",
+    "pos": "adjective",
+    "defEn": "Strict, precise, and exacting, especially regarding regulations or standards.",
+    "defVi": "Nghiêm ngặt, khắt khe.",
+    "example": "Pharmaceutical companies must satisfy stringent safety protocols before marketing new drugs.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-stymie",
+    "word": "stymie",
+    "ipa": "/ˈstaɪ.mi/",
+    "pos": "verb",
+    "defEn": "To prevent or hinder the progress of a plan, effort, or development.",
+    "defVi": "Cản trở, làm bế tắc tiến trình.",
+    "example": "Partisan gridlock has repeatedly stymied attempts to modernize the national power grid.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-subjective",
+    "word": "subjective",
+    "ipa": "/səbˈdʒek.tɪv/",
+    "pos": "adjective",
+    "defEn": "Based on or influenced by personal feelings, tastes, or opinions rather than objective facts.",
+    "defVi": "Chủ quan, dựa trên cảm nhận cá nhân.",
+    "example": "While artistic value is inherently subjective, funding decisions must follow transparent rules.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-subjugation",
+    "word": "subjugation",
+    "ipa": "/ˌsʌb.dʒəˈɡeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The action of bringing a population or territory under domination or control.",
+    "defVi": "Sự khuất phục, nô dịch, áp đặt quyền thống trị.",
+    "example": "Economic dependency can lead to subtle forms of political subjugation even without military force.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-substantiate",
+    "word": "substantiate",
+    "ipa": "/səbˈstæn.ʃi.eɪt/",
+    "pos": "verb",
+    "defEn": "To provide evidence to prove the truth or validity of a claim.",
+    "defVi": "Chứng minh, đưa ra bằng chứng xác thực cho một luận điểm.",
+    "example": "The report failed to substantiate its allegations of widespread financial mismanagement.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-sunk-cost-fallacy",
     "word": "sunk-cost fallacy",
     "ipa": "/ˌsʌŋk ˈkɒst ˈfæl.ə.si/",
@@ -3066,6 +7950,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Essentialism: The Disciplined Pursuit of Less",
     "sourceBookSlug": "essentialism"
+  },
+  {
+    "id": "c1-supersede",
+    "word": "supersede",
+    "ipa": "/ˌsuː.pəˈsiːd/",
+    "pos": "verb",
+    "defEn": "To take the place of a person, system, or thing previously in authority or use.",
+    "defVi": "Thay thế, thế chỗ cái cũ đã lỗi thời.",
+    "example": "Digital streaming services have largely superseded physical media in the entertainment industry.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-synergy",
@@ -3080,6 +7976,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-7-habits"
   },
   {
+    "id": "c1-synthesis",
+    "word": "synthesis",
+    "ipa": "/ˈsɪn.θə.sɪs/",
+    "pos": "noun",
+    "defEn": "The combination of ideas, findings, or elements to form a coherent theory or system.",
+    "defVi": "Sự tổng hợp, kết hợp các ý tưởng thành chỉnh thể.",
+    "example": "The literature review offers a comprehensive synthesis of two decades of behavioral research.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-tail-event",
     "word": "tail event",
     "ipa": "/teɪl ɪˈvent/",
@@ -3090,6 +7998,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "The Psychology of Money",
     "sourceBookSlug": "psychology-of-money"
+  },
+  {
+    "id": "c1-tangible",
+    "word": "tangible",
+    "ipa": "/ˈtæn.dʒə.bəl/",
+    "pos": "adjective",
+    "defEn": "Clear and definite; real and capable of being perceived or measured.",
+    "defVi": "Hữu hình, rõ rệt, có thể đo lường thực tế.",
+    "example": "Citizens expect tangible improvements in public services in return for higher local taxes.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-telemedicine",
+    "word": "telemedicine",
+    "ipa": "/ˌtel.ɪˈmed.ɪ.sɪn/",
+    "pos": "noun",
+    "defEn": "The remote diagnosis and treatment of patients by means of telecommunications technology.",
+    "defVi": "Y tế từ xa.",
+    "example": "Telemedicine has expanded specialist healthcare access for residents in isolated rural communities.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-telemetry",
+    "word": "telemetry",
+    "ipa": "/təˈlem.ə.tri/",
+    "pos": "noun",
+    "defEn": "The process of recording and transmitting the readings of an instrument remotely.",
+    "defVi": "Đo lường từ xa (truyền dữ liệu cảm biến).",
+    "example": "Satellite telemetry enables conservationists to track migratory whales across entire oceans.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-temperament",
@@ -3104,6 +8048,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "psychology-of-money"
   },
   {
+    "id": "c1-thesis",
+    "word": "thesis",
+    "ipa": "/ˈθiː.sɪs/",
+    "pos": "noun",
+    "defEn": "A statement or theory put forward as a premise to be maintained or proved.",
+    "defVi": "Luận đề, luận điểm trung tâm; luận án.",
+    "example": "The central thesis of the book is that institutions shape economic prosperity more than geography.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-threshold",
     "word": "threshold",
     "ipa": "/ˈθreʃ.həʊld/",
@@ -3114,6 +8070,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Outliers: The Story of Success",
     "sourceBookSlug": "outliers"
+  },
+  {
+    "id": "c1-throughput",
+    "word": "throughput",
+    "ipa": "/ˈθruː.pʊt/",
+    "pos": "noun",
+    "defEn": "The amount of material, data, or items passing through a system or process in a given time.",
+    "defVi": "Thông lượng, năng suất xử lý.",
+    "example": "Upgrading fiber-optic cables significantly increased network throughput across the campus.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-tournament",
@@ -3164,6 +8132,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "ultralearning"
   },
   {
+    "id": "c1-transgression",
+    "word": "transgression",
+    "ipa": "/trænzˈɡreʃ.ən/",
+    "pos": "noun",
+    "defEn": "An act that goes against a law, rule, or code of ethical conduct.",
+    "defVi": "Hành vi vi phạm chuẩn mực đạo đức hoặc pháp luật.",
+    "example": "Professional associations impose strict penalties for ethical transgressions by their members.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-transparency",
+    "word": "transparency",
+    "ipa": "/trænˈspær.ən.si/",
+    "pos": "noun",
+    "defEn": "The condition of operating in such a way that it is easy for others to see what actions are performed.",
+    "defVi": "Sự minh bạch.",
+    "example": "Greater transparency in clinical trial data builds public trust in newly approved medicines.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-treatise",
+    "word": "treatise",
+    "ipa": "/ˈtriː.tɪs/",
+    "pos": "noun",
+    "defEn": "A written work dealing formally and systematically with a specific academic or philosophical subject.",
+    "defVi": "Chuyên luận, luận thuyết học thuật.",
+    "example": "His eighteenth-century treatise on political economy continues to influence contemporary fiscal debates.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-triage",
+    "word": "triage",
+    "ipa": "/ˈtriː.ɑːʒ/",
+    "pos": "noun",
+    "defEn": "The assignment of degrees of urgency to wounds or illnesses to decide the order of treatment.",
+    "defVi": "Phân loại mức độ ưu tiên cấp cứu.",
+    "example": "Emergency departments rely on rapid triage protocols during mass-casualty incidents.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-trivial",
     "word": "trivial",
     "ipa": "/ˈtrɪv.i.əl/",
@@ -3174,6 +8190,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Essentialism: The Disciplined Pursuit of Less",
     "sourceBookSlug": "essentialism"
+  },
+  {
+    "id": "c1-ubiquitous",
+    "word": "ubiquitous",
+    "ipa": "/juːˈbɪk.wɪ.təs/",
+    "pos": "adjective",
+    "defEn": "Present, appearing, or found everywhere.",
+    "defVi": "Phổ biến khắp nơi, có mặt ở mọi nơi.",
+    "example": "Contactless payment terminals have become ubiquitous in urban retail stores.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-unbreakable",
@@ -3200,6 +8228,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "essentialism"
   },
   {
+    "id": "c1-unscrupulous",
+    "word": "unscrupulous",
+    "ipa": "/ʌnˈskruː.pjə.ləs/",
+    "pos": "adjective",
+    "defEn": "Having or showing no moral principles; not honest or fair.",
+    "defVi": "Vô đạo đức, bất chấp thủ đoạn.",
+    "example": "Lack of oversight allows unscrupulous lenders to trap vulnerable borrowers in debt.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-untenable",
+    "word": "untenable",
+    "ipa": "/ʌnˈten.ə.bəl/",
+    "pos": "adjective",
+    "defEn": "Not able to be maintained or defended against attack or objection.",
+    "defVi": "Không thể đứng vững, không thể bảo vệ được.",
+    "example": "Continuing to rely exclusively on fossil fuels has become environmentally untenable.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-upheaval",
+    "word": "upheaval",
+    "ipa": "/ʌpˈhiː.vəl/",
+    "pos": "noun",
+    "defEn": "A violent or sudden change or disruption to something established.",
+    "defVi": "Sự biến động lớn, cuộc đảo lộn xã hội hoặc kinh tế.",
+    "example": "The Industrial Revolution triggered unprecedented social upheaval across Europe.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-utilitarian",
+    "word": "utilitarian",
+    "ipa": "/ˌjuː.tɪl.ɪˈteə.ri.ən/",
+    "pos": "adjective",
+    "defEn": "Designed to be useful or practical; or relating to the ethical doctrine of maximizing overall happiness.",
+    "defVi": "Thực dụng, hướng đến công năng; thuộc thuyết vị lợi.",
+    "example": "A purely utilitarian approach to urban planning may neglect the preservation of historic beauty.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-validation",
     "word": "validation",
     "ipa": "/ˌvæl.ɪˈdeɪ.ʃən/",
@@ -3210,6 +8286,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "Mindset: The New Psychology of Success",
     "sourceBookSlug": "mindset"
+  },
+  {
+    "id": "c1-validity",
+    "word": "validity",
+    "ipa": "/vəˈlɪd.ə.ti/",
+    "pos": "noun",
+    "defEn": "The quality of being logically or factually sound; the extent to which a test measures what it claims to.",
+    "defVi": "Tính hợp lệ, độ giá trị và tính đúng đắn về mặt logic.",
+    "example": "Flawed sampling procedures seriously undermined the validity of the market survey.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-venture",
+    "word": "venture",
+    "ipa": "/ˈven.tʃər/",
+    "pos": "noun",
+    "defEn": "A risky or daring commercial undertaking, often backed by specialized investment capital.",
+    "defVi": "Dự án kinh doanh mạo hiểm.",
+    "example": "Venture capital firms poured billions into renewable battery startups last year.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-veracity",
+    "word": "veracity",
+    "ipa": "/vəˈræs.ə.ti/",
+    "pos": "noun",
+    "defEn": "Conformity to facts; accuracy and habitual truthfulness.",
+    "defVi": "Tính xác thực, độ chân thực của thông tin.",
+    "example": "Fact-checkers struggled to verify the veracity of viral claims circulating during the election.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
   },
   {
     "id": "c1-verdict",
@@ -3224,6 +8336,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "mindset"
   },
   {
+    "id": "c1-viability",
+    "word": "viability",
+    "ipa": "/ˌvaɪ.əˈbɪl.ə.ti/",
+    "pos": "noun",
+    "defEn": "Ability to work successfully, survive, or be sustained economically or practically.",
+    "defVi": "Tính khả thi, khả năng tồn tại và vận hành bền vững.",
+    "example": "High construction costs cast doubt on the financial viability of the proposed high-speed rail link.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c1-virtualization",
+    "word": "virtualization",
+    "ipa": "/ˌvɜː.tʃu.ə.laɪˈzeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "The creation of a virtual rather than physical version of computing resources such as servers or networks.",
+    "defVi": "Sự ảo hóa.",
+    "example": "Server virtualization allows data centers to run multiple operating systems on a single machine.",
+    "cefrLevel": "C1",
+    "sourceBookTitle": "IELTS Core C1 Academic",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c1-volatility",
     "word": "volatility",
     "ipa": "/ˌvɒl.əˈtɪl.ə.ti/",
@@ -3234,6 +8370,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C1",
     "sourceBookTitle": "The Psychology of Money",
     "sourceBookSlug": "psychology-of-money"
+  },
+  {
+    "id": "c2-aberration",
+    "word": "aberration",
+    "ipa": "/ˌæb.əˈreɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "A departure from what is normal, usual, or expected, typically an unwelcome or temporary one.",
+    "defVi": "Sự sai lệch bất thường, hiện tượng lệch chuẩn hiếm gặp.",
+    "example": "Analysts debated whether the sudden spike in inflation was a temporary aberration or a structural regime shift.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-absorption",
@@ -3248,6 +8396,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "flow"
   },
   {
+    "id": "c2-abstruse",
+    "word": "abstruse",
+    "ipa": "/æbˈstruːs/",
+    "pos": "adjective",
+    "defEn": "Difficult to understand; obscure and intellectually dense.",
+    "defVi": "Khó hiểu, trừu tượng và tối nghĩa.",
+    "example": "A skilled science communicator can translate abstruse astrophysical equations into intuitive visual analogies.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-adenosine",
     "word": "adenosine",
     "ipa": "/əˈden.ə.siːn/",
@@ -3260,6 +8420,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "why-we-sleep"
   },
   {
+    "id": "c2-adverse-selection",
+    "word": "adverse selection",
+    "ipa": "/ˌæd.vɜːs sɪˈlek.ʃən/",
+    "pos": "noun",
+    "defEn": "A market failure in which asymmetric information causes higher-risk participants to disproportionately enter a contract.",
+    "defVi": "Lựa chọn bất lợi (bất cân xứng thông tin khiến nhóm rủi ro cao chiếm ưu thế trong giao dịch).",
+    "example": "Voluntary health insurance pools often suffer from adverse selection unless enrollment is broad-based.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-aegis",
+    "word": "aegis",
+    "ipa": "/ˈiː.dʒɪs/",
+    "pos": "noun",
+    "defEn": "The protection, backing, sponsorship, or institutional support of a particular organization or person.",
+    "defVi": "Sự bảo trợ, che chở hoặc hậu thuẫn thể chế.",
+    "example": "The cross-border biodiversity treaty was negotiated under the aegis of the United Nations Environment Programme.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-altruism",
     "word": "altruism",
     "ipa": "/ˈæl.tru.ɪ.zəm/",
@@ -3270,6 +8454,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "The Selfish Gene",
     "sourceBookSlug": "the-selfish-gene"
+  },
+  {
+    "id": "c2-ambivalence",
+    "word": "ambivalence",
+    "ipa": "/æmˈbɪv.ə.ləns/",
+    "pos": "noun",
+    "defEn": "The state of having mixed feelings or contradictory ideas about someone or something.",
+    "defVi": "Tâm trạng mâu thuẫn, vừa muốn vừa e ngại, hai chiều đối nghịch.",
+    "example": "Survey respondents expressed deep ambivalence toward facial recognition, valuing convenience yet fearing overreach.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-anchoring",
@@ -3296,6 +8492,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-selfish-gene"
   },
   {
+    "id": "c2-antithesis",
+    "word": "antithesis",
+    "ipa": "/ænˈtɪθ.ə.sɪs/",
+    "pos": "noun",
+    "defEn": "A person or thing that is the direct opposite of someone or something else.",
+    "defVi": "Sự đối lập hoàn toàn, phản đề.",
+    "example": "Unchecked algorithmic surveillance represents the antithesis of an open, pluralistic civil society.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-apathy",
     "word": "apathy",
     "ipa": "/ˈæp.ə.θi/",
@@ -3306,6 +8514,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Man’s Search for Meaning",
     "sourceBookSlug": "mans-search-for-meaning"
+  },
+  {
+    "id": "c2-aphorism",
+    "word": "aphorism",
+    "ipa": "/ˈæf.ə.rɪ.zəm/",
+    "pos": "noun",
+    "defEn": "A pithy observation that contains a general truth or philosophical insight.",
+    "defVi": "Cách ngôn, câu châm ngôn cô đọng chứa đựng chân lý.",
+    "example": "Goodhart's law has become a widely cited aphorism in discussions of distorted performance metrics.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-apogee",
+    "word": "apogee",
+    "ipa": "/ˈæp.ə.dʒiː/",
+    "pos": "noun",
+    "defEn": "The highest point in the development of something; a climax or culmination.",
+    "defVi": "Đỉnh điểm, tột đỉnh của sự phát triển.",
+    "example": "Many historians view the treatise as the apogee of Enlightenment political philosophy.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-arcane",
+    "word": "arcane",
+    "ipa": "/ɑːˈkeɪn/",
+    "pos": "adjective",
+    "defEn": "Understood by few; mysterious, obscure, or specialized to an insider community.",
+    "defVi": "Khó hiểu, huyền bí, mang tính chuyên biệt cao.",
+    "example": "Parliamentary procedure relies on arcane rules that can unexpectedly derail landmark legislation.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-ascetic",
+    "word": "ascetic",
+    "ipa": "/əˈset.ɪk/",
+    "pos": "adjective",
+    "defEn": "Characterized by severe self-discipline and abstention from all forms of indulgence.",
+    "defVi": "Khổ hạnh, tiết chế tối đa mọi hưởng thụ vật chất.",
+    "example": "The architect favored an ascetic minimalism, stripping away ornament in favor of raw concrete and daylight.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-assiduous",
+    "word": "assiduous",
+    "ipa": "/əˈsɪdʒ.u.əs/",
+    "pos": "adjective",
+    "defEn": "Showing great care, perseverance, and sustained diligence in effort.",
+    "defVi": "Chuyên cần, kiên trì và tận tụy không ngừng.",
+    "example": "Through assiduous fieldwork spanning six years, the anthropologist documented a nearly extinct dialect.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-asymmetric-motivation",
@@ -3332,6 +8600,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-black-swan"
   },
   {
+    "id": "c2-audacious",
+    "word": "audacious",
+    "ipa": "/ɔːˈdeɪ.ʃəs/",
+    "pos": "adjective",
+    "defEn": "Showing a willingness to take surprisingly bold risks; or impudently disrespectful.",
+    "defVi": "Táo bạo, dám nghĩ dám làm; hoặc trơ trẽn.",
+    "example": "The consortium unveiled an audacious plan to transmit solar power from North Africa to Europe.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-autonomous",
     "word": "autonomous",
     "ipa": "/ɔːˈtɒn.ə.məs/",
@@ -3356,6 +8636,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "flow"
   },
   {
+    "id": "c2-banal",
+    "word": "banal",
+    "ipa": "/bəˈnɑːl/",
+    "pos": "adjective",
+    "defEn": "So lacking in originality as to be obvious, predictable, and boring.",
+    "defVi": "Tầm thường, sáo mòn, thiếu tính độc đáo.",
+    "example": "High-scoring essays avoid banal generalizations and instead ground claims in concrete mechanisms.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-barbell-strategy",
     "word": "barbell strategy",
     "ipa": "/ˈbɑː.bel ˈstræt.ə.dʒi/",
@@ -3368,6 +8660,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-black-swan"
   },
   {
+    "id": "c2-bayesian",
+    "word": "bayesian",
+    "ipa": "/ˈbeɪ.zi.ən/",
+    "pos": "adjective",
+    "defEn": "Relating to statistical methods that update the probability of a hypothesis as new evidence emerges.",
+    "defVi": "Theo phương pháp Bayes (cập nhật xác suất khi có bằng chứng mới).",
+    "example": "Bayesian reasoning encourages forecasters to revise prior beliefs proportionally when fresh data arrive.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-bell-curve",
     "word": "bell curve",
     "ipa": "/ˈbel kɜːv/",
@@ -3378,6 +8682,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "The Black Swan: The Impact of the Highly Improbable",
     "sourceBookSlug": "the-black-swan"
+  },
+  {
+    "id": "c2-bombastic",
+    "word": "bombastic",
+    "ipa": "/bɒmˈbæs.tɪk/",
+    "pos": "adjective",
+    "defEn": "High-sounding and inflated in language, but with little genuine meaning.",
+    "defVi": "Khoa trương, đao to búa lớn nhưng rỗng nghĩa.",
+    "example": "Voters grew weary of bombastic campaign pledges that failed to address basic municipal services.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-bromide",
+    "word": "bromide",
+    "ipa": "/ˈbrəʊ.maɪd/",
+    "pos": "noun",
+    "defEn": "A trite, unoriginal remark intended to soothe or placate rather than illuminate.",
+    "defVi": "Câu nói sáo mòn mang tính xoa dịu cho qua chuyện.",
+    "example": "Instead of confronting the funding shortfall, the spokesperson offered familiar bromides about shared sacrifice.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-cannibalize",
@@ -3404,6 +8732,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-black-swan"
   },
   {
+    "id": "c2-causality",
+    "word": "causality",
+    "ipa": "/kɔːˈzæl.ə.ti/",
+    "pos": "noun",
+    "defEn": "The relationship between cause and effect; the principle that every event has a preceding cause.",
+    "defVi": "Quan hệ nhân quả, tính tất yếu giữa nguyên nhân và kết quả.",
+    "example": "Randomized controlled trials remain the gold standard for establishing causality in behavioral interventions.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-centralization",
     "word": "centralization",
     "ipa": "/ˌsen.trə.laɪˈzeɪ.ʃən/",
@@ -3416,6 +8756,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "why-nations-fail"
   },
   {
+    "id": "c2-ceteris-paribus",
+    "word": "ceteris paribus",
+    "ipa": "/ˌset.ər.ɪs ˈpær.ɪ.bəs/",
+    "pos": "adverb",
+    "defEn": "With other relevant conditions or variables remaining the same; all else being equal.",
+    "defVi": "Với điều kiện các yếu tố khác không đổi.",
+    "example": "Ceteris paribus, a higher carbon tax incentivizes utilities to accelerate the retirement of coal plants.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-choice-architecture",
     "word": "choice architecture",
     "ipa": "/tʃɔɪs ˈɑː.kɪ.tek.tʃər/",
@@ -3426,6 +8778,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Nudge: Improving Decisions About Health, Wealth, and Happiness",
     "sourceBookSlug": "nudge"
+  },
+  {
+    "id": "c2-choleric",
+    "word": "choleric",
+    "ipa": "/ˈkɒl.ər.ɪk/",
+    "pos": "adjective",
+    "defEn": "Bad-tempered, irritable, or quick to flare into anger.",
+    "defVi": "Dễ nổi giận, hay cáu gắt.",
+    "example": "A choleric temperament is ill-suited to high-stakes diplomatic mediation.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-chronotype",
@@ -3488,6 +8852,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "thinking-fast-and-slow"
   },
   {
+    "id": "c2-commensurate",
+    "word": "commensurate",
+    "ipa": "/kəˈmen.ʃər.ət/",
+    "pos": "adjective",
+    "defEn": "Corresponding in size, degree, or proportion; appropriately matched.",
+    "defVi": "Tương xứng, cân xứng về quy mô hoặc mức độ.",
+    "example": "Executive compensation should be commensurate with long-term value creation rather than quarterly share spikes.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-complexity",
     "word": "complexity",
     "ipa": "/kəmˈplek.sə.ti/",
@@ -3512,6 +8888,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "flow"
   },
   {
+    "id": "c2-contingency",
+    "word": "contingency",
+    "ipa": "/kənˈtɪn.dʒən.si/",
+    "pos": "noun",
+    "defEn": "A future event or circumstance that is possible but cannot be predicted with certainty; dependence on chance.",
+    "defVi": "Tính ngẫu nhiên phụ thuộc bối cảnh; hoặc tình huống dự phòng bất trắc.",
+    "example": "Historians emphasize historical contingency to show that institutional outcomes were never preordained.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-conundrum",
+    "word": "conundrum",
+    "ipa": "/kəˈnʌn.drəm/",
+    "pos": "noun",
+    "defEn": "A confusing, intricate, and difficult problem or question with no easy answer.",
+    "defVi": "Bài toán hóc búa, nan đề khó giải quyết.",
+    "example": "Balancing open scientific collaboration with national biosecurity standards presents a formidable policy conundrum.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-correlation",
+    "word": "correlation",
+    "ipa": "/ˌkɒr.əˈleɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "A mutual statistical relationship or connection between two or more variables.",
+    "defVi": "Mối tương quan thống kê giữa hai hay nhiều biến số.",
+    "example": "While a strong correlation existed between screen time and fatigue, the study could not prove direct causation.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-cosmology",
     "word": "cosmology",
     "ipa": "/kɒzˈmɒl.ə.dʒi/",
@@ -3534,6 +8946,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Meditations",
     "sourceBookSlug": "meditations"
+  },
+  {
+    "id": "c2-counterfactual",
+    "word": "counterfactual",
+    "ipa": "/ˌkaʊn.təˈfæk.tʃu.əl/",
+    "pos": "noun",
+    "defEn": "A hypothetical alternative scenario expressing what would have happened under different conditions.",
+    "defVi": "Kịch bản phản thực tế (điều gì sẽ xảy ra nếu hoàn cảnh khác đi).",
+    "example": "Evaluating the true effect of a subsidy requires constructing a credible counterfactual for unassisted firms.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-creative-destruction",
@@ -3572,6 +8996,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "why-nations-fail"
   },
   {
+    "id": "c2-deadweight-loss",
+    "word": "deadweight loss",
+    "ipa": "/ˌded.weɪt ˈlɒs/",
+    "pos": "noun",
+    "defEn": "A loss of economic efficiency occurring when market equilibrium for a good or service is not achieved.",
+    "defVi": "Tổn thất vô ích của nền kinh tế do thị trường kém hiệu quả.",
+    "example": "Poorly calibrated price ceilings can generate deadweight loss by suppressing supply below socially optimal levels.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-dehumanize",
     "word": "dehumanize",
     "ipa": "/ˌdiːˈhjuː.mə.naɪz/",
@@ -3582,6 +9018,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Man’s Search for Meaning",
     "sourceBookSlug": "mans-search-for-meaning"
+  },
+  {
+    "id": "c2-deleterious",
+    "word": "deleterious",
+    "ipa": "/ˌdel.ɪˈtɪə.ri.əs/",
+    "pos": "adjective",
+    "defEn": "Causing harm, damage, or adverse physiological or systemic effects.",
+    "defVi": "Có hại, gây tổn thương nghiêm trọng.",
+    "example": "Prolonged exposure to airborne particulates has well-documented deleterious effects on cardiovascular function.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-deontology",
+    "word": "deontology",
+    "ipa": "/ˌdiː.ɒnˈtɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The normative ethical theory that judges the morality of an action based on adherence to duties and rules.",
+    "defVi": "Đạo đức học nghĩa vụ, đánh giá hành vi dựa trên bổn phận và nguyên tắc.",
+    "example": "In contrast to outcome-based frameworks, deontology holds that certain individual rights are inviolable.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-determinism",
@@ -3596,6 +9056,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "a-brief-history-of-time"
   },
   {
+    "id": "c2-dialectic",
+    "word": "dialectic",
+    "ipa": "/ˌdaɪ.əˈlek.tɪk/",
+    "pos": "noun",
+    "defEn": "The art of investigating or discussing the truth of opinions through reasoned opposition and synthesis.",
+    "defVi": "Phép biện chứng, quá trình đối thoại và tổng hợp các quan điểm đối lập.",
+    "example": "Scientific progress advances through a dialectic between bold theoretical conjecture and rigorous falsification.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-diaphanous",
+    "word": "diaphanous",
+    "ipa": "/daɪˈæf.ə.nəs/",
+    "pos": "adjective",
+    "defEn": "Light, delicate, and translucent; figuratively, airy or almost insubstantial.",
+    "defVi": "Mỏng manh, trong mờ, thanh thoát.",
+    "example": "The pavilion's roof used a diaphanous polymer membrane that diffused harsh midday sunlight.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-didactic",
+    "word": "didactic",
+    "ipa": "/daɪˈdæk.tɪk/",
+    "pos": "adjective",
+    "defEn": "Intended to teach, particularly in having moral instruction as an ulterior motive; overly preachy.",
+    "defVi": "Mang tính giáo huấn, thuyết giáo quá mức.",
+    "example": "Critics noted that the documentary's didactic narration undermined the emotional power of its cinematography.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-diffusion",
     "word": "diffusion",
     "ipa": "/dɪˈfjuː.ʒən/",
@@ -3606,6 +9102,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Guns, Germs, and Steel",
     "sourceBookSlug": "guns-germs-and-steel"
+  },
+  {
+    "id": "c2-disingenuous",
+    "word": "disingenuous",
+    "ipa": "/ˌdɪs.ɪnˈdʒen.ju.əs/",
+    "pos": "adjective",
+    "defEn": "Not candid or sincere, typically by pretending to know less about something than one really does.",
+    "defVi": "Không chân thật, giả vờ ngây thơ hoặc thiếu thành ý.",
+    "example": "It is disingenuous for platforms to claim neutrality while actively optimizing feeds for outrage.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-disruptive-innovation",
@@ -3620,6 +9128,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-innovators-dilemma"
   },
   {
+    "id": "c2-disseminate",
+    "word": "disseminate",
+    "ipa": "/dɪˈsem.ɪ.neɪt/",
+    "pos": "verb",
+    "defEn": "To spread or disperse information, ideas, or research widely.",
+    "defVi": "Phổ biến, truyền bá rộng rãi thông tin hoặc tri thức.",
+    "example": "Open-access repositories enable universities to disseminate peer-reviewed findings across developing regions.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-dissipate",
     "word": "dissipate",
     "ipa": "/ˈdɪs.ɪ.peɪt/",
@@ -3630,6 +9150,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Flow: The Psychology of Optimal Experience",
     "sourceBookSlug": "flow"
+  },
+  {
+    "id": "c2-doctrinaire",
+    "word": "doctrinaire",
+    "ipa": "/ˌdɒk.trɪˈneər/",
+    "pos": "adjective",
+    "defEn": "Seeking to impose a doctrine in all circumstances without regard to practical considerations.",
+    "defVi": "Sách vở, áp dụng lý thuyết cứng nhắc bất chấp thực tế.",
+    "example": "Pragmatic reformers rejected doctrinaire austerity measures that ignored local labor market dynamics.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-domesticate",
@@ -3656,6 +9188,78 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "guns-germs-and-steel"
   },
   {
+    "id": "c2-dualism",
+    "word": "dualism",
+    "ipa": "/ˈdʒuː.ə.lɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The division of something conceptually into two opposed or distinct aspects, such as mind and body.",
+    "defVi": "Nhị nguyên luận, quan niệm chia thực tại thành hai mặt tách biệt.",
+    "example": "Contemporary cognitive neuroscience largely rejects Cartesian dualism in favor of embodied models of cognition.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-duplicitous",
+    "word": "duplicitous",
+    "ipa": "/dʒuːˈplɪs.ɪ.təs/",
+    "pos": "adjective",
+    "defEn": "Deceitful and double-dealing in speech or conduct.",
+    "defVi": "Hai mặt, gian dối, lừa lọc.",
+    "example": "Leaked correspondence exposed the duplicitous strategy of publicly backing reforms while privately lobbying against them.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-econometric",
+    "word": "econometric",
+    "ipa": "/ɪˌkɒn.əˈmet.rɪk/",
+    "pos": "adjective",
+    "defEn": "Relating to the application of statistical and mathematical methods to economic data and theories.",
+    "defVi": "Thuộc kinh tế lượng, ứng dụng thống kê vào phân tích kinh tế.",
+    "example": "An econometric evaluation of the minimum-wage hike isolated its impact on teen employment across border counties.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-effrontery",
+    "word": "effrontery",
+    "ipa": "/ɪˈfrʌn.tər.i/",
+    "pos": "noun",
+    "defEn": "Insolent or impertinent behavior; shameless audacity.",
+    "defVi": "Sự trơ trẽn, vô lễ, mặt dày.",
+    "example": "Shareholders were stunned by the effrontery of executives requesting bonuses after a record loss.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-empiricism",
+    "word": "empiricism",
+    "ipa": "/ɪmˈpɪr.ɪ.sɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The theory that all knowledge is derived primarily from sensory experience and observable evidence.",
+    "defVi": "Chủ nghĩa kinh nghiệm, khẳng định tri thức bắt nguồn từ quan sát thực chứng.",
+    "example": "Modern evidence-based medicine is anchored in rigorous empiricism rather than inherited clinical tradition.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-endogenous",
+    "word": "endogenous",
+    "ipa": "/enˈdɒdʒ.ə.nəs/",
+    "pos": "adjective",
+    "defEn": "Growing, originating, or determined from within an organism, institution, or economic system.",
+    "defVi": "Nội sinh, hình thành và vận động từ bên trong hệ thống.",
+    "example": "Modern growth theory treats technological innovation as an endogenous outcome of human-capital investment.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-endowment",
     "word": "endowment",
     "ipa": "/ɪnˈdaʊ.mənt/",
@@ -3666,6 +9270,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Guns, Germs, and Steel",
     "sourceBookSlug": "guns-germs-and-steel"
+  },
+  {
+    "id": "c2-enigma",
+    "word": "enigma",
+    "ipa": "/ɪˈnɪɡ.mə/",
+    "pos": "noun",
+    "defEn": "A person, phenomenon, or thing that is mysterious, puzzling, or difficult to understand.",
+    "defVi": "Điều bí ẩn, ẩn số khó lý giải.",
+    "example": "The sudden collapse of the Bronze Age trading network remains an enduring archaeological enigma.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-entropy",
@@ -3692,6 +9308,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "flow"
   },
   {
+    "id": "c2-epicurean",
+    "word": "epicurean",
+    "ipa": "/ˌep.ɪ.kjʊəˈriː.ən/",
+    "pos": "adjective",
+    "defEn": "Devoted to refined sensual enjoyment, especially in fine food, drink, and aesthetic pleasure.",
+    "defVi": "Hưởng lạc tinh tế, sành điệu về ẩm thực và nghệ thuật sống.",
+    "example": "The travel essay contrasted the city's austere medieval quarters with its vibrant epicurean dining culture.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-epidemiological",
     "word": "epidemiological",
     "ipa": "/ˌep.ɪ.diː.mi.əˈlɒdʒ.ɪ.kəl/",
@@ -3714,6 +9342,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "The Black Swan: The Impact of the Highly Improbable",
     "sourceBookSlug": "the-black-swan"
+  },
+  {
+    "id": "c2-epitome",
+    "word": "epitome",
+    "ipa": "/ɪˈpɪt.ə.mi/",
+    "pos": "noun",
+    "defEn": "A person or thing that is a perfect example of a particular quality, type, or movement.",
+    "defVi": "Hiện thân tiêu biểu, hình mẫu hoàn hảo nhất.",
+    "example": "The library's timber-and-glass atrium is widely regarded as the epitome of sustainable Nordic design.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-equanimity",
@@ -3740,6 +9380,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "flow"
   },
   {
+    "id": "c2-equivocate",
+    "word": "equivocate",
+    "ipa": "/ɪˈkwɪv.ə.keɪt/",
+    "pos": "verb",
+    "defEn": "To use ambiguous language so as to conceal the truth or avoid committing oneself.",
+    "defVi": "Nói nước đôi, lấp lửng để né tránh cam kết.",
+    "example": "When pressed on carbon emission targets, the executive began to equivocate rather than offer concrete figures.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-ergodic",
+    "word": "ergodic",
+    "ipa": "/ɜːˈɡɒd.ɪk/",
+    "pos": "adjective",
+    "defEn": "Relating to a system whose long-term time average equals the ensemble average across all possible states.",
+    "defVi": "Có tính ergodic (trung bình theo thời gian trùng với trung bình tập hợp).",
+    "example": "Behavioral economists point out that personal wealth dynamics are rarely ergodic because ruin is irreversible.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-esoteric",
+    "word": "esoteric",
+    "ipa": "/ˌes.əˈter.ɪk/",
+    "pos": "adjective",
+    "defEn": "Intended for or likely to be understood by only a small number of people with specialized knowledge.",
+    "defVi": "Bí truyền, chuyên sâu hàn lâm chỉ số ít người am hiểu.",
+    "example": "What was once an esoteric branch of number theory now underpins global internet encryption.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-estrangement",
     "word": "estrangement",
     "ipa": "/ɪˈstreɪndʒ.mənt/",
@@ -3750,6 +9426,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Flow: The Psychology of Optimal Experience",
     "sourceBookSlug": "flow"
+  },
+  {
+    "id": "c2-evanescent",
+    "word": "evanescent",
+    "ipa": "/ˌev.əˈnes.ənt/",
+    "pos": "adjective",
+    "defEn": "Soon passing out of sight, memory, or existence; quickly fading like vapor.",
+    "defVi": "Thoáng qua, nhanh tan biến, phù du.",
+    "example": "Viral internet fame often proves evanescent unless creators convert attention into durable community value.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-event-horizon",
@@ -3764,6 +9452,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "a-brief-history-of-time"
   },
   {
+    "id": "c2-exemplar",
+    "word": "exemplar",
+    "ipa": "/ɪɡˈzem.plɑːr/",
+    "pos": "noun",
+    "defEn": "A person or thing serving as a typical example or worthy model to be emulated.",
+    "defVi": "Tấm gương điển hình, hình mẫu chuẩn mực.",
+    "example": "Estonia's digital public infrastructure is frequently cited as an exemplar of citizen-centric e-governance.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-existential-vacuum",
     "word": "existential vacuum",
     "ipa": "/ˌeɡ.zɪˈsten.ʃəl ˈvæk.juːm/",
@@ -3774,6 +9474,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Man’s Search for Meaning",
     "sourceBookSlug": "mans-search-for-meaning"
+  },
+  {
+    "id": "c2-existentialism",
+    "word": "existentialism",
+    "ipa": "/ˌeɡ.zɪˈsten.ʃəl.ɪ.zəm/",
+    "pos": "noun",
+    "defEn": "A philosophical approach emphasizing individual existence, freedom, and the responsibility to create meaning.",
+    "defVi": "Chủ nghĩa hiện sinh, nhấn mạnh tự do cá nhân và trách nhiệm tự kiến tạo ý nghĩa.",
+    "example": "Existentialism contends that human beings define their own essence through deliberate choices rather than fixed destiny.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-exogenous",
+    "word": "exogenous",
+    "ipa": "/ekˈsɒdʒ.ə.nəs/",
+    "pos": "adjective",
+    "defEn": "Originating externally or caused by factors outside the model or system being studied.",
+    "defVi": "Ngoại sinh, bắt nguồn từ bên ngoài hệ thống hoặc mô hình.",
+    "example": "A sudden geopolitical energy embargo acted as an exogenous shock to European manufacturing.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-externality",
+    "word": "externality",
+    "ipa": "/ˌek.stɜːˈnæl.ə.ti/",
+    "pos": "noun",
+    "defEn": "A side effect or consequence of an economic activity affecting uninvolved third parties without market compensation.",
+    "defVi": "Ngoại ứng, tác động phụ (tích cực hoặc tiêu cực) lên bên thứ ba ngoài thị trường.",
+    "example": "Congestion pricing is designed to internalize the negative externality of peak-hour commuter traffic.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-extractive",
@@ -3800,6 +9536,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-black-swan"
   },
   {
+    "id": "c2-fastidious",
+    "word": "fastidious",
+    "ipa": "/fæsˈtɪd.i.əs/",
+    "pos": "adjective",
+    "defEn": "Very attentive to and concerned about accuracy, detail, and high standards.",
+    "defVi": "Kỹ tính, cầu toàn và chú trọng từng chi tiết nhỏ.",
+    "example": "Archivists must be fastidious about humidity levels when preserving nineteenth-century manuscripts.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-fatalism",
+    "word": "fatalism",
+    "ipa": "/ˈfeɪ.təl.ɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The belief that all events are predetermined and therefore inevitable, fostering passive resignation.",
+    "defVi": "Thuyết định mệnh, tin rằng mọi việc đã an bài và không thể thay đổi.",
+    "example": "Climate communication researchers warn that apocalyptic framing can trigger fatalism rather than civic action.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-fidelity",
     "word": "fidelity",
     "ipa": "/fɪˈdel.ə.ti/",
@@ -3810,6 +9570,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "The Selfish Gene",
     "sourceBookSlug": "the-selfish-gene"
+  },
+  {
+    "id": "c2-fiduciary",
+    "word": "fiduciary",
+    "ipa": "/fɪˈdʒuː.ʃər.i/",
+    "pos": "adjective",
+    "defEn": "Involving a legal or ethical duty to act solely in the best financial interest of another party.",
+    "defVi": "Thuộc trách nhiệm ủy thác, buộc phải hành động vì lợi ích tối thượng của bên ủy quyền.",
+    "example": "Pension trustees bear a strict fiduciary obligation to prioritize retirees' long-term security over short-term fees.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-fleeting",
+    "word": "fleeting",
+    "ipa": "/ˈfliː.tɪŋ/",
+    "pos": "adjective",
+    "defEn": "Lasting for a very brief time; rapid and momentary.",
+    "defVi": "Chớp nhoáng, thoáng qua rất nhanh.",
+    "example": "First-mover advantages in software markets are often fleeting if competitors can replicate features rapidly.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-fluctuation",
@@ -3860,6 +9644,78 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "guns-germs-and-steel"
   },
   {
+    "id": "c2-fungible",
+    "word": "fungible",
+    "ipa": "/ˈfʌn.dʒə.bəl/",
+    "pos": "adjective",
+    "defEn": "Able to replace or be replaced by another identical item; mutually interchangeable.",
+    "defVi": "Có thể thay thế ngang giá cho nhau, tương đương nhau.",
+    "example": "Because money is fungible, earmarking lottery revenue for education often frees general funds for other uses.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-garrulous",
+    "word": "garrulous",
+    "ipa": "/ˈɡær.ə.ləs/",
+    "pos": "adjective",
+    "defEn": "Excessively talkative, especially about trivial or rambling matters.",
+    "defVi": "Lắm lời, ba hoa về những chuyện vụn vặt.",
+    "example": "A garrulous narrator can create comedic charm in fiction, though it rarely serves academic prose well.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-grandiloquent",
+    "word": "grandiloquent",
+    "ipa": "/ɡrænˈdɪl.ə.kwənt/",
+    "pos": "adjective",
+    "defEn": "Pompous or extravagant in language, style, or manner, especially to impress.",
+    "defVi": "Hoa mỹ cầu kỳ, nói năng phô trương để gây ấn tượng.",
+    "example": "Behind the prospectus's grandiloquent mission statement lay an ordinary logistics brokerage.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-hackneyed",
+    "word": "hackneyed",
+    "ipa": "/ˈhæk.nid/",
+    "pos": "adjective",
+    "defEn": "Lacking significance through having been overused; unoriginal and stale.",
+    "defVi": "Sáo rỗng, mòn sáo do lặp đi lặp lại quá nhiều.",
+    "example": "The advertisement relied on hackneyed tropes of productivity that failed to resonate with younger audiences.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-harbinger",
+    "word": "harbinger",
+    "ipa": "/ˈhɑː.bɪn.dʒər/",
+    "pos": "noun",
+    "defEn": "A person or thing that announces or signals the approach of another major event or shift.",
+    "defVi": "Điềm báo, dấu hiệu tiên phong cho một biến chuyển lớn.",
+    "example": "Early melting of Himalayan glaciers is viewed by hydrologists as a harbinger of acute downstream water stress.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-heterodox",
+    "word": "heterodox",
+    "ipa": "/ˈhet.ər.ə.dɒks/",
+    "pos": "adjective",
+    "defEn": "Not conforming with accepted or orthodox standards, doctrines, or beliefs.",
+    "defVi": "Phi chính thống, đi ngược lại học thuyết phổ biến.",
+    "example": "Heterodox economists argue that ecological limits should be embedded directly into national accounting.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-hindsight",
     "word": "hindsight",
     "ipa": "/ˈhaɪnd.saɪt/",
@@ -3882,6 +9738,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Why We Sleep: Unlocking the Power of Sleep and Dreams",
     "sourceBookSlug": "why-we-sleep"
+  },
+  {
+    "id": "c2-holism",
+    "word": "holism",
+    "ipa": "/ˈhəʊ.lɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The theory that parts of a whole are intimately interconnected and must be understood as an integrated system.",
+    "defVi": "Chủ nghĩa toàn thể, nhìn nhận hệ thống như một chỉnh thể gắn kết.",
+    "example": "Ecological holism stresses that removing a single keystone species can destabilize an entire watershed.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-homeostasis",
+    "word": "homeostasis",
+    "ipa": "/ˌhəʊ.mi.əʊˈsteɪ.sɪs/",
+    "pos": "noun",
+    "defEn": "The tendency of a biological or complex system to maintain internal stability through self-regulating feedback.",
+    "defVi": "Trạng thái cân bằng nội môi, cơ chế tự điều chỉnh để giữ ổn định hệ thống.",
+    "example": "Ecosystems rely on negative feedback loops to preserve homeostasis in the face of seasonal climate fluctuations.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-iconoclastic",
+    "word": "iconoclastic",
+    "ipa": "/aɪˌkɒn.əˈklæs.tɪk/",
+    "pos": "adjective",
+    "defEn": "Criticizing or attacking cherished beliefs, traditions, or established institutions.",
+    "defVi": "Phá bỏ khuôn mẫu cũ, thách thức những tín điều truyền thống.",
+    "example": "His iconoclastic essays dismantled several sacred assumptions of classical macroeconomic theory.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-idiosyncrasy",
+    "word": "idiosyncrasy",
+    "ipa": "/ˌɪd.i.əˈsɪŋ.krə.si/",
+    "pos": "noun",
+    "defEn": "A mode of behavior, structural quirk, or way of thought peculiar to an individual or system.",
+    "defVi": "Nét đặc dị riêng biệt, đặc thù cá biệt.",
+    "example": "Translators must preserve the stylistic idiosyncrasy of an author's voice without sacrificing clarity.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-imagined-order",
@@ -3908,6 +9812,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "why-we-sleep"
   },
   {
+    "id": "c2-immutable",
+    "word": "immutable",
+    "ipa": "/ɪˈmjuː.tə.bəl/",
+    "pos": "adjective",
+    "defEn": "Unchanging over time or unable to be changed or altered.",
+    "defVi": "Bất biến, không thể thay đổi theo thời gian.",
+    "example": "Social norms that appear immutable to one generation can transform dramatically within a few decades.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-impasse",
+    "word": "impasse",
+    "ipa": "/ˈæm.pɑːs/",
+    "pos": "noun",
+    "defEn": "A situation in which no progress is possible, especially because of entrenched disagreement; a deadlock.",
+    "defVi": "Thế bế tắc, ngõ cụt trong đàm phán hoặc giải quyết vấn đề.",
+    "example": "An independent mediator was appointed to break the three-month impasse between the union and transit authorities.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-impecunious",
+    "word": "impecunious",
+    "ipa": "/ˌɪm.pɪˈkjuː.ni.əs/",
+    "pos": "adjective",
+    "defEn": "Having little or no money; chronically short of funds.",
+    "defVi": "Túng thiếu, eo hẹp về tài chính.",
+    "example": "Scholarships were designed to ensure that impecunious students could pursue postgraduate research.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-imperious",
+    "word": "imperious",
+    "ipa": "/ɪmˈpɪə.ri.əs/",
+    "pos": "adjective",
+    "defEn": "Assuming power or authority without justification; arrogant and domineering.",
+    "defVi": "Hống hách, độc đoán, ra lệnh bề trên.",
+    "example": "The founder's imperious management style drove several veteran engineers to resign.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-impermanence",
     "word": "impermanence",
     "ipa": "/ɪmˈpɜː.mə.nəns/",
@@ -3918,6 +9870,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Meditations",
     "sourceBookSlug": "meditations"
+  },
+  {
+    "id": "c2-implacable",
+    "word": "implacable",
+    "ipa": "/ɪmˈplæk.ə.bəl/",
+    "pos": "adjective",
+    "defEn": "Unable to be appeased, pacified, or moderated; relentlessly unyielding.",
+    "defVi": "Không thể nguôi ngoai, cứng rắn không khoan nhượng.",
+    "example": "The reform bill faced implacable opposition from regional coalitions fearful of losing fiscal autonomy.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-impudence",
+    "word": "impudence",
+    "ipa": "/ˈɪm.pjʊ.dəns/",
+    "pos": "noun",
+    "defEn": "The quality of not showing due respect for another person; cheeky impertinence.",
+    "defVi": "Sự xấc xược, thiếu tôn trọng.",
+    "example": "What the senior panelist initially took for impudence turned out to be a well-founded methodological critique.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-incisive",
+    "word": "incisive",
+    "ipa": "/ɪnˈsaɪ.sɪv/",
+    "pos": "adjective",
+    "defEn": "Intelligently analytical, clear-thinking, and penetrating directly to the core issue.",
+    "defVi": "Sâu sắc, sắc sảo, đi thẳng vào bản chất vấn đề.",
+    "example": "The reviewer offered an incisive analysis of why the longitudinal dataset failed to control for selection bias.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-inclusive",
@@ -3944,6 +9932,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-innovators-dilemma"
   },
   {
+    "id": "c2-indefatigable",
+    "word": "indefatigable",
+    "ipa": "/ˌɪn.dɪˈfæt.ɪ.ɡə.bəl/",
+    "pos": "adjective",
+    "defEn": "Persisting tirelessly without showing signs of fatigue or waning energy.",
+    "defVi": "Không biết mệt mỏi, bền bỉ phi thường.",
+    "example": "An indefatigable advocate for public literacy, she established over forty community libraries.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-indeterminacy",
+    "word": "indeterminacy",
+    "ipa": "/ˌɪn.dɪˈtɜː.mɪ.nə.si/",
+    "pos": "noun",
+    "defEn": "The quality of not being precisely fixed, predictable, or definitively determined.",
+    "defVi": "Tính bất định, trạng thái không thể xác định chính xác tuyệt đối.",
+    "example": "Quantum indeterminacy overturned the classical assumption that perfect measurement could predict every particle's future.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-ineffable",
+    "word": "ineffable",
+    "ipa": "/ɪnˈef.ə.bəl/",
+    "pos": "adjective",
+    "defEn": "Too great, subtle, or profound to be expressed or described adequately in words.",
+    "defVi": "Không thể diễn tả bằng lời, vượt ngoài ngôn từ.",
+    "example": "Astronauts frequently describe an ineffable shift in perspective upon viewing Earth suspended in darkness.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-ineluctable",
+    "word": "ineluctable",
+    "ipa": "/ˌɪn.ɪˈlʌk.tə.bəl/",
+    "pos": "adjective",
+    "defEn": "Unable to be resisted, escaped, or avoided; inescapable.",
+    "defVi": "Không thể tránh khỏi, tất yếu không sao thoát được.",
+    "example": "Once coastal aquifers become salinized, the transition to desalination becomes an ineluctable necessity.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-inertia",
     "word": "inertia",
     "ipa": "/ɪˈnɜː.ʃə/",
@@ -3954,6 +9990,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Nudge: Improving Decisions About Health, Wealth, and Happiness",
     "sourceBookSlug": "nudge"
+  },
+  {
+    "id": "c2-inexorable",
+    "word": "inexorable",
+    "ipa": "/ɪnˈek.sər.ə.bəl/",
+    "pos": "adjective",
+    "defEn": "Impossible to stop, prevent, or persuade; advancing relentlessly.",
+    "defVi": "Không thể ngăn cản, tiến triển tất yếu và lạnh lùng.",
+    "example": "Demographic aging exerts an inexorable upward pressure on national healthcare and pension budgets.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-inscrutable",
+    "word": "inscrutable",
+    "ipa": "/ɪnˈskruː.tə.bəl/",
+    "pos": "adjective",
+    "defEn": "Impossible to understand, interpret, or read accurately.",
+    "defVi": "Khó đoán, bí hiểm, không thể đọc vị hay giải mã.",
+    "example": "Deep neural networks often function as inscrutable black boxes, complicating accountability in clinical settings.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-insipid",
+    "word": "insipid",
+    "ipa": "/ɪnˈsɪp.ɪd/",
+    "pos": "adjective",
+    "defEn": "Lacking vigor, interest, or flavor; dull and uninspiring.",
+    "defVi": "Vô vị, nhạt nhòa, thiếu sức sống và điểm nhấn.",
+    "example": "Excessive committee compromises produced an insipid architectural design devoid of civic character.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-insolence",
+    "word": "insolence",
+    "ipa": "/ˈɪn.səl.əns/",
+    "pos": "noun",
+    "defEn": "Rude, arrogant, and disrespectful behavior or speech.",
+    "defVi": "Sự hỗn xược, ngạo mạn, vô lễ.",
+    "example": "His deliberate insolence during the parliamentary inquiry damaged his credibility with neutral observers.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-intersubjective",
@@ -3968,6 +10052,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "sapiens"
   },
   {
+    "id": "c2-intractable",
+    "word": "intractable",
+    "ipa": "/ɪnˈtræk.tə.bəl/",
+    "pos": "adjective",
+    "defEn": "Hard to control, manage, or resolve; stubbornly resistant to treatment or solutions.",
+    "defVi": "Nan giải, khó kiểm soát, dai dẳng khó tháo gỡ.",
+    "example": "Housing affordability in coastal metropolises has proven to be an intractable policy dilemma.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-intransigent",
+    "word": "intransigent",
+    "ipa": "/ɪnˈtræn.zɪ.dʒənt/",
+    "pos": "adjective",
+    "defEn": "Unwilling or refusing to change one's views or to agree about something.",
+    "defVi": "Cố chấp, không chịu nhượng bộ hay thỏa hiệp.",
+    "example": "Negotiations stalled for months because both delegations adopted intransigent positions on tariff schedules.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-intrepid",
+    "word": "intrepid",
+    "ipa": "/ɪnˈtrep.ɪd/",
+    "pos": "adjective",
+    "defEn": "Fearless, adventurous, and resolute in the face of danger or uncertainty.",
+    "defVi": "Gan dạ, táo bạo, không chùn bước trước hiểm nguy.",
+    "example": "Intrepid oceanographers deployed autonomous sensors beneath the fracturing Antarctic ice shelf.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-irascible",
+    "word": "irascible",
+    "ipa": "/ɪˈræs.ə.bəl/",
+    "pos": "adjective",
+    "defEn": "Having or showing a tendency to be easily angered or provoked.",
+    "defVi": "Nóng tính, dễ nổi cáu.",
+    "example": "Though renowned for his mathematical brilliance, the professor was notoriously irascible during faculty meetings.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-juxtaposition",
+    "word": "juxtaposition",
+    "ipa": "/ˌdʒʌk.stə.pəˈzɪʃ.ən/",
+    "pos": "noun",
+    "defEn": "The fact of placing two contrasting things close together to highlight their differences or interplay.",
+    "defVi": "Sự đặt cạnh nhau để tạo tương phản và làm nổi bật ý nghĩa.",
+    "example": "The exhibition's juxtaposition of archival maps with satellite imagery starkly illustrated coastal erosion.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-kin-selection",
     "word": "kin selection",
     "ipa": "/kɪn sɪˈlek.ʃən/",
@@ -3980,6 +10124,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-selfish-gene"
   },
   {
+    "id": "c2-labyrinthine",
+    "word": "labyrinthine",
+    "ipa": "/ˌlæb.əˈrɪn.θaɪn/",
+    "pos": "adjective",
+    "defEn": "Irregular, twisting, and exceedingly intricate or confusing like a labyrinth.",
+    "defVi": "Như mê cung, rối rắm và phức tạp chằng chịt.",
+    "example": "Startups often hire specialist compliance officers to navigate labyrinthine cross-border tax regulations.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-laconic",
+    "word": "laconic",
+    "ipa": "/ləˈkɒn.ɪk/",
+    "pos": "adjective",
+    "defEn": "Using very few words; concise to the point of seeming blunt or mysterious.",
+    "defVi": "Ngắn gọn, súc tích đến mức kiệm lời.",
+    "example": "Her laconic reply during the press briefing left financial journalists scrambling to interpret the bank's intent.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-lexicon",
+    "word": "lexicon",
+    "ipa": "/ˈlek.sɪ.kən/",
+    "pos": "noun",
+    "defEn": "The complete vocabulary of a person, language, or specialized branch of knowledge.",
+    "defVi": "Vốn từ vựng, hệ thống thuật ngữ của một ngôn ngữ hay lĩnh vực.",
+    "example": "Terms such as decarbonization and circularity have rapidly entered the everyday lexicon of corporate strategy.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-libertarian-paternalism",
     "word": "libertarian paternalism",
     "ipa": "/ˌlɪb.əˈteə.ri.ən pəˈtɜː.nə.lɪ.zəm/",
@@ -3990,6 +10170,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Nudge: Improving Decisions About Health, Wealth, and Happiness",
     "sourceBookSlug": "nudge"
+  },
+  {
+    "id": "c2-limpid",
+    "word": "limpid",
+    "ipa": "/ˈlɪm.pɪd/",
+    "pos": "adjective",
+    "defEn": "Completely clear and transparent; unclouded and effortlessly lucid in style.",
+    "defVi": "Trong trẻo, sáng sủa, mạch lạc không chút vẩn đục.",
+    "example": "Her limpid exposition of monetary transmission mechanisms made the textbook a classic among undergraduates.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-logotherapy",
@@ -4016,6 +10208,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-selfish-gene"
   },
   {
+    "id": "c2-loquacious",
+    "word": "loquacious",
+    "ipa": "/ləˈkweɪ.ʃəs/",
+    "pos": "adjective",
+    "defEn": "Tending to talk a great deal; fluently talkative.",
+    "defVi": "Nói nhiều, hoạt ngôn, huyên thuyên.",
+    "example": "The usually reserved physicist became remarkably loquacious whenever the conversation turned to quantum optics.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-loss-aversion",
     "word": "loss aversion",
     "ipa": "/lɒs əˈvɜː.ʒən/",
@@ -4028,6 +10232,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "nudge"
   },
   {
+    "id": "c2-lucid",
+    "word": "lucid",
+    "ipa": "/ˈluː.sɪd/",
+    "pos": "adjective",
+    "defEn": "Expressed clearly and easy to understand; showing rational mental clarity.",
+    "defVi": "Minh mẫn, sáng suốt và dễ hiểu.",
+    "example": "The commission produced a lucid roadmap detailing each statutory milestone required for grid decarbonization.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-luxury-trap",
     "word": "luxury trap",
     "ipa": "/ˈlʌk.ʃər.i træp/",
@@ -4038,6 +10254,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Sapiens: A Brief History of Humankind",
     "sourceBookSlug": "sapiens"
+  },
+  {
+    "id": "c2-magnanimous",
+    "word": "magnanimous",
+    "ipa": "/mæɡˈnæn.ɪ.məs/",
+    "pos": "adjective",
+    "defEn": "Generous or forgiving, especially toward a rival or someone less powerful.",
+    "defVi": "Khoan dung, độ lượng, cao thượng với đối thủ.",
+    "example": "In a magnanimous concession speech, the outgoing minister praised her opponent's grassroots campaign.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-magniloquent",
+    "word": "magniloquent",
+    "ipa": "/mæɡˈnɪl.ə.kwənt/",
+    "pos": "adjective",
+    "defEn": "Using high-flown, lofty, or bombastic language.",
+    "defVi": "Khoa trương từ ngữ, giọng điệu hùng biện quá đà.",
+    "example": "His magniloquent address celebrated historic triumphs while sidestepping current budgetary deficits.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-maxim",
+    "word": "maxim",
+    "ipa": "/ˈmæk.sɪm/",
+    "pos": "noun",
+    "defEn": "A short, pithy statement expressing a general truth or guiding rule of conduct.",
+    "defVi": "Châm ngôn, nguyên tắc hành xử ngắn gọn.",
+    "example": "The engineering team operated by the maxim that simplicity is a prerequisite for reliability.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-meme",
@@ -4064,6 +10316,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "meditations"
   },
   {
+    "id": "c2-mendacious",
+    "word": "mendacious",
+    "ipa": "/menˈdeɪ.ʃəs/",
+    "pos": "adjective",
+    "defEn": "Not telling the truth; habitually lying or deliberately untruthful.",
+    "defVi": "Dối trá, hay bịa đặt sai sự thật.",
+    "example": "Fact-checkers documented a pattern of mendacious claims circulating across coordinated bot networks.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-meretricious",
+    "word": "meretricious",
+    "ipa": "/ˌmer.ɪˈtrɪʃ.əs/",
+    "pos": "adjective",
+    "defEn": "Apparently attractive or flashy but having in reality no real value or integrity.",
+    "defVi": "Hào nhoáng bề ngoài nhưng rỗng tuếch, thiếu giá trị thực chất.",
+    "example": "Investors eventually saw past the startup's meretricious branding to its unsustainable unit economics.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-metallurgy",
     "word": "metallurgy",
     "ipa": "/məˈtæl.ə.dʒi/",
@@ -4074,6 +10350,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Guns, Germs, and Steel",
     "sourceBookSlug": "guns-germs-and-steel"
+  },
+  {
+    "id": "c2-metamorphosis",
+    "word": "metamorphosis",
+    "ipa": "/ˌmet.əˈmɔː.fə.sɪs/",
+    "pos": "noun",
+    "defEn": "A profound, structural transformation in form, character, or institutional identity.",
+    "defVi": "Sự biến thái, cuộc lột xác và chuyển hóa sâu sắc về bản chất.",
+    "example": "Over two decades, the former industrial docklands underwent a remarkable urban metamorphosis into a cultural district.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-meticulous",
+    "word": "meticulous",
+    "ipa": "/məˈtɪk.jʊ.ləs/",
+    "pos": "adjective",
+    "defEn": "Showing great attention to detail; very careful, thorough, and precise.",
+    "defVi": "Tỉ mỉ, cẩn trọng và chuẩn xác đến từng chi tiết.",
+    "example": "The clinical trial relied on meticulous documentation of every dosage adjustment and adverse event.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-microsleep",
@@ -4088,6 +10388,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "why-we-sleep"
   },
   {
+    "id": "c2-milieu",
+    "word": "milieu",
+    "ipa": "/miːlˈjɜː/",
+    "pos": "noun",
+    "defEn": "A person's social, cultural, or intellectual environment and surrounding context.",
+    "defVi": "Môi trường văn hóa - xã hội, bối cảnh sống và tư tưởng.",
+    "example": "Her architectural sensibility was shaped by the vibrant artistic milieu of post-war Milan.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-monism",
+    "word": "monism",
+    "ipa": "/ˈmɒn.ɪ.zəm/",
+    "pos": "noun",
+    "defEn": "A philosophical theory that attributes all of reality to a single fundamental substance or principle.",
+    "defVi": "Nhất nguyên luận, cho rằng vạn vật quy về một bản nguyên duy nhất.",
+    "example": "Spinoza's monism proposed that mind and matter are merely two attributes of one unified natural order.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-monopoly",
     "word": "monopoly",
     "ipa": "/məˈnɒp.ə.li/",
@@ -4098,6 +10422,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Why Nations Fail",
     "sourceBookSlug": "why-nations-fail"
+  },
+  {
+    "id": "c2-moral-hazard",
+    "word": "moral hazard",
+    "ipa": "/ˌmɒr.əl ˈhæz.əd/",
+    "pos": "noun",
+    "defEn": "Lack of incentive to guard against risk where one is protected from its full consequences by another party.",
+    "defVi": "Rủi ro đạo đức (chủ quan chấp nhận rủi ro cao vì có bên khác gánh hậu quả).",
+    "example": "Unconditional bailouts can create moral hazard by encouraging financial firms to take excessive leverage.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-morass",
+    "word": "morass",
+    "ipa": "/məˈræs/",
+    "pos": "noun",
+    "defEn": "A complicated, tangled, or confused situation from which it is difficult to extricate oneself.",
+    "defVi": "Vũng lầy rắc rối, mớ bòng bong phức tạp khó thoát ra.",
+    "example": "Small clinics struggled to navigate the administrative morass of overlapping reimbursement codes.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-munificent",
+    "word": "munificent",
+    "ipa": "/mjuːˈnɪf.ɪ.sənt/",
+    "pos": "adjective",
+    "defEn": "Characterized by great generosity, especially in giving financial endowments or gifts.",
+    "defVi": "Hào phóng lớn lao, rộng rãi trong tài trợ hay ban tặng.",
+    "example": "A munificent bequest enabled the conservatory to offer tuition-free fellowships to emerging composers.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-nadir",
+    "word": "nadir",
+    "ipa": "/ˈneɪ.dɪər/",
+    "pos": "noun",
+    "defEn": "The lowest or most unsuccessful point in the fortunes of a person, institution, or trend.",
+    "defVi": "Điểm đáy, mức thấp nhất trong chu kỳ phát triển.",
+    "example": "Public confidence in legacy media reached its nadir following a series of unverified high-profile reports.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-neurotoxin",
@@ -4112,6 +10484,78 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "why-we-sleep"
   },
   {
+    "id": "c2-nihilism",
+    "word": "nihilism",
+    "ipa": "/ˈnaɪ.ɪ.lɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The rejection of all religious and moral principles, in the belief that life is inherently meaningless.",
+    "defVi": "Chủ nghĩa hư vô, phủ nhận mọi giá trị và ý nghĩa cố hữu.",
+    "example": "Post-war literature grappled with the threat of nihilism by searching for personal responsibility amid ruins.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-nomenclature",
+    "word": "nomenclature",
+    "ipa": "/nəˈmeŋ.klə.tʃər/",
+    "pos": "noun",
+    "defEn": "The devising or choosing of names for things, especially in a science or specialized discipline.",
+    "defVi": "Hệ thống danh pháp chuyên ngành.",
+    "example": "Harmonizing chemical nomenclature allowed laboratories across continents to share safety data without ambiguity.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-obdurate",
+    "word": "obdurate",
+    "ipa": "/ˈɒb.djʊ.rət/",
+    "pos": "adjective",
+    "defEn": "Stubbornly refusing to change one's opinion or course of action despite persuasion.",
+    "defVi": "Cứng rắn, ngoan cố trước mọi lời thuyết phục.",
+    "example": "Despite mounting empirical evidence, the director remained obdurate in defending the legacy curriculum.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-obfuscate",
+    "word": "obfuscate",
+    "ipa": "/ˈɒb.fʌs.keɪt/",
+    "pos": "verb",
+    "defEn": "To render obscure, unclear, or unintelligible, often deliberately.",
+    "defVi": "Làm mơ hồ, gây nhiễu thông tin một cách cố ý.",
+    "example": "Dense legal jargon is frequently deployed to obfuscate liability clauses in consumer contracts.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-obsequious",
+    "word": "obsequious",
+    "ipa": "/əbˈsiː.kwi.əs/",
+    "pos": "adjective",
+    "defEn": "Obedient or attentive to an excessive or servile degree.",
+    "defVi": "Khúm núm, nịnh bợ, phục tùng thái quá.",
+    "example": "Leaders who surround themselves with obsequious advisors rarely hear honest warnings about strategic risks.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-obstreperous",
+    "word": "obstreperous",
+    "ipa": "/əbˈstrep.ər.əs/",
+    "pos": "adjective",
+    "defEn": "Noisy, unruly, and difficult to control in a defiant manner.",
+    "defVi": "Ồn ào, ngỗ ngược và khó kiềm chế.",
+    "example": "The chairperson had to adjourn the town hall briefly after an obstreperous faction disrupted the Q&A.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-oligarchy",
     "word": "oligarchy",
     "ipa": "/ˈɒl.ɪ.ɡɑː.ki/",
@@ -4122,6 +10566,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Why Nations Fail",
     "sourceBookSlug": "why-nations-fail"
+  },
+  {
+    "id": "c2-ontology",
+    "word": "ontology",
+    "ipa": "/ɒnˈtɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The branch of metaphysics dealing with the nature of being, existence, and categories of reality.",
+    "defVi": "Bản thể luận, ngành triết học nghiên cứu bản chất của tồn tại.",
+    "example": "Information scientists design a formal ontology to define how entities and concepts relate in a database.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-opaque",
+    "word": "opaque",
+    "ipa": "/əʊˈpeɪk/",
+    "pos": "adjective",
+    "defEn": "Not able to be seen through; metaphorically, lacking transparency and hard to understand.",
+    "defVi": "Mờ đục; thiếu minh bạch và khó kiểm chứng.",
+    "example": "Consumer advocates criticized the opaque pricing tiers used by third-party ticketing platforms.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-opt-out",
@@ -4136,6 +10604,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "nudge"
   },
   {
+    "id": "c2-opulent",
+    "word": "opulent",
+    "ipa": "/ˈɒp.jʊ.lənt/",
+    "pos": "adjective",
+    "defEn": "Ostentatiously rich, luxurious, or lavishly abundant.",
+    "defVi": "Xa hoa, lộng lẫy, giàu sang tột bậc.",
+    "example": "The restored opera house retains the opulent gilded balconies of its nineteenth-century design.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-osmosis",
+    "word": "osmosis",
+    "ipa": "/ɒzˈməʊ.sɪs/",
+    "pos": "noun",
+    "defEn": "The gradual, often unconscious assimilation of ideas, habits, or cultural norms through continuous exposure.",
+    "defVi": "Sự thẩm thấu dần dần (cả nghĩa sinh học lẫn tiếp thu tri thức, văn hóa tự nhiên).",
+    "example": "Tacit organizational craftsmanship is frequently absorbed by junior apprentices through daily osmosis rather than manuals.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-ostentatious",
+    "word": "ostentatious",
+    "ipa": "/ˌɒs.tenˈteɪ.ʃəs/",
+    "pos": "adjective",
+    "defEn": "Characterized by vulgar or pretentious display designed to impress or attract notice.",
+    "defVi": "Phô trương, khoe mẽ lộ liễu.",
+    "example": "During economic downturns, luxury brands often pivot away from ostentatious logos toward understated craftsmanship.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-overshoot",
     "word": "overshoot",
     "ipa": "/ˌəʊ.vəˈʃuːt/",
@@ -4146,6 +10650,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "The Innovator’s Dilemma",
     "sourceBookSlug": "the-innovators-dilemma"
+  },
+  {
+    "id": "c2-palimpsest",
+    "word": "palimpsest",
+    "ipa": "/ˈpæl.ɪmp.sest/",
+    "pos": "noun",
+    "defEn": "Something reused or altered over time that still bears visible traces of its earlier form or layers.",
+    "defVi": "Bản ghi chồng lớp (cái mới đè lên nhưng vẫn lưu dấu vết tầng lớp cũ).",
+    "example": "Historic port cities are architectural palimpsests where colonial warehouses stand beside glass financial towers.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-panacea",
+    "word": "panacea",
+    "ipa": "/ˌpæn.əˈsiː.ə/",
+    "pos": "noun",
+    "defEn": "A universal solution or remedy purported to cure all difficulties or diseases.",
+    "defVi": "Thuốc chữa bách bệnh, giải pháp vạn năng (thường dùng với sắc thái hoài nghi).",
+    "example": "While artificial intelligence streamlines diagnostics, clinicians caution that it is no panacea for underfunded hospitals.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-paradoxical-intention",
@@ -4160,6 +10688,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "mans-search-for-meaning"
   },
   {
+    "id": "c2-parsimonious",
+    "word": "parsimonious",
+    "ipa": "/ˌpɑː.sɪˈməʊ.ni.əs/",
+    "pos": "adjective",
+    "defEn": "Unwilling to spend money or use resources; in science, favoring the simplest sufficient explanation.",
+    "defVi": "Keo kiệt; trong khoa học mang nghĩa tối giản, tiết kiệm giả định.",
+    "example": "Biologists prefer the most parsimonious evolutionary tree that accounts for the observed genetic evidence.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-pathogen",
     "word": "pathogen",
     "ipa": "/ˈpæθ.ə.dʒən/",
@@ -4170,6 +10710,186 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Guns, Germs, and Steel",
     "sourceBookSlug": "guns-germs-and-steel"
+  },
+  {
+    "id": "c2-pathogenesis",
+    "word": "pathogenesis",
+    "ipa": "/ˌpæθ.əˈdʒen.ə.sɪs/",
+    "pos": "noun",
+    "defEn": "The biological manner and step-by-step mechanism by which a disease develops.",
+    "defVi": "Cơ chế bệnh sinh, quá trình hình thành và tiến triển của bệnh lý.",
+    "example": "Clarifying the cellular pathogenesis of neurodegenerative disorders has opened new avenues for targeted therapies.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-patina",
+    "word": "patina",
+    "ipa": "/ˈpæt.ɪ.nə/",
+    "pos": "noun",
+    "defEn": "A surface sheen developed through age and use; figuratively, a superficial aura of legitimacy or tradition.",
+    "defVi": "Lớp màu thời gian trên bề mặt cổ vật; hoặc lớp vỏ bóng bẩy của uy tín truyền thống.",
+    "example": "Hiring prominent academics lent a patina of scientific credibility to an otherwise commercial marketing campaign.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-pecuniary",
+    "word": "pecuniary",
+    "ipa": "/pɪˈkjuː.ni.ər.i/",
+    "pos": "adjective",
+    "defEn": "Relating to or consisting of money and financial considerations.",
+    "defVi": "Thuộc về tiền bạc, mang tính tài chính.",
+    "example": "Empirical studies show that non-pecuniary rewards such as autonomy often rival salary in retaining talent.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-pedantic",
+    "word": "pedantic",
+    "ipa": "/pɪˈdæn.tɪk/",
+    "pos": "adjective",
+    "defEn": "Excessively concerned with minor details, formal rules, or displaying academic knowledge.",
+    "defVi": "Thông thái rởm, câu nệ tiểu tiết và quy tắc hình thức.",
+    "example": "Rather than addressing the thesis, the commenter offered a pedantic objection over a footnote citation.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-pellucid",
+    "word": "pellucid",
+    "ipa": "/pəˈluː.sɪd/",
+    "pos": "adjective",
+    "defEn": "Translucently clear; in writing or thought, effortlessly intelligible and crystal clear.",
+    "defVi": "Trong suốt; văn phong hoặc lập luận sáng rõ tuyệt đối.",
+    "example": "Even when tackling complex constitutional doctrines, the justice wrote in pellucid, accessible prose.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-penurious",
+    "word": "penurious",
+    "ipa": "/pəˈnjʊə.ri.əs/",
+    "pos": "adjective",
+    "defEn": "Extremely poor and poverty-stricken; or excessively stingy.",
+    "defVi": "Nghèo túng cùng cực; hoặc bủn xỉn thái quá.",
+    "example": "The novel chronicles the penurious early years of an artist who later defined twentieth-century modernism.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-perennial",
+    "word": "perennial",
+    "ipa": "/pəˈren.i.əl/",
+    "pos": "adjective",
+    "defEn": "Lasting or existing for a long or apparently infinite time; continually recurring.",
+    "defVi": "Lâu năm, triền miên, lặp đi lặp lại qua nhiều thế hệ.",
+    "example": "Balancing academic freedom with institutional accountability remains a perennial debate in higher education.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-pernicious",
+    "word": "pernicious",
+    "ipa": "/pəˈnɪʃ.əs/",
+    "pos": "adjective",
+    "defEn": "Having a harmful effect, especially in a gradual, subtle, or insidious way.",
+    "defVi": "Độc hại ngầm, gây tổn hại âm ỉ nhưng sâu sắc.",
+    "example": "Chronic sleep deprivation exerts a pernicious influence on executive judgment and metabolic health.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-perspicacious",
+    "word": "perspicacious",
+    "ipa": "/ˌpɜː.spɪˈkeɪ.ʃəs/",
+    "pos": "adjective",
+    "defEn": "Having a ready insight into and acute understanding of complex things.",
+    "defVi": "Sáng suốt, tinh tường, thấu hiểu nhanh bản chất phức tạp.",
+    "example": "A perspicacious strategist recognizes structural industry shifts years before they appear in quarterly earnings.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-perspicuous",
+    "word": "perspicuous",
+    "ipa": "/pəˈspɪk.ju.əs/",
+    "pos": "adjective",
+    "defEn": "Clearly expressed and easily understood; lucid and unambiguous.",
+    "defVi": "Rõ ràng, minh bạch, diễn đạt sáng ý.",
+    "example": "A perspicuous conceptual framework prevents researchers from conflating distinct psychological constructs.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-petulant",
+    "word": "petulant",
+    "ipa": "/ˈpetʃ.ʊ.lənt/",
+    "pos": "adjective",
+    "defEn": "Childishly sulky, peevish, or bad-tempered over minor frustrations.",
+    "defVi": "Cáu kỉnh, hờn dỗi trẻ con, dễ nổi nóng vì chuyện nhỏ.",
+    "example": "A petulant refusal to engage with constructive feedback undermines collaborative research.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-phenomenology",
+    "word": "phenomenology",
+    "ipa": "/fəˌnɒm.ɪˈnɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The philosophical study of structures of consciousness as experienced from the first-person point of view.",
+    "defVi": "Hiện tượng học, nghiên cứu trải nghiệm chủ quan của ý thức.",
+    "example": "Qualitative researchers drew on phenomenology to capture the lived experience of chronic-pain patients.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-phlegmatic",
+    "word": "phlegmatic",
+    "ipa": "/fleɡˈmæt.ɪk/",
+    "pos": "adjective",
+    "defEn": "Having an unemotional, calm, and stolidly composed disposition.",
+    "defVi": "Điềm tĩnh, lạnh lùng, không dễ bị kích động cảm xúc.",
+    "example": "Her phlegmatic composure during market panics reassured both institutional clients and junior traders.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-pithy",
+    "word": "pithy",
+    "ipa": "/ˈpɪθ.i/",
+    "pos": "adjective",
+    "defEn": "Concise and forcefully expressive; packed with concentrated meaning.",
+    "defVi": "Súc tích, hàm súc và giàu sức nặng.",
+    "example": "He closed the keynote with a pithy observation about the gap between institutional rhetoric and daily practice.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-platitude",
+    "word": "platitude",
+    "ipa": "/ˈplæt.ɪ.tʃuːd/",
+    "pos": "noun",
+    "defEn": "A remark or statement, especially with a moral content, that has been used too often to be meaningful.",
+    "defVi": "Lời sáo rỗng, câu nói khuôn sáo thiếu giá trị thực chất.",
+    "example": "Employees expected concrete restructuring timelines rather than comforting platitudes about resilience.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-pluralism",
@@ -4184,6 +10904,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "why-nations-fail"
   },
   {
+    "id": "c2-polemical",
+    "word": "polemical",
+    "ipa": "/pəˈlem.ɪ.kəl/",
+    "pos": "adjective",
+    "defEn": "Of or involving strongly critical, controversial, or disputatious writing or speech.",
+    "defVi": "Mang tính bút chiến, công kích và tranh luận gay gắt.",
+    "example": "While engaging to read, the book adopts a polemical tone that alienates more moderate scholars.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-polysemy",
+    "word": "polysemy",
+    "ipa": "/pəˈlɪs.ə.mi/",
+    "pos": "noun",
+    "defEn": "The coexistence of many possible related meanings for a single word or phrase.",
+    "defVi": "Hiện tượng đa nghĩa của một từ hoặc biểu đạt ngôn ngữ.",
+    "example": "Lexical polysemy poses a persistent challenge for machine translation systems operating without broad discourse context.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-positivism",
+    "word": "positivism",
+    "ipa": "/ˈpɒz.ɪ.tɪ.vɪ.zəm/",
+    "pos": "noun",
+    "defEn": "A philosophical system recognizing only that which can be scientifically verified or logically proven.",
+    "defVi": "Chủ nghĩa thực chứng, chỉ công nhận tri thức có thể kiểm chứng khoa học.",
+    "example": "Critics argue that strict positivism overlooks cultural meanings that resist quantitative measurement.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-pragmatism",
+    "word": "pragmatism",
+    "ipa": "/ˈpræɡ.mə.tɪ.zəm/",
+    "pos": "noun",
+    "defEn": "An approach that assesses the truth or value of theories in terms of their practical consequences.",
+    "defVi": "Chủ nghĩa thực dụng, đề cao hiệu quả và kết quả thực tiễn.",
+    "example": "Diplomatic pragmatism enabled the two nations to cooperate on maritime safety despite ideological differences.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-precipitous",
+    "word": "precipitous",
+    "ipa": "/prɪˈsɪp.ɪ.təs/",
+    "pos": "adjective",
+    "defEn": "Dangerously high or steep; or happening suddenly and dramatically.",
+    "defVi": "Dốc đứng; hoặc sụt giảm/biến chuyển đột ngột và nghiêm trọng.",
+    "example": "A precipitous drop in consumer confidence forced central banks to revise their interest-rate forecasts.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-premeditation",
     "word": "premeditation",
     "ipa": "/ˌpriː.med.ɪˈteɪ.ʃən/",
@@ -4194,6 +10974,78 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Meditations",
     "sourceBookSlug": "meditations"
+  },
+  {
+    "id": "c2-pretentious",
+    "word": "pretentious",
+    "ipa": "/prɪˈten.ʃəs/",
+    "pos": "adjective",
+    "defEn": "Attempting to impress by affecting greater importance, culture, or talent than is actually possessed.",
+    "defVi": "Kênh kiệu, làm ra vẻ cao siêu, phô diễn thái quá.",
+    "example": "The review criticized the manifesto for its pretentious vocabulary and lack of actionable proposals.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-probity",
+    "word": "probity",
+    "ipa": "/ˈprəʊ.bə.ti/",
+    "pos": "noun",
+    "defEn": "The quality of having strong moral principles; honesty and financial or ethical integrity.",
+    "defVi": "Sự liêm chính, ngay thẳng và chuẩn mực đạo đức cao.",
+    "example": "Central banks rely on institutional probity to maintain credibility in international bond markets.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-prodigal",
+    "word": "prodigal",
+    "ipa": "/ˈprɒd.ɪ.ɡəl/",
+    "pos": "adjective",
+    "defEn": "Spending money or resources freely and recklessly; lavishly abundant.",
+    "defVi": "Hoang phí; hoặc dồi dào, hào phóng quá mức.",
+    "example": "Industrial agriculture's prodigal consumption of freshwater reserves is proving unsustainable in arid basins.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-profligate",
+    "word": "profligate",
+    "ipa": "/ˈprɒf.lɪ.ɡət/",
+    "pos": "adjective",
+    "defEn": "Recklessly extravagant or wasteful in the use of resources or capital.",
+    "defVi": "Phung phí, tiêu xài hoang phí và thiếu kiểm soát.",
+    "example": "Years of profligate borrowing left the municipality vulnerable when global interest rates surged.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-progenitor",
+    "word": "progenitor",
+    "ipa": "/prəʊˈdʒen.ɪ.tər/",
+    "pos": "noun",
+    "defEn": "A person or thing from which a person, animal, species, or intellectual tradition originates.",
+    "defVi": "Người khởi xướng, tổ tiên, nguồn gốc khai sinh.",
+    "example": "Ada Lovelace is widely celebrated as an intellectual progenitor of general-purpose computing.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-prolix",
+    "word": "prolix",
+    "ipa": "/ˈprəʊ.lɪks/",
+    "pos": "adjective",
+    "defEn": "Tediously lengthy and drawn-out in speech or writing.",
+    "defVi": "Dài dòng lê thê, gây mệt mỏi cho người đọc.",
+    "example": "The tribunal's prolix judgment obscured its core legal precedent beneath hundreds of pages of digressions.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-proximate",
@@ -4220,6 +11072,90 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "flow"
   },
   {
+    "id": "c2-pusillanimous",
+    "word": "pusillanimous",
+    "ipa": "/ˌpjuː.sɪˈlæn.ɪ.məs/",
+    "pos": "adjective",
+    "defEn": "Showing a lack of courage or determination; timid and faint-hearted.",
+    "defVi": "Nhút nhát, hèn nhát, thiếu bản lĩnh quyết đoán.",
+    "example": "Commentators condemned the board's pusillanimous response to clear evidence of safety violations.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-quagmire",
+    "word": "quagmire",
+    "ipa": "/ˈkwæɡ.maɪər/",
+    "pos": "noun",
+    "defEn": "An awkward, complex, or hazardous situation that traps participants and resists clean resolution.",
+    "defVi": "Bãi lầy nan giải, tình huống sa lầy kéo dài.",
+    "example": "What began as a straightforward zoning dispute escalated into a multi-year legal quagmire.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-quandary",
+    "word": "quandary",
+    "ipa": "/ˈkwɒn.dər.i/",
+    "pos": "noun",
+    "defEn": "A state of perplexity or uncertainty over what to do in a difficult ethical or practical situation.",
+    "defVi": "Tình thế tiến thoái lưỡng nan, sự lúng túng khó chọn lựa.",
+    "example": "The regulator faced a quandary: approve the experimental therapy early or demand another year of trials.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-querulous",
+    "word": "querulous",
+    "ipa": "/ˈkwer.jʊ.ləs/",
+    "pos": "adjective",
+    "defEn": "Complaining in a petulant, whining, or habitually dissatisfied manner.",
+    "defVi": "Hay càu nhàu, than vãn, bất mãn triền miên.",
+    "example": "The editorial adopted a querulous tone, blaming generational change for every institutional shortcoming.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-quintessential",
+    "word": "quintessential",
+    "ipa": "/ˌkwɪn.tɪˈsen.ʃəl/",
+    "pos": "adjective",
+    "defEn": "Representing the most perfect, pure, or typical example of a quality or class.",
+    "defVi": "Tinh túy nhất, điển hình bậc nhất.",
+    "example": "The Kyoto Protocol became the quintessential reference point for early multilateral climate diplomacy.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-rationalism",
+    "word": "rationalism",
+    "ipa": "/ˈræʃ.ən.əl.ɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The practice or principle of basing opinions and knowledge on reason rather than emotion or mere experience.",
+    "defVi": "Chủ nghĩa duy lý, lấy lý trí làm nền tảng của tri thức.",
+    "example": "Enlightenment rationalism championed systematic inquiry as a counterweight to superstition and arbitrary authority.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-recalcitrant",
+    "word": "recalcitrant",
+    "ipa": "/rɪˈkæl.sɪ.trənt/",
+    "pos": "adjective",
+    "defEn": "Having an obstinately uncooperative attitude toward authority or discipline.",
+    "defVi": "Cứng đầu, ngoan cố, bất hợp tác với quy tắc hay thẩm quyền.",
+    "example": "Regulators imposed escalating fines on recalcitrant firms that refused to disclose emissions data.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-reconcile",
     "word": "reconcile",
     "ipa": "/ˈrek.ən.saɪl/",
@@ -4230,6 +11166,30 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "A Brief History of Time",
     "sourceBookSlug": "a-brief-history-of-time"
+  },
+  {
+    "id": "c2-recondite",
+    "word": "recondite",
+    "ipa": "/ˈrek.ən.daɪt/",
+    "pos": "adjective",
+    "defEn": "Little known, abstruse, or dealing with very profound and difficult subject matter.",
+    "defVi": "Thâm sâu, ít được biết đến, đòi hỏi học thức cao mới lĩnh hội được.",
+    "example": "Her monograph illuminates a recondite chapter of medieval maritime law with remarkable clarity.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-rectitude",
+    "word": "rectitude",
+    "ipa": "/ˈrek.tɪ.tʃuːd/",
+    "pos": "noun",
+    "defEn": "Morally correct behavior, uprightness, and principled conduct.",
+    "defVi": "Sự chính trực, đạo đức đúng đắn.",
+    "example": "Her reputation for unwavering rectitude made her the natural choice to chair the ethics tribunal.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-redemptive",
@@ -4256,6 +11216,42 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "a-brief-history-of-time"
   },
   {
+    "id": "c2-reductionism",
+    "word": "reductionism",
+    "ipa": "/rɪˈdʌk.ʃən.ɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The practice of analyzing complex phenomena solely in terms of their simplest constituent parts.",
+    "defVi": "Chủ nghĩa giản lược, quy mọi hiện tượng phức tạp về các thành phần cơ bản nhất.",
+    "example": "Genetic reductionism struggles to account for how environmental stressors alter gene expression over a lifetime.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-relativism",
+    "word": "relativism",
+    "ipa": "/ˈrel.ə.tɪ.vɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The doctrine that knowledge, truth, and morality exist in relation to culture or historical context, not absolutes.",
+    "defVi": "Chủ nghĩa tương đối, cho rằng chân lý và đạo đức phụ thuộc vào bối cảnh.",
+    "example": "Debates over universal human rights frequently confront tensions between moral universalism and cultural relativism.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-rent-seeking",
+    "word": "rent-seeking",
+    "ipa": "/ˈrentˌsiː.kɪŋ/",
+    "pos": "noun",
+    "defEn": "The attempt to increase one's share of existing wealth through political manipulation rather than creating new value.",
+    "defVi": "Hành vi tìm kiếm đặc lợi (trục lợi nhờ vận động chính sách thay vì tạo giá trị mới).",
+    "example": "Economists warn that opaque licensing regimes invite rent-seeking by entrenched incumbents.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-replicator",
     "word": "replicator",
     "ipa": "/ˈrep.lɪ.keɪ.tər/",
@@ -4266,6 +11262,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "The Selfish Gene",
     "sourceBookSlug": "the-selfish-gene"
+  },
+  {
+    "id": "c2-repudiate",
+    "word": "repudiate",
+    "ipa": "/rɪˈpjuː.di.eɪt/",
+    "pos": "verb",
+    "defEn": "To refuse to accept, reject the truth or validity of, or disown formally.",
+    "defVi": "Bác bỏ hoàn toàn, khước từ tính hợp lệ.",
+    "example": "The committee issued a unanimous statement to repudiate the flawed methodology of the leaked report.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-resilience",
@@ -4304,6 +11312,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-black-swan"
   },
   {
+    "id": "c2-rubric",
+    "word": "rubric",
+    "ipa": "/ˈruː.brɪk/",
+    "pos": "noun",
+    "defEn": "A set of explicit assessment criteria, or a conceptual category under which items are grouped.",
+    "defVi": "Bộ tiêu chí đánh giá chuẩn hóa; hoặc phạm trù phân loại.",
+    "example": "Standardized grading relies on an explicit analytical rubric to ensure inter-rater reliability across examiners.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-sagacious",
+    "word": "sagacious",
+    "ipa": "/səˈɡeɪ.ʃəs/",
+    "pos": "adjective",
+    "defEn": "Having or showing keen mental discernment and sound practical judgment.",
+    "defVi": "Khôn ngoan, minh triết và có óc phán đoán chuẩn xác.",
+    "example": "Sagacious policymakers balance immediate electoral pressures against multi-decade demographic realities.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-salutary",
+    "word": "salutary",
+    "ipa": "/ˈsæl.jʊ.tər.i/",
+    "pos": "adjective",
+    "defEn": "Producing good effects or a beneficial lesson, especially after something unwelcome.",
+    "defVi": "Có ích, mang tính cảnh tỉnh và đem lại bài học tích cực.",
+    "example": "The regulatory audit served as a salutary reminder that rapid expansion must be matched by internal controls.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-sanguine",
+    "word": "sanguine",
+    "ipa": "/ˈsæŋ.ɡwɪn/",
+    "pos": "adjective",
+    "defEn": "Optimistic or positive, especially in an apparently bad or difficult situation.",
+    "defVi": "Lạc quan, tin tưởng vào kết quả tốt đẹp ngay cả khi khó khăn.",
+    "example": "Despite supply-chain disruptions, manufacturing executives remained surprisingly sanguine about year-end exports.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-sedation",
     "word": "sedation",
     "ipa": "/sɪˈdeɪ.ʃən/",
@@ -4338,6 +11394,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Man’s Search for Meaning",
     "sourceBookSlug": "mans-search-for-meaning"
+  },
+  {
+    "id": "c2-seminal",
+    "word": "seminal",
+    "ipa": "/ˈsem.ɪ.nəl/",
+    "pos": "adjective",
+    "defEn": "Strongly influencing later developments; original, foundational, and groundbreaking.",
+    "defVi": "Mang tính khai phá, nền tảng và có sức ảnh hưởng sâu rộng về sau.",
+    "example": "Kahneman and Tversky's seminal 1979 paper reshaped economics by formalizing prospect theory.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-serendipity",
@@ -4388,6 +11456,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "nudge"
   },
   {
+    "id": "c2-solipsism",
+    "word": "solipsism",
+    "ipa": "/ˈsɒl.ɪp.sɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The philosophical view that only one's own mind is sure to exist; extreme self-absorption.",
+    "defVi": "Chủ nghĩa duy ngã; sự tự quy chiếu cực đoan về bản thân.",
+    "example": "Hyper-personalized social feeds risk encouraging a cultural solipsism that erodes shared civic realities.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-sovereignty",
     "word": "sovereignty",
     "ipa": "/ˈsɒv.rən.ti/",
@@ -4412,6 +11492,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "a-brief-history-of-time"
   },
   {
+    "id": "c2-spurious",
+    "word": "spurious",
+    "ipa": "/ˈspjʊə.ri.əs/",
+    "pos": "adjective",
+    "defEn": "Not being what it purports to be; false, fake, or based on faulty statistical links.",
+    "defVi": "Giả tạo, ngụy tạo hoặc tương quan ảo không có cơ sở.",
+    "example": "Large datasets often yield spurious correlations unless researchers adjust for multiple hypothesis testing.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-status-quo-bias",
     "word": "status quo bias",
     "ipa": "/ˌsteɪ.təs ˈkwəʊ ˈbaɪ.əs/",
@@ -4422,6 +11514,66 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Nudge: Improving Decisions About Health, Wealth, and Happiness",
     "sourceBookSlug": "nudge"
+  },
+  {
+    "id": "c2-stochastic",
+    "word": "stochastic",
+    "ipa": "/stəˈkæs.tɪk/",
+    "pos": "adjective",
+    "defEn": "Having a random probability distribution or pattern that may be analyzed statistically but not predicted precisely.",
+    "defVi": "Ngẫu nhiên theo xác suất, có thể mô hình hóa thống kê nhưng không tiên đoán chính xác từng biến cố.",
+    "example": "Actuaries rely on stochastic simulations to stress-test pension funds against volatile asset returns.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-stoic",
+    "word": "stoic",
+    "ipa": "/ˈstəʊ.ɪk/",
+    "pos": "adjective",
+    "defEn": "Enduring pain, hardship, or adversity without showing feelings or complaining.",
+    "defVi": "Khắc kỷ, điềm nhiên chịu đựng gian khổ mà không than vãn.",
+    "example": "Coastal communities displayed stoic resilience as they rebuilt after successive monsoon floods.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-subtlety",
+    "word": "subtlety",
+    "ipa": "/ˈsʌt.əl.ti/",
+    "pos": "noun",
+    "defEn": "The quality of being delicate, understated, or requiring keen perception to appreciate.",
+    "defVi": "Sự tinh tế, sắc sảo và kín đáo.",
+    "example": "The charm of the chamber piece lies in the subtlety of its harmonic transitions rather than dramatic volume.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-succinct",
+    "word": "succinct",
+    "ipa": "/səkˈsɪŋkt/",
+    "pos": "adjective",
+    "defEn": "Briefly and clearly expressed without wasted words.",
+    "defVi": "Cô đọng, ngắn gọn mà đầy đủ ý nghĩa.",
+    "example": "An effective executive summary distills a hundred-page audit into a succinct one-page brief.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-supercilious",
+    "word": "supercilious",
+    "ipa": "/ˌsuː.pəˈsɪl.i.əs/",
+    "pos": "adjective",
+    "defEn": "Behaving or looking as though one thinks one is superior to others.",
+    "defVi": "Kiêu ngạo, khinh khỉnh, coi thường người khác.",
+    "example": "A supercilious dismissal of local knowledge often causes top-down development projects to fail.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-sustaining-innovation",
@@ -4436,6 +11588,114 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-innovators-dilemma"
   },
   {
+    "id": "c2-sybaritic",
+    "word": "sybaritic",
+    "ipa": "/ˌsɪb.əˈrɪt.ɪk/",
+    "pos": "adjective",
+    "defEn": "Fond of sensuous luxury, comfort, and self-indulgent pleasure.",
+    "defVi": "Xa xỉ, thích hưởng thụ nhung lụa và lạc thú.",
+    "example": "The resort's sybaritic amenities stood in stark contrast to the austere fishing villages along the same coast.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-sycophantic",
+    "word": "sycophantic",
+    "ipa": "/ˌsɪk.əˈfæn.tɪk/",
+    "pos": "adjective",
+    "defEn": "Behaving or done in an obsequious way in order to gain personal advantage.",
+    "defVi": "Nịnh hót, bợ đỡ để trục lợi.",
+    "example": "A sycophantic corporate culture suppresses dissent and accelerates organizational blind spots.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-syllogism",
+    "word": "syllogism",
+    "ipa": "/ˈsɪl.ə.dʒɪ.zəm/",
+    "pos": "noun",
+    "defEn": "An instance of deductive reasoning in which a conclusion is drawn from two given premises.",
+    "defVi": "Tam đoạn luận, phép suy diễn logic từ hai tiền đề.",
+    "example": "Although the argument was framed as a neat syllogism, its major premise lacked empirical verification.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-symbiosis",
+    "word": "symbiosis",
+    "ipa": "/ˌsɪm.baɪˈəʊ.sɪs/",
+    "pos": "noun",
+    "defEn": "A mutually beneficial, close interdependence between two distinct organisms, institutions, or sectors.",
+    "defVi": "Quan hệ cộng sinh, tương hỗ chặt chẽ đôi bên cùng có lợi.",
+    "example": "Innovation hubs thrive on a productive symbiosis between research universities and venture-backed startups.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-tantamount",
+    "word": "tantamount",
+    "ipa": "/ˈtæn.tə.maʊnt/",
+    "pos": "adjective",
+    "defEn": "Equivalent in seriousness, effect, or significance to something else.",
+    "defVi": "Tương đương với, chẳng khác nào (về mức độ nghiêm trọng hay hệ quả).",
+    "example": "Failing to fund preventative maintenance is tantamount to scheduling an eventual infrastructure failure.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-tautology",
+    "word": "tautology",
+    "ipa": "/tɔːˈtɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The saying of the same thing twice in different words, or a statement that is true solely by definition.",
+    "defVi": "Phép lặp thừa nghĩa, hoặc mệnh đề đúng hiển nhiên do định nghĩa vòng tròn.",
+    "example": "Claiming that successful firms thrive because they have winning strategies borders on an empty tautology.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-taxonomy",
+    "word": "taxonomy",
+    "ipa": "/tækˈsɒn.ə.mi/",
+    "pos": "noun",
+    "defEn": "A formal scheme of classification, especially a hierarchical system for organizing organisms or concepts.",
+    "defVi": "Hệ thống phân loại học có cấu trúc thứ bậc.",
+    "example": "The European Union drafted a green finance taxonomy to clarify which industrial activities qualify as sustainable.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-teleology",
+    "word": "teleology",
+    "ipa": "/ˌtiː.liˈɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "The explanation of phenomena in terms of the purpose or end goal they serve rather than prior causes.",
+    "defVi": "Mục đích luận, giải thích sự vật dựa trên mục đích hướng tới.",
+    "example": "Evolutionary biologists avoid teleology, noting that natural selection has no foresight or predetermined destination.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-temerity",
+    "word": "temerity",
+    "ipa": "/təˈmer.ə.ti/",
+    "pos": "noun",
+    "defEn": "Excessive confidence or boldness; audacity bordering on recklessness.",
+    "defVi": "Sự liều lĩnh, táo tợn, cả gan.",
+    "example": "Few junior analysts had the temerity to question the chief economist's flagship forecast.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-temperance",
     "word": "temperance",
     "ipa": "/ˈtem.pər.əns/",
@@ -4446,6 +11706,114 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Meditations",
     "sourceBookSlug": "meditations"
+  },
+  {
+    "id": "c2-tendentious",
+    "word": "tendentious",
+    "ipa": "/tenˈden.ʃəs/",
+    "pos": "adjective",
+    "defEn": "Expressing or intending to promote a particular biased cause or controversial point of view.",
+    "defVi": "Thiên vị có chủ đích, dẫn dắt theo khuynh hướng định sẵn.",
+    "example": "The white paper was dismissed as a tendentious defense of deregulation funded by industry lobbyists.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-terse",
+    "word": "terse",
+    "ipa": "/tɜːs/",
+    "pos": "adjective",
+    "defEn": "Sparing in the use of words; abrupt and pithily brief.",
+    "defVi": "Gọn lỏn, cộc lốc hoặc cô đọng sắc bén.",
+    "example": "The agency issued a terse two-sentence memorandum announcing the immediate suspension of the pilot program.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-timorous",
+    "word": "timorous",
+    "ipa": "/ˈtɪm.ər.əs/",
+    "pos": "adjective",
+    "defEn": "Showing or suffering from nervousness, fear, or a lack of confidence.",
+    "defVi": "Rụt rè, e sợ, thiếu tự tin.",
+    "example": "Timorous incrementalism is rarely sufficient when an industry faces structural technological disruption.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-transient",
+    "word": "transient",
+    "ipa": "/ˈtræn.zi.ənt/",
+    "pos": "adjective",
+    "defEn": "Lasting only for a short time; impermanent and passing.",
+    "defVi": "Ngắn ngủi, nhất thời, không bền vững.",
+    "example": "Policymakers must distinguish between transient supply bottlenecks and persistent structural inflation.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-trenchant",
+    "word": "trenchant",
+    "ipa": "/ˈtren.tʃənt/",
+    "pos": "adjective",
+    "defEn": "Vigorous, incisive, and sharply effective in expression or critique.",
+    "defVi": "Sắc bén, thẳng thắn và đầy sức nặng lập luận.",
+    "example": "Her trenchant critique of short-termism in corporate boards prompted a reassessment of executive incentives.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-trepidation",
+    "word": "trepidation",
+    "ipa": "/ˌtrep.ɪˈdeɪ.ʃən/",
+    "pos": "noun",
+    "defEn": "A feeling of fear, apprehension, or agitation about something that may happen.",
+    "defVi": "Sự lo âu, bất an, hồi hộp trước điều sắp xảy ra.",
+    "example": "Small exporters viewed the impending customs overhaul with understandable trepidation.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-trite",
+    "word": "trite",
+    "ipa": "/traɪt/",
+    "pos": "adjective",
+    "defEn": "Overused and consequently of little import; lacking freshness or effectiveness.",
+    "defVi": "Cũ rích, nhàm chán vì bị lạm dụng quá nhiều.",
+    "example": "Opening an analytical essay with a trite cliché immediately weakens the reader's first impression.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-turgid",
+    "word": "turgid",
+    "ipa": "/ˈtɜː.dʒɪd/",
+    "pos": "adjective",
+    "defEn": "Tediously pompous, swollen, and overly complex in prose or style.",
+    "defVi": "Nặng nề, cầu kỳ và khó đọc trong văn phong.",
+    "example": "Dense nominalizations can turn an otherwise insightful research paper into turgid, unreadable prose.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-typology",
+    "word": "typology",
+    "ipa": "/taɪˈpɒl.ə.dʒi/",
+    "pos": "noun",
+    "defEn": "A classification system based on general types, structural traits, or recurring patterns.",
+    "defVi": "Loại hình học, hệ thống phân chia theo nhóm đặc trưng.",
+    "example": "Urban sociologists developed a typology of transit-oriented neighborhoods to compare commuting behavior.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-unavoidable",
@@ -4484,6 +11852,18 @@ export const B2_C1_C2_VOCAB_BANK = [
     "sourceBookSlug": "the-innovators-dilemma"
   },
   {
+    "id": "c2-utilitarianism",
+    "word": "utilitarianism",
+    "ipa": "/juːˌtɪl.ɪˈteə.ri.ə.nɪ.zəm/",
+    "pos": "noun",
+    "defEn": "The ethical doctrine that actions are right if they maximize overall welfare for the greatest number.",
+    "defVi": "Chủ nghĩa vị lợi, đánh giá đạo đức theo tổng phúc lợi tối đa.",
+    "example": "Public health triage policies often reflect utilitarianism by prioritizing interventions that save the most life-years.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
     "id": "c2-value-network",
     "word": "value network",
     "ipa": "/ˈvæl.juː ˈnet.wɜːk/",
@@ -4494,6 +11874,54 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "The Innovator’s Dilemma",
     "sourceBookSlug": "the-innovators-dilemma"
+  },
+  {
+    "id": "c2-vapid",
+    "word": "vapid",
+    "ipa": "/ˈvæp.ɪd/",
+    "pos": "adjective",
+    "defEn": "Offering nothing that is stimulating, challenging, or intellectually substantial.",
+    "defVi": "Nhạt nhẽo, vô vị, thiếu chiều sâu tư tưởng.",
+    "example": "The panel discussion devolved into vapid corporate slogans rather than a serious debate on AI governance.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-verbose",
+    "word": "verbose",
+    "ipa": "/vɜːˈbəʊs/",
+    "pos": "adjective",
+    "defEn": "Using or expressed in more words than are needed; wordy.",
+    "defVi": "Dài dòng, rườm rà câu chữ.",
+    "example": "Editors trimmed the verbose policy draft by forty percent without losing a single substantive requirement.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-verisimilitude",
+    "word": "verisimilitude",
+    "ipa": "/ˌver.ɪ.sɪˈmɪl.ɪ.tʃuːd/",
+    "pos": "noun",
+    "defEn": "The appearance of being true, authentic, or lifelike in narrative, art, or simulation.",
+    "defVi": "Tính chân thực như thật, sự sống động giống với thực tế.",
+    "example": "Archival sound recordings lent an extraordinary historical verisimilitude to the biographical drama.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-vernacular",
+    "word": "vernacular",
+    "ipa": "/vəˈnæk.jʊ.lər/",
+    "pos": "noun",
+    "defEn": "The language or dialect spoken by ordinary people in a particular country or region; native architectural style.",
+    "defVi": "Ngôn ngữ bản địa thông dụng; hoặc phong cách kiến trúc dân gian địa phương.",
+    "example": "Translating legal charters into the local vernacular expanded civic participation across rural provinces.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   },
   {
     "id": "c2-vicious-circle",
@@ -4542,5 +11970,41 @@ export const B2_C1_C2_VOCAB_BANK = [
     "cefrLevel": "C2",
     "sourceBookTitle": "Thinking, Fast and Slow",
     "sourceBookSlug": "thinking-fast-and-slow"
+  },
+  {
+    "id": "c2-watershed",
+    "word": "watershed",
+    "ipa": "/ˈwɔː.tə.ʃed/",
+    "pos": "noun",
+    "defEn": "An event or period marking a decisive turning point in a course of action or historical state of affairs.",
+    "defVi": "Bước ngoặt lịch sử, cột mốc chuyển giao mang tính quyết định.",
+    "example": "The introduction of mRNA vaccines marked a watershed in both immunology and rapid pharmaceutical manufacturing.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-zeitgeist",
+    "word": "zeitgeist",
+    "ipa": "/ˈzaɪt.ɡaɪst/",
+    "pos": "noun",
+    "defEn": "The defining spirit, mood, or intellectual climate of a particular historical era.",
+    "defVi": "Tinh thần thời đại, bầu không khí tư tưởng chủ đạo của một giai đoạn.",
+    "example": "The novel captured the anxious zeitgeist of a generation navigating rapid automation and climate uncertainty.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
+  },
+  {
+    "id": "c2-zenith",
+    "word": "zenith",
+    "ipa": "/ˈzen.ɪθ/",
+    "pos": "noun",
+    "defEn": "The time or point at which something is most powerful, successful, or fully realized.",
+    "defVi": "Đỉnh cao, thời kỳ cực thịnh nhất.",
+    "example": "At the zenith of its commercial influence, the shipping conglomerate controlled nearly a third of global container traffic.",
+    "cefrLevel": "C2",
+    "sourceBookTitle": "IELTS Core C2 Mastery",
+    "sourceBookSlug": null
   }
 ];
