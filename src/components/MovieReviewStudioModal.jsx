@@ -19,18 +19,38 @@ import {
   GraduationCap,
   CheckCircle2,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  BookOpen
 } from 'lucide-react';
 import { MOVIE_CATALOG, AWARD_FILTER_OPTIONS, THEME_FILTER_OPTIONS, loadMovieWithTimings } from '../data/movies/movieCatalog';
 import BookAudioPlayerDock from './bookReview/BookAudioPlayerDock';
 import MovieSyncedReader from './movieReview/MovieSyncedReader';
 import MovieComprehensionQuiz from './movieReview/MovieComprehensionQuiz';
+import MovieDailyVocabLab from './movieReview/MovieDailyVocabLab';
 import { safeGet, safeSet } from '../utils/storageService';
 import { speakText, stopSpeech } from '../utils/speechAudio';
 import { useTranslation } from '../i18n';
 
 const PROGRESS_STORAGE_KEY = 'ielts_movie_review_progress_v1';
 const MOVIES_PER_PAGE = 9;
+
+const VOCAB_TAB_URLS = {
+  daily: '/movie-review/vocab',
+  flashcard: '/movie-review/flashcard',
+  practice: '/movie-review/practice',
+  weekend: '/movie-review/quiz',
+  export: '/movie-review/wordlist',
+};
+
+function normalizeVocabTab(rawTab) {
+  if (!rawTab) return 'daily';
+  const t = String(rawTab).toLowerCase();
+  if (t === 'flashcards' || t === 'flashcard') return 'flashcard';
+  if (t === 'practice') return 'practice';
+  if (t === 'quiz' || t === 'weekend') return 'weekend';
+  if (t === 'wordlist' || t === 'export') return 'export';
+  return 'daily';
+}
 
 export default function MovieReviewStudioModal({
   isOpen,
@@ -44,6 +64,8 @@ export default function MovieReviewStudioModal({
   const { isEn } = useTranslation();
 
   // Library vs Active Movie state
+  const [studioView, setStudioView] = useState('library'); // 'library' | 'vocabLab'
+  const [vocabSubTab, setVocabSubTab] = useState('daily');
   const [selectedSlug, setSelectedSlug] = useState(null);
   const [activeMovie, setActiveMovie] = useState(null);
   const [isLoadingMovie, setIsLoadingMovie] = useState(false);
@@ -142,13 +164,35 @@ export default function MovieReviewStudioModal({
 
   const useR2Audio = Boolean(isBaseLevel && activeMovie?.audioUrl && !audioError);
 
-  // Handle initial deep-link params (e.g. /movie-review?movie=parasite)
+  const syncBrowserUrl = useCallback((nextView, nextSubTab = vocabSubTab, movieSlug = null) => {
+    if (typeof window === 'undefined') return;
+    let targetUrl = '/movie-review';
+    if (movieSlug) {
+      targetUrl = `/movie-review?movie=${encodeURIComponent(movieSlug)}`;
+    } else if (nextView === 'vocabLab') {
+      targetUrl = VOCAB_TAB_URLS[nextSubTab] || '/movie-review/vocab';
+    }
+    const current = window.location.pathname + window.location.search;
+    if (current !== targetUrl) {
+      window.history.replaceState(null, '', targetUrl);
+    }
+  }, [vocabSubTab]);
+
+  // Handle initial deep-link params (e.g. /movie-review?movie=parasite or /movie-review/vocab)
   useEffect(() => {
     if (!isOpen) return;
-    if (initialParams && typeof initialParams === 'object' && initialParams.movie) {
-      const match = MOVIE_CATALOG.find((m) => m.slug === initialParams.movie);
-      if (match) {
-        setSelectedSlug(match.slug);
+    if (initialParams && typeof initialParams === 'object') {
+      if (initialParams.movie) {
+        const match = MOVIE_CATALOG.find((m) => m.slug === initialParams.movie);
+        if (match) {
+          setSelectedSlug(match.slug);
+          setStudioView('library');
+        }
+      } else if (initialParams.tab) {
+        const normalized = normalizeVocabTab(initialParams.tab);
+        setSelectedSlug(null);
+        setStudioView('vocabLab');
+        setVocabSubTab(normalized);
       }
     }
   }, [isOpen, initialParams]);
@@ -885,6 +929,7 @@ export default function MovieReviewStudioModal({
                 onClick={() => {
                   setSelectedSlug(null);
                   setActiveTab('read');
+                  syncBrowserUrl(studioView, vocabSubTab, null);
                 }}
                 className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer shrink-0"
                 title={isEn ? 'Back to Cinema Library' : 'Quay lại Thư viện phim'}
@@ -919,6 +964,42 @@ export default function MovieReviewStudioModal({
               </p>
             </div>
           </div>
+
+          {/* Center Tabs when in Library / Vocab Lab */}
+          {!activeMovie && (
+            <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setStudioView('library');
+                  syncBrowserUrl('library');
+                }}
+                className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  studioView === 'library'
+                    ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                }`}
+              >
+                <Film className="w-3.5 h-3.5" />
+                <span>{isEn ? `Movie Library (${MOVIE_CATALOG.length})` : `Thư Viện Phim (${MOVIE_CATALOG.length})`}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setStudioView('vocabLab');
+                  syncBrowserUrl('vocabLab', vocabSubTab);
+                }}
+                className={`px-2.5 sm:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
+                  studioView === 'vocabLab'
+                    ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-sm'
+                    : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                }`}
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Daily Vocab & Quiz' : 'Từ Vựng & Quiz'}</span>
+              </button>
+            </div>
+          )}
 
           {/* Center Tabs when inside a movie */}
           {activeMovie && (
@@ -963,8 +1044,29 @@ export default function MovieReviewStudioModal({
           </button>
         </header>
 
-        {/* BODY: LIBRARY VIEW OR ACTIVE MOVIE VIEW */}
-        {!selectedSlug ? (
+        {/* BODY: VOCAB LAB, LIBRARY VIEW, OR ACTIVE MOVIE VIEW */}
+        {!selectedSlug && studioView === 'vocabLab' ? (
+          <div className="flex-1 overflow-y-auto bg-slate-50 dark:bg-slate-950 p-4 sm:p-6">
+            <MovieDailyVocabLab
+              isEn={isEn}
+              activeSubTab={vocabSubTab}
+              onSubTabChange={(nextTab) => {
+                setVocabSubTab(nextTab);
+                syncBrowserUrl('vocabLab', nextTab);
+              }}
+              onSaveVocab={handleSaveVocab}
+              onOpenMovie={(slug) => {
+                setSelectedSlug(slug);
+                setStudioView('library');
+                syncBrowserUrl('library', 'daily', slug);
+              }}
+              onBackToLibrary={() => {
+                setStudioView('library');
+                syncBrowserUrl('library');
+              }}
+            />
+          </div>
+        ) : !selectedSlug ? (
           <div className="flex-1 flex min-h-0 overflow-hidden bg-slate-50 dark:bg-slate-950 relative">
             {/* Desktop Left Sidebar */}
             <aside className="hidden lg:flex flex-col w-72 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">

@@ -1237,7 +1237,16 @@ export function useUrlDeepLinking({
   const extractMovieReviewParams = () => {
     const search = new URLSearchParams(window.location.search);
     const movie = search.get('movie') || null;
-    return movie ? { movie } : true;
+    let tab = search.get('tab') || null;
+    const lowerPath = window.location.pathname.toLowerCase();
+    if (lowerPath.startsWith('/movie-review/')) {
+      const sub = lowerPath.slice('/movie-review/'.length).split('/')[0];
+      if (['vocab', 'daily', 'flashcard', 'flashcards', 'practice', 'quiz', 'weekend', 'wordlist', 'export'].includes(sub)) {
+        tab = sub;
+      }
+    }
+    if (movie || tab) return { ...(movie ? { movie } : {}), ...(tab ? { tab } : {}) };
+    return true;
   };
 
   useRouteListener(
