@@ -64,6 +64,8 @@ export default function AboutPage({
   const [quizSelectedOption, setQuizSelectedOption] = useState(null);
   const [quizAnswered, setQuizAnswered] = useState(false);
   const [expandedFaqIndex, setExpandedFaqIndex] = useState(0);
+  const [showFeatureCatalog, setShowFeatureCatalog] = useState(false);
+  const [showWhitepaperDeepDive, setShowWhitepaperDeepDive] = useState(false);
 
   useEffect(() => {
     const unsub = subscribeTheme((theme) => {
@@ -91,10 +93,14 @@ export default function AboutPage({
   };
 
   const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (id === 'features-explorer') setShowFeatureCatalog(true);
+    if (id === 'whitepaper') setShowWhitepaperDeepDive(true);
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 30);
   };
 
   const handleQuizAnswer = (optionKey) => {
@@ -1069,41 +1075,57 @@ export default function AboutPage({
         </div>
       </section>
 
-      {/* 5. INTERACTIVE FEATURE ECOSYSTEM EXPLORER (50+ FEATURES FROM SSOT) */}
+      {/* 5. INTERACTIVE FEATURE ECOSYSTEM EXPLORER (50+ FEATURES FROM SSOT - COLLAPSIBLE) */}
       <section
         id="features-explorer"
-        className="py-16 md:py-24 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80"
+        className="py-12 md:py-16 bg-white dark:bg-slate-900/50 border-y border-slate-200/80 dark:border-slate-800/80"
       >
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="max-w-3xl">
               <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                 {isEn ? 'Single Source of Truth • Live Registry' : 'Danh Mục Tính Năng Toàn Diện (Đồng Bộ Trực Tiếp)'}
               </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
                 {isEn
                   ? `Explore All ${totalFeatures}+ Specialized IELTS Tools`
                   : `Khám Phá Hệ Sinh Thái ${totalFeatures}+ Công Cụ Chuyên Sâu`}
               </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
                 {isEn
-                  ? 'Every tool below is built directly into the platform and automatically synced with our GitBook documentation.'
-                  : 'Mọi công cụ dưới đây đều được tích hợp sẵn trong nền tảng và đồng bộ tự động với hệ thống tài liệu GitBook.'}
+                  ? 'Every tool is built directly into the platform and synced with GitBook. Expand below when you want to browse the full catalog.'
+                  : 'Mọi công cụ đều được tích hợp sẵn và đồng bộ tự động với GitBook. Bấm nút bên phải khi bạn muốn mở xem danh mục chi tiết.'}
               </p>
             </div>
-            <a
-              href={GITBOOK_FEATURES_BASE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors shrink-0 self-start lg:self-auto"
-            >
-              <span>{isEn ? 'Full Feature Docs on GitBook' : 'Xem Hướng Dẫn Chi Tiết Trên GitBook'}</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowFeatureCatalog((v) => !v)}
+                className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer"
+              >
+                <span>
+                  {showFeatureCatalog
+                    ? (isEn ? 'Collapse Feature Catalog' : 'Thu gọn danh mục tính năng')
+                    : (isEn ? `Expand All ${totalFeatures}+ Tools` : `Mở danh mục ${totalFeatures}+ công cụ`)}
+                </span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showFeatureCatalog ? 'rotate-180' : ''}`} />
+              </button>
+              <a
+                href={GITBOOK_FEATURES_BASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors"
+              >
+                <span>{isEn ? 'GitBook Docs' : 'Tài liệu GitBook'}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2 mb-8">
+          {showFeatureCatalog && (
+            <div className="mt-8 pt-8 border-t border-slate-200/80 dark:border-slate-800 animate-in fade-in duration-200">
+              {/* Category Filter Pills */}
+              <div className="flex flex-wrap gap-2 mb-8">
             {featureCategoryMeta.map((cat) => {
               const CIcon = cat.icon;
               const isSelected = activeFeatureCat === cat.key;
@@ -1191,6 +1213,8 @@ export default function AboutPage({
                   className={`w-4 h-4 transition-transform ${showAllFeatures ? 'rotate-180' : ''}`}
                 />
               </button>
+            </div>
+          )}
             </div>
           )}
         </div>
@@ -1330,27 +1354,52 @@ export default function AboutPage({
         </div>
       </section>
 
-      {/* 7. LIVING PROJECT WHITEPAPER: HOW IT WORKS, ARCHITECTURE, COMPARISON & ROADMAP */}
+      {/* 7. LIVING PROJECT WHITEPAPER: HOW IT WORKS, ARCHITECTURE, COMPARISON & ROADMAP (COLLAPSIBLE) */}
       <section
         id="whitepaper"
-        className="py-16 md:py-24 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800/80"
+        className="py-12 md:py-16 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800/80"
       >
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
-          {/* Header */}
-          <div className="text-center max-w-4xl mx-auto mb-12">
+          {/* Header + Collapse Button */}
+          <div className="text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold uppercase tracking-wider mb-3">
               <Compass className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
               <span>{wpData.meta.badge}</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               {wpData.meta.title}
             </h2>
-            <p className="mt-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p className="mt-2.5 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
               {wpData.meta.subtitle}
             </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowWhitepaperDeepDive((v) => !v)}
+                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer"
+              >
+                <span>
+                  {showWhitepaperDeepDive
+                    ? (isEn ? 'Collapse Architecture & Whitepaper' : 'Thu gọn Hồ sơ kỹ thuật & Lộ trình')
+                    : (isEn ? 'Read Technical Whitepaper, Architecture & Roadmap' : 'Mở xem Hồ sơ kỹ thuật, Kiến trúc & Lộ trình')}
+                </span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${showWhitepaperDeepDive ? 'rotate-180' : ''}`} />
+              </button>
+              <a
+                href={GITBOOK_FEATURES_BASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors"
+              >
+                <span>{isEn ? 'Full Whitepaper on GitBook' : 'Đọc bản đầy đủ trên GitBook'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
 
-          {/* Elevator Pitch Banner */}
+          {showWhitepaperDeepDive && (
+            <div className="mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800 animate-in fade-in duration-200">
+              {/* Elevator Pitch Banner */}
           <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-500/30 shadow-xl mb-14">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div className="space-y-2 max-w-4xl">
@@ -1650,6 +1699,8 @@ export default function AboutPage({
               ))}
             </div>
           </div>
+            </div>
+          )}
         </div>
       </section>
 

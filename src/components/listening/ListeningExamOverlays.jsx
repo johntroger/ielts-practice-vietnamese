@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { getEffectiveTranscripts } from '../../utils/transcriptParser';
 import {
   Headphones,
@@ -19,7 +19,8 @@ import {
   Minimize2,
   MapPin,
   Search,
-  Lock
+  Lock,
+  ChevronDown
 } from 'lucide-react';
 import { formatTestTitle, formatTestDescription } from '../../utils/testLocalizationHelper';
 
@@ -287,6 +288,8 @@ export function ListeningWelcomeGate({
   setIsSoundcheckOpen,
   handleStartExam
 }) {
+  const [showGuidelines, setShowGuidelines] = useState(false);
+
   return (
     <div className="flex-1 overflow-y-auto min-h-0 relative">
       <div className="max-w-3xl mx-auto px-4 py-8 sm:py-12 flex flex-col items-center justify-center text-center">
@@ -302,56 +305,12 @@ export function ListeningWelcomeGate({
           {formatTestTitle(currentTest.title, isEn, currentTest)}
         </h1>
 
-        <p className="text-xs sm:text-sm text-slate-600 max-w-xl mb-6 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-600 max-w-xl mb-5 leading-relaxed">
           {formatTestDescription(currentTest.description, isEn, currentTest)}
         </p>
 
-        {/* Instruction Checklist */}
-        <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 text-left shadow-xs">
-          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3 flex items-center space-x-1.5">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            <span>{isEn ? 'CD-IELTS Guidelines' : 'Quy chế thi máy (CD-IELTS Guidelines)'}</span>
-          </h3>
-          <div className="space-y-2.5 text-xs text-slate-600">
-            <div className="flex items-start space-x-2">
-              <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
-              <span>
-                {isEn ? (
-                  <>Audio will play <strong>only once</strong> throughout 4 Parts without pausing (in Strict Exam Mode).</>
-                ) : (
-                  <>Audio sẽ chỉ phát <strong>01 lần duy nhất</strong> xuyên suốt 4 Part không tạm dừng (trong chế độ Thi Thử).</>
-                )}
-              </span>
-            </div>
-            <div className="flex items-start space-x-2">
-              <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
-              <span>{isEn ? 'You have 30 seconds of prep time before each part and 2 minutes to check answers at the end.' : 'Có 30 giây chuẩn bị trước mỗi phần và 2 phút kiểm tra lại đáp án ở cuối bài.'}</span>
-            </div>
-            <div className="flex items-start space-x-2">
-              <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
-              <span>
-                {isEn ? (
-                  <>Use the <strong>Tab</strong> key on keyboard to quickly switch between fill-in blanks.</>
-                ) : (
-                  <>Dùng phím <strong>Tab</strong> trên bàn phím để chuyển nhanh giữa các ô điền từ.</>
-                )}
-              </span>
-            </div>
-            <div className="flex items-start space-x-2">
-              <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
-              <span>
-                {isEn ? (
-                  <>Select any text to reveal the <strong>Highlight (3 colors)</strong> and <strong>Notes</strong> toolbar.</>
-                ) : (
-                  <>Bôi đen chữ bất kỳ để mở thanh <strong>Tô màu (Highlight 3 màu)</strong> và <strong>Ghi chú</strong>.</>
-                )}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md justify-center">
+        {/* Action Buttons First */}
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-md justify-center mb-5">
           <button
             onClick={() => setIsSoundcheckOpen(true)}
             className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs shadow-xs transition-colors flex items-center justify-center space-x-2 cursor-pointer"
@@ -368,6 +327,60 @@ export function ListeningWelcomeGate({
             <span>{isEn ? 'Start Test Now' : 'Bắt Đầu Làm Bài Ngay'}</span>
           </button>
         </div>
+
+        {/* Collapsible Instruction Checklist */}
+        <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 overflow-hidden text-left shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setShowGuidelines(prev => !prev)}
+            className="w-full px-4 py-3 flex items-center justify-between text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+          >
+            <span className="flex items-center space-x-1.5">
+              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+              <span>{isEn ? 'CD-IELTS Exam Rules & Shortcuts' : 'Quy chế thi máy & Phím tắt thao tác'}</span>
+            </span>
+            <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${showGuidelines ? 'rotate-180' : ''}`} />
+          </button>
+
+          {showGuidelines && (
+            <div className="px-4 pb-4 pt-2 border-t border-slate-100 space-y-2.5 text-xs text-slate-600 animate-in fade-in duration-150">
+              <div className="flex items-start space-x-2">
+                <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span>
+                  {isEn ? (
+                    <>Audio will play <strong>only once</strong> throughout 4 Parts without pausing (in Strict Exam Mode).</>
+                  ) : (
+                    <>Audio sẽ chỉ phát <strong>01 lần duy nhất</strong> xuyên suốt 4 Part không tạm dừng (trong chế độ Thi Thử).</>
+                  )}
+                </span>
+              </div>
+              <div className="flex items-start space-x-2">
+                <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span>{isEn ? 'You have 30 seconds of prep time before each part and 2 minutes to check answers at the end.' : 'Có 30 giây chuẩn bị trước mỗi phần và 2 phút kiểm tra lại đáp án ở cuối bài.'}</span>
+              </div>
+              <div className="flex items-start space-x-2">
+                <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span>
+                  {isEn ? (
+                    <>Use the <strong>Tab</strong> key on keyboard to quickly switch between fill-in blanks.</>
+                  ) : (
+                    <>Dùng phím <strong>Tab</strong> trên bàn phím để chuyển nhanh giữa các ô điền từ.</>
+                  )}
+                </span>
+              </div>
+              <div className="flex items-start space-x-2">
+                <span className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span>
+                  {isEn ? (
+                    <>Select any text to reveal the <strong>Highlight (3 colors)</strong> and <strong>Notes</strong> toolbar.</>
+                  ) : (
+                    <>Bôi đen chữ bất kỳ để mở thanh <strong>Tô màu (Highlight 3 màu)</strong> và <strong>Ghi chú</strong>.</>
+                  )}
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -377,38 +390,50 @@ export function ListeningWelcomeGate({
  * 4. Left-Pane Sub-Tools (Part Tips Card, Scratchpad View, Synced Transcript View)
  */
 export function ListeningPartTipsCard({ activePart, isEn }) {
+  const [showTips, setShowTips] = useState(false);
+
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-2">
-      <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center space-x-1.5">
-        <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-        <span>{isEn ? 'Key Tips for Part ' + activePart : 'Mẹo nghe trọng tâm Part ' + activePart}</span>
-      </h4>
-      <ul className="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
-        {activePart === 1 && (
-          <>
-            <li>{isEn ? 'Focus on names, numbers, dates, addresses, and postcodes.' : 'Tập trung nghe tên riêng, số điện thoại, ngày tháng, địa chỉ và mã bưu điện.'}</li>
-            <li>{isEn ? 'Double check spelling of tricky English consonants (J/G, A/E/I, B/P).' : 'Kiểm tra kỹ các cặp âm dễ nhầm (J/G, A/E/I, B/P).'}</li>
-          </>
-        )}
-        {activePart === 2 && (
-          <>
-            <li>{isEn ? 'Follow speaker signposts (First, moving on to, on your left, opposite).' : 'Bám sát từ định hướng chỉ dẫn (First, moving on to, on your left, opposite).'}</li>
-            <li>{isEn ? 'Beware of distractors where the speaker changes their mind.' : 'Cảnh giác bẫy đổi ý (distractor): người nói đổi thông tin ở câu tiếp theo.'}</li>
-          </>
-        )}
-        {activePart === 3 && (
-          <>
-            <li>{isEn ? 'Identify agreement vs disagreement between the two speakers.' : 'Phân biệt ý kiến đồng tình và phản bác giữa hai người nói.'}</li>
-            <li>{isEn ? 'Focus on the final decision reached by both students/tutors.' : 'Chú ý kết luận/quyết định cuối cùng được cả hai thống nhất.'}</li>
-          </>
-        )}
-        {activePart === 4 && (
-          <>
-            <li>{isEn ? 'Academic lecture: listen for headings and bullet sub-points.' : 'Bài giảng học thuật: bám theo tiêu đề và các dấu đầu dòng của ghi chú.'}</li>
-            <li>{isEn ? 'Only 1 word per blank in most Cambridge Part 4 questions.' : 'Hầu hết Part 4 chỉ cho phép điền DUY NHẤT 1 TỪ, chú ý số lượng từ.'}</li>
-          </>
-        )}
-      </ul>
+    <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs">
+      <button
+        type="button"
+        onClick={() => setShowTips(prev => !prev)}
+        className="w-full px-4 py-2.5 flex items-center justify-between text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
+      >
+        <span className="flex items-center space-x-1.5">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <span>{isEn ? `Listening Tips & Traps for Part ${activePart}` : `Mẹo nghe & Bẫy thường gặp Part ${activePart}`}</span>
+        </span>
+        <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${showTips ? 'rotate-180' : ''}`} />
+      </button>
+
+      {showTips && (
+        <ul className="px-4 pb-3.5 pt-2 border-t border-slate-100 text-xs text-slate-600 space-y-1.5 list-disc list-inside animate-in fade-in duration-150">
+          {activePart === 1 && (
+            <>
+              <li>{isEn ? 'Focus on names, numbers, dates, addresses, and postcodes.' : 'Tập trung nghe tên riêng, số điện thoại, ngày tháng, địa chỉ và mã bưu điện.'}</li>
+              <li>{isEn ? 'Double check spelling of tricky English consonants (J/G, A/E/I, B/P).' : 'Kiểm tra kỹ các cặp âm dễ nhầm (J/G, A/E/I, B/P).'}</li>
+            </>
+          )}
+          {activePart === 2 && (
+            <>
+              <li>{isEn ? 'Follow speaker signposts (First, moving on to, on your left, opposite).' : 'Bám sát từ định hướng chỉ dẫn (First, moving on to, on your left, opposite).'}</li>
+              <li>{isEn ? 'Beware of distractors where the speaker changes their mind.' : 'Cảnh giác bẫy đổi ý (distractor): người nói đổi thông tin ở câu tiếp theo.'}</li>
+            </>
+          )}
+          {activePart === 3 && (
+            <>
+              <li>{isEn ? 'Identify agreement vs disagreement between the two speakers.' : 'Phân biệt ý kiến đồng tình và phản bác giữa hai người nói.'}</li>
+              <li>{isEn ? 'Focus on the final decision reached by both students/tutors.' : 'Chú ý kết luận/quyết định cuối cùng được cả hai thống nhất.'}</li>
+            </>
+          )}
+          {activePart === 4 && (
+            <>
+              <li>{isEn ? 'Academic lecture: listen for headings and bullet sub-points.' : 'Bài giảng học thuật: bám theo tiêu đề và các dấu đầu dòng của ghi chú.'}</li>
+              <li>{isEn ? 'Only 1 word per blank in most Cambridge Part 4 questions.' : 'Hầu hết Part 4 chỉ cho phép điền DUY NHẤT 1 TỪ, chú ý số lượng từ.'}</li>
+            </>
+          )}
+        </ul>
+      )}
     </div>
   );
 }

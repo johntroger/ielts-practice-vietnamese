@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Sparkles, 
   GraduationCap, 
@@ -8,7 +8,9 @@ import {
   Loader2, 
   Square, 
   Mic,
-  BookOpen
+  BookOpen,
+  Lightbulb,
+  ChevronDown
 } from 'lucide-react';
 import SpeechWaveVisualizer from '../SpeechWaveVisualizer';
 import { openTheoryModalWithContext } from '../../../services/theoryContextService';
@@ -45,6 +47,7 @@ export default function SpeakingPart3Room({
 }) {
   const { language } = useTranslation();
   const isEn = language === 'en';
+  const [showPeelTips, setShowPeelTips] = useState(false);
 
   // Tạm thời ẩn tất cả các nút sinh đề bằng AI trên giao diện để tinh gọn theo yêu cầu
   const SHOW_AI_GENERATOR_BUTTONS = false;
@@ -126,6 +129,19 @@ export default function SpeakingPart3Room({
           <div className="hidden sm:flex items-center space-x-2 shrink-0">
             <button
               type="button"
+              onClick={() => setShowPeelTips(prev => !prev)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer flex items-center space-x-1.5 shadow-xs ${
+                showPeelTips
+                  ? 'bg-amber-950/70 text-amber-200 border-amber-600/50'
+                  : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
+              }`}
+            >
+              <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
+              <span>{showPeelTips ? (isEn ? 'Hide PEEL Hints' : 'Ẩn Gợi Ý PEEL') : (isEn ? 'Show PEEL Hints' : 'Hiện Gợi Ý PEEL')}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => openTheoryModalWithContext({
                 skill: 'speaking',
                 category: 'part3',
@@ -155,6 +171,18 @@ export default function SpeakingPart3Room({
 
           {/* MOBILE (< sm) */}
           <div className="flex sm:hidden items-center justify-between gap-1.5 shrink-0 w-full pt-1">
+            <button
+              type="button"
+              onClick={() => setShowPeelTips(prev => !prev)}
+              className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-bold flex items-center space-x-1 cursor-pointer shrink-0 ${
+                showPeelTips
+                  ? 'bg-amber-950/70 text-amber-200 border-amber-600/50'
+                  : 'bg-slate-800 text-slate-300 border-slate-700'
+              }`}
+            >
+              <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
+              <span>{showPeelTips ? (isEn ? 'Hide Hints' : 'Ẩn gợi ý') : (isEn ? 'PEEL Hints' : 'Gợi ý PEEL')}</span>
+            </button>
             {SHOW_AI_GENERATOR_BUTTONS && (
               <button
                 onClick={() => onOpenTopicModal && onOpenTopicModal(3)}
@@ -273,9 +301,11 @@ export default function SpeakingPart3Room({
               <h4 className="text-sm sm:text-base font-bold text-white leading-relaxed">
                 "{q.question}"
               </h4>
-              <p className="text-xs text-slate-400 italic">
-                {isEn ? `💡 PEEL Strategy: ${q.strategy}` : `💡 Chiến lược PEEL: ${q.strategy}`}
-              </p>
+              {showPeelTips && q.strategy && (
+                <p className="text-xs text-amber-200/90 bg-amber-950/30 border border-amber-800/40 rounded-xl px-3 py-2 italic animate-in fade-in duration-150">
+                  {isEn ? `💡 PEEL Strategy: ${q.strategyEn || q.strategy}` : `💡 Chiến lược PEEL: ${q.strategy}`}
+                </p>
+              )}
 
               {/* Micro recorder for this Part 3 question */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2">

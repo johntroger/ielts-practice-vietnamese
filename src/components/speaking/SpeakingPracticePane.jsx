@@ -28,8 +28,8 @@ export default function SpeakingPracticePane({
   onSaveToVocabNotebook, onPracticeAnswerSubmitted, masteredIds = [], onToggleMastered
 }) {
   const { isEn } = useTranslation();
-  // Common state
-  const [showVocabHints, setShowVocabHints] = useState(true);
+  // Common state (collapsed by default to keep practice rooms uncluttered)
+  const [showVocabHints, setShowVocabHints] = useState(false);
   const [showSampleAnswer, setShowSampleAnswer] = useState(false);
 
   const [hideMastered, setHideMastered] = useState(() => {

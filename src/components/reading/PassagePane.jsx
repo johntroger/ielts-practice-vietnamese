@@ -15,6 +15,8 @@ import {
   Edit3,
   MessageSquare,
   ChevronRight,
+  ChevronDown,
+  SlidersHorizontal,
   Plus,
   ZoomIn,
   ZoomOut,
@@ -80,6 +82,7 @@ export default function PassagePane({
   });
 
   const [isScratchpadOpen, setIsScratchpadOpen] = useState(false);
+  const [showReadingTools, setShowReadingTools] = useState(false);
   const [selectionPopup, setSelectionPopup] = useState(null); // { x, y, text, paraId }
   const [activeNoteModal, setActiveNoteModal] = useState(null); // { paraId, text, currentNote }
   const [noteDraft, setNoteDraft] = useState('');
@@ -568,55 +571,8 @@ export default function PassagePane({
 
   return (
     <div ref={paneRef} className={`${isSingleColumn ? 'flex flex-col' : 'h-full flex flex-col overflow-hidden'} select-text relative transition-colors duration-150 ${ts.container}`}>
-      {/* Passage Top Control Bar */}
-      <div className={`px-4 py-2.5 flex items-center justify-between gap-3 text-xs shrink-0 transition-colors duration-150 ${ts.topBar}`}>
-        {/* Highlighter Tool Palette */}
-        <div className="flex items-center space-x-2">
-          <div className="flex items-center space-x-1 font-semibold mr-1">
-            <Highlighter className="w-3.5 h-3.5 text-blue-600" />
-            <span className="hidden sm:inline">{isEn ? 'Highlighter:' : 'Dạ quang:'}</span>
-          </div>
-
-          <div className={`flex items-center space-x-1 p-1 rounded-lg border shadow-2xs ${ts.controlCard}`}>
-            {HIGHLIGHT_COLORS.map(c => (
-              <button
-                key={c.id}
-                onClick={() => setActiveColor(c.id)}
-                title={isEn ? `Highlighter: ${c.labelEn || c.label}` : `Bút dạ quang ${c.label}`}
-                className={`w-5 h-5 rounded-full transition-transform flex items-center justify-center ${
-                  c.id === 'yellow' ? 'bg-amber-300' : c.id === 'cyan' ? 'bg-cyan-300' : 'bg-rose-300'
-                } ${activeColor === c.id ? 'ring-2 ring-blue-500 scale-110' : 'opacity-70 hover:opacity-100'}`}
-              >
-                {activeColor === c.id && <Check className="w-3 h-3 text-slate-900" />}
-              </button>
-            ))}
-          </div>
-
-          {Object.keys(highlights).length > 0 && (
-            <button
-              onClick={handleClearHighlights}
-              title={isEn ? "Clear all highlights" : "Xóa tất cả highlight"}
-              className="p-1 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-            </button>
-          )}
-
-          <div className={`hidden lg:flex items-center space-x-1 text-[11px] border-l pl-2 ${ts.divider}`}>
-            {examMode === 'exam' ? (
-              <span className="text-amber-700 font-semibold flex items-center gap-1">
-                <Shield className="w-3 h-3 text-amber-600" />
-                <span>{isEn ? 'Mock Exam: Dictionary lookup disabled' : 'Phòng Thi Thử: Không hỗ trợ tra từ'}</span>
-              </span>
-            ) : (
-              <span className={ts.metaText}>
-                {isEn ? '💡 Double-click any word for dictionary' : '💡 Nhấp đúp vào từ để tra từ điển'}
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Font Size, Read Aloud, Scratchpad & Meta */}
+      {/* Passage Top Control Bar (Clean & Minimal by default, expandable Reading Tools) */}
+      <div className={`px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 transition-colors duration-150 ${ts.topBar}`}>
         <div className="flex items-center space-x-2">
           {/* Read Aloud / Listening Practice Trigger */}
           <button
@@ -641,36 +597,40 @@ export default function PassagePane({
             ) : (
               <Volume2 className="w-3.5 h-3.5 text-blue-600" />
             )}
-            <span className="hidden sm:inline">
-              {isSpeaking ? (isEn ? 'Stop' : 'Dừng') : (isEn ? 'Listen' : 'Nghe')}
+            <span>
+              {isSpeaking ? (isEn ? 'Stop Audio' : 'Dừng Đọc') : (isEn ? 'Listen' : 'Nghe Bài')}
             </span>
           </button>
 
-          {/* CDI Scratchpad & Notes Button */}
+          {/* Collapsible Reading Tools Toggle (Highlighter, Scratchpad, Word Count & Tips) */}
           <button
             type="button"
-            onClick={() => setIsScratchpadOpen(prev => !prev)}
-            className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
-              isScratchpadOpen 
-                ? 'bg-amber-100 text-amber-900 border-amber-300 shadow-2xs' 
-                : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
+            onClick={() => setShowReadingTools(prev => !prev)}
+            className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+              showReadingTools || Object.keys(highlights).length > 0 || totalNotesCount > 0
+                ? 'bg-amber-50 text-amber-900 border-amber-200'
+                : 'bg-white hover:bg-slate-50 text-slate-600 border-slate-200'
             }`}
-            title={isEn ? "Open Reading Scratchpad & Notes (CDI Scratchpad)" : "Mở Bản Nháp & Sổ Ghi Chú Bài Đọc (CDI Scratchpad)"}
+            title={isEn ? 'Show/hide highlighter, scratchpad & reading tools' : 'Ẩn/hiện bút dạ quang, bản nháp & mẹo tra từ'}
           >
-            <FileText className="w-3.5 h-3.5 text-amber-600" />
-            <span className="hidden sm:inline">{isEn ? 'Scratchpad' : 'Bản Nháp'}</span>
+            <Highlighter className="w-3.5 h-3.5 text-amber-600" />
+            <span>{isEn ? 'Highlight & Notes' : 'Highlight & Ghi chú'}</span>
             {totalNotesCount > 0 && (
               <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-500 text-white font-black">
                 {totalNotesCount}
               </span>
             )}
+            <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform duration-150 ${showReadingTools ? 'rotate-180' : ''}`} />
           </button>
+        </div>
 
-          <div className={`flex items-center space-x-1 p-0.5 rounded-lg border ${ts.controlCard}`}>
+        {/* Right: Font Size Switcher */}
+        <div className="flex items-center space-x-2">
+          <div className={`flex items-center space-x-0.5 p-0.5 rounded-lg border ${ts.controlCard}`}>
             <button
               type="button"
               onClick={() => onFontSizeChange && onFontSizeChange('sm')}
-              className={`px-2.5 py-1 rounded-md font-bold text-xs transition-all cursor-pointer ${
+              className={`px-2 py-0.5 rounded-md font-bold text-xs transition-all cursor-pointer ${
                 fontSize === 'sm' ? 'bg-blue-600 text-white shadow-xs' : ts.buttonHover
               }`}
               title={isEn ? "Small font (A-)" : "Cỡ chữ nhỏ (A-)"}
@@ -680,7 +640,7 @@ export default function PassagePane({
             <button
               type="button"
               onClick={() => onFontSizeChange && onFontSizeChange('base')}
-              className={`px-2.5 py-1 rounded-md font-bold text-xs transition-all cursor-pointer ${
+              className={`px-2 py-0.5 rounded-md font-bold text-xs transition-all cursor-pointer ${
                 fontSize === 'base' ? 'bg-blue-600 text-white shadow-xs' : ts.buttonHover
               }`}
               title={isEn ? "Standard font (A)" : "Cỡ chữ chuẩn (A)"}
@@ -690,7 +650,7 @@ export default function PassagePane({
             <button
               type="button"
               onClick={() => onFontSizeChange && onFontSizeChange('lg')}
-              className={`px-2.5 py-1 rounded-md font-bold text-xs transition-all cursor-pointer ${
+              className={`px-2 py-0.5 rounded-md font-bold text-xs transition-all cursor-pointer ${
                 fontSize === 'lg' ? 'bg-blue-600 text-white shadow-xs' : ts.buttonHover
               }`}
               title={isEn ? "Large font (A+)" : "Cỡ chữ lớn (A+)"}
@@ -698,12 +658,72 @@ export default function PassagePane({
               A+
             </button>
           </div>
-
-          <div className={`hidden md:flex items-center space-x-1 text-[11px] px-2 py-1 rounded-md border ${ts.controlCard}`}>
-            <span>{passage?.wordCount || 800} {isEn ? 'words' : 'từ'}</span>
-          </div>
         </div>
       </div>
+
+      {/* Collapsible Secondary Reading Tools Drawer */}
+      {showReadingTools && (
+        <div className={`px-4 py-2 border-b flex flex-wrap items-center justify-between gap-2.5 text-xs animate-in fade-in duration-150 ${ts.topBar}`}>
+          <div className="flex items-center flex-wrap gap-2">
+            <span className="font-semibold text-[11px] opacity-80">{isEn ? 'Color:' : 'Màu highlight:'}</span>
+            <div className={`flex items-center space-x-1 p-1 rounded-lg border shadow-2xs ${ts.controlCard}`}>
+              {HIGHLIGHT_COLORS.map(c => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setActiveColor(c.id)}
+                  title={isEn ? `Highlighter: ${c.labelEn || c.label}` : `Bút dạ quang ${c.label}`}
+                  className={`w-5 h-5 rounded-full transition-transform flex items-center justify-center cursor-pointer ${
+                    c.id === 'yellow' ? 'bg-amber-300' : c.id === 'cyan' ? 'bg-cyan-300' : 'bg-rose-300'
+                  } ${activeColor === c.id ? 'ring-2 ring-blue-500 scale-110' : 'opacity-70 hover:opacity-100'}`}
+                >
+                  {activeColor === c.id && <Check className="w-3 h-3 text-slate-900" />}
+                </button>
+              ))}
+            </div>
+
+            {Object.keys(highlights).length > 0 && (
+              <button
+                type="button"
+                onClick={handleClearHighlights}
+                title={isEn ? "Clear all highlights" : "Xóa tất cả highlight"}
+                className="inline-flex items-center space-x-1 px-2 py-1 rounded-md text-rose-600 hover:bg-rose-50 font-semibold transition-colors cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Clear' : 'Xóa hết'}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setIsScratchpadOpen(prev => !prev)}
+              className={`flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                isScratchpadOpen 
+                  ? 'bg-amber-100 text-amber-900 border-amber-300 shadow-2xs' 
+                  : 'bg-white hover:bg-slate-100 text-slate-700 border-slate-200'
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5 text-amber-600" />
+              <span>{isEn ? 'Open Scratchpad' : 'Mở Bản Nháp'}</span>
+            </button>
+          </div>
+
+          <div className="flex items-center space-x-2 text-[11px]">
+            {examMode === 'exam' ? (
+              <span className="text-amber-700 font-semibold flex items-center gap-1">
+                <Shield className="w-3 h-3 text-amber-600" />
+                <span>{isEn ? 'Mock Exam: Dictionary disabled' : 'Thi Thử: Tắt tra từ'}</span>
+              </span>
+            ) : (
+              <span className={ts.metaText}>
+                {isEn ? '💡 Double-click any word for dictionary' : '💡 Nhấp đúp vào từ để tra từ điển'}
+              </span>
+            )}
+            <span className="opacity-40">•</span>
+            <span className={ts.metaText}>{passage?.wordCount || 800} {isEn ? 'words' : 'từ'}</span>
+          </div>
+        </div>
+      )}
 
       {/* Audio Read-Aloud Control Bar (Shown when Listen mode is active) */}
       {isAudioBarOpen && (

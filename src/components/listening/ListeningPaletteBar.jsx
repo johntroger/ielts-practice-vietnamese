@@ -1,6 +1,7 @@
-import React, { useRef, useEffect, useMemo } from 'react';
-import { Flag, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { Flag, ChevronLeft, ChevronRight, ChevronUp, ChevronDown, LayoutGrid, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from '../../i18n/index.js';
+import { safeGet, safeSet } from '../../utils/storageService.js';
 
 export default function ListeningPaletteBar({
   totalQuestions = 40,
@@ -18,6 +19,25 @@ export default function ListeningPaletteBar({
 }) {
   const { t, isEn } = useTranslation();
   const activePillRef = useRef(null);
+  const [isPaletteExpanded, setIsPaletteExpanded] = useState(() => {
+    const saved = safeGet('ielts_listening_palette_open', null);
+    return saved === 'true';
+  });
+
+  const handleTogglePalette = () => {
+    const next = !isPaletteExpanded;
+    setIsPaletteExpanded(next);
+    safeSet('ielts_listening_palette_open', String(next));
+  };
+
+  const answeredCount = useMemo(() => {
+    return Object.keys(userAnswers).filter((k) => {
+      const val = userAnswers[k];
+      return typeof val === 'string' ? val.trim().length > 0 : Boolean(val);
+    }).length;
+  }, [userAnswers]);
+
+  const showFullNumbers = isPaletteExpanded || isSubmitted;
 
   // Auto scroll active pill into visible horizontal area
   useEffect(() => {
@@ -148,53 +168,83 @@ export default function ListeningPaletteBar({
             </label>
           </div>
 
-          {/* ZONE 2 (Center): Compact Numbered Question Pills Strip */}
-          <div className="flex-1 min-w-0 mx-1 overflow-x-auto no-scrollbar scrollbar-none py-0.5 flex items-center justify-center">
-            <div className="flex items-center space-x-1 sm:space-x-1.5 min-w-max">
-              {Array.from({ length: totalQuestions }, (_, i) => i + 1).map((order) => {
-                const isAnswered = typeof userAnswers[order] === 'string' 
-                  ? userAnswers[order].trim().length > 0 
-                  : !!userAnswers[order];
-                const isFlagged = !isSubmitted && !!flaggedQuestions[order];
-                const isActive = activeQuestionOrder === order;
+          {/* ZONE 2 (Center): Collapsible Numbered Question Pills Strip or Clean Progress Summary */}
+          {showFullNumbers ? (
+            <div className="flex-1 min-w-0 mx-1 overflow-x-auto no-scrollbar scrollbar-none py-0.5 flex items-center justify-center">
+              <div className="flex items-center space-x-1 sm:space-x-1.5 min-w-max">
+                {Array.from({ length: totalQuestions }, (_, i) => i + 1).map((order) => {
+                  const isAnswered = typeof userAnswers[order] === 'string' 
+                    ? userAnswers[order].trim().length > 0 
+                    : !!userAnswers[order];
+                  const isFlagged = !isSubmitted && !!flaggedQuestions[order];
+                  const isActive = activeQuestionOrder === order;
 
-                return (
-                  <button
-                    key={order}
-                    ref={isActive ? activePillRef : null}
-                    type="button"
-                    onClick={() => {
-                      onSelectQuestion(order);
-                      if (parts.length > 1) {
-                        const newPart = parts.find(p => order >= p.range[0] && order <= p.range[1]);
-                        if (newPart && newPart.partNumber !== activePart && onSelectPart) {
-                          onSelectPart(newPart.partNumber);
+                  return (
+                    <button
+                      key={order}
+                      ref={isActive ? activePillRef : null}
+                      type="button"
+                      onClick={() => {
+                        onSelectQuestion(order);
+                        if (parts.length > 1) {
+                          const newPart = parts.find(p => order >= p.range[0] && order <= p.range[1]);
+                          if (newPart && newPart.partNumber !== activePart && onSelectPart) {
+                            onSelectPart(newPart.partNumber);
+                          }
                         }
-                      }
-                    }}
-                    className={`relative min-w-[26px] h-6 sm:h-6.5 px-1 rounded-md text-[11px] sm:text-xs font-mono font-bold transition-all shrink-0 flex items-center justify-center cursor-pointer select-none ${
-                      isActive
-                        ? 'bg-emerald-500 text-slate-950 ring-2 ring-emerald-300 shadow-sm scale-105 font-black'
-                        : isAnswered
-                        ? 'bg-slate-700 text-white border-b-2 border-emerald-400 font-bold'
-                        : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'
-                    }`}
-                    title={isEn 
-                      ? `Question ${order}${isAnswered ? ' (Answered)' : ' (Unanswered)'}${isFlagged ? ' - Flagged' : ''}`
-                      : `Câu ${order}${isAnswered ? ' (Đã làm)' : ' (Chưa làm)'}${isFlagged ? ' - Cắm cờ' : ''}`}
-                  >
-                    <span>{order}</span>
-                    {isFlagged && (
-                      <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-amber-400 rounded-full border border-slate-900" />
-                    )}
-                  </button>
-                );
-              })}
+                      }}
+                      className={`relative min-w-[26px] h-6 sm:h-6.5 px-1 rounded-md text-[11px] sm:text-xs font-mono font-bold transition-all shrink-0 flex items-center justify-center cursor-pointer select-none ${
+                        isActive
+                          ? 'bg-emerald-500 text-slate-950 ring-2 ring-emerald-300 shadow-sm scale-105 font-black'
+                          : isAnswered
+                          ? 'bg-slate-700 text-white border-b-2 border-emerald-400 font-bold'
+                          : 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white'
+                      }`}
+                      title={isEn 
+                        ? `Question ${order}${isAnswered ? ' (Answered)' : ' (Unanswered)'}${isFlagged ? ' - Flagged' : ''}`
+                        : `Câu ${order}${isAnswered ? ' (Đã làm)' : ' (Chưa làm)'}${isFlagged ? ' - Cắm cờ' : ''}`}
+                    >
+                      <span>{order}</span>
+                      {isFlagged && (
+                        <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-amber-400 rounded-full border border-slate-900" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="flex-1 flex items-center justify-center gap-2 text-xs text-slate-300">
+              <span className="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 font-semibold">
+                {isEn ? `Question ${activeQuestionOrder} / ${totalQuestions}` : `Câu ${activeQuestionOrder} / ${totalQuestions}`}
+              </span>
+              <span className="text-slate-500">•</span>
+              <span className="text-emerald-400 font-bold">
+                {answeredCount}/{totalQuestions} {isEn ? 'answered' : 'đã làm'}
+              </span>
+            </div>
+          )}
 
-          {/* ZONE 3 (Right): Navigation Arrows & Submit Button */}
+          {/* ZONE 3 (Right): Question Map Toggle, Navigation Arrows & Submit Button */}
           <div className="flex items-center space-x-1.5 shrink-0">
+            {!isSubmitted && (
+              <button
+                type="button"
+                onClick={handleTogglePalette}
+                className={`px-2 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1 transition-colors border cursor-pointer ${
+                  isPaletteExpanded
+                    ? 'bg-emerald-950/80 text-emerald-300 border-emerald-600/60'
+                    : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+                }`}
+                title={isEn ? 'Show or hide 40-question strip' : 'Ẩn hoặc hiện dải 40 câu hỏi'}
+              >
+                <LayoutGrid className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="hidden lg:inline">
+                  {isPaletteExpanded ? (isEn ? 'Hide Map' : 'Ẩn bảng câu') : (isEn ? `Map (${totalQuestions})` : `Bảng câu (${totalQuestions})`)}
+                </span>
+                {isPaletteExpanded ? <ChevronDown className="w-3 h-3" /> : <ChevronUp className="w-3 h-3" />}
+              </button>
+            )}
             <button
               type="button"
               onClick={handlePrevQuestion}

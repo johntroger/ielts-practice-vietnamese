@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Layers, Sparkles, PenTool, Clock, Play, GraduationCap,
-  Volume2, ShieldCheck, Info, ChevronRight
+  Volume2, ShieldCheck, Info, ChevronRight, ChevronDown, SlidersHorizontal
 } from 'lucide-react';
 
 export default function SpeakingMockHero({
@@ -36,6 +36,8 @@ export default function SpeakingMockHero({
 }) {
   // Tạm thời ẩn tất cả các nút sinh đề bằng AI trên giao diện để tinh gọn theo yêu cầu
   const SHOW_AI_GENERATOR_BUTTONS = false;
+  const [showPackFilters, setShowPackFilters] = useState(false);
+  const [showPackBreakdown, setShowPackBreakdown] = useState(false);
 
   return (
     <div className="w-full space-y-4 sm:space-y-5 animate-in fade-in duration-200">
@@ -61,23 +63,22 @@ export default function SpeakingMockHero({
                 : 'Trải nghiệm tương tác giọng nói 1-on-1 trực tiếp với Giám khảo AI: hỏi đáp Part 1, 60s nháp ghi chú Part 2, và câu hỏi follow-up phản biện chuyên sâu ở Part 3.'}
             </p>
 
-            {/* Persistent Browser Advice Box */}
-            <div className={`mt-3 p-2.5 rounded-xl border text-xs hidden sm:flex items-center space-x-2.5 ${
-              isChrome 
-                ? 'bg-emerald-950/40 border-emerald-600/40 text-emerald-200' 
-                : 'bg-amber-950/60 border-amber-500/50 text-amber-200'
-            }`}>
-              <span className="text-base">{isChrome ? '🚀' : '💡'}</span>
-              <div className="leading-snug">
-                {isChrome ? (
-                  <span><strong>{isEn ? 'Optimal browser:' : 'Trình duyệt tối ưu:'}</strong> {isEn ? 'You are using Google Chrome, fully optimized for Web Speech & Audio.' : 'Bạn đang dùng Google Chrome chuẩn 100% cho Web Speech & Audio.'}</span>
-                ) : (
+            {/* Browser Advice Box: Only show warning when NOT on Google Chrome to avoid clutter */}
+            {!isChrome && (
+              <div className="mt-3 p-2.5 rounded-xl border text-xs hidden sm:flex items-center space-x-2.5 bg-amber-950/60 border-amber-500/50 text-amber-200">
+                <span className="text-base">💡</span>
+                <div className="leading-snug">
                   <span>
-                    <strong>{isEn ? 'Google Chrome recommended:' : 'Khuyên dùng Google Chrome:'}</strong> {isEn ? `If you are using ${isEdge ? 'Microsoft Edge' : 'another browser'} and do not hear examiner audio, please open in ` : `Nếu bạn đang dùng ${isEdge ? 'Microsoft Edge' : 'trình duyệt khác'} và không nghe thấy tiếng Giám khảo đọc, vui lòng mở trang này trên `}<strong>Google Chrome</strong>{isEn ? ' for the most stable experience.' : ' để chạy ổn định nhất.'}
+                    <strong>{isEn ? 'Google Chrome recommended:' : 'Khuyên dùng Google Chrome:'}</strong>{' '}
+                    {isEn
+                      ? `If you are using ${isEdge ? 'Microsoft Edge' : 'another browser'} and do not hear examiner audio, please open in `
+                      : `Nếu bạn đang dùng ${isEdge ? 'Microsoft Edge' : 'trình duyệt khác'} và không nghe thấy tiếng Giám khảo đọc, vui lòng mở trang này trên `}
+                    <strong>Google Chrome</strong>
+                    {isEn ? ' for the most stable experience.' : ' để chạy ổn định nhất.'}
                   </span>
-                )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Examiner Card with Voice Test & Instant Enter Button */}
@@ -114,132 +115,21 @@ export default function SpeakingMockHero({
         </div>
       </div>
 
-      {/* Select Mock Test Pack - Representative Card + Quick Switcher */}
+      {/* Select Mock Test Pack - Representative Card + Collapsible Filters */}
       <div className="space-y-3">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div>
-            <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center space-x-2">
-              <Layers className="w-4 h-4 text-purple-400" />
-              <span>{isEn ? 'Selected Mock Test Pack (Representative)' : 'Bộ Đề Thi Thử Đang Chọn (Đại Diện)'}</span>
-            </h3>
-            <span className="text-xs text-slate-400 font-medium">
-              {allMockPacks.length} {isEn ? 'Test Packs (Standard Set, Manual & AI Generated)' : 'Gói đề thi (Bộ chuẩn, Thủ công & AI Tự Sinh)'} • {isEn ? 'Showing active test pack to maximize workspace space' : 'Chỉ hiển thị đề thi đại diện để tối ưu không gian toàn màn hình'}
-            </span>
-          </div>
-
-          {/* ACTION BUTTONS: KHO ĐỀ MODAL + GENERATOR */}
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsMockLibraryOpen(true)}
-              className="flex-1 sm:flex-none justify-center px-3.5 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 hover:text-white border border-purple-500/50 font-bold text-xs shadow-md shadow-purple-950/40 flex items-center space-x-1.5 transition-all cursor-pointer hover:scale-[1.02] shrink-0"
-              title={isEn ? 'View all test packs in full library modal' : 'Mở toàn bộ kho đề thi trong cửa sổ riêng để tiết kiệm diện tích'}
-            >
-              <Layers className="w-4 h-4 text-purple-400" />
-              <span>📚 {isEn ? `Open Test Library (${allMockPacks.length})` : `Kho Đề Speaking (${allMockPacks.length} Đề)`}</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setGeneratorInitialMode('manual');
-                setIsGeneratorOpen(true);
-              }}
-              className="flex-1 sm:flex-none justify-center px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-md shadow-emerald-950/40 flex items-center space-x-1.5 transition-all cursor-pointer hover:scale-[1.02] shrink-0"
-              title={isEn ? 'Create custom Speaking test pack manually' : 'Tự tay tạo bộ đề Speaking mới theo chủ đề mong muốn'}
-            >
-              <PenTool className="w-4 h-4" />
-              <span>{isEn ? '✍️ Create Manually' : '✍️ Tạo Đề Thủ Công'}</span>
-            </button>
-
-            {/* AI Generator Button (Tạm thời ẩn theo yêu cầu) */}
-            {SHOW_AI_GENERATOR_BUTTONS && (
-              <button
-                onClick={() => {
-                  setGeneratorInitialMode('ai');
-                  setIsGeneratorOpen(true);
-                }}
-                className="flex-1 sm:flex-none justify-center px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-md shadow-purple-900/40 flex items-center space-x-1.5 transition-all cursor-pointer hover:scale-[1.02] shrink-0"
-                title={isEn ? 'Use AI to generate new Speaking test pack' : 'Dùng AI để tạo bộ đề thi Speaking mới theo chủ đề mong muốn'}
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>{isEn ? 'Generate Pack (AI)' : 'Sinh Bộ Đề Mới (AI)'}</span>
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* FILTER PILLS & SWITCHER */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-          {/* On Mobile: Compact Filter Dropdown */}
-          <div className="flex sm:hidden items-center space-x-1.5 flex-1 min-w-0">
-            <span className="text-[11px] font-bold text-slate-400 shrink-0">{isEn ? 'Filter:' : 'Lọc:'}</span>
-            <select
-              value={mockFilter}
-              onChange={(e) => setMockFilter(e.target.value)}
-              className="bg-slate-900 border border-slate-700/80 rounded-xl px-2.5 py-1 text-xs text-purple-300 font-bold focus:outline-hidden focus:border-purple-500 flex-1 truncate cursor-pointer"
-            >
-              <option value="all">{isEn ? `All Tests (${mockPackCounts.all})` : `Tất Cả (${mockPackCounts.all})`}</option>
-              <option value="cambridge">🏛️ {isEn ? `Standard Set (${mockPackCounts.cambridge})` : `Bộ chuẩn (${mockPackCounts.cambridge})`}</option>
-              <option value="manual">✍️ {isEn ? `Manual Custom (${mockPackCounts.manual})` : `Thủ Công (${mockPackCounts.manual})`}</option>
-              <option value="ai">🤖 {isEn ? `AI Generated (${mockPackCounts.ai})` : `AI Sinh (${mockPackCounts.ai})`}</option>
-            </select>
-          </div>
-
-          {/* On Desktop: Full Pills */}
-          <div className="hidden sm:flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setMockFilter('all')}
-              className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                mockFilter === 'all'
-                  ? 'bg-purple-600 text-white shadow-xs'
-                  : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
-              }`}
-            >
-              {isEn ? 'All' : 'Tất Cả'} ({mockPackCounts.all})
-            </button>
-            <button
-              type="button"
-              onClick={() => setMockFilter('cambridge')}
-              className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1 ${
-                mockFilter === 'cambridge'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
-              }`}
-            >
-              <span>🏛️ {isEn ? 'Standard Set' : 'Bộ chuẩn'} ({mockPackCounts.cambridge})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMockFilter('manual')}
-              className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1 ${
-                mockFilter === 'manual'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'bg-slate-900 border border-slate-800 text-emerald-400 hover:text-emerald-300'
-              }`}
-            >
-              <PenTool className="w-3 h-3" />
-              <span>✍️ {isEn ? 'Manual' : 'Thủ Công'} ({mockPackCounts.manual})</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMockFilter('ai')}
-              className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1 ${
-                mockFilter === 'ai'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-slate-900 border border-slate-800 text-purple-300 hover:text-purple-200'
-              }`}
-            >
-              <Sparkles className="w-3 h-3" />
-              <span>🤖 {isEn ? 'AI Generated' : 'AI Sinh'} ({mockPackCounts.ai})</span>
-            </button>
-          </div>
-
-          {/* Quick Switcher Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex items-center space-x-2">
-            <span className="text-xs text-slate-400 font-semibold hidden md:inline">
-              {isEn ? 'Switch pack:' : 'Chuyển đề:'}
+            <Layers className="w-4 h-4 text-purple-400 shrink-0" />
+            <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider">
+              {isEn ? 'Selected Mock Test Pack' : 'Bộ Đề Thi Thử Đang Chọn'}
+            </h3>
+            <span className="px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-bold text-purple-300">
+              {filteredMockPacks.length > 0 ? `${currentPackIndex + 1}/${filteredMockPacks.length}` : '0/0'}
             </span>
+          </div>
+
+          {/* Compact Switcher + Collapsible Filter/Manage Trigger */}
+          <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center space-x-1 bg-slate-900 border border-slate-800 rounded-xl p-0.5">
               <button
                 type="button"
@@ -250,9 +140,6 @@ export default function SpeakingMockHero({
               >
                 ◀
               </button>
-              <span className="px-2 text-xs font-black text-purple-300 min-w-[60px] text-center">
-                {filteredMockPacks.length > 0 ? `${currentPackIndex + 1} / ${filteredMockPacks.length}` : '0 / 0'}
-              </span>
               <button
                 type="button"
                 onClick={handleNextPack}
@@ -263,8 +150,113 @@ export default function SpeakingMockHero({
                 ▶
               </button>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setShowPackFilters(prev => !prev)}
+              className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center space-x-1.5 transition-all cursor-pointer ${
+                showPackFilters || mockFilter !== 'all'
+                  ? 'bg-purple-900/50 text-purple-200 border-purple-500/50'
+                  : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-800'
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-purple-400" />
+              <span>{isEn ? 'Filters & Custom Pack' : 'Bộ lọc & Tạo đề'}</span>
+              <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${showPackFilters ? 'rotate-180' : ''}`} />
+            </button>
           </div>
         </div>
+
+        {/* Collapsible Filter Pills & Create Pack Actions */}
+        {showPackFilters && (
+          <div className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-wrap items-center justify-between gap-2.5 animate-in fade-in duration-150">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setMockFilter('all')}
+                className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  mockFilter === 'all'
+                    ? 'bg-purple-600 text-white shadow-xs'
+                    : 'bg-slate-950 border border-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                {isEn ? 'All' : 'Tất Cả'} ({mockPackCounts.all})
+              </button>
+              <button
+                type="button"
+                onClick={() => setMockFilter('cambridge')}
+                className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1 ${
+                  mockFilter === 'cambridge'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'bg-slate-950 border border-slate-800 text-slate-400 hover:text-white'
+                }`}
+              >
+                <span>🏛️ {isEn ? 'Standard Set' : 'Bộ chuẩn'} ({mockPackCounts.cambridge})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMockFilter('manual')}
+                className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1 ${
+                  mockFilter === 'manual'
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'bg-slate-950 border border-slate-800 text-emerald-400 hover:text-emerald-300'
+                }`}
+              >
+                <PenTool className="w-3 h-3" />
+                <span>✍️ {isEn ? 'Manual' : 'Thủ Công'} ({mockPackCounts.manual})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMockFilter('ai')}
+                className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center space-x-1 ${
+                  mockFilter === 'ai'
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'bg-slate-950 border border-slate-800 text-purple-300 hover:text-purple-200'
+                }`}
+              >
+                <Sparkles className="w-3 h-3" />
+                <span>🤖 {isEn ? 'AI Generated' : 'AI Sinh'} ({mockPackCounts.ai})</span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsMockLibraryOpen(true)}
+                className="px-3 py-1.5 rounded-xl bg-purple-600/25 hover:bg-purple-600/45 text-purple-200 border border-purple-500/40 font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer"
+              >
+                <Layers className="w-3.5 h-3.5 text-purple-400" />
+                <span>{isEn ? `Open Library (${allMockPacks.length})` : `Kho Đề (${allMockPacks.length})`}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setGeneratorInitialMode('manual');
+                  setIsGeneratorOpen(true);
+                }}
+                className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer"
+              >
+                <PenTool className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Create Manually' : 'Tạo Đề Thủ Công'}</span>
+              </button>
+
+              {SHOW_AI_GENERATOR_BUTTONS && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGeneratorInitialMode('ai');
+                    setIsGeneratorOpen(true);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'Generate Pack (AI)' : 'Sinh Bộ Đề (AI)'}</span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* REPRESENTATIVE SELECTED PACK CARD */}
         <div className="p-5 sm:p-6 rounded-3xl bg-slate-900/90 border border-purple-500/60 shadow-xl shadow-purple-950/40 space-y-4 relative overflow-hidden">
@@ -401,102 +393,73 @@ export default function SpeakingMockHero({
         </div>
       </div>
 
-      {/* Test Details Breakdown (Part 1, 2, 3 Overview) */}
-      <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-2">
-          <Info className="w-3.5 h-3.5 text-purple-400" />
-          <span>{isEn ? 'Detailed Structure of Selected Pack' : 'Cấu Trúc Chi Tiết Của Gói Đề Đang Chọn'}</span>
-        </h3>
+      {/* Collapsible Test Details Breakdown (Part 1, 2, 3 Overview) */}
+      <div className="rounded-2xl bg-slate-900/80 border border-slate-800 overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowPackBreakdown(prev => !prev)}
+          className="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-slate-800/50 transition-colors cursor-pointer"
+        >
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center space-x-2">
+            <Info className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+            <span>{isEn ? 'Preview Part 1, 2, 3 Structure of Selected Pack' : 'Xem trước cấu trúc chi tiết Part 1, 2, 3 của đề này'}</span>
+          </span>
+          <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${showPackBreakdown ? 'rotate-180' : ''}`} />
+        </button>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {/* Part 1 */}
-          <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-bold text-purple-400">
-              <span>{isEn ? 'PART 1: Interview' : 'PART 1: Phỏng Vấn'}</span>
-              <span>{isEn ? '4 - 5 mins' : '4 - 5 phút'}</span>
+        {showPackBreakdown && (
+          <div className="px-5 pb-5 pt-3 border-t border-slate-800 space-y-4 animate-in fade-in duration-150">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {/* Part 1 */}
+              <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-purple-400">
+                  <span>{isEn ? 'PART 1: Interview' : 'PART 1: Phỏng Vấn'}</span>
+                  <span>{isEn ? '4 - 5 mins' : '4 - 5 phút'}</span>
+                </div>
+                <h5 className="text-xs font-bold text-slate-200">{mockP1.title}</h5>
+                <p className="text-[11px] text-slate-400">{mockP1.questions?.length || 3} {isEn ? 'questions on daily habits & personal perspectives' : 'câu hỏi về thói quen, góc nhìn cá nhân'}</p>
+              </div>
+
+              {/* Part 2 */}
+              <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-purple-400">
+                  <span>{isEn ? 'PART 2: Cue Card' : 'PART 2: Cue Card'}</span>
+                  <span>{isEn ? '3 - 4 mins' : '3 - 4 phút'}</span>
+                </div>
+                <h5 className="text-xs font-bold text-slate-200 line-clamp-1">{mockP2.title}</h5>
+                <p className="text-[11px] text-slate-400">{isEn ? '1 min 4-box matrix scratchpad + 2 mins continuous speaking' : '1 phút nháp 4 ô ma trận + 2 phút nói liên tục'}</p>
+              </div>
+
+              {/* Part 3 */}
+              <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-bold text-purple-400">
+                  <span>{isEn ? 'PART 3: Discussion' : 'PART 3: Thảo Luận'}</span>
+                  <span>{isEn ? '4 - 5 mins' : '4 - 5 phút'}</span>
+                </div>
+                <h5 className="text-xs font-bold text-slate-200">{mockP3.topic}</h5>
+                <p className="text-[11px] text-slate-400">{mockP3.questions?.length || 3} {isEn ? 'analytical & follow-up questions' : 'câu hỏi phản biện & câu hỏi follow-up'}</p>
+              </div>
             </div>
-            <h5 className="text-xs font-bold text-slate-200">{mockP1.title}</h5>
-            <p className="text-[11px] text-slate-400">{mockP1.questions?.length || 3} {isEn ? 'questions on daily habits & personal perspectives' : 'câu hỏi về thói quen, góc nhìn cá nhân'}</p>
-          </div>
 
-          {/* Part 2 */}
-          <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-bold text-purple-400">
-              <span>{isEn ? 'PART 2: Cue Card' : 'PART 2: Cue Card'}</span>
-              <span>{isEn ? '3 - 4 mins' : '3 - 4 phút'}</span>
-            </div>
-            <h5 className="text-xs font-bold text-slate-200 line-clamp-1">{mockP2.title}</h5>
-            <p className="text-[11px] text-slate-400">{isEn ? '1 min 4-box matrix scratchpad + 2 mins continuous speaking' : '1 phút nháp 4 ô ma trận + 2 phút nói liên tục'}</p>
-          </div>
-
-          {/* Part 3 */}
-          <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-bold text-purple-400">
-              <span>{isEn ? 'PART 3: Discussion' : 'PART 3: Thảo Luận'}</span>
-              <span>{isEn ? '4 - 5 mins' : '4 - 5 phút'}</span>
-            </div>
-            <h5 className="text-xs font-bold text-slate-200">{mockP3.topic}</h5>
-            <p className="text-[11px] text-slate-400">{mockP3.questions?.length || 3} {isEn ? 'analytical & follow-up questions' : 'câu hỏi phản biện & câu hỏi follow-up'}</p>
-          </div>
-        </div>
-
-        {/* Ready Action Box */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-purple-950/40 border border-purple-800/50 flex flex-col xl:flex-row items-start xl:items-center justify-between gap-3.5 sm:gap-4 overflow-hidden">
-          <div className="text-xs text-slate-300 text-left min-w-0 flex-1 space-y-1">
-            <span className="font-bold text-white block text-sm sm:text-base leading-snug">
-              {isEn ? 'Ready to test with: ' : 'Sẵn sàng thi với gói: '}<span className="text-purple-300 font-extrabold">{isEn ? (activeMockPack.titleEn || activeMockPack.title) : activeMockPack.title}</span>?
-            </span>
-            <span className="text-slate-400 text-xs block leading-relaxed">
-              {isEn
-                ? `Examiner ${activeExaminer.name} (${activeExaminer.accent}) • 11 – 14 mins • Full 3 Parts IELTS standard`
-                : `Giám khảo ${activeExaminer.name} (${activeExaminer.accent}) • 11 – 14 phút • Đầy đủ 3 Parts chuẩn IELTS`}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap sm:flex-nowrap items-center justify-start sm:justify-end gap-2 sm:gap-2.5 w-full xl:w-auto shrink-0 pt-2.5 xl:pt-0 border-t border-purple-800/30 xl:border-t-0">
-            {onToggleMastered && (
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-800/70">
               <button
-                type="button"
-                onClick={() => onToggleMastered(selectedMockId)}
-                className={`px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl font-bold text-xs border flex items-center space-x-1.5 transition-all cursor-pointer shrink-0 ${
-                  masteredIds.includes(selectedMockId)
-                    ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50 hover:bg-emerald-900'
-                    : 'bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border-slate-700'
-                }`}
-                title={
-                  masteredIds.includes(selectedMockId)
-                    ? (isEn ? 'Mastered pack (Click to unmark)' : 'Đã thuộc gói đề này (Bấm để bỏ đánh dấu)')
-                    : (isEn ? 'Mark this pack as mastered' : 'Đánh dấu đã thuộc gói đề này')
-                }
+                onClick={() => setIsSoundcheckOpen(true)}
+                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 hover:text-white font-bold text-xs border border-purple-500/30 flex items-center space-x-1.5 transition-all cursor-pointer"
               >
-                <GraduationCap
-                  className={`w-4 h-4 ${
-                    masteredIds.includes(selectedMockId) ? 'text-emerald-400' : 'text-slate-400'
-                  }`}
-                />
-                <span>{isEn ? (masteredIds.includes(selectedMockId) ? 'Mastered' : 'Master') : (masteredIds.includes(selectedMockId) ? 'Đã Thuộc' : 'Thuộc Đề')}</span>
+                <ShieldCheck className="w-4 h-4" />
+                <span>{isEn ? 'Check Equipment' : 'Kiểm Tra Thiết Bị'}</span>
               </button>
-            )}
 
-            <button
-              onClick={() => setIsSoundcheckOpen(true)}
-              className="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 hover:text-white font-bold text-xs border border-purple-500/30 flex items-center space-x-1.5 transition-all cursor-pointer shrink-0"
-              title={isEn ? 'Check speakers and microphone before testing' : 'Kiểm tra loa và mic trước khi vào thi'}
-            >
-              <ShieldCheck className="w-4 h-4" />
-              <span>{isEn ? 'Check Equipment' : 'Kiểm Tra Thiết Bị'}</span>
-            </button>
-
-            <button
-              onClick={handleEnterExamRoom}
-              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-md shadow-purple-900/30 flex items-center space-x-1.5 transition-all cursor-pointer shrink-0 active:scale-95"
-              title={isEn ? 'Start selected mock test' : 'Bắt đầu làm gói đề thi đang chọn'}
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>{isEn ? 'Start This Test' : 'Vào Thi Đề Này'}</span>
-            </button>
+              <button
+                onClick={handleEnterExamRoom}
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-md flex items-center space-x-1.5 transition-all cursor-pointer"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>{isEn ? 'Start This Test' : 'Vào Thi Đề Này'}</span>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
     </div>

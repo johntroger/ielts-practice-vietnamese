@@ -67,6 +67,7 @@ export default function SpeakingPart2Room({
   const { isEn } = useTranslation();
   const [isArchetypesModalOpen, setIsArchetypesModalOpen] = useState(false);
   const [customQuadrantNotes, setCustomQuadrantNotes] = useState(null);
+  const [showMindmapNotes, setShowMindmapNotes] = useState(false);
 
   // Tạm thời ẩn tất cả các nút sinh đề bằng AI trên giao diện để tinh gọn theo yêu cầu
   const SHOW_AI_GENERATOR_BUTTONS = false;
@@ -374,16 +375,28 @@ export default function SpeakingPart2Room({
         </ul>
       </div>
 
-      {/* 60s PREPARATION TIMER & 4-QUADRANT MINDMAP */}
-      <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800/90 space-y-4">
-        <div className="flex items-center justify-between">
+      {/* 60s PREPARATION TIMER & COLLAPSIBLE 4-QUADRANT MINDMAP */}
+      <div className="p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800/90 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center space-x-2">
             <Clock className="w-4 h-4 text-purple-400" />
             <span className="text-xs font-bold text-white uppercase tracking-wider">
-              {isEn ? 'Phase 1: 1-Minute Preparation (60s Note-taking)' : 'Giai đoạn 1: Chuẩn bị 1 Phút (60s Note-taking)'}
+              {isEn ? 'Phase 1: 60s Prep Timer' : 'Giai đoạn 1: Đếm ngược 60s nháp'}
             </span>
           </div>
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowMindmapNotes(prev => !prev)}
+              className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-purple-300 text-xs font-bold flex items-center space-x-1 transition-colors cursor-pointer"
+            >
+              <span>
+                {showMindmapNotes || Boolean(customQuadrantNotes)
+                  ? (isEn ? 'Hide 4-Box Outline' : 'Ẩn dàn ý 4 ô')
+                  : (isEn ? 'Suggested 4-Box Outline' : 'Xem dàn ý 4 ô gợi ý')}
+              </span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${(showMindmapNotes || Boolean(customQuadrantNotes)) ? 'rotate-180' : ''}`} />
+            </button>
             <span className={`text-sm font-mono font-black ${
               prepSecondsRemaining <= 10 && prepSecondsRemaining > 0 ? 'text-rose-400 animate-ping' : 'text-emerald-400'
             }`}>
@@ -397,49 +410,53 @@ export default function SpeakingPart2Room({
                   : 'bg-purple-600 hover:bg-purple-500 text-white'
               }`}
             >
-              {isPrepping ? (isEn ? 'Stop Prep' : 'Dừng Nháp') : (isEn ? 'Start 60s Prep' : 'Bắt Đầu Đếm 60s Nháp')}
+              {isPrepping ? (isEn ? 'Stop Prep' : 'Dừng Nháp') : (isEn ? 'Start 60s Prep' : 'Đếm 60s Nháp')}
             </button>
           </div>
         </div>
 
-        {/* 4-Quadrant Mindmap Notes */}
-        <div className="flex items-center justify-between pt-1">
-          <span className="text-[11px] font-bold text-slate-400">
-            {customQuadrantNotes ? (isEn ? '4-Quadrant Outline (From Archetypes):' : 'Dàn ý 4 ô (Đã áp dụng từ 5 Cốt Truyện Vạn Năng):') : (isEn ? 'Standard 4-Quadrant Mindmap Notes:' : 'Dàn ý 4 ô gợi ý chuẩn:')}
-          </span>
-          <div className="flex items-center space-x-2">
-            {customQuadrantNotes && (
-              <button
-                type="button"
-                onClick={() => setCustomQuadrantNotes(null)}
-                className="text-[10px] text-slate-400 hover:text-slate-200 underline cursor-pointer"
-              >
-                {isEn ? 'Reset to default' : 'Khôi phục mặc định'}
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setIsArchetypesModalOpen(true)}
-              className="text-[11px] text-purple-400 hover:text-purple-300 font-bold flex items-center space-x-1 cursor-pointer"
-            >
-              <Sparkles className="w-3 h-3 text-amber-300" />
-              <span>{isEn ? '5 Story Archetypes Ideas' : 'Gợi ý 5 Cốt Truyện Vạn Năng'}</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {(
-            customQuadrantNotes ||
-            activeP2Card.mindmapNotes ||
-            (activeP2Card.prepGuide4Quadrants ? Object.values(activeP2Card.prepGuide4Quadrants).filter(Boolean) : [])
-          ).map((note, idx) => (
-            <div key={idx} className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
-              <span className="font-bold text-purple-400 mr-1.5">{isEn ? `Box ${idx + 1}:` : `Ô ${idx + 1}:`}</span>
-              <span>{note}</span>
+        {/* Collapsible 4-Quadrant Mindmap Notes */}
+        {(showMindmapNotes || Boolean(customQuadrantNotes) || isPrepping) && (
+          <div className="pt-3 border-t border-slate-800/80 space-y-2.5 animate-in fade-in duration-150">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold text-slate-400">
+                {customQuadrantNotes ? (isEn ? '4-Quadrant Outline (From Archetypes):' : 'Dàn ý 4 ô (Đã áp dụng từ 5 Cốt Truyện Vạn Năng):') : (isEn ? 'Standard 4-Quadrant Mindmap Notes:' : 'Dàn ý 4 ô gợi ý chuẩn:')}
+              </span>
+              <div className="flex items-center space-x-2">
+                {customQuadrantNotes && (
+                  <button
+                    type="button"
+                    onClick={() => setCustomQuadrantNotes(null)}
+                    className="text-[10px] text-slate-400 hover:text-slate-200 underline cursor-pointer"
+                  >
+                    {isEn ? 'Reset to default' : 'Khôi phục mặc định'}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setIsArchetypesModalOpen(true)}
+                  className="text-[11px] text-purple-400 hover:text-purple-300 font-bold flex items-center space-x-1 cursor-pointer"
+                >
+                  <Sparkles className="w-3 h-3 text-amber-300" />
+                  <span>{isEn ? '5 Story Archetypes Ideas' : 'Gợi ý 5 Cốt Truyện Vạn Năng'}</span>
+                </button>
+              </div>
             </div>
-          ))}
-        </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {(
+                customQuadrantNotes ||
+                activeP2Card.mindmapNotes ||
+                (activeP2Card.prepGuide4Quadrants ? Object.values(activeP2Card.prepGuide4Quadrants).filter(Boolean) : [])
+              ).map((note, idx) => (
+                <div key={idx} className="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300">
+                  <span className="font-bold text-purple-400 mr-1.5">{isEn ? `Box ${idx + 1}:` : `Ô ${idx + 1}:`}</span>
+                  <span>{note}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 2-MINUTE PACING BAR & LIVE RECORDER */}

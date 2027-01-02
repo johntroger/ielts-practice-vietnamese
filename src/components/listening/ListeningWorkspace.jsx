@@ -104,7 +104,8 @@ export default function ListeningWorkspace({
   const [examMode, setExamMode] = useState(initialExamMode); // 'strict' | 'practice'
   const [activePart, setActivePart] = useState(1);
   const workspaceLayout = useAppStore((s) => s.workspaceLayout);
-  const [isSingleContextOpen, setIsSingleContextOpen] = useState(true);
+  const [isSingleContextOpen, setIsSingleContextOpen] = useState(false);
+  const [isTrackTabsOpen, setIsTrackTabsOpen] = useState(false);
   const [hasStartedExam, setHasStartedExam] = useState(true);
   const [isSoundcheckOpen, setIsSoundcheckOpen] = useState(false);
   const [isConfirmSubmitOpen, setIsConfirmSubmitOpen] = useState(false);
@@ -446,6 +447,11 @@ export default function ListeningWorkspace({
   const mapGroup = useMemo(() => {
     return currentPartData?.questionGroups?.find(g => g.type === 'map_labelling' && g.mapImageUrl);
   }, [currentPartData]);
+
+  // Auto-open context card in 1-Column mode only when the active part has a Map/Diagram
+  useEffect(() => {
+    setIsSingleContextOpen(Boolean(mapGroup));
+  }, [currentTestId, activePart, mapGroup]);
 
   // Handler: Add newly generated listening test from URL or Upload
   const handleAddCustomTest = (newTest) => {
@@ -807,28 +813,22 @@ export default function ListeningWorkspace({
                 <span className="hidden sm:inline">({allListeningTests.length})</span>
               </button>
 
-              {/* Đánh dấu Đã thuộc đề nghe hiện tại */}
-              <button
-                type="button"
-                onClick={() => onToggleMastered && onToggleMastered(currentTestId)}
-                className={`flex items-center space-x-1 px-2.5 py-1 rounded-lg font-bold text-xs border transition-colors shadow-2xs cursor-pointer shrink-0 ${
-                  masteredIds.includes(currentTestId)
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-800'
-                }`}
-                title={
-                  masteredIds.includes(currentTestId)
-                    ? (isEn ? 'Mastered this listening test (Click to unmark)' : 'Đã thuộc đề nghe này (Bấm để bỏ đánh dấu)')
-                    : (isEn ? 'Mark this listening test as mastered' : 'Đánh dấu đã thuộc đề nghe này')
-                }
-              >
-                <GraduationCap
-                  className={`w-3.5 h-3.5 ${
-                    masteredIds.includes(currentTestId) ? 'text-emerald-600' : 'text-slate-400'
+              {/* Quick R2 Audio Tracks Collapse Toggle */}
+              {examMode !== 'strict' && (
+                <button
+                  type="button"
+                  onClick={() => setIsTrackTabsOpen(prev => !prev)}
+                  className={`flex items-center space-x-1 px-2.5 py-1 rounded-lg font-bold text-xs border transition-colors shadow-2xs cursor-pointer shrink-0 ${
+                    isTrackTabsOpen
+                      ? 'bg-cyan-100 text-cyan-900 border-cyan-300'
+                      : 'bg-white hover:bg-cyan-50 text-slate-600 hover:text-cyan-800 border-slate-200'
                   }`}
-                />
-                <span className="hidden sm:inline">{masteredIds.includes(currentTestId) ? t('listening.mastered', 'Đã thuộc') : t('listening.markMastered', 'Thuộc đề')}</span>
-              </button>
+                  title={isEn ? 'Show/hide quick R2 audio track tabs' : 'Ẩn/hiện thanh chuyển nhanh các tab đề nghe R2'}
+                >
+                  <span>☁️ {isEn ? 'Tracks' : 'Tab Đề'}</span>
+                  <ChevronDown className={`w-3 h-3 transition-transform duration-150 ${isTrackTabsOpen ? 'rotate-180' : ''}`} />
+                </button>
+              )}
 
               {/* Consolidated Study Tools Dropdown Menu */}
               <div className="relative shrink-0" ref={toolsButtonRef}>
@@ -867,6 +867,32 @@ export default function ListeningWorkspace({
                         <span>{isEn ? 'Listening Support Tools' : 'Tiện Ích & Công Cụ Bổ Trợ'}</span>
                         <Sliders className="w-3 h-3 text-slate-400" />
                       </div>
+
+                      {onToggleMastered && (
+                        <button
+                          type="button"
+                          onClick={() => { setIsToolsMenuOpen(false); onToggleMastered(currentTestId); }}
+                          className={`w-full px-2.5 py-2 text-left text-xs font-semibold rounded-xl flex items-center space-x-2.5 cursor-pointer transition-colors ${
+                            masteredIds.includes(currentTestId)
+                              ? 'bg-emerald-50 text-emerald-900'
+                              : 'text-slate-700 hover:bg-slate-100'
+                          }`}
+                        >
+                          <div className={`p-1.5 rounded-lg shrink-0 ${masteredIds.includes(currentTestId) ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
+                            <GraduationCap className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="font-bold">
+                              {masteredIds.includes(currentTestId)
+                                ? (isEn ? 'Marked as Mastered ✓' : 'Đã đánh dấu thuộc đề ✓')
+                                : (isEn ? 'Mark Test as Mastered' : 'Đánh dấu đã thuộc đề')}
+                            </div>
+                            <div className="text-[10px] text-slate-400 font-normal">
+                              {isEn ? 'Track completed listening tests' : 'Theo dõi tiến độ các đề nghe'}
+                            </div>
+                          </div>
+                        </button>
+                      )}
 
                       {onOpenTheory && (
                         <button
@@ -1045,8 +1071,8 @@ export default function ListeningWorkspace({
         </div>
       )}
 
-      {/* 1.5 Dynamic Listening Test Tab Bar & Dropdown Switcher (Practice Mode) */}
-      {examMode !== 'strict' && (
+      {/* 1.5 Dynamic Listening Test Tab Bar & Dropdown Switcher (Collapsible in Practice Mode) */}
+      {examMode !== 'strict' && isTrackTabsOpen && (
         <div className="bg-gradient-to-r from-cyan-50/90 via-sky-50/90 to-emerald-50/90 border-b border-cyan-200/80 px-2 sm:px-4 py-1 flex items-center justify-between gap-1.5 sm:gap-2 shrink-0 select-none">
           {/* Left: Dropdown Trigger to open any test as a tab */}
           <div className="relative shrink-0" ref={testDropdownRef}>

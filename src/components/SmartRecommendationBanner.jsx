@@ -45,7 +45,7 @@ export default function SmartRecommendationBanner({
   const [isCollapsed, setIsCollapsed] = useState(() => {
     const saved = safeGet('ielts_rec_banner_collapsed', null);
     if (saved !== null) return saved === 'true';
-    return writingViewMode === 'minimal';
+    return true;
   });
   const [currentIndex, setCurrentIndex] = useState(() => getSavedRecommendationIndex());
 
@@ -121,44 +121,45 @@ export default function SmartRecommendationBanner({
     return (
       <aside 
         aria-label={isEn ? "Collapsed smart practice recommendation bar" : "Thanh gợi ý bài tập thông minh thu gọn"}
-        className="bg-gradient-to-r from-slate-900 via-slate-850 to-indigo-950 text-white px-3 sm:px-4 py-1.5 flex items-center justify-between text-xs border-b border-slate-800 transition-all shadow-2xs shrink-0 select-none"
+        className="bg-slate-50/90 text-slate-700 px-3 sm:px-6 py-1.5 flex items-center justify-between text-xs border-b border-slate-200/80 transition-all shrink-0 select-none"
       >
         <div 
           onClick={handleToggleCollapse}
           className="flex items-center space-x-2 truncate cursor-pointer group flex-1 mr-2"
         >
-          <div className="w-5 h-5 rounded-md bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
-            <Sparkles className="w-3 h-3 animate-pulse" />
+          <div className="w-5 h-5 rounded-md bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <Sparkles className="w-3 h-3" />
           </div>
-          <span className="font-semibold text-slate-200 truncate group-hover:text-white transition-colors">
-            <span className="text-amber-300 font-bold mr-1.5">{isEn ? "Today's Pick:" : "Gợi ý hôm nay:"}</span>
+          <span className="font-medium text-slate-600 truncate group-hover:text-slate-900 transition-colors">
+            <span className="text-indigo-700 font-bold mr-1.5">{isEn ? "Daily Suggestion:" : "Gợi ý hôm nay:"}</span>
             {activeRec.title}
           </span>
           <span className="hidden md:inline-flex text-[10px] text-slate-400 font-normal">
-            ({activeRec.estimatedMinutes} {isEn ? "mins" : "phút"})
+            (~{activeRec.estimatedMinutes} {isEn ? "mins" : "phút"})
           </span>
         </div>
 
         <div className="flex items-center space-x-1.5 shrink-0">
           <button
             onClick={handleExecuteAction}
-            className="flex items-center space-x-1 px-2 py-0.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] transition-transform active:scale-95 cursor-pointer shadow-xs"
+            className="flex items-center space-x-1 px-2.5 py-0.5 rounded-lg bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 hover:border-indigo-200 font-bold text-[11px] transition-all active:scale-95 cursor-pointer shadow-2xs"
             title={isEn ? "Practice recommended exercise" : "Luyện ngay đề thi hoặc công cụ được gợi ý"}
           >
-            <span>{isEn ? "Practice now" : "Luyện ngay"}</span>
+            <span>{isEn ? "Open" : "Mở"}</span>
             <ArrowRight className="w-3 h-3" />
           </button>
           <button
             onClick={handleToggleCollapse}
-            className="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition-colors cursor-pointer text-[11px] font-semibold"
             title={isEn ? "Expand suggestion details" : "Mở rộng chi tiết gợi ý"}
             aria-label={isEn ? "Expand suggestion details" : "Mở rộng gợi ý bài tập"}
           >
+            <span className="hidden sm:inline">{isEn ? "Details" : "Chi tiết"}</span>
             <ChevronDown className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={handleDismiss}
-            className="p-1 rounded-md text-slate-400 hover:text-rose-400 hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1 rounded-md text-slate-400 hover:text-rose-500 hover:bg-slate-200/70 transition-colors cursor-pointer"
             title={isEn ? "Dismiss suggestion for today" : "Đóng gợi ý trong hôm nay"}
             aria-label={isEn ? "Dismiss suggestion for today" : "Đóng gợi ý trong hôm nay"}
           >

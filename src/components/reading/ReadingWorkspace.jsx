@@ -838,24 +838,21 @@ export default function ReadingWorkspace({
 
         {/* DESKTOP LAYOUT (>= 1024px): Spacious, perfectly proportioned single row */}
         <div className="hidden lg:flex items-center justify-between gap-3 w-full min-w-0">
-          {/* Left Cluster: Test Info, Passages & AI Creation */}
+          {/* Left Cluster: Test Info & Passages */}
           <div className="flex items-center space-x-2 min-w-0">
-            {/* Skill Badge (2xl only) */}
-            <div className="hidden 2xl:flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-blue-50 text-blue-800 font-bold text-xs border border-blue-200 shrink-0">
-              <BookMarked className="w-3.5 h-3.5 text-blue-600" />
-              <span>IELTS Academic Reading</span>
-            </div>
-
-            {/* Test Selector & Mastered Button Group */}
+            {/* Test Selector Group */}
             <div className="flex items-center space-x-1 shrink-0">
               <button
                 type="button"
                 onClick={handleOpenLibrary}
-                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 text-indigo-900 font-bold text-xs border border-indigo-200 transition-colors shadow-2xs cursor-pointer max-w-[150px] xl:max-w-[200px] 2xl:max-w-[240px] min-w-[100px] truncate shrink-0"
+                className="flex items-center space-x-1.5 px-2.5 py-1 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 text-indigo-900 font-bold text-xs border border-indigo-200 transition-colors shadow-2xs cursor-pointer max-w-[180px] xl:max-w-[240px] 2xl:max-w-[300px] min-w-[110px] truncate shrink-0"
                 title={isEn ? `Current test: ${currentTest.title} (Click to open Library - ${allReadingTests.length} tests)` : `Đề đang làm: ${currentTest.title} (Bấm để mở Kho Đề - ${allReadingTests.length} đề)`}
               >
                 <BookOpen className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                 <span className="truncate">{currentTest.title}</span>
+                {masteredIds.includes(currentTest.id) && (
+                  <GraduationCap className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                )}
                 <span className="text-[10px] text-indigo-500 font-semibold shrink-0">▾</span>
               </button>
 
@@ -871,25 +868,6 @@ export default function ReadingWorkspace({
                   title={currentTest.isPublic ? (isEn ? "Shared publicly! Click to make private" : "Đang chia sẻ công khai! Bấm để chuyển riêng tư") : (isEn ? "Private! Click to share publicly" : "Đang để riêng tư! Bấm để chia sẻ")}
                 >
                   {currentTest.isPublic ? <Globe className="w-3.5 h-3.5 text-emerald-600" /> : <Lock className="w-3.5 h-3.5 text-slate-500" />}
-                </button>
-              )}
-
-              {/* Mastered Button (Desktop) */}
-              {onToggleMastered && (
-                <button
-                  type="button"
-                  onClick={() => onToggleMastered(currentTest.id)}
-                  className={`flex items-center space-x-1 px-2 py-1 rounded-xl border text-xs font-bold transition-all cursor-pointer shadow-2xs shrink-0 ${
-                    masteredIds.includes(currentTest.id)
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
-                      : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-800'
-                  }`}
-                  title={masteredIds.includes(currentTest.id)
-                    ? (isEn ? 'This test is marked as "Mastered". Click to unmark.' : 'Bài đọc này đã được đánh dấu là "Đã thuộc". Bấm để bỏ đánh dấu.')
-                    : (isEn ? 'Mark this test as "Mastered" to track progress.' : 'Đánh dấu bài đọc này là "Đã thuộc" để ghi nhớ tiến trình và lọc trong thư viện.')}
-                >
-                  <GraduationCap className={`w-3.5 h-3.5 ${masteredIds.includes(currentTest.id) ? 'text-emerald-600' : 'text-slate-400'}`} />
-                  <span className="hidden 2xl:inline">{masteredIds.includes(currentTest.id) ? t('reading.mastered', 'Đã thuộc') : t('reading.markMastered', 'Thuộc bài')}</span>
                 </button>
               )}
             </div>
@@ -958,6 +936,52 @@ export default function ReadingWorkspace({
                     <div className="px-2.5 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
                       {t('reading.utilitiesMenu', 'Tiện Ích & Công Cụ')}
                     </div>
+                    {onToggleMastered && (
+                      <button
+                        type="button"
+                        onClick={() => { onToggleMastered(currentTest.id); setIsToolsDropdownOpen(false); }}
+                        className={`w-full flex items-center space-x-2.5 p-2 rounded-xl text-left text-xs font-semibold transition-colors cursor-pointer ${
+                          masteredIds.includes(currentTest.id)
+                            ? 'bg-emerald-50 text-emerald-900'
+                            : 'hover:bg-slate-50 text-slate-700'
+                        }`}
+                      >
+                        <div className={`p-1.5 rounded-lg ${masteredIds.includes(currentTest.id) ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}`}>
+                          <GraduationCap className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div className="font-bold">
+                            {masteredIds.includes(currentTest.id)
+                              ? (isEn ? 'Marked as Mastered ✓' : 'Đã đánh dấu thuộc đề ✓')
+                              : (isEn ? 'Mark Test as Mastered' : 'Đánh dấu đã thuộc đề')}
+                          </div>
+                          <div className="text-[10px] text-slate-400 font-normal">
+                            {isEn ? 'Track your completed passages' : 'Theo dõi tiến độ các bài đã làm'}
+                          </div>
+                        </div>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => { setCdiFullscreen(prev => !prev); setIsToolsDropdownOpen(false); }}
+                      className={`w-full flex items-center space-x-2.5 p-2 rounded-xl text-left text-xs font-semibold transition-colors cursor-pointer ${
+                        cdiFullscreen ? 'bg-purple-100 text-purple-900' : 'hover:bg-purple-50 text-purple-900'
+                      }`}
+                    >
+                      <div className="p-1.5 rounded-lg bg-purple-100 text-purple-700">
+                        <Monitor className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="font-bold">
+                          {cdiFullscreen
+                            ? (isEn ? 'Exit CDI Simulation' : 'Thoát Mô Phỏng CDI')
+                            : (isEn ? 'CDI Computer Exam Mode' : 'Mô Phỏng Thi Máy Tính (CDI)')}
+                        </div>
+                        <div className="text-[10px] text-slate-400 font-normal">
+                          {isEn ? 'Official high-contrast exam screen' : 'Chế độ toàn màn hình chuẩn khảo thí'}
+                        </div>
+                      </div>
+                    </button>
                     <button
                       onClick={() => { setIsIngestOpen(true); setIsToolsDropdownOpen(false); }}
                       className="w-full flex items-center space-x-2.5 p-2 rounded-xl hover:bg-amber-50 text-left text-xs font-semibold text-amber-900 transition-colors cursor-pointer"
@@ -1098,43 +1122,31 @@ export default function ReadingWorkspace({
               )}
             </div>
 
-            {/* CDI Fullscreen Simulation Toggle & Contrast Theme Selector */}
+            {/* CDI Fullscreen Simulation Controls (Visible on bar only while active) */}
             {cdiFullscreen && (
-              <select
-                value={cdiTheme}
-                onChange={(e) => setCdiTheme(e.target.value)}
-                className="bg-white border border-slate-300 text-[11px] font-bold text-slate-700 px-1.5 py-1 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 shrink-0 cursor-pointer"
-                title={isEn ? "Select official exam CDI contrast theme" : "Chọn độ tương phản CDI chuẩn khảo thí"}
-              >
-                <option value={CDI_CONTRAST_THEMES.STANDARD}>Standard</option>
-                <option value={CDI_CONTRAST_THEMES.BLACK_ON_WHITE}>Black on White</option>
-                <option value={CDI_CONTRAST_THEMES.WHITE_ON_BLACK}>White on Black</option>
-                <option value={CDI_CONTRAST_THEMES.YELLOW_ON_BLACK}>Yellow on Black</option>
-              </select>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setCdiFullscreen(prev => !prev)}
-              className={`px-2.5 py-1 rounded-xl border font-bold text-xs transition-all flex items-center gap-1 cursor-pointer shrink-0 ${
-                cdiFullscreen
-                  ? 'bg-purple-600 text-white border-purple-700 shadow-xs'
-                  : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 shadow-2xs'
-              }`}
-              title={cdiFullscreen ? (isEn ? "Exit CDI full screen (Esc key)" : "Thoát toàn màn hình CDI (Phím Esc)") : (isEn ? "Launch CDI Computer-delivered exam full screen mode" : "Bật chế độ Toàn Màn Hình mô phỏng phòng thi máy tính CDI")}
-            >
-              {cdiFullscreen ? (
-                <>
+              <>
+                <select
+                  value={cdiTheme}
+                  onChange={(e) => setCdiTheme(e.target.value)}
+                  className="bg-white border border-slate-300 text-[11px] font-bold text-slate-700 px-1.5 py-1 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 shrink-0 cursor-pointer"
+                  title={isEn ? "Select official exam CDI contrast theme" : "Chọn độ tương phản CDI chuẩn khảo thí"}
+                >
+                  <option value={CDI_CONTRAST_THEMES.STANDARD}>Standard</option>
+                  <option value={CDI_CONTRAST_THEMES.BLACK_ON_WHITE}>Black on White</option>
+                  <option value={CDI_CONTRAST_THEMES.WHITE_ON_BLACK}>White on Black</option>
+                  <option value={CDI_CONTRAST_THEMES.YELLOW_ON_BLACK}>Yellow on Black</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setCdiFullscreen(false)}
+                  className="px-2.5 py-1 rounded-xl border font-bold text-xs transition-all flex items-center gap-1 cursor-pointer shrink-0 bg-purple-600 text-white border-purple-700 shadow-xs"
+                  title={isEn ? "Exit CDI full screen (Esc key)" : "Thoát toàn màn hình CDI (Phím Esc)"}
+                >
                   <Minimize2 className="w-3.5 h-3.5" />
                   <span>{t('reading.exitCdi', 'Thoát CDI')}</span>
-                </>
-              ) : (
-                <>
-                  <Monitor className="w-3.5 h-3.5 text-purple-600" />
-                  <span>{t('reading.enterCdi', 'Thi CDI')}</span>
-                </>
-              )}
-            </button>
+                </button>
+              </>
+            )}
 
             {/* Workspace Expansion Toggle (Alt + Z) */}
             {toggleSlimHeader && (
